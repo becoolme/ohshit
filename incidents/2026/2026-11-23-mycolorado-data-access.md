@@ -28,7 +28,7 @@ timeline:
   body: Access primarily involved user-uploaded PDFs and photographs in myCards and Documents, including passports, vehicle registrations and insurance cards. Roughly 100,000 users are estimated involved; payment information was not. File-specific notices are expected to start November 27; restoration remains undated.
 - date: Nov 28, 2026
   title: Expected notification start moves to November 30
-  body: Colorado is coordinating document-specific notices with counsel, its cyber insurer and credit-monitoring services. It now expects notices to start November 30 instead of the earlier November 27 plan; no completed mailing or app restoration is announced. An external penetration-testing vendor has been engaged before service returns.
+  body: Colorado is coordinating document-specific notices with counsel, its cyber insurer and credit-monitoring services. It now expects notices to start November 30 instead of the earlier November 27 plan; no completed notifications or app restoration is announced. An external penetration-testing vendor has been engaged before service returns.
 checklist:
 - title: Use physical identification and official service alternatives
   hint: 'Follow the state’s outage guidance: carry a physical driver license or state ID, including for travel, and use myDMV.colorado.gov for license and vehicle-registration services. Use links from the official myColorado home page for other state portals; a cached digital ID does not establish service restoration.'
