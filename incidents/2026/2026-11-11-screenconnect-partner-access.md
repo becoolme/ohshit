@@ -1,12 +1,12 @@
 ---
 title: ScreenConnect expands extension disablement after attacks on partner environments
-summary: ConnectWise added three extensions to its disablement guidance after reports of on-premises activity. It initially disabled five extensions in about 400 environments. Huntress observed rogue deployments on at least 288 endpoints across 48 organizations. The entry path remains under investigation.
+summary: ConnectWise added three extensions to its disablement guidance after reports of on-premises activity. It initially disabled five extensions in about 400 environments. Huntress observed rogue deployments on at least 288 endpoints across 48 organizations. ConnectWise closed its investigation November 16; partner checks remain required.
 splash: ScreenConnect partners and managed Windows endpoints. Review deployments with or without the listed extensions.
 wipe: Keep the extensions disabled, update technician clients to 26.6.5 or later, revoke sessions from a trusted device and investigate out of band.
 inTheWildNote: Huntress observed unauthorized Run Commands and rogue clients on managed endpoints.
 level: 4
 date: '2026-11-11'
-updated: 2026-11-14
+updated: 2026-11-28
 tags:
 - ScreenConnect
 - RMM
@@ -52,6 +52,9 @@ timeline:
 - date: Nov 13, 21:15 UTC
   title: ConnectWise reports on-premises activity and expands extension disablement
   body: The original five should stay disabled. ConnectWise disabled three more in cloud environments and the marketplace and advises partners to do the same.
+- date: Nov 16, 20:00 UTC
+  title: ConnectWise closes its investigation while retaining partner actions
+  body: The vendor relays continued on-premises targeting, requires extension disablement and current supported server software, and reiterates technician client 26.6.5 or later. Vendor closure does not establish that any partner environment is unaffected.
 checklist:
 - title: Verify and disable the listed extensions
   hint: Check Labtech Plus, RMM Plus, RMM+, RMM Plus Password Link and RMM+ Password Link. Also disable ITBoost Integration, RepairShopr Integration and Guest Session Starter per the latest guidance. Preserve their installation and activity records. On-premises partners must act on their own installs. Keep the extensions disabled pending further guidance.
@@ -60,12 +63,12 @@ checklist:
 - title: Preserve evidence and contain affected devices
   hint: Retain authentication, extension-installation, admin, Run Command and Toolbox logs. Investigate unexpected users, permission changes, deployments and commands. Isolate suspected hosts and preserve evidence. Identify the legitimate client separately. Clear unauthorized queued commands and tools on the server. Remove the rogue service, TrapWatch task, RelayTrap directory and Run value. Check for reinfection and validate access before reconnecting.
 - title: Verify maintenance across the remote-access stack
-  hint: Verify version 26.6.5 or later on each technician workstation for hosted and on-premises deployments. Reinstall the technician client following vendor instructions where needed. While updating, remove unnecessary Transfer Files permissions from session-group roles. Keep endpoint agents current and investigate potential compromise separately.
+  hint: On-premises partners must update the ScreenConnect server to its latest supported version as directed by the November 16 notice. Separately verify version 26.6.5 or later on each technician workstation for hosted and on-premises deployments. Reinstall the technician client following vendor instructions where needed. While updating, remove unnecessary Transfer Files permissions from session-group roles. Keep endpoint agents current and investigate potential compromise separately.
 - title: Hunt the published indicators
   hint: Correlate the three published indicator sets below with network, process, scheduled-task, registry Run and ScreenConnect logs. Check for TrapWatch running as SYSTEM, reportedly every 10 seconds, then review client fingerprints and API configuration. A filename, account name or legitimate utility alone does not establish compromise. See the Microsoft report for 18 file hashes and Defender queries. Check for added antivirus path exclusions.
 sources:
 - name: ConnectWise November 11 ScreenConnect advisory
-  says: Lists the five disabled extensions, approximately 400 environments with one or more installed, suspected behavior and partner actions.
+  says: Lists the five disabled extensions, approximately 400 environments with one or more installed, suspected behavior and partner actions; November 16 20:00 UTC closes the vendor investigation but retains on-premises/server/client precautions and individual-environment review.
   url: https://www.connectwise.com/company/trust/advisories#screenconnect-original-advisory-2026-11-11
   primary: true
 - name: ConnectWise November 12 investigation update
@@ -183,3 +186,5 @@ deda7c30d798a19b6699a45fbcba503cf778594df9163c61c2f96bb2d2b9fb45  SCKit/Recover-
 **November 13, 21:15 UTC.** ConnectWise relays reports of additional targeting of on-premises environments that still had the previously listed extensions enabled. The vendor disabled ITBoost Integration, RepairShopr Integration and Guest Session Starter in cloud environments and its marketplace and advises all partners to disable them. The expanded list is precautionary. ConnectWise has yet to confirm that those extensions provided initial access. Update every technician client and disable the extensions to address their separate risks.
 
 Microsoft published 18 file hashes and Defender hunting queries. Review Defender path exclusions for Windows Temp, ConnectWiseControl_, CWInstall_, or RelayTrap. Verify their authorization and effective policy. Microsoft found that the toolkit’s cleanup mode can restart its dropper. Remove persistence with approved out-of-band tools and avoid running cleanup scripts recovered from the toolkit.
+
+**November 16, 20:00 UTC:** ConnectWise marks its investigation complete while warning of continued on-premises targeting where the identified extensions remain enabled and ScreenConnect is not updated. It requires the latest supported on-premises server version and separately technician client **26.6.5 or later**. A server update does not verify every technician client, and vendor closure is not clearance for partner or customer environments. Continue log review, session invalidation and out-of-band investigation; disablement and updates do not remove established persistence. The earlier expanded extension-disablement guidance remains above: the later notice reiterates the original five and does not explicitly authorize re-enabling the additional three.

@@ -1,6 +1,6 @@
 ---
 title: ScreenConnect 合作伙伴环境遭攻击，厂商扩大扩展停用范围
-summary: 接获自托管环境出现攻击的报告后，ConnectWise 新增三款建议停用的扩展。厂商先前已在约 400 个环境停用五款扩展。Huntress 在 48 个组织的至少 288 个端点发现恶意部署。入侵入口仍在调查。
+summary: 接获自托管环境出现攻击的报告后，ConnectWise 新增三款建议停用的扩展。厂商先前已在约 400 个环境停用五款扩展。Huntress 在 48 个组织的至少 288 个端点发现恶意部署。ConnectWise 于 11 月 16 日结束自身调查，合作伙伴仍须排查。
 splash: ScreenConnect 合作伙伴及受管理的 Windows 端点。无论是否使用所列扩展，都应核查部署。
 wipe: 保持所列扩展停用，将技术人员客户端更新至 26.6.5 或更高版本，从可信设备吊销会话，并通过带外工具调查。
 inTheWildNote: Huntress 在受管理终端观察到非授权运行命令及非授权客户端。
@@ -32,13 +32,16 @@ timeline:
   body: 厂商说明这组扩展提供受口令保护的远程命令 API，并公布网络、文件、持久化及 ScreenConnect 指标。
 - date: 11月12日 18:45 UTC
   title: ConnectWise 公布扩展 CVE 并确认技术人员客户端的防护措施
-  body: 厂商公布 RMM+ 的 CVE-2026-127063，并确认 26.6.5 或更高版本的技术人员客户端可阻断 SCKit 尝试从受感染终端传播。初始入口仍在调查。
+  body: 厂商公布 RMM+ 的 CVE-2026-127063，并确认 26.6.5 或更高版本的技术人员客户端可阻断 SCKit 尝试从受感染终端传播。ConnectWise 于 11 月 16 日结束自身调查，合作伙伴仍须排查。
 - date: 11月13日
   title: 微软发布 SCKit 技术分析
   body: 报告记录防病毒排除项变更及可重新投递工具包的清理模式。
 - date: 11月13日 21:15 UTC
   title: ConnectWise 通报针对自托管环境的活动并扩大停用范围
   body: 原五款扩展应继续停用。厂商另将三款扩展从云环境及市场停用，建议所有合作伙伴同样处理。
+- date: 11月16日 20:00 UTC
+  title: ConnectWise 结束自身调查，保留合作伙伴操作要求
+  body: 厂商转述本地部署继续遭攻击，要求禁用扩展并使用当前受支持服务端版本，重申技术员客户端须为 26.6.5 或更高。厂商调查结束不代表任何合作伙伴环境已排除影响。
 checklist:
 - title: 核查并停用所列扩展
   hint: 检查 Labtech Plus、RMM Plus、RMM+、RMM Plus Password Link 和 RMM+ Password Link。按厂商最新指引，再检查并停用 ITBoost Integration、RepairShopr Integration 和 Guest Session Starter。保留安装及活动记录。自托管合作伙伴须自行执行，后续指引发布前保持停用。
@@ -47,7 +50,7 @@ checklist:
 - title: 保留证据并遏制受影响设备
   hint: 保留认证、扩展安装、管理操作、Run Command 及 Toolbox 日志，排查异常账号、权限变更、部署及命令。隔离疑似主机并保全证据。单独核实合法客户端。清除服务器上排队的非授权命令和工具，并移除非授权服务、TrapWatch 任务、RelayTrap 目录及 Run 值。重新连接前检查是否再次感染并验证访问。
 - title: 核验远程访问组件维护状态
-  hint: 托管和本地部署均应逐台核验技术人员工作站的客户端是否达到 26.6.5，必要时按厂商指引重新安装。升级期间，移除会话组角色不需要的 Transfer Files 权限。保持终端 Agent 更新，并单独调查疑似失陷。
+  hint: 按 11 月 16 日通报，本地部署须将 ScreenConnect 服务端升级至最新受支持版本。另须逐一核实技术员客户端。托管和本地部署均应逐台核验技术人员工作站的客户端是否达到 26.6.5，必要时按厂商指引重新安装。升级期间，移除会话组角色不需要的 Transfer Files 权限。保持终端 Agent 更新，并单独调查疑似失陷。
 - title: 按公开指标排查
   hint: 结合网络、进程、计划任务、注册表 Run 键及 ScreenConnect 日志核对正文中三组公开指标。重点检查 TrapWatch 是否以 SYSTEM 运行。厂商收到其每 10 秒运行一次的报告。另核查客户端指纹和 API 配置。微软报告提供 18 个文件哈希和 Defender 排查查询。检查新增的防病毒路径排除项。文件名、账户名或正常工具单独命中无法证明失陷。
 sources:
@@ -154,3 +157,5 @@ deda7c30d798a19b6699a45fbcba503cf778594df9163c61c2f96bb2d2b9fb45  SCKit/Recover-
 **11 月 13 日 21:15 UTC。** ConnectWise 转述研究人员在仍启用先前所列扩展的自托管环境中发现的更多攻击活动。厂商在云环境及扩展市场停用了 ITBoost Integration、RepairShopr Integration 和 Guest Session Starter，并建议所有合作伙伴停用。新增名单属于预防措施，厂商尚未确认这些扩展是入侵入口。更新每台技术人员客户端和停用扩展是两项各自需要执行的措施。
 
 微软披露了 18 个文件哈希及 Defender 排查查询。检查 Windows Temp、ConnectWiseControl_、CWInstall_ 或 RelayTrap 相关的 Defender 路径排除项，核对授权来源和最终生效的策略。其分析发现工具包清理模式可重新启动投递组件。通过获准的带外工具清除持久化，避免执行从工具包中提取的清理脚本。
+
+**11 月 16 日 20:00 UTC：** ConnectWise 将自身调查标为完成，同时警告，已识别扩展仍启用且 ScreenConnect 未更新的本地部署继续遭攻击。须使用最新受支持服务端版本，并另行确保技术员客户端为 **26.6.5 或更高**。升级服务端不能证明所有技术员客户端均已更新，厂商调查结束也不能证明合作伙伴或客户环境安全。继续核查日志、吊销会话并通过独立工具排查；禁用和升级不会清除既有持久化。前述扩展停用清单仍保留：后续通报重申最初五个扩展，没有明确允许重新启用另外三个。
