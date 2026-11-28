@@ -2,12 +2,12 @@
 title: PolinRider hidden in force-pushed pull requests ran in CircuitVerse CI; 40 installers withdrawn
 level: 4
 date: '2026-11-24'
-updated: '2026-11-26'
+updated: '2026-11-28'
 tags:
 - Supply chain
 - GitHub Actions
 - PolinRider
-summary: A maintainer disclosed malicious October 19 force-pushes into AsyncAPI, CircuitVerse and Open Food Facts PRs. CircuitVerse confirms its desktop CI ran the loader and deleted 40 artifacts. No malicious merge was found in the reviewed PRs; Open Food Facts execution remains unconfirmed despite CI runs.
+summary: CircuitVerse confirms PolinRider ran in desktop CI and deleted 40 artifacts. Jaeger later found poisoned historical PR heads, including a July–October branch; its CI and merged code were clean. Trusted editor checkouts remain a separate risk. Open Food Facts loader execution is unconfirmed despite failed CI runs.
 splash: CI runners and developers that ran poisoned PR builds/configs or allowed their VS Code folder-open tasks; suspect CircuitVerse artifacts.
 wipe: Stop using affected PR artifacts, investigate exposed runners/devices, rotate exposed credentials from a clean device and gate fork CI.
 inTheWild: 'yes'
@@ -15,6 +15,9 @@ inTheWildNote: CircuitVerse confirms CI loader execution; downstream installer e
 cves: []
 fixed: []
 timeline:
+- date: Jul 12–Oct 10, 2026
+  title: Jaeger audit records an earlier poisoned branch
+  body: Later maintainer analysis finds the loader at every workflow-recorded head of PR #8525 in this period, not every possible push. It closed unmerged October 15; CI did not execute the payload.
 - date: Oct 19, 2026
   title: Malicious commits are briefly force-pushed into fork PRs
   body: The AsyncAPI windows were 01:39–02:08 and 05:31–06:12 UTC. Clean commits were restored, leaving clean final diffs. CircuitVerse and Open Food Facts received related commits.
@@ -30,11 +33,17 @@ timeline:
 - date: Nov 26, 11:45 UTC
   title: CircuitVerse merges desktop CI hardening
   body: PR #1591 merges as 43cf6b4c6fc71146d7bef824f218230975da7ff9. Fork PRs still build, but their artifacts are not uploaded; workflow permissions drop to contents:read. This does not establish end-user infection scope or clear old artifacts.
+- date: Nov 26, 22:04 UTC
+  title: Jaeger reports three historical malicious PR branches
+  body: Its maintainer identifies #8525, #9854 and #9873 in the organization audit log. The latter merged only after cleanup; main is clean and CI did not execute the payload. Trusted VS Code-family checkouts with Node available are the exposure concern.
+- date: Nov 27, 2026
+  title: Research update adds Jaeger and fake-font indicators
+  body: StepSecurity incorporates Jaeger’s findings and additional fake-font filenames. The original five-IP wallet table still has its November 25 cutoff; newer posting observations do not establish a new server or end-user loss.
 checklist:
 - title: Remove trust in the affected build artifacts and preserve evidence
   hint: 'Review CircuitVerse issue #1586 for the ten malicious PRs and ten workflow-run IDs; maintainers deleted all 40 artifacts. Stop using retained or redistributed copies from those runs, preserve hashes/download history and investigate any device that executed them. The reports do not establish which end users downloaded them or that each installer binary was independently analyzed.'
 - title: Inspect every historical PR head and local checkout
-  hint: Use the maintainer’s complete commit/run tables, including force-pushed-away commits, rather than only merged code or the final diff. Check package.json for node api.js && prefixes, api.js, jest.config.js, postcss.config.js, .vscode/tasks.json and settings.json, eslint-check / folderOpen tasks, public/fonts/fa-solid.lkf or .lfk (also hunt .orc/.llf fake fonts), public/fonts/README.md, branch_structure.json and temp_auto_push.bat. Do not run suspicious code to test it; a marker or unsigned commit alone is not proof of compromise.
+  hint: Use the maintainer’s complete commit/run tables, including force-pushed-away commits, rather than only merged code or the final diff. Check package.json for node api.js && prefixes, api.js, jest.config.js, postcss.config.js, .vscode/tasks.json and settings.json, eslint-check / folderOpen tasks, public/fonts/fa-solid.lkf, fa-solid.lfk, fa-solid-700.fml and fa-solid-400.woff2 (also hunt .orc/.llf fake fonts), public/fonts/README.md, branch_structure.json and temp_auto_push.bat. For Jaeger, check #8525 from July 12–October 10, #9854 on October 19 at 01:40–02:03 UTC and #9873 that day at 05:32–07:27 UTC. The local trigger requires the poisoned checkout, a trusted VS Code-family workspace and Node on PATH; fetching or Go builds alone do not trigger this variant. Do not run suspicious code to test it; a marker or unsigned commit alone is not proof of compromise.
 - title: Hunt the complete network and loader indicators
   hint: 'More than ten indicators are published; use the full linked analysis and StepSecurity tables with their roles. Server IPs: 95.135.181.84, 95.135.181.151, 103.179.143.219, 23.27.13.72, 166.88.134.75; plain HTTP on TCP443 paths /0x/cls and /0x/ls. Wallet: 0x1eef0849eda15d87f64e51c73c8442cf3c8bcef3. Legitimate lookup services: 1rpc.io/eth, eth.drpc.org, ethereum-rpc.publicnode.com, eth-mainnet.public.blastapi.io, eth.blockscout.com/api; ETH_RPC_URL can override RPC. Headers: Sec-V: A8-&&, Sec-V: A8-8113, X-Payload-B64; Chrome131/Windows User-Agent. Inspect background node -e and globals _V, _H, _H2, _t_s, _t_u, global.r/global.m and global[''!''] variant tags 8-&& / 8-8113. Hashes and other roles are listed below. A match alone does not prove compromise; legitimate RPC services are not attacker infrastructure.'
 - title: Contain executed payloads and replace exposed credentials
@@ -65,20 +74,26 @@ sources:
 - name: StepSecurity original PolinRider research
   url: https://www.stepsecurity.io/blog/polinrider-malware-open-source-pull-requests
   primary: true
-  says: November 26 technical analysis, historical C2/complete indicators, link to fake-interview wallets and broader unverified repository measurements.
+  says: November 26 analysis and November 27 Jaeger update, historical C2/complete indicators, fake-font filenames, wallet linkage and broader unverified repository measurements.
 - name: CircuitVerse hardening merge commit
   url: https://github.com/CircuitVerse/cv-frontend-vue/commit/43cf6b4c6fc71146d7bef824f218230975da7ff9
   primary: true
   says: Merged workflow diff changes contents permissions to read and gates artifact upload by the PR head repository; it does not skip fork build jobs.
+- name: Jaeger maintainer audit-log findings and reviewer follow-up
+  url: https://github.com/jaegertracing/jaeger/issues/10279#issuecomment-7204326668
+  primary: true
+  says: November 26 at 22:04 UTC confirms three historical poisoned PR branches, clean merged code, no CI payload execution, local editor prerequisites and remaining purge request; November 27 reviewer response is limited to that reviewer’s checks.
 ---
 
 The November 24 maintainer disclosure covers an October 19 PR wave. The account Eternity0207 may itself have been compromised; unsigned commits and changed committer names do not establish who controlled it. This is distinct from July’s AsyncAPI npm-package compromise. The malicious commits reused legitimate messages/dates and hid long JavaScript lines after hundreds of tabs. A later clean final diff did not erase earlier local or CI execution.
 
 AsyncAPI required fork-workflow approval, so no payload jobs ran there. CircuitVerse’s maintainer confirms the loader ran in desktop-build CI across its affected fork PRs, and that all 40 artifacts were deleted. On November 26 at 11:45 UTC, PR #1591 was merged as `43cf6b4c6fc71146d7bef824f218230975da7ff9`. Its `.github/workflows/tauri-build.yml` lowers permissions to `contents: read` and prevents artifact uploads for fork PRs, including a deleted fork whose repository object is null. Fork PR builds still run for all four matrix targets; this change limits publication rather than eliminating untrusted-code execution. It does not establish that anyone executed the earlier artifacts or that retained copies are safe. The maintainer says the main branch and reviewed branches, including the account’s previously merged PR, are clean. The original scan found no payload in 145 merged PRs across the account’s 217 PRs; this is a bounded scan, not a guarantee about every past file version. The installer artifacts were built on exposed runners; no independently verified end-user infection count or binary-by-binary payload finding is available.
 
+Jaeger’s November 26 audit-log findings extend the historical exposure beyond that October wave. PR #8525 carried the editor loader from July 12 to October 10 at every head recorded when a workflow started; unrecorded short-lived pushes remain outside that evidence. PR #9854 carried it on October 19 at 01:40–02:03 UTC and #9873 at 05:32–07:27 UTC. #9873 was clean before its November 13 merge; Jaeger says main is clean and CI did not execute the loader. A local checkout becomes risky when opened as a trusted workspace in VS Code or a derivative with Node on PATH. Fetching, checkout alone and ordinary Go builds do not execute this variant. The fake font can be fa-solid-400.woff2 or fa-solid-700.fml as well as .lkf/.lfk. A reviewer’s November 27 clean-device report is not clearance for every reviewer or device; the maintainer still identified purging reachable malicious commits through GitHub Support as outstanding.
+
 Open Food Facts ran CI on four malicious commits, but all four runs failed and the report could not establish whether pnpm build reached node api.js. Its maintainer rotated a potentially relevant secret that normally was not read. That precaution does not prove theft. Fork pull_request jobs’ read-only token and lack of repository secrets limited access, but did not make arbitrary build code safe. L4 reflects confirmed malicious execution in CircuitVerse CI, not a proven registry-wide or GitHub-platform compromise.
 
-Static decoding shows an Ethereum transaction supplies two server addresses. The loader downloads code over plain HTTP on port 443 and starts detached Node processes that can outlive build/test completion. Subsequent stage behavior was not established by the maintainer’s static analysis; broader PolinRider victims’ credential theft and editor persistence reports should not be treated as observed outcomes for each of these three projects. StepSecurity associates the lookup wallet with HuntRole/AccuraSoftHire; a wallet relationship does not establish attribution to a named person or state. Its 576-repository/311-account measurement is an unverified research estimate, not an audited victim census.
+Static decoding shows an Ethereum transaction supplies two server addresses. The loader downloads code over plain HTTP on port 443 and starts detached Node processes that can outlive build/test completion. Subsequent stage behavior was not established by the maintainer’s static analysis; broader PolinRider victims’ credential theft and editor persistence reports should not be treated as observed outcomes for each project. StepSecurity associates the lookup wallet with HuntRole/AccuraSoftHire; a wallet relationship does not establish attribution to a named person or state. Its 576-repository/311-account measurement is an unverified research estimate, not an audited victim census.
 
 The complete referenced records include all malicious commit SHAs and CI runs. Key SHA-256 hashes are:
 

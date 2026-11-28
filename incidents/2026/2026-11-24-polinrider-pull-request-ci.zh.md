@@ -1,10 +1,13 @@
 ---
 title: PolinRider 经强推 PR 在 CircuitVerse CI 执行，40 个安装包产物已撤下
-summary: 维护者披露 10 月 19 日曾向 AsyncAPI、CircuitVerse 及 Open Food Facts 的 PR 强推恶意提交。CircuitVerse 确认桌面 CI 执行了加载器，并删除 40 个产物。所审查 PR 未发现恶意合并；Open Food Facts 虽运行 CI，但是否执行加载器仍未确认。
+summary: CircuitVerse 确认 PolinRider 在桌面 CI 执行，并删除 40 个产物。Jaeger 后续发现历史 PR 恶意提交，包括 7 至 10 月的一条分支；其 CI 未执行载荷，合并代码干净。可信编辑器中的本地检出另有风险。Open Food Facts 虽运行了失败的 CI，仍未确认加载器执行。
 splash: 运行恶意 PR 构建／配置或允许其 VS Code 打开文件夹任务的 CI 与开发设备；可疑 CircuitVerse 产物。
 wipe: 停止使用受影响 PR 产物，调查暴露的运行器与设备，从干净设备轮换暴露凭据，并限制外部 PR 的 CI。
 inTheWildNote: CircuitVerse 确认桌面 CI 执行加载器；下游安装包是否被用户执行未知。
 timeline:
+- date: 2026年7月12日至10月10日
+  title: Jaeger 审计记录更早的恶意分支
+  body: 维护者后续分析发现，PR #8525 在该期间每个工作流记录的分支提交均含加载器，不代表覆盖全部可能推送。该 PR 于 10 月 15 日关闭未合并，CI 未执行载荷。
 - date: 10月19日
   title: 恶意提交短暂强推至 fork PR
   body: AsyncAPI 两个窗口为 01:39–02:08 和 05:31–06:12 UTC，随后恢复干净提交，最终 diff 不再显示载荷。CircuitVerse 和 Open Food Facts 收到相关提交。
@@ -20,11 +23,17 @@ timeline:
 - date: 11月26日 11:45 UTC
   title: CircuitVerse 合并桌面 CI 加固
   body: PR #1591 以 43cf6b4c6fc71146d7bef824f218230975da7ff9 合并。fork PR 仍执行构建，但不再上传其产物，工作流权限降为 contents:read；这不说明终端感染范围，也不代表旧产物已安全。
+- date: 11月26日 22:04 UTC
+  title: Jaeger 报告三个历史恶意 PR 分支
+  body: 维护者从组织审计日志确认 #8525、#9854 和 #9873。后者清除载荷后才合并；main 干净，CI 未执行载荷。风险在于有 Node 可用的可信 VS Code 系列编辑器检出。
+- date: 11月27日
+  title: 研究更新补充 Jaeger 及假字体指标
+  body: StepSecurity 纳入 Jaeger 发现及更多假字体文件名。原五个 IP 的钱包表仍截止 11 月 25 日；更新的发布观察不证明出现新服务端或终端损失。
 checklist:
 - title: 停止信任受影响构建产物并保留证据
   hint: '查看 CircuitVerse issue #1586 中十个恶意 PR 及十个工作流运行 ID；维护者已删除全部 40 个产物。停止使用留存或再分发副本，保留哈希和下载记录，调查执行过这些产物的设备。报告没有确认哪些终端用户下载过，也没有逐个独立分析所有安装包二进制。'
 - title: 检查每个历史 PR 提交及本地检出
-  hint: 使用维护者完整提交及运行表，包括后来被强推移除的提交，不要只看合并代码或最终 diff。检查 package.json 中 node api.js && 前缀、api.js、jest.config.js、postcss.config.js、.vscode/tasks.json 和 settings.json、eslint-check／folderOpen 任务、public/fonts/fa-solid.lkf 或 .lfk（也检查 .orc／.llf 假字体）、public/fonts/README.md、branch_structure.json 及 temp_auto_push.bat。不要运行可疑代码进行测试；单个标记或未签名提交本身不能证明失陷。
+  hint: 使用维护者完整提交及运行表，包括后来被强推移除的提交，不要只看合并代码或最终 diff。检查 package.json 中 node api.js && 前缀、api.js、jest.config.js、postcss.config.js、.vscode/tasks.json 和 settings.json、eslint-check／folderOpen 任务、public/fonts/fa-solid.lkf、fa-solid.lfk、fa-solid-700.fml 和 fa-solid-400.woff2（也检查 .orc／.llf 假字体）、public/fonts/README.md、branch_structure.json 及 temp_auto_push.bat。Jaeger 须检查 #8525 的 7 月 12 日至 10 月 10 日，以及 10 月 19 日 #9854 的 01:40–02:03 UTC 和 #9873 的 05:32–07:27 UTC。本地触发须同时具备恶意检出、可信 VS Code 系列工作区及 PATH 中的 Node；仅拉取或 Go 构建不会触发此变体。不要运行可疑代码进行测试；单个标记或未签名提交本身不能证明失陷。
 - title: 使用完整网络与加载器指标排查
   hint: '已公布超过十个指标，应结合完整分析及 StepSecurity 表中的角色。服务端 IP：95.135.181.84、95.135.181.151、103.179.143.219、23.27.13.72、166.88.134.75；TCP443 上明文 HTTP 路径 /0x/cls 和 /0x/ls。钱包：0x1eef0849eda15d87f64e51c73c8442cf3c8bcef3。合法查询服务：1rpc.io/eth、eth.drpc.org、ethereum-rpc.publicnode.com、eth-mainnet.public.blastapi.io、eth.blockscout.com/api；ETH_RPC_URL 可覆盖 RPC。请求头：Sec-V: A8-&&、Sec-V: A8-8113、X-Payload-B64；Chrome131／Windows User-Agent。检查后台 node -e，以及 _V、_H、_H2、_t_s、_t_u、global.r／global.m 和 global[''!''] 的 8-&&／8-8113 变体标记。哈希及其他角色见下文。命中本身不能证明失陷；合法 RPC 服务不是攻击者基础设施。'
 - title: 隔离已执行环境并替换暴露凭据
@@ -43,18 +52,22 @@ sources:
 - name: Open Food Facts 事件及响应
   says: 四次失败的 CI 运行涉及恶意提交，是否到达加载器步骤未知。维护者称已轮换唯一可能有关的密钥。
 - name: StepSecurity 原始 PolinRider 研究
-  says: 11 月 26 日技术分析、历史 C2 及完整指标、与假面试钱包的关联，以及未经独立证实的更广泛仓库测量。
+  says: 11 月 26 日分析及 11 月 27 日 Jaeger 更新、历史 C2 和完整指标、假字体文件名、钱包关联及未经独立证实的更广泛仓库测量。
 - name: CircuitVerse 加固合并提交
   says: 合并后的工作流将 contents 权限降为 read，并按 PR 源仓库限制产物上传；没有跳过 fork 构建作业。
+- name: Jaeger 维护者审计日志发现及审查者跟进
+  says: 11 月 26 日 22:04 UTC 确认三个历史恶意 PR 分支、合并代码干净、CI 未执行载荷、本地编辑器前提及待办清除请求；11 月 27 日审查者回复仅覆盖其自身检查。
 ---
 
 11 月 24 日维护者披露的是 10 月 19 日 PR 活动。Eternity0207 账户本身也可能被盗；未签名提交及提交者名称变化不能证明实际控制人。这与 7 月 AsyncAPI npm 包失陷事件不同。恶意提交复用正常消息与日期，在数百个制表符后隐藏长 JavaScript 行。之后的干净最终 diff 不能抹去此前本地或 CI 执行的事实。
 
 AsyncAPI 要求 fork 工作流经批准，因此未运行载荷作业。CircuitVerse 维护者确认，其受影响 fork PR 的桌面构建 CI 执行了加载器，全部 40 个产物已删除。11 月 26 日 11:45 UTC，PR #1591 以 `43cf6b4c6fc71146d7bef824f218230975da7ff9` 合并。其 `.github/workflows/tauri-build.yml` 将权限降为 `contents: read`，阻止 fork PR 上传产物，也处理 fork 删除后仓库对象为 null 的情况。fork PR 仍执行四个矩阵构建目标；该变更限制发布，并不消除不可信代码执行，也不证明有人执行过旧产物或留存副本已安全。维护者称主分支及审查过的分支、包括该账户此前合并的 PR 均干净。原始扫描检查了该账户 217 个 PR 中的 145 个已合并 PR，未发现载荷；这是有范围限制的扫描，不是对所有历史文件版本的保证。安装包产物在暴露的运行器上构建，未有独立核实的终端感染人数或逐个二进制载荷结论。
 
+Jaeger 11 月 26 日的审计日志发现，将历史暴露扩展到该 10 月活动之前。PR #8525 在 7 月 12 日至 10 月 10 日每个工作流启动时记录的分支提交均含编辑器加载器；未被记录的短暂推送不在该证据范围。#9854 于 10 月 19 日 01:40–02:03 UTC、#9873 于当天 05:32–07:27 UTC 含载荷。#9873 在 11 月 13 日合并前已清理；Jaeger 称 main 干净，CI 未执行加载器。本地检出在 PATH 有 Node、且作为可信工作区用 VS Code 或衍生编辑器打开时才有此触发风险；仅拉取、检出或普通 Go 构建不会执行此变体。假字体除 .lkf／.lfk 外，还可能是 fa-solid-400.woff2 或 fa-solid-700.fml。某位审查者 11 月 27 日的设备检查无发现，不代表所有审查者或设备均已排除影响；维护者仍将通过 GitHub Support 清除可访问恶意提交列为待办。
+
 Open Food Facts 在四个恶意提交上运行了 CI，但四次均失败，报告不能确定 pnpm build 是否运行到 node api.js。其维护者轮换了一个通常不会被读取、但可能有关的密钥；预防性轮换不能证明密钥被盗。fork pull_request 作业的只读令牌及不提供仓库密钥限制了访问，但不能让任意构建代码变得安全。L4 基于 CircuitVerse CI 已确认的恶意执行，不代表整个软件仓库或 GitHub 平台已失陷。
 
-静态解码显示，以太坊交易提供两个服务端地址。加载器通过 443 端口上的明文 HTTP 下载代码，并启动可在构建／测试结束后继续运行的分离 Node 进程。维护者静态分析没有确定后续阶段行为；更广泛 PolinRider 受害者报告的凭据窃取与编辑器持久化不能当成这三个项目各自已观察到的结果。StepSecurity 将查询钱包关联至 HuntRole／AccuraSoftHire；钱包关系不能证明某个个人或国家的归因。其 576 个仓库／311 个账户测量属于未独立核实的研究估计，不是经审计的受害者清单。
+静态解码显示，以太坊交易提供两个服务端地址。加载器通过 443 端口上的明文 HTTP 下载代码，并启动可在构建／测试结束后继续运行的分离 Node 进程。维护者静态分析没有确定后续阶段行为；更广泛 PolinRider 受害者报告的凭据窃取与编辑器持久化不能当成每个项目各自已观察到的结果。StepSecurity 将查询钱包关联至 HuntRole／AccuraSoftHire；钱包关系不能证明某个个人或国家的归因。其 576 个仓库／311 个账户测量属于未独立核实的研究估计，不是经审计的受害者清单。
 
 引用的完整记录列出全部恶意提交 SHA 及 CI 运行。关键 SHA-256 如下：
 
