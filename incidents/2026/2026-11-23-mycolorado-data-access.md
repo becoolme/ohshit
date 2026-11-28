@@ -6,7 +6,7 @@ tags:
 - Data exposure
 - Digital identity
 - myColorado
-summary: Colorado’s November 25 update confirms access primarily to uploaded documents such as passports, vehicle registrations and insurance cards. Roughly 100,000 users are estimated involved; matching continues. Payment information was not involved. Individual notices are expected from November 27; the app remains offline.
+summary: Colorado’s November 25 update confirms access primarily to uploaded documents such as passports, vehicle registrations and insurance cards. Roughly 100,000 users are estimated involved; matching continues. Payment information was not involved. The November 28 update moves expected notices to November 30; the app remains offline.
 splash: Users uploading files to myColorado’s myCards and Documents; roughly 100,000 users estimated involved, not a final count.
 wipe: Keep physical ID; change reused passwords, enable two-step authentication, follow credit-protection guidance and verify individual notices.
 inTheWild: 'yes'
@@ -26,11 +26,14 @@ timeline:
 - date: Nov 25, 2026
   title: State identifies uploaded-document scope and refines its estimate
   body: Access primarily involved user-uploaded PDFs and photographs in myCards and Documents, including passports, vehicle registrations and insurance cards. Roughly 100,000 users are estimated involved; payment information was not. File-specific notices are expected to start November 27; restoration remains undated.
+- date: Nov 28, 2026
+  title: Expected notification start moves to November 30
+  body: Colorado is coordinating document-specific notices with counsel, its cyber insurer and credit-monitoring services. It now expects notices to start November 30 instead of the earlier November 27 plan; no completed mailing or app restoration is announced. An external penetration-testing vendor has been engaged before service returns.
 checklist:
 - title: Use physical identification and official service alternatives
   hint: 'Follow the state’s outage guidance: carry a physical driver license or state ID, including for travel, and use myDMV.colorado.gov for license and vehicle-registration services. Use links from the official myColorado home page for other state portals; a cached digital ID does not establish service restoration.'
 - title: Verify the planned document-specific notification
-  hint: The state expects direct notifications to begin November 27, identifying the files involved for each person. Keep checking mycolorado.gov and preserve dated notices. Roughly 100,000 remains an estimate while documents are matched to users; it does not identify which of your files was accessed.
+  hint: Follow the November 28 official update, which expects direct notices to start November 30 and identify each person’s specific files; the earlier November 27 start was a plan, not confirmation of delivery. Open mycolorado.gov yourself and preserve dated notices. Roughly 100,000 remains an estimate while matching continues; absence of a notice does not establish exclusion. Coordination with credit-monitoring services does not announce enrollment terms or completed compensation.
 - title: Verify incident-related requests through established channels
   hint: Open the official myColorado site yourself or use its linked customer-support channel. Do not give credentials or identity documents to unsolicited messages offering app restoration or a supposed mandatory incident check; ask state support to verify any unclear instruction.
 - title: Replace reused passwords and strengthen authentication
@@ -41,12 +44,12 @@ sources:
 - name: Colorado official myColorado outage update and FAQ
   url: https://mycolorado.state.co.us/home
   primary: true
-  says: 'November 24 earlier estimate and November 25 update: uploaded-document scope, roughly 100,000 users with matching ongoing, no payment information, notices planned from November 27, and password, authentication, credit and evidence-preservation guidance.'
+  says: 'November 24 earlier estimate and November 25 update: uploaded-document scope, roughly 100,000 users with matching ongoing, no payment information, notices planned from November 27, and password, authentication, credit and evidence-preservation guidance. November 28 moves the expected notice start to November 30, describes coordination with counsel/insurer/credit-monitoring services and an external penetration-testing engagement, and keeps the app offline.'
 - name: KRDO contemporaneous report
   url: https://krdo.com/news/2026/11/24/mycolorado-app-offline-as-state-investigates-cybersecurity-incident/
   primary: false
   says: November 24 report identifies the state’s November 23 public update and repeats its service alternatives; not independent forensic confirmation.
-updated: '2026-11-26'
+updated: '2026-11-28'
 ---
 
 The earlier official FAQ confirmed unauthorized platform-data access while the state was still determining whose information was affected. At the November 24 update, it had not published data categories, cause, attacker identity or a confirmed record count. Its initial estimate concerned 50,000–150,000 individuals’ data; approximately 2.1 million registered users is the app’s overall user base, not a victim count. The confirmed intrusion, potential scale and digital-identity service disruption support L4 without treating every user as exposed.
@@ -58,3 +61,7 @@ The state directs users to physical identification and official agency portals w
 **November 25 update.** The state now confirms that access primarily involved user-uploaded PDFs and photographs in myCards and Documents, including passports, vehicle registrations and insurance cards. Roughly 100,000 users’ data was involved, with staff still matching documents to individuals, so this is not a final count. It says payment information was not involved; this does not establish that all identity documents or other personal information were safe. Direct notices identifying each affected user’s files are expected to start November 27. That is a planned start date, not a deadline for completing notices or restoring the app.
 
 The state is testing security enhancements; the app remains unavailable without a confirmed restoration timeline. Unusual usage patterns on November 18 triggered automated threat detection in the state’s AWS environment, which does not establish a compromise of the AWS platform. The new password and credit-protection steps are precautionary, not evidence of password or payment-data theft. The earlier physical-ID, official-portal and anti-phishing guidance remains applicable.
+
+**November 28 update.** Colorado now expects individual notifications to begin **November 30**, replacing the November 27 plan. It says coordination with legal counsel, its cybersecurity insurance provider and credit-monitoring services is intended to produce an accurate, verified list of each person’s affected documents. This is not confirmation that notices have been delivered or an offer of a specified monitoring package, reimbursement or insurance payout. The roughly 100,000-user estimate and document matching remain unchanged.
+
+The state says it has engaged an outside vendor for penetration testing before restoring service, alongside its internal teams, cloud provider and other external experts. This is an engagement and ongoing security work, not a published test pass, completed remediation or restoration date. Continue using physical ID and official service alternatives, and retain the earlier password, authentication, credit-protection and anti-phishing steps. The FAQ continues to exclude payment information without declaring all personal information safe.
