@@ -18,7 +18,7 @@ checklist:
   - title: 调查密钥使用并清理未授权访问
     hint: 保留 AWS CloudTrail 事件，在 Event history 核查对应访问密钥 ID、异常 IAM 用户、密钥、角色、策略、临时凭据及资源或 DNS 变更。检查所有区域、资源使用量和账单。按 AWS 账户入侵处置指南保留必要证据后清除未授权访问或资源、恢复受影响资源，并核对账户联系方式和 MFA。涉及滥用时联系 AWS Support；异常事件本身不能证明入侵。
   - title: 同时处置临时会话和长期密钥
-    hint: 若暴露密钥已被用于取得 STS 凭据，仅轮换密钥还不够。限制被攻破主体的权限，按 AWS 针对不同凭据类型的指南处置，包括资源策略授予的访问。对于受影响 IAM 角色，可通过 IAM > Roles > 角色名 > Revoke sessions > Revoke active sessions 拒绝较早会话；这也会中断该角色的合法用户，仍须阻止未授权的新会话。IAM 策略变更不能吊销由 root 派生的临时凭据，此类情况应联系 AWS Support。
+    hint: 若暴露密钥已被用于取得 STS 凭据，仅轮换密钥还不够。按 AWS 针对不同凭据类型的指南设置显式拒绝，包括资源策略授权；仅移除允许策略可能仍留下访问。对于普通 IAM 角色，进入 IAM > Roles > 角色名 > Revoke sessions > Revoke active sessions，勾选知悉警告并确认。这会拒绝较早会话，也会中断合法用户；仍须阻止未授权的新会话。IAM Identity Center 权限集会话须改在 Identity Center 中吊销；服务关联角色会话不能使用这一 IAM 吊销流程。IAM 策略变更不能吊销由 root 派生的临时凭据，此类情况应联系 AWS Support。
   - title: 修改 easyMail 邮箱密码
     hint: easyMail 用户可自行打开惯用网页邮箱，进入 SETTINGS > PASSWORD，输入密码信息后 SAVE。管理员也可通过域名的 EMAIL > EASYMAIL > USERS > 邮箱 > CHANGE ACCOUNT PASSWORD，输入并确认新密码后 SAVE PASSWORD。随后更新使用旧密码的邮件客户端，并更换在其他服务复用的相同密码。厂商警告，未加盐的 SHA-256 哈希使较弱密码可能被破解；邮箱操作与控制面板重置分别进行。
   - title: 通过真实登录页完成控制面板重置
