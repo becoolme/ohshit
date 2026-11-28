@@ -1,7 +1,7 @@
 ---
 title: PLAID confirms KARTE data theft and suspends all projects
 date: '2026-11-13'
-updated: '2026-11-26'
+updated: '2026-11-28'
 level: 4
 inTheWild: 'yes'
 tags:
@@ -75,6 +75,9 @@ timeline:
 - date: Nov 20, 2026
   title: Recovery target, data handover and billing measures announced
   body: PLAID says its scope investigation finished by November 19, plans detailed customer-data handover from November 24 and third-party validation, and waives applicable November and outage-period service fees. This does not establish completed handover, deletion or recovery.
+- date: Nov 25, 2026
+  title: JCB confirms limited downstream record exposure
+  body: Its November 24 supplier report confirms up to approximately 150,000 internal notification-management-code records leaked. These do not directly identify or provide contact details for customers; individual notification is planned.
 - date: Mid-January 2027 (target)
   title: Phased service restart targeted after structural improvements
   body: Announced November 20; not a committed date for full restoration. PLAID says it will announce changes to this target.
@@ -107,6 +110,9 @@ checklist:
   hint: Use Timee’s published support form https://taimee.zendesk.com/hc/ja/requests/new to verify unexpected contacts. Avoid suspicious links or attachments; Timee and PLAID will not request service passwords or credentials by email/SMS. Worker data is excluded from this notice.
 - title: Verify retention and fee handling through official support
   hint: Ask PLAID for the affected former-contract data and its eventual deletion confirmation; the November 20 report says records are still preserved for recovery validation and will be deleted afterward, not already erased. Confirm the applicable November/outage-period fee waiver through your normal billing contact. For individual exposure or deletion, end users must contact the original service company; PLAID cannot answer those individual requests. Its general inquiry route is https://plaid.co.jp/notice/202611-faq/ ; that FAQ retains older scope/recovery wording, so use the dated November 20 report for those facts. A fee waiver does not establish compensation for other losses.
+- title: Verify the JCB notice through its published contact
+  hint: MyJCB users can call 0120-309-560, 9 AM–5 PM as printed in the notice, November 26–December 25. JCB plans individual contact; do not open unsolicited links or attachments or submit personal information. Its exclusions are specific to JCB, not all KARTE customers.
+
 sources:
 - name: Plaid incident notice
   says: Confirms detected third-party access and the all-project shutdown.
@@ -184,6 +190,11 @@ sources:
   url: https://plaid.co.jp/notice/202611-faq/
   primary: true
   says: Routes individual exposure/deletion requests to the original service company; general inquiry form only. Older scope/recovery wording is superseded by the dated November 20 report.
+- name: JCB November 25 original downstream disclosure
+  url: https://www.jcb.co.jp/release/pdf/oshirase_20261125.pdf
+  primary: true
+  says: Confirms limited internal-code records, explicit identifying/contact/credential exclusions, stopped data links, no detected misuse and planned notifications.
+
 ---
 
 PLAID says an attacker exploited a server vulnerability to steal connection credentials, read data from certain databases and take over a PLAID account to access the administration console. The 79,249 figure counts account email addresses, including Wicle. Personal information in imports depends on what each customer uploaded. The shutdown affected all projects. Its November 20 report replaces the earlier unresolved company scope with the categories below; these are not counts of individual people.
@@ -219,3 +230,5 @@ SOMPO Himawari Life's November 19 disclosure confirms 60,000 MY Himawari records
 The insurer's customer guide says LINE functions recovered November 14, while MY Himawari app health buttons, achievement messages and immediate points credit remain affected; aruku step counting works but banners are paused. Other basic services continue. Data links were blocked and credentials invalidated November 14. This limited LINE recovery is not a KARTE restart or completed notification; individual emails are planned for November 24–December 4.
 
 Timee’s November 19 notice reports up to 226,662 employer contacts as of November 17: 226,662 email records, 93,862 surname-or-given-name records, 19,289 phone records and 227,561 customer-management IDs. One email can map to several IDs across establishments; these are not login IDs, and passwords/login credentials and job-seeker/worker data are excluded. Timee says its own systems were not intruded upon and reports no confirmed misuse. It plans to contact affected customers and applied on November 19 to join PLAID’s regulatory report; that is not a completed joint filing.
+
+JCB’s November 25 notice confirms up to approximately **150,000 internal notification-management-code records** leaked through KARTE. These are not 150,000 identified people or stolen card accounts, and must not be added to other KARTE counts. JCB excludes card numbers, names, addresses, phone numbers, email and MyJCB login IDs/passwords. It stopped PLAID data links November 13, received the scope report November 24 and reports no detected related card misuse or MyJCB unauthorized login. This does not establish notification completion or KARTE recovery.
