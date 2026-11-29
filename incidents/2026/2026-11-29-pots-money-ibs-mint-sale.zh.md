@@ -3,7 +3,7 @@ title: Blockaid 与 PeckShield 确认 IBS／POTS Money 资金池遭利用
 summary: Blockaid 报告，特权账户增发 10 亿枚 IBS，从 IBS／USDT 池流出约 571 万 USDT；PeckShield 另报约 570 万 USDT 损失。现已识别相关合约；如何取得账户控制权、最终客户损失及恢复方案仍未核实。
 splash: BNB Chain 上 IBS 持币者及流动性提供者；应匹配准确代币和池合约，不能只凭代码判断
 wipe: 暂停新增 IBS／POTS Money 入金及授权，核实准确合约，等待经核实的项目恢复指引。
-inTheWildNote: Blockaid 报告正在发生的利用；PeckShield 另报约 570 万 USDT 损失。
+inTheWildNote: Blockaid 与 PeckShield 报告实际利用；当前是否受控仍未核实。
 cves: []
 fixed: []
 timeline:
