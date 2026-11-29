@@ -2,7 +2,7 @@
 title: PolinRider hidden in force-pushed pull requests ran in CircuitVerse CI; 40 installers withdrawn
 level: 4
 date: '2026-11-24'
-updated: '2026-11-28'
+updated: '2026-11-29'
 tags:
 - Supply chain
 - GitHub Actions
@@ -27,12 +27,15 @@ timeline:
 - date: Nov 25, 2026
   title: Maintainers confirm response and artifact removal
   body: CircuitVerse confirms loader execution and deletion of 40 build artifacts; its workflow-hardening PR is open. Open Food Facts rotates a potentially relevant secret but does not confirm the failed builds reached the loader.
+- date: Nov 25, 17:26 UTC
+  title: Maintainer limits the upload guard’s security claim
+  body: In PR #1591, the maintainer explains that a fork can change or add a workflow and bypass the upload condition. Repository-level workflow approval is being enabled separately; the discussion does not verify that control is active.
 - date: Nov 26, 2026
   title: StepSecurity publishes broader campaign analysis
   body: Reports decoding related loaders and five historical server IPs, with its wallet dataset cut off November 25 at 20:22 UTC. Its broader repository counts are not independently confirmed here.
 - date: Nov 26, 11:45 UTC
   title: CircuitVerse merges desktop CI hardening
-  body: PR #1591 merges as 43cf6b4c6fc71146d7bef824f218230975da7ff9. Fork PRs still build, but their artifacts are not uploaded; workflow permissions drop to contents:read. This does not establish end-user infection scope or clear old artifacts.
+  body: PR #1591 merges as 43cf6b4c6fc71146d7bef824f218230975da7ff9. Fork PRs still build; the unchanged workflow skips their artifact upload and lowers permissions to contents:read. A PR can alter that workflow, so this is not an independent publication boundary. This does not establish end-user infection scope or clear old artifacts.
 - date: Nov 26, 22:04 UTC
   title: Jaeger reports three historical malicious PR branches
   body: Its maintainer identifies #8525, #9854 and #9873 in the organization audit log. The latter merged only after cleanup; main is clean and CI did not execute the payload. Trusted VS Code-family checkouts with Node available are the exposure concern.
@@ -49,7 +52,7 @@ checklist:
 - title: Contain executed payloads and replace exposed credentials
   hint: If execution is confirmed, isolate the runner or developer device, preserve process command lines and logs, and use a clean device to revoke/replace exposed GitHub tokens, OAuth grants, SSH keys, npm and cloud credentials. Check the account security log and other reachable repositories for forced history rewrites. Removing the visible hook or one process does not rule out downloaded background stages or editor persistence; rebuild a confirmed infected environment before trusting it. Fork-token restrictions do not prevent code execution.
 - title: Gate untrusted CI and prevent artifact publication
-  hint: 'Require approval for all external contributors’ fork workflows, not only first-time contributors. Never run PR-head code with privileged pull_request_target secrets. Publish installers only from trusted branches/releases, reduce token permissions and re-review the latest push after a force-push. CircuitVerse merged PR #1591 on November 26: the upload gate compares head.repo.full_name with github.repository, including deleted-fork safety, and permissions are contents:read. Verify equivalent controls in your deployed workflow; fork builds still execute, so the upload gate alone does not prevent payload execution. Keep VS Code Restricted Mode for unreviewed workspaces. Blocking npm lifecycle scripts alone does not stop build/dev/Jest/PostCSS or folder-open execution.'
+  hint: 'Require approval for all external contributors’ fork workflows, not only first-time contributors. Never run PR-head code with privileged pull_request_target secrets. Publish installers only from trusted branches/releases, reduce token permissions and re-review the latest push after a force-push. CircuitVerse merged PR #1591 on November 26: the upload gate compares head.repo.full_name with github.repository, including deleted-fork safety, and permissions are contents:read. The upload condition is PR-controlled: a malicious fork can change or add a workflow to bypass it. Verify repository-level approval is actually enabled for all external contributors and inspect workflow changes before approving each run; the maintainer’s stated plan is not confirmation that the setting is active. Fork builds still execute, so the upload gate alone prevents neither malicious execution nor publication through an altered workflow. Keep VS Code Restricted Mode for unreviewed workspaces. Blocking npm lifecycle scripts alone does not stop build/dev/Jest/PostCSS or folder-open execution.'
 sources:
 - name: AsyncAPI maintainer incident index
   url: https://gist.github.com/derberg/0b4b21fb0a33148c3a13ef3211414b33
@@ -66,7 +69,7 @@ sources:
 - name: CircuitVerse merged workflow hardening
   url: https://github.com/CircuitVerse/cv-frontend-vue/pull/1591
   primary: true
-  says: 'Merged November 26 at 11:45:24 UTC; restrict artifact uploads for fork PRs and lower permissions, while retaining fork builds.'
+  says: 'Merged November 26 at 11:45:24 UTC; the unchanged workflow skips fork artifact uploads and lowers permissions while retaining builds. The maintainer separately identifies the PR-controlled guard’s bypass limitation.'
 - name: Open Food Facts incident and response
   url: https://github.com/openfoodfacts/openfoodfacts-explorer/issues/2267
   primary: true
@@ -83,11 +86,19 @@ sources:
   url: https://github.com/jaegertracing/jaeger/issues/10279#issuecomment-7204326668
   primary: true
   says: November 26 at 22:04 UTC confirms three historical poisoned PR branches, clean merged code, no CI payload execution, local editor prerequisites and remaining purge request; November 27 reviewer response is limited to that reviewer’s checks.
+- name: CircuitVerse maintainer on the upload guard’s limits
+  url: https://github.com/CircuitVerse/cv-frontend-vue/pull/1591#discussion_r4698455824
+  primary: true
+  says: November 25 at 17:26 UTC; a fork can alter or add workflows and bypass this condition. Repository-level approval is a separate planned control, not verified enabled here.
+- name: GitHub workflow-approval documentation
+  url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/approve-runs-from-forks
+  primary: true
+  says: Approval requirements are configured above the workflow; maintainers should inspect PR changes, especially workflow files, before approving a run.
 ---
 
 The November 24 maintainer disclosure covers an October 19 PR wave. The account Eternity0207 may itself have been compromised; unsigned commits and changed committer names do not establish who controlled it. This is distinct from July’s AsyncAPI npm-package compromise. The malicious commits reused legitimate messages/dates and hid long JavaScript lines after hundreds of tabs. A later clean final diff did not erase earlier local or CI execution.
 
-AsyncAPI required fork-workflow approval, so no payload jobs ran there. CircuitVerse’s maintainer confirms the loader ran in desktop-build CI across its affected fork PRs, and that all 40 artifacts were deleted. On November 26 at 11:45 UTC, PR #1591 was merged as `43cf6b4c6fc71146d7bef824f218230975da7ff9`. Its `.github/workflows/tauri-build.yml` lowers permissions to `contents: read` and prevents artifact uploads for fork PRs, including a deleted fork whose repository object is null. Fork PR builds still run for all four matrix targets; this change limits publication rather than eliminating untrusted-code execution. It does not establish that anyone executed the earlier artifacts or that retained copies are safe. The maintainer says the main branch and reviewed branches, including the account’s previously merged PR, are clean. The original scan found no payload in 145 merged PRs across the account’s 217 PRs; this is a bounded scan, not a guarantee about every past file version. The installer artifacts were built on exposed runners; no independently verified end-user infection count or binary-by-binary payload finding is available.
+AsyncAPI required fork-workflow approval, so no payload jobs ran there. CircuitVerse’s maintainer confirms the loader ran in desktop-build CI across its affected fork PRs, and that all 40 artifacts were deleted. On November 26 at 11:45 UTC, PR #1591 was merged as `43cf6b4c6fc71146d7bef824f218230975da7ff9`. Its `.github/workflows/tauri-build.yml` lowers permissions to `contents: read` and skips artifact uploads for fork PRs in that unchanged workflow, including a deleted fork whose repository object is null. Earlier coverage described this too broadly as preventing fork artifact publication. The maintainer explicitly warns that a malicious fork can change or add a workflow and bypass the condition; independent repository-level workflow approval was being enabled separately, with activation unverified in the public discussion. Before approving a run, inspect workflow changes and verify that approval is required for all external contributors. Fork PR builds still run for all four matrix targets; the merged condition alone is not a boundary against malicious execution or publication through an altered workflow. It does not establish that anyone executed the earlier artifacts or that retained copies are safe. The maintainer says the main branch and reviewed branches, including the account’s previously merged PR, are clean. The original scan found no payload in 145 merged PRs across the account’s 217 PRs; this is a bounded scan, not a guarantee about every past file version. The installer artifacts were built on exposed runners; no independently verified end-user infection count or binary-by-binary payload finding is available.
 
 Jaeger’s November 26 audit-log findings extend the historical exposure beyond that October wave. PR #8525 carried the editor loader from July 12 to October 10 at every head recorded when a workflow started; unrecorded short-lived pushes remain outside that evidence. PR #9854 carried it on October 19 at 01:40–02:03 UTC and #9873 at 05:32–07:27 UTC. #9873 was clean before its November 13 merge; Jaeger says main is clean and CI did not execute the loader. A local checkout becomes risky when opened as a trusted workspace in VS Code or a derivative with Node on PATH. Fetching, checkout alone and ordinary Go builds do not execute this variant. The fake font can be fa-solid-400.woff2 or fa-solid-700.fml as well as .lkf/.lfk. A reviewer’s November 27 clean-device report is not clearance for every reviewer or device; the maintainer still identified purging reachable malicious commits through GitHub Support as outstanding.
 
