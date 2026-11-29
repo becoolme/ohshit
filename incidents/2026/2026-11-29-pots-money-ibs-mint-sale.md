@@ -13,7 +13,7 @@ summary: Blockaid reports a privileged account minted 1B IBS and drained about 5
 splash: IBS holders and liquidity providers on BNB Chain; match the exact token and pool contracts, not the ticker alone
 wipe: Pause new IBS/POTS Money deposits and approvals; verify your exact contract and await verified project recovery instructions.
 inTheWild: 'yes'
-inTheWildNote: Blockaid reports an active exploit; PeckShield separately reports a 5.7M-USDT loss.
+inTheWildNote: Blockaid and PeckShield report real exploitation; current containment is unverified.
 cves: []
 fixed: []
 timeline:
