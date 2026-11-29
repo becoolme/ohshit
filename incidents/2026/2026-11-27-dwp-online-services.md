@@ -17,6 +17,9 @@ timeline:
   - date: Nov 27, 2026
     title: Government bodies publish service-impact and alternative-contact guidance
     body: Northern Ireland's Department for Communities reports online benefit and child maintenance services unavailable, with no delays expected to regular payments at this stage. Highland Council says several DWP connections are suspended and DWP-dependent processing may take longer; its services remain operational.
+  - date: Nov 28, 2026
+    title: DWP expands its statement on attempted unauthorized access
+    body: The official page history records an update about investigating an attempt to gain unauthorized access to DWP systems. This does not establish that customer information was accessed or removed.
   - date: Nov 29, 2026
     title: DWP confirms attack and publishes expanded support guidance
     body: DWP says regular payments continue normally and there is currently no evidence of customer data loss; access or removal of information remains under investigation. The Information Commissioner was notified on Friday as a precaution. Extra telephone staff are planned for Monday, November 30.
@@ -26,7 +29,7 @@ checklist:
   - title: Continue council applications and enquiries
     hint: Highland Council tells residents to submit applications, claims and enquiries in the normal way. Some processes requiring DWP information may take longer. Keep submission confirmations and contact the Council through its existing channels about urgent cases; do not assume the Council itself has been compromised.
   - title: Check payments separately from website availability
-    hint: DWP's November 29 update says regular payments continue normally and it has no indication that regular-payment delays are linked to the attack. Call the usual benefit line during normal opening hours only for urgent issues, such as a missing payment, hardship or support that cannot wait; otherwise wait for online services to return. Urgent changes of circumstances or self-employed earnings can be reported through the appropriate line or Jobcentre. DWP says it will contact a small number who missed an earnings-reporting deadline to maintain payments. Extra telephone staffing is planned for Monday, November 30; this is not confirmation it has started.
+    hint: DWP's November 29 update says regular payments continue normally and it has no indication that regular-payment delays are linked to the attack. Call the usual benefit line during normal opening hours only for urgent issues, such as a missing payment, hardship or support that cannot wait; otherwise wait for online services to return. Urgent changes of circumstances or self-employed earnings can be reported through the appropriate line; working-age customers can also seek Jobcentre support if needed. DWP says it will contact a small number who missed an earnings-reporting deadline to maintain payments. Extra telephone staffing is planned for Monday, November 30; this is not confirmation it has started.
   - title: Check claim and appointment protections
     hint: DWP says customers unable to attend appointments or update their circumstances because of this attack will not be sanctioned; sanctions processed before the attack still apply. New claims that cannot currently be made online can be backdated where appropriate once services return, while urgent cases can receive telephone support. Do not promise automatic backdating or that every pre-existing sanction is cancelled.
   - title: Follow verified recovery instructions
