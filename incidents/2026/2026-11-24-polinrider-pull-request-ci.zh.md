@@ -7,7 +7,7 @@ inTheWildNote: CircuitVerse 确认桌面 CI 执行加载器；下游安装包是
 timeline:
 - date: 2026年7月12日至10月10日
   title: Jaeger 审计记录更早的恶意分支
-  body: 维护者后续分析发现，PR #8525 在该期间每个工作流记录的分支提交均含加载器，不代表覆盖全部可能推送。该 PR 于 10 月 15 日关闭未合并，CI 未执行载荷。
+  body: '维护者后续分析发现，PR #8525 在该期间每个工作流记录的分支提交均含加载器，不代表覆盖全部可能推送。该 PR 于 10 月 15 日关闭未合并，CI 未执行载荷。'
 - date: 10月19日
   title: 恶意提交短暂强推至 fork PR
   body: AsyncAPI 两个窗口为 01:39–02:08 和 05:31–06:12 UTC，随后恢复干净提交，最终 diff 不再显示载荷。CircuitVerse 和 Open Food Facts 收到相关提交。
@@ -19,16 +19,16 @@ timeline:
   body: CircuitVerse 确认执行加载器并删除 40 个构建产物，工作流加固 PR 仍未合并。Open Food Facts 轮换可能有关的密钥，但未确认失败的构建是否运行到加载器。
 - date: 11月25日 17:26 UTC
   title: 维护者说明上传条件的安全边界
-  body: 在 PR #1591 中，维护者说明 fork 可修改或新增工作流，绕过上传条件。仓库级工作流审批正另行启用；该讨论未核实此控制已生效。
+  body: '在 PR #1591 中，维护者说明 fork 可修改或新增工作流，绕过上传条件。仓库级工作流审批正另行启用；该讨论未核实此控制已生效。'
 - date: 11月26日
   title: StepSecurity 公布更广泛的活动分析
   body: 报告相关加载器解码及五个历史服务端 IP，钱包数据截止 11 月 25 日 20:22 UTC。其更广泛的仓库数量在此未获独立证实。
 - date: 11月26日 11:45 UTC
   title: CircuitVerse 合并桌面 CI 加固
-  body: PR #1591 以 43cf6b4c6fc71146d7bef824f218230975da7ff9 合并。fork PR 仍执行构建；未被修改的工作流跳过其产物上传，并将权限降为 contents:read。PR 可修改该工作流，因此这不是独立的发布边界；这不说明终端感染范围，也不代表旧产物已安全。
+  body: 'PR #1591 以 43cf6b4c6fc71146d7bef824f218230975da7ff9 合并。fork PR 仍执行构建；未被修改的工作流跳过其产物上传，并将权限降为 contents:read。PR 可修改该工作流，因此这不是独立的发布边界；这不说明终端感染范围，也不代表旧产物已安全。'
 - date: 11月26日 22:04 UTC
   title: Jaeger 报告三个历史恶意 PR 分支
-  body: 维护者从组织审计日志确认 #8525、#9854 和 #9873。后者清除载荷后才合并；main 干净，CI 未执行载荷。风险在于有 Node 可用的可信 VS Code 系列编辑器检出。
+  body: '维护者从组织审计日志确认 #8525、#9854 和 #9873。后者清除载荷后才合并；main 干净，CI 未执行载荷。风险在于有 Node 可用的可信 VS Code 系列编辑器检出。'
 - date: 11月27日
   title: 研究更新补充 Jaeger 及假字体指标
   body: StepSecurity 纳入 Jaeger 发现及更多假字体文件名。原五个 IP 的钱包表仍截止 11 月 25 日；更新的发布观察不证明出现新服务端或终端损失。
@@ -36,7 +36,7 @@ checklist:
 - title: 停止信任受影响构建产物并保留证据
   hint: '查看 CircuitVerse issue #1586 中十个恶意 PR 及十个工作流运行 ID；维护者已删除全部 40 个产物。停止使用留存或再分发副本，保留哈希和下载记录，调查执行过这些产物的设备。报告没有确认哪些终端用户下载过，也没有逐个独立分析所有安装包二进制。'
 - title: 检查每个历史 PR 提交及本地检出
-  hint: 使用维护者完整提交及运行表，包括后来被强推移除的提交，不要只看合并代码或最终 diff。检查 package.json 中 node api.js && 前缀、api.js、jest.config.js、postcss.config.js、.vscode/tasks.json 和 settings.json、eslint-check／folderOpen 任务、public/fonts/fa-solid.lkf、fa-solid.lfk、fa-solid-700.fml 和 fa-solid-400.woff2（也检查 .orc／.llf 假字体）、public/fonts/README.md、branch_structure.json 及 temp_auto_push.bat。Jaeger 须检查 #8525 的 7 月 12 日至 10 月 10 日，以及 10 月 19 日 #9854 的 01:40–02:03 UTC 和 #9873 的 05:32–07:27 UTC。本地触发须同时具备恶意检出、可信 VS Code 系列工作区及 PATH 中的 Node；仅拉取或 Go 构建不会触发此变体。不要运行可疑代码进行测试；单个标记或未签名提交本身不能证明失陷。
+  hint: '使用维护者完整提交及运行表，包括后来被强推移除的提交，不要只看合并代码或最终 diff。检查 package.json 中 node api.js && 前缀、api.js、jest.config.js、postcss.config.js、.vscode/tasks.json 和 settings.json、eslint-check／folderOpen 任务、public/fonts/fa-solid.lkf、fa-solid.lfk、fa-solid-700.fml 和 fa-solid-400.woff2（也检查 .orc／.llf 假字体）、public/fonts/README.md、branch_structure.json 及 temp_auto_push.bat。Jaeger 须检查 #8525 的 7 月 12 日至 10 月 10 日，以及 10 月 19 日 #9854 的 01:40–02:03 UTC 和 #9873 的 05:32–07:27 UTC。本地触发须同时具备恶意检出、可信 VS Code 系列工作区及 PATH 中的 Node；仅拉取或 Go 构建不会触发此变体。不要运行可疑代码进行测试；单个标记或未签名提交本身不能证明失陷。'
 - title: 使用完整网络与加载器指标排查
   hint: '已公布超过十个指标，应结合完整分析及 StepSecurity 表中的角色。服务端 IP：95.135.181.84、95.135.181.151、103.179.143.219、23.27.13.72、166.88.134.75；TCP443 上明文 HTTP 路径 /0x/cls 和 /0x/ls。查询钱包：0x1eef0849eda15d87f64e51c73c8442cf3c8bcef3。StepSecurity 另解码出其他 12 个仓库副本使用有关联的 AccuraSoftHire 钱包 0xa322e5f3d311d3080e6f0121063e9adc2490ef1a，不表示 Jaeger 使用该钱包。合法查询服务：1rpc.io/eth、eth.drpc.org、ethereum-rpc.publicnode.com、eth-mainnet.public.blastapi.io、eth.blockscout.com/api；ETH_RPC_URL 可覆盖 RPC。请求头：Sec-V: A8-&&、Sec-V: A8-8113、X-Payload-B64；Chrome131／Windows User-Agent；解码交易标记 helloipbot!!。检查后台 node -e，以及 _V、_H、_H2、_t_s、_t_u、global.r／global.m 和 global[''!''] 的 8-&&／8-8113 变体标记。哈希及其他角色见下文。命中本身不能证明失陷；合法 RPC 服务不是攻击者基础设施。'
 - title: 隔离已执行环境并替换暴露凭据

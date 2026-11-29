@@ -17,7 +17,7 @@ fixed: []
 timeline:
 - date: Jul 12–Oct 10, 2026
   title: Jaeger audit records an earlier poisoned branch
-  body: Later maintainer analysis finds the loader at every workflow-recorded head of PR #8525 in this period, not every possible push. It closed unmerged October 15; CI did not execute the payload.
+  body: 'Later maintainer analysis finds the loader at every workflow-recorded head of PR #8525 in this period, not every possible push. It closed unmerged October 15; CI did not execute the payload.'
 - date: Oct 19, 2026
   title: Malicious commits are briefly force-pushed into fork PRs
   body: The AsyncAPI windows were 01:39–02:08 and 05:31–06:12 UTC. Clean commits were restored, leaving clean final diffs. CircuitVerse and Open Food Facts received related commits.
@@ -29,16 +29,16 @@ timeline:
   body: CircuitVerse confirms loader execution and deletion of 40 build artifacts; its workflow-hardening PR is open. Open Food Facts rotates a potentially relevant secret but does not confirm the failed builds reached the loader.
 - date: Nov 25, 17:26 UTC
   title: Maintainer limits the upload guard’s security claim
-  body: In PR #1591, the maintainer explains that a fork can change or add a workflow and bypass the upload condition. Repository-level workflow approval is being enabled separately; the discussion does not verify that control is active.
+  body: 'In PR #1591, the maintainer explains that a fork can change or add a workflow and bypass the upload condition. Repository-level workflow approval is being enabled separately; the discussion does not verify that control is active.'
 - date: Nov 26, 2026
   title: StepSecurity publishes broader campaign analysis
   body: Reports decoding related loaders and five historical server IPs, with its wallet dataset cut off November 25 at 20:22 UTC. Its broader repository counts are not independently confirmed here.
 - date: Nov 26, 11:45 UTC
   title: CircuitVerse merges desktop CI hardening
-  body: PR #1591 merges as 43cf6b4c6fc71146d7bef824f218230975da7ff9. Fork PRs still build; the unchanged workflow skips their artifact upload and lowers permissions to contents:read. A PR can alter that workflow, so this is not an independent publication boundary. This does not establish end-user infection scope or clear old artifacts.
+  body: 'PR #1591 merges as 43cf6b4c6fc71146d7bef824f218230975da7ff9. Fork PRs still build; the unchanged workflow skips their artifact upload and lowers permissions to contents:read. A PR can alter that workflow, so this is not an independent publication boundary. This does not establish end-user infection scope or clear old artifacts.'
 - date: Nov 26, 22:04 UTC
   title: Jaeger reports three historical malicious PR branches
-  body: Its maintainer identifies #8525, #9854 and #9873 in the organization audit log. The latter merged only after cleanup; main is clean and CI did not execute the payload. Trusted VS Code-family checkouts with Node available are the exposure concern.
+  body: 'Its maintainer identifies #8525, #9854 and #9873 in the organization audit log. The latter merged only after cleanup; main is clean and CI did not execute the payload. Trusted VS Code-family checkouts with Node available are the exposure concern.'
 - date: Nov 27, 2026
   title: Research update adds Jaeger and fake-font indicators
   body: StepSecurity incorporates Jaeger’s findings and additional fake-font filenames. The original five-IP wallet table still has its November 25 cutoff; newer posting observations do not establish a new server or end-user loss.
@@ -46,7 +46,7 @@ checklist:
 - title: Remove trust in the affected build artifacts and preserve evidence
   hint: 'Review CircuitVerse issue #1586 for the ten malicious PRs and ten workflow-run IDs; maintainers deleted all 40 artifacts. Stop using retained or redistributed copies from those runs, preserve hashes/download history and investigate any device that executed them. The reports do not establish which end users downloaded them or that each installer binary was independently analyzed.'
 - title: Inspect every historical PR head and local checkout
-  hint: Use the maintainer’s complete commit/run tables, including force-pushed-away commits, rather than only merged code or the final diff. Check package.json for node api.js && prefixes, api.js, jest.config.js, postcss.config.js, .vscode/tasks.json and settings.json, eslint-check / folderOpen tasks, public/fonts/fa-solid.lkf, fa-solid.lfk, fa-solid-700.fml and fa-solid-400.woff2 (also hunt .orc/.llf fake fonts), public/fonts/README.md, branch_structure.json and temp_auto_push.bat. For Jaeger, check #8525 from July 12–October 10, #9854 on October 19 at 01:40–02:03 UTC and #9873 that day at 05:32–07:27 UTC. The local trigger requires the poisoned checkout, a trusted VS Code-family workspace and Node on PATH; fetching or Go builds alone do not trigger this variant. Do not run suspicious code to test it; a marker or unsigned commit alone is not proof of compromise.
+  hint: 'Use the maintainer’s complete commit/run tables, including force-pushed-away commits, rather than only merged code or the final diff. Check package.json for node api.js && prefixes, api.js, jest.config.js, postcss.config.js, .vscode/tasks.json and settings.json, eslint-check / folderOpen tasks, public/fonts/fa-solid.lkf, fa-solid.lfk, fa-solid-700.fml and fa-solid-400.woff2 (also hunt .orc/.llf fake fonts), public/fonts/README.md, branch_structure.json and temp_auto_push.bat. For Jaeger, check #8525 from July 12–October 10, #9854 on October 19 at 01:40–02:03 UTC and #9873 that day at 05:32–07:27 UTC. The local trigger requires the poisoned checkout, a trusted VS Code-family workspace and Node on PATH; fetching or Go builds alone do not trigger this variant. Do not run suspicious code to test it; a marker or unsigned commit alone is not proof of compromise.'
 - title: Hunt the complete network and loader indicators
   hint: 'More than ten indicators are published; use the full linked analysis and StepSecurity tables with their roles. Server IPs: 95.135.181.84, 95.135.181.151, 103.179.143.219, 23.27.13.72, 166.88.134.75; plain HTTP on TCP443 paths /0x/cls and /0x/ls. Lookup wallet: 0x1eef0849eda15d87f64e51c73c8442cf3c8bcef3. StepSecurity also decoded 12 other repository copies using the related AccuraSoftHire wallet 0xa322e5f3d311d3080e6f0121063e9adc2490ef1a; this is not a claim that Jaeger used it. Legitimate lookup services: 1rpc.io/eth, eth.drpc.org, ethereum-rpc.publicnode.com, eth-mainnet.public.blastapi.io, eth.blockscout.com/api; ETH_RPC_URL can override RPC. Headers: Sec-V: A8-&&, Sec-V: A8-8113, X-Payload-B64; Chrome131/Windows User-Agent; decoded transaction marker helloipbot!!. Inspect background node -e and globals _V, _H, _H2, _t_s, _t_u, global.r/global.m and global[''!''] variant tags 8-&& / 8-8113. Hashes and other roles are listed below. A match alone does not prove compromise; legitimate RPC services are not attacker infrastructure.'
 - title: Contain executed payloads and replace exposed credentials
