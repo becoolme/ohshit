@@ -7,7 +7,7 @@ summary: College Board confirms unauthorized access to account-registration and 
 splash: College Board student and professional accounts; CSS Profile applicants affected by the service suspension.
 wipe: Verify account changes through official channels, follow targeted reset notices and confirm aid deadlines with each institution.
 inTheWild: 'yes'
-inTheWildNote: College Board confirms unauthorized system access, account-data access and password resets.
+inTheWildNote: College Board confirms system and account-data access and unauthorized password resets.
 cves: []
 fixed: []
 timeline:
