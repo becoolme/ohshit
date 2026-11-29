@@ -1,17 +1,17 @@
 ---
-title: Mercado Bitcoin details read-only return and account revalidation after wallet theft
+title: Mercado Bitcoin lists staged trading and Pix recovery; crypto transfers remain paused
 level: 4
 date: '2026-11-02'
-updated: '2026-11-12'
+updated: '2026-11-29'
 tags:
 - Mercado Bitcoin
 - exchange
 - wallets
 ecosystems:
 - crypto
-summary: Mercado Bitcoin plans phased read-only access and will require in-app account revalidation and a new password before transactions resume. It reports over 33% of diverted assets blocked and replacement with its own funds under way. It previously reported over $16M blocked. Bitquery’s $48.6M estimate across 11 chains remains unverified.
+summary: Mercado Bitcoin lists Pix and phased BRL trading after account revalidation, while crypto transfers stay paused. Pro/Clássica are listed from November 27 and API trading is planned for November 30 with new keys. Earlier >33%/>$16M blocked and own-funds replacement claims are historical; Bitquery’s $48.6M estimate remains unverified.
 splash: Mercado Bitcoin customers and integrations using its deposit addresses; exchange hot wallets are implicated
-wipe: Keep deposits and withdrawals paused. Verify balances on the official site. Use the app for revalidation and await deposit-address confirmation.
+wipe: Update the official app, revalidate and reset the password; replace disabled API keys, verify each market and keep external crypto transfers paused.
 inTheWild: 'yes'
 inTheWildNote: Exchange confirms an incident; Bitquery reports unauthorized wallet transfers.
 cves: []
@@ -59,29 +59,60 @@ timeline:
 - date: Nov 9, 16:53 UTC
   title: Official FAQ removes its per-customer percentage inference
   body: Revision 10 retains the figures of over 33% of diverted assets blocked and about 3% of total assets in custody unrecovered. It removes the statement that about 3% of every customer’s assets were affected.
+- date: Nov 9, 2026
+  title: Staged access begins, following the earlier website-viewing plan
+  body: FAQ revision 16 confirms recovery began November 9. The earlier revision 9 plan covered website details/app summaries only; transaction and API access were still pending at that stage.
 - date: Nov 11, 2026
   title: Hypernative publishes its ten-chain trace
   body: It reports a smaller Bitcoin deposit-address sweep starting at 02:15 UTC on November 2, followed by the main outflows. It priced about $12.2M of observed outflows live on Ethereum, Polygon and Arbitrum, a subset of its reported $48.99M gross estimate. The researchers did not establish how signing access was obtained.
-- date: Nov 9, 2026 (scheduled)
-  title: Staged website access is planned to begin
-  body: Revision 9 describes a phased rollout of detailed balance and asset views on the website and a summary in the app. Trading, deposits, withdrawals, transfers and the API remain pending.
+- date: Nov 18, 2026
+  title: Digital-investment access and pending BRL credits resume
+  body: The later official FAQ reports digital fixed-income investment resumed and issuer payments during the pause were credited in BRL; variable-income payments were credited from this date too. These service/payment claims are separate from stolen-asset recovery.
+- date: Nov 19, 2026
+  title: Simplified crypto trading restarts in stages
+  body: The FAQ says USDT/USDC markets reopened first, with later groups on business days. Trading uses BRL; external crypto transfers remain paused. CriptoCrédito repayment in BRL also resumes, subject to account revalidation.
+- date: Nov 23, 2026
+  title: BTC trading and allocation/redemption resume
+  body: The FAQ lists BTC trading and Staking/Renda Passiva allocation/redemption from this date. ETH staking remains suspended, and redemption returns a crypto balance inside the platform rather than restoring external withdrawals.
+- date: Nov 27, 16:17 UTC
+  title: FAQ revision 16 details account, market and API recovery controls
+  body: The public revision timestamp is 16:17:42 UTC. It lists Pro in the app and Clássica on the website from November 27, new API-key creation and a November 30 API-trading plan. Keys created before November 2 stay disabled. Wallet transfers, crypto conversion, MB Card, new accounts and ETH staking remain unavailable.
+- date: Nov 30, 2026 (scheduled)
+  title: API trading is scheduled to return
+  body: New keys can be created on the official website from November 27; API trading is planned for November 30. Verify the live interface and market availability before restarting automation. Third-party Pix withdrawals are only forecast for the week of November 30.
+- date: Dec 1, 2026 (scheduled)
+  title: Extended November loan payments and collateral actions reach their deadline
+  body: The FAQ says November CriptoCrédito instalments moved automatically to December 1 without extra interest or fees. It specifies crypto repayment from December 1; BRL repayment is already available. Above-threshold contracts require attention before the next stage.
+- date: Dec 2, 2026 (scheduled)
+  title: Contractual margin rules are scheduled to resume
+  body: The vendor says there are no November margin calls. Contracts still above the execution threshold on December 1 receive notice, with execution only 24 hours later, from December 2. This is conditional, not an announcement that every loan will be liquidated.
 checklist:
-- title: Keep deposits paused and recheck saved addresses
-  hint: Do not send funds to a saved Mercado Bitcoin deposit address while transfers are suspended. Check the established exchange app and official channels for explicit recovery and address instructions before restarting automated payouts or exchange integrations. Bitquery reports signed transfers from deposit addresses; changing your login password alone does not secure exchange-controlled keys. The November 3 original confirms that the platform/app remain paused and says reinstalling the app or changing devices is unnecessary. The recovery plan requires feature-specific security checks; confirm each service and limitation in subsequent official announcements, rather than treating the plan as completed reopening. The November 4 company update now targets November 9 for initial website viewing only. Transfers, withdrawals and trading have no confirmed restart date; verify each module before enabling automation. The November 5 research also identifies Base deposit-address sweeps; include Base in the saved-address review and do not assume an address is safe because it was absent from the earlier ten-chain list.
+- title: Keep external crypto transfers paused and verify saved addresses
+  hint: Revision16 keeps wallet in/wallet out paused without a restart date; do not send coins from another wallet or exchange to an old deposit address. Confirm an explicit recovery/address notice before restarting crypto payout integrations. Include Base and the full 11-chain history; changing a login password does not secure exchange-controlled signing keys. The earlier whole-platform pause has evolved into partial service recovery, while the older no-reinstall advice does not remove the new official-app update requirement.
 - title: Verify balances and preserve transaction evidence
   hint: Record your visible balance, affected network, deposit address, transaction hash, amount and time. Contact Mercado Bitcoin through its established support channel about missing credits or pending withdrawals. The exchange’s no-customer-loss statement is not independent verification that every balance or transfer is settled; address counts are not customer counts.
 - title: Monitor the published wallet set with its attribution limits
   hint: 'Bitquery’s wallet record lists 18 addresses, including source wallets, suspected recipients, later destinations and a separate unconfirmed BitMart-labelled source. Main reported recipients: EVM 0xe485e7a70b1131216cb47ca4555c4bbb2c742478; Bitcoin 19qGpsHvzh1t6pVi526XNNkh6hW6prDZp; Solana 3YX6WHncP1Ra4AotE9YLawFt4nPmxyux288FWXkEW97J; Tron TEX3HuDRHRa3tnYpy96M4UfSx62VhDyA5L; Stellar GDXYRI6IONQA5YTGRLQ6O3FGJ2BWXPJTTQPUXFPSEXSRKBZLFKMZSOLP. Use the full research record for the other thirteen and each role. A match alone does not establish compromise, wallet ownership or attribution. The November 4 revision adds 0x4d5f3758938df94a76bfd19652f118ccd7a72c9d, 0x469189223f286b51198163b4eb5a1e532669523d and 0xf666e184bb8d7b9724c1746e3621e72df4d3ce08 as Ethereum sale/consolidation destinations; they are hunting pivots, not proven actor identities.'
 - title: Reject unsolicited recovery requests
-  hint: Open the exchange through an existing bookmark or app. Do not follow refund links in replies or direct messages, disclose passwords, MFA codes or wallet recovery phrases, or send a payment to unlock a balance. Confirm any support request through the official channel. Staff do not request codes, passwords, photos or deposits through WhatsApp, email, social media or telephone. Revision 9 says account revalidation will take place in the official app.
-- title: Review cancelled orders and pending investment payments
-  hint: "Before relying on November 9 access to export statements, recheck the official FAQ: revision 8 no longer lists statements in the initial viewing stage. The November 6 FAQ says all limit orders open before the November 2 interruption will be cancelled, with reserved amounts returned in full without fees. Check your records when services resume and submit any new order deliberately at current market conditions. The company says pending digital fixed-income payments will be credited in BRL in the next phase. It plans to reopen Pix then, initially limiting withdrawals to accounts in the customer’s own name and CPF. These are planned steps. Revision 9 confirms the open limit orders were cancelled. Before transactions resume, initiate revalidation and set a new password in the official app."
+  hint: Type www.mercadobitcoin.com.br or open the established official app. Never send secrets or make a transfer to unlock, protect or recover assets. The vendor never requests passwords, verification codes or recovery phrases outside the platform. Personal revalidation starts only in the app; business revalidation starts on the official website. Supply requested validation documents only in the verified official flow, not to unsolicited WhatsApp/email/social/phone contacts.
+- title: Reconcile cancelled orders and credited investment payments
+  hint: 'The older FAQ removed statements from the first viewing stage; revision 16 now lists statements as available. Check Carteira > Saldo disponível for the full, fee-free release of amounts reserved by limit orders open on November 2; those orders were cancelled. The vendor says pending digital fixed/variable-income issuer payments were credited in BRL from November 18. Compare your own records and report discrepancies through official support. Pro/Clássica order books are listed from November 27: old orders do not reactivate; enter any replacement deliberately after checking market status and price.'
 - title: Compare corrected tracing limits and attribution confidence
   hint: Use Teiten’s corrected November 5 report alongside the existing Bitquery wallet record. Its trace follows three transfers from attributed attacker/parking wallets, with one manually added fourth-hop wallet; no labelled exchange/mixer within that limit does not exclude later cash-out. Its many wallet references are abbreviated in the prose, not a usable full-address blocklist. Do not expand partial addresses or label shared Mayan/Bridgers contracts as attacker wallets. Keep the existing complete-address research and vendor records; a match alone cannot establish ownership or compromise.
-- title: Use official sign-in and prepare for account revalidation
-  hint: Type www.mercadobitcoin.com.br and use the code sent to your registered email to sign in. The website shows asset details and the app shows a summary. The first stage excludes the API, trading, deposits, withdrawals, transfers, card, Pix and TED. For the later phase, start revalidation and set a new password in the official app. Keep passwords and codes private.
+- title: Update the app and complete the required account revalidation
+  hint: Use the latest Mercado Bitcoin app from App Store/Google Play; the FAQ requires an update if none was made after November 17 and supplies no minimum version number. For a personal account, enter CPF/password again and the emailed code unless an existing secure device removes that step. On the home screen choose Atualizar Conta or Refazer validações, create a new password and complete the requested identity/secure-device steps. Complete individualized payment-account details if requested; Pix-key registration is offered if absent. Use the latest code you requested and check spam. Lost-email changes start in the app/site; unresolved access goes to the official Help Center support portal.
 - title: Review withdrawal controls before signing
   hint: If you operate an exchange or custody signing system, preserve signing-service approvals, identity logs and transfer records. Check destinations, amounts and aggregate transfers across chains over short windows. Hold large outflows to new recipients or outflows that depart from normal wallet activity for independent review before signing. On-chain anomalies can guide the investigation but cannot substitute for signing-system access evidence.
+- title: Check the exact trading market and Pix restrictions
+  hint: 'The FAQ lists simplified BRL trading: Nov19 USDT/USDC; Nov23 BTC; Nov24 ETH/XRP; Nov25 SOL/LINK; Nov26 LTC/NEAR; Nov27 BCH/PEPE/AAVE/MDO. Planned next groups are Nov30 PAXG/XAUT, Dec1 ADA/CHZ, Dec2 AVAX/PENDLE, Dec3 SHIB/XLM and Dec4 VIRTUAL/UNI. Check each asset’s app/site status; do not treat a future date as completed. Direct crypto-to-crypto conversion is unavailable; simplified trades execute immediately against available orders, with a R$1 minimum and potentially different prices from other venues. Reopened markets use current MB prices; unopened markets retain November 2 valuations. Pix moves BRL only: incoming deposits can be from any holder, personal withdrawals go only to the same name/CPF. Review limits in Pix > Meus Limites Pix > Para minhas contas, choose the day/night period and confirm; increases are described as taking 24–48 hours. No timezone is supplied for the displayed day/night cutoffs.'
+- title: Replace disabled API keys before scheduled automation recovery
+  hint: Keys created before November 2 were disabled and will not work again. Revision16 allows creating a new key on the official website from November 27, but schedules API trading for November 30. Verify the new key, permitted operations and each market’s actual status before restarting automation. Key creation alone does not restore API trading or external crypto transfers.
+- title: Follow the recovery flow for your account type
+  hint: Business accounts start on the official website with company-data review, then verified password-update instructions; after release BRL withdrawals go to the same company/CNPJ. Foreign-based companies have a separate communicated flow. Minors need guardian authorization and identity validation, with phased access. Non-Brazil tax residents revalidate in the app with extra documents; Pix is unavailable in their app and BRL withdrawal is through the website to their own bank account. Confirm these restrictions with support rather than applying the standard personal-CPF flow to every account.
+- title: Check CriptoCrédito due dates and collateral controls
+  hint: The vendor says November instalments moved automatically to December 1, 2026 without extra interest/fees and November margin calls are suspended. Repay BRL through the app’s CriptoCrédito area; its detailed instructions schedule crypto repayment from December 1. By December 1, affected borrowers can add/swap collateral or pay part/all of the debt; collateral changes require a Help Center request with contract number. A contract still above its execution threshold on December 1 receives notice, with execution only 24 hours later, from December 2, when contractual rules resume. Verify your contract-specific notice/status; this does not mean every loan is liquidated or that deposits from external wallets are enabled.
+- title: Separate staking redemption from external withdrawal
+  hint: The vendor lists allocation/redemption in Staking and Renda Passiva from November 23; redemption returns a crypto balance inside the platform and sale still requires that market to be open. It says most staking/passive-income accrual continued and was displayed from November 19, but ETH staking was interrupted and earned no yield during that interruption; ETH staking remains unavailable. These product/yield statements do not establish completion of stolen-asset replacement or external withdrawals.
 sources:
 - name: Mercado Bitcoin official statement
   url: https://x.com/MercadoBitcoin/status/2117239507263132056
@@ -125,11 +156,11 @@ sources:
 - name: Mercado Bitcoin official incident FAQ
   url: https://central.ajuda.mercadobitcoin.com.br/wiki/spaces/TF/pages/2968387585
   primary: true
-  says: Over $16M blocked; balances versus replacement assets, cancelled orders, investment-payment sequencing, restricted account changes and staged November 9 viewing-only access.
+  says: Over $16M blocked; balances versus replacement assets, cancelled orders, investment-payment sequencing, restricted account changes and staged November 9 viewing-only access. Historical November 6 account; the current revision 16 adds phased trading/Pix recovery, mandatory app update and profile-specific revalidation, disabled old API keys, future API/market dates and loan/collateral conditions.
 - name: Public FAQ revision metadata
   url: https://central.ajuda.mercadobitcoin.com.br/wiki/rest/api/content/2968387585?expand=version,history
   primary: true
-  says: Version 7 was updated November 6 at 12:29:10 UTC; revision 8 at 23:33:33 UTC removes statements from the initial access list. Revision 9 was published November 9 at 00:30:17 UTC. The FAQ was created November 3. The revision time does not date every individual freeze.
+  says: Version 7 was updated November 6 at 12:29:10 UTC; revision 8 at 23:33:33 UTC removes statements from the initial access list. Revision 9 was published November 9 at 00:30:17 UTC. The FAQ was created November 3. The revision time does not date every individual freeze. Current public metadata identifies revision 16 at November 27 16:17:42 UTC; this is the document revision time, not the time every service returned.
 - name: Teiten corrected original investigation, November 5
   url: https://teiten.lat/analysis/inside-the-mercado-bitcoin-drain
   primary: true
@@ -146,6 +177,10 @@ sources:
   url: https://www.hypernative.io/insights/blog/the-49m-mercado-bitcoin-hot-wallet-drain
   primary: true
   says: Documents an earlier Bitcoin sweep, signed transfers across five chain types, and the three-chain subset priced in real time.
+- name: Mercado Bitcoin FAQ revision 16 full public content
+  url: https://central.ajuda.mercadobitcoin.com.br/wiki/rest/api/content/2968387585?expand=body.storage,version&version=16
+  primary: true
+  says: 'Complete November 27 revision 16, read via the public unauthenticated content API: staged BRL/Pix/trading recovery, customer/profile controls, disabled pre-Nov2 API keys, crypto-transfer restrictions and dated loan/market plans.'
 ---
 
 Mercado Bitcoin’s public acknowledgement establishes a platform security incident, rather than just an unexplained transfer or an individual customer account theft. The November 2–3 statements did not disclose how the intruder entered, a compromised software version, the final financial impact or a recovery deadline; the November 4 plan below now sets a website-viewing target. Those initial statements did not describe an account-reset requirement. Revision 9 gives the later revalidation instructions below.
@@ -187,3 +222,9 @@ The separate BitMart-linked research total is now about **$424k**, replacing the
 The exchange reports blocking over **33%** of diverted assets and says the unrecovered portion amounts to about **3%** of all assets in its custody. It says it has started replacing the affected assets from its own funds. The two percentages have different denominators and do not establish an individual customer’s loss. The prior over-$16M blocking figure and Bitquery estimates use their own measures. Blocking, replacement and the return of transaction access remain separate milestones.
 
 Hypernative’s November 11 analysis traces about 0.37 BTC swept from deposit addresses between 02:15 and 02:30 UTC on November 2. It places the main wave on nine additional chains between 06:24 and 06:49 UTC and reports a single 104.43 BTC transfer at 06:41 UTC. Its $48.99M gross estimate uses its own ten-chain scope and is not additive to Bitquery’s estimate. The valid transfers across Bitcoin, Solana, Stellar, Tron and EVM networks point to abuse of the signing path. They do not establish how the attacker gained access or whether signing keys were stolen. The trace does not update the exchange’s recovery status or establish a final loss.
+
+**November 27 FAQ revision 16.** The exchange now describes a staged recovery that began November 9, rather than only a future read-only launch. It reports BRL investment-payment credits from November 18, simplified trading from November 19 and allocation/redemption from November 23. Its list places Pro in the app and Clássica on the website from November 27. Verify each market in the live app/site: that listing is the vendor’s account, not independent confirmation that every customer has access. External crypto deposits and withdrawals have no restart date, and crypto-to-crypto conversion, MB Card, new accounts and ETH staking remain unavailable. Third-party Pix withdrawals are forecast only for the week of November 30.
+
+The FAQ requires the latest official app for customers who have not updated after November 17 and mandatory account revalidation/new passwords before operations, with separate business, minor and nonresident flows. Its earlier statement that reinstalling or changing devices was unnecessary does not waive this later app-update requirement. Statements and selected transactions are now listed as available, superseding the earlier first-stage exclusions. All pre-November 2 API keys stay disabled: new key creation from November 27 is separate from API trading scheduled for November 30. The full current and future market schedule and account-specific actions are in the checklist. Market prices can differ from other venues, and unopened markets still display November 2 valuations.
+
+The current loan instructions extend November CriptoCrédito instalments to December 1 without extra charges and describe conditional margin enforcement from December 2 after notice and 24 hours. Detailed sections specify crypto repayment from December 1, while an older general answer still says it returns later; verify the loan interface and contract notice before relying on the scheduled feature. None of these operational or loan arrangements establishes a new theft amount, completed replacement funding, full repayment to customers or a final technical root cause. The earlier >33%/>$16M blocked figures and own-funds replacement statements remain dated historical claims; revision 16 supplies no replacement loss or recovery total.
