@@ -20,7 +20,7 @@ timeline:
     body: Later official posts urge XBT withdrawals and ask users to stop trading and depositing to old addresses, which it says to treat as compromised. The website separately states deposits are closed. These are response instructions, not proof every withdrawal has been completed.
 checklist:
   - title: Stop new deposits and replace automated payout destinations
-    hint: Remove saved neoxa.exchange deposit addresses from mining-pool payouts and other scheduled transfers; choose a receiving wallet you control on the correct network. The exchange warns old addresses are compromised and specifically flags XBT mined to it as potentially at risk. Do not send a test deposit or continue trading while waiting for a withdrawal.
+    hint: Remove saved neoxa.exchange deposit addresses from mining-pool payouts and other scheduled transfers; choose a receiving wallet you control on the correct network. The exchange says to treat old addresses as compromised and specifically flags XBT mined to it as potentially at risk. Do not send a test deposit or continue trading while waiting for a withdrawal.
   - title: Queue withdrawals through the official site you already used
     hint: Open your established neoxa.exchange bookmark independently and follow the exchange's withdrawal instruction. Check the asset, network and full receiving address before submitting. The exchange says it must transfer cold-storage funds to service requests, so a queued request is not confirmation of an on-chain payment. Do not use unsolicited recovery links, disclose a seed phrase/private key or pay a stranger an unlock fee.
   - title: Preserve records and verify completion independently
