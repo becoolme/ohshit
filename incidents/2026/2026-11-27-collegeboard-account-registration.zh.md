@@ -3,7 +3,7 @@ title: College Board 确认账户资料遭访问及密码重置，CSS Profile �
 summary: College Board 确认账户注册及 CSS Profile 系统遭未授权访问，部分用户的基本账户资料被访问，部分密码重置被触发。新账户注册及 CSS Profile 不可用；受影响人数及助学金资料范围仍在调查。
 splash: College Board 学生及教育专业人员账户；CSS Profile 申请人受服务暂停影响。
 wipe: 通过官方渠道核实账户变更，按定向通知重置密码，并向各院校确认助学金申请期限。
-inTheWildNote: College Board 确认系统及账户资料遭未授权访问，部分密码重置被触发。
+inTheWildNote: College Board 确认系统及账户资料遭访问，并发生未授权密码重置。
 timeline:
 - date: 11月26日
   title: 学生报告意外密码变更
