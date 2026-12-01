@@ -2,7 +2,7 @@
 title: "Electrum 提费漏洞：莱特币基金会确认旧版 Electrum-LTC 已造成资金损失"
 summary: "恶意服务器可替换待确认付款，用户加手续费时便可能签出向攻击者付款的交易。Electrum 的修复版本为 4.8.3。12 月 1 日，莱特币基金会确认旧版 Electrum-LTC 已造成损失，呼吁停用旧版并优先选择持续维护的莱特币钱包。"
 splash: "4.8.3 之前的 Electrum 或旧版 Electrum-LTC 连接恶意主服务器；损失还需要签署被替换的交易"
-wipe: "将比特币 Electrum 升级至 4.8.3；停用旧版 Electrum-LTC，优先选择持续维护的莱特币钱包，验证下载及签名前的完整输出"
+wipe: "将比特币 Electrum 升级至 4.8.3 或更新版本；停用旧版 Electrum-LTC，优先选择持续维护的莱特币钱包，验证下载及签名前的完整输出"
 inTheWildNote: "Electrum 维护者及莱特币基金会均确认实际利用和资金损失"
 cves:
   - name: 恶意服务器替换未确认交易
@@ -46,7 +46,7 @@ sources:
   - name: Electrum 4.8.3 发布说明
     says: "10月23日源码版本为安全更新"
   - name: Electrum 官方下载
-    says: "官方 4.8.3 下载及 GPG 验证指南"
+    says: "官方下载及 GPG 验证指南；当前网站列出 4.8.4，高于 4.8.3 安全门槛"
   - name: Security Alliance 事件响应周报
     says: 报告一笔与提费漏洞相关的 1.2 BTC 损失。与维护者报告的重叠情况未知。
   - name: 莱特币基金会 Electrum-LTC 警报原帖
