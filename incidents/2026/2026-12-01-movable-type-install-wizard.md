@@ -20,7 +20,7 @@ fixed:
   - {product: Movable Type Premium / Advanced Edition 9.3, version: 9.3.2}
   - {product: Movable Type Premium / Advanced Edition 9.0, version: 9.0.12}
   - {product: Movable Type Premium / Advanced Edition MT8, version: '2.20', status: Based on Movable Type 8.8.8}
-  - {product: Movable Type / Premium Cloud, version: managed update, status: Vendor says all customer environments updated December 1, including those with automatic updates disabled}
+  - {product: Movable Type / Premium Cloud, version: managed update, status: "Vendor says all customer environments updated December 1, including those with automatic updates disabled"}
   - {product: EOL Movable Type from 3.3 and Premium 1.x / 2.0–2.19, version: none, status: Remove wizard now and migrate; 8.0.14 is not a fix for this issue}
 timeline:
   - date: Dec 1, 2026
