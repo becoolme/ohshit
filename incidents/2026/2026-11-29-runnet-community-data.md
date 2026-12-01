@@ -16,13 +16,13 @@ timeline:
     body: "The first notice describes unauthorized access spanning November 26–27 to diary/friend functionality and traces of personal information obtained from community-related databases. Its displayed times have no explicit timezone and are not converted here."
   - date: Nov 27, 2026
     title: "Operator suspends services as a precaution"
-    body: "RUNNET entry and member login become unavailable, with some related-service functions also suspended. The operator blocks the source, closes the problematic page and logs out accounts with confirmed unauthorized logins, invalidating their passwords."
+    body: "RUNNET entry and member login become unavailable, with some related-service functions also suspended. The first report does not date each individual containment action to this shutdown."
   - date: Nov 29, 2026
     title: "First disclosure gives a provisional upper bound and field list"
-    body: "Up to 14,097 people may be affected; exact scope remains under investigation. The operator confirms a leak, reports no observed intrusion into the core membership database managing passwords, excludes credit-card leakage and says no entry, order or RUNPO misuse is confirmed as of that notice's noon assessment."
+    body: "Up to 14,097 people may be affected; exact scope remains under investigation. By this report, the operator says it blocked the source, closed the problematic page and logged out accounts with confirmed unauthorized logins, invalidating their passwords. The operator confirms a leak, reports no observed intrusion into the core membership database managing passwords, excludes credit-card leakage and says no entry, order or RUNPO misuse is confirmed as of that notice's noon assessment."
   - date: Nov 30, 2026
     title: "Selected services including event entry resume"
-    body: "The operator reports partial restoration of RUNNET, e-moshicom, TATTA, Sports Town WALKER and Ouen Navi, with MyRunnet still limited. Several RUNNET functions including AmazonPay remain suspended in that day's detailed list. The next recovery update is planned for December 2; it is not a restoration deadline."
+    body: "The operator reports selected RUNNET functions restored, e-moshicom, TATTA, Sports Town WALKER and Ouen Navi resumed, and MyRunnet still limited. Several RUNNET functions including AmazonPay remain suspended in that day's detailed list. The next recovery update is planned for December 2; it is not a restoration deadline."
   - date: Dec 1, 2026
     title: "Current service notice reports containment steps and remaining restrictions"
     body: "R-bies says it identified and blocked the access path, separated the problematic system and strengthened detection and blocking. Its current list still restricts several functions; MyRUNNET is marked resumed except certificate viewing. Partial restoration does not close the data-scope investigation."
