@@ -37,7 +37,7 @@ timeline:
     title: Litecoin Foundation confirms exploitation and losses in outdated Electrum-LTC
     body: The Foundation warns against bumping fees or cancelling suspicious unconfirmed transactions and prefers other maintained Litecoin wallets. Its post gives no loss total or affected-version range.
 checklist:
-  - title: Upgrade before signing another transaction
+  - title: Upgrade Bitcoin Electrum before signing another transaction
     hint: "Use electrum.org and its GPG verification instructions; confirm the running application is 4.8.3 or newer"
   - title: Check complete outputs on every signing request
     hint: "Compare full destination addresses and amounts with the intended payment, including fee bumps. Reported attacker addresses copied the legitimate address's last four characters; suffix matching is insufficient"
@@ -70,7 +70,8 @@ sources:
     says: Reports one 1.2 BTC loss tied to the fee-bump flaw. Overlap with maintainer reports is unknown.
   - name: Litecoin Foundation original Electrum-LTC warning
     url: https://x.com/LTCFoundation/status/2127857761748988341
-    says: "Original December 1 warning; X returned 403 during verification, so the full post was read through the public copy listed below"
+    primary: true
+    says: "Original December 1 warning read in full during review; the web reader returned 403, but ordinary public HTTP access succeeded and matched the public copy"
   - name: Public copy of the Litecoin Foundation warning
     url: https://teapaw.org/LTCFoundation/status/2127857761748988341
     primary: true
