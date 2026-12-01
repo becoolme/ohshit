@@ -7,7 +7,7 @@ tags: [Electrum, Bitcoin, exploited]
 ecosystems: [electrum]
 summary: "A malicious server can replace a pending payment; a fee bump then signs a payment to the attacker. Electrum's fix is 4.8.3. On December 1, the Litecoin Foundation confirmed losses in outdated Electrum-LTC and urged users to stop using it and prefer maintained Litecoin wallets."
 splash: "Electrum before 4.8.3 or outdated Electrum-LTC on a malicious main server; loss requires signing the substituted transaction"
-wipe: "Upgrade Bitcoin Electrum to 4.8.3; stop outdated Electrum-LTC, prefer maintained Litecoin wallets, verify downloads and full outputs before signing"
+wipe: "Upgrade Bitcoin Electrum to 4.8.3 or newer; stop outdated Electrum-LTC, prefer maintained Litecoin wallets, verify downloads and full outputs before signing"
 inTheWild: yes
 inTheWildNote: "Electrum maintainers and the Litecoin Foundation confirm exploitation and losses"
 cves:
@@ -62,7 +62,7 @@ sources:
     primary: true
   - name: Electrum official downloads
     url: https://electrum.org/
-    says: "Official 4.8.3 downloads and GPG verification instructions"
+    says: "Official downloads and GPG verification instructions; the current site lists 4.8.4, above the 4.8.3 security threshold"
     primary: true
   - name: Security Alliance incident-response roundup
     url: https://radar.securityalliance.org/seal-weekly-stats-28-oct-3-nov-2026/
