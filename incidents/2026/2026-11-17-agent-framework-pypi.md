@@ -10,6 +10,10 @@ splash: Python environments, CI runners and images with agent-framework 1.26.1 o
 wipe: Isolate affected hosts, rebuild from a clean image with 1.26.0, rotate reachable credentials and review cloud/CI logs from November 17
 inTheWild: 'yes'
 inTheWildNote: Microsoft confirms malicious releases; researchers analyzed the published wheels.
+cves:
+  - id: GHSA-764m-3ppc-5m73
+    name: Malicious agent-framework releases
+    description: GitHub records credential-stealing code in 1.26.1 and 1.26.2. No patched release is listed; 1.26.0 is the known-clean rollback, not a newly patched version.
 fixed:
   - product: agent-framework
     version: '1.26.0'
@@ -26,6 +30,9 @@ timeline:
   - date: Nov 17, 21:35 UTC
     title: Researcher reports both versions removed
     body: The issue's status update says PyPI is back to 1.26.0; a Microsoft maintainer also confirms removal. Cached wheels and mirrors can still distribute the malware.
+  - date: Nov 18, 2026
+    title: GitHub publishes the malware advisory
+    body: GHSA-764m-3ppc-5m73 identifies the same two malicious releases and lists no patched release; its later November 24 revision does not change the original incident date.
   - date: Nov 18, 2026
     title: Revised analysis leaves the publishing identity unconfirmed
     body: StepSecurity's revised main analysis does not establish the account, credential or initial access vector. An older flow summary on the same page still carries the account claim; it is not a verified identity finding.
@@ -83,6 +90,10 @@ sources:
     url: https://osv.dev/vulnerability/PYSEC-2026-4388
     primary: true
     says: Published November 17 and revised November 18; records the malicious versions, indicators, compromised-host response, removal and project-account review/remediation with Microsoft. Initial credential theft and installed-host recovery are not established.
+  - name: GitHub Advisory Database malware record
+    url: https://github.com/advisories/GHSA-764m-3ppc-5m73
+    primary: true
+    says: Published November 18 and updated November 24; identifies malicious 1.26.1/1.26.2, no patched release and the same credential-stealing payload. This corroborates the advisory identity, not a new incident or a global victim count.
 ---
 
 This is a compromise of the published Python meta-package. Microsoft’s November 25 statement explicitly says the repository code, other Agent Framework Python packages, .NET packages and Semantic Kernel were not affected. Researchers found malware in two official PyPI wheels, and a Microsoft maintainer confirmed their removal. The confirmed malicious distribution warrants L4. A verified total of affected installations or stolen credentials is still unavailable.
