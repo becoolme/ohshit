@@ -10,7 +10,7 @@ tags:
 ecosystems:
 - node
 summary: CloudSEK reports a credential-theft campaign against unpatched React2Shell servers, with SSH persistence and cloud-identity pivots. Its estimates of 50,000+ credentials and 19,000+ hosts remain independently unverified; patching alone does not revoke stolen access.
-splash: Internet-accessible, unpatched React Server Components; the reported campaign targets Next.js.
+splash: Internet-accessible, unpatched RSC servers; no authentication required. Reported campaign targets Next.js.
 wipe: Deploy current RSC/framework security updates, revoke exposed credentials and sessions, and remove persistent access.
 inTheWild: 'yes'
 inTheWildNote: CloudSEK recovered exfiltration logs, per-victim records and the attacker toolkit.
@@ -91,7 +91,7 @@ CloudSEK published React2Keys on November 30, 2026, describing a November creden
 
 The researcher estimates 50,000+ credentials, infrastructure associated with over 400 organizations, and over 19,000 hosts; its diagram specifies 19,043 vulnerable Next.js hosts. These figures remain independently unverified and do not establish that every organization named by the researcher confirmed a breach. Scan files, target-list entries, credentials, hosts and organizations are different measures. A further 1,483,686 target-list lines are not additional confirmed compromises.
 
-The attack requires a reachable, vulnerable RSC server path. React lists affected versions of `react-server-dom-webpack`, `react-server-dom-parcel` and `react-server-dom-turbopack` as 19.0.0, 19.1.0, 19.1.1 and 19.2.0 for the original RCE. Applications can be exposed even without explicitly defining Server Function endpoints. Client-only React and applications without an RSC-capable server/framework are outside that vulnerability’s scope. Next.js identifies App Router 15.x/16.x and 14.3.0-canary.77 onward as affected; 13.x/14.x stable, Pages Router and Edge Runtime are not affected by this RCE.
+The attack requires a reachable, vulnerable RSC server path. React lists affected versions of `react-server-dom-webpack`, `react-server-dom-parcel` and `react-server-dom-turbopack` as 19.0.0, 19.1.0, 19.1.1 and 19.2.0 for the original RCE. Applications can be exposed even without explicitly defining Server Function endpoints. Client-only React and applications without an RSC-capable server/framework are outside that vulnerability’s scope. Next.js identifies App Router 15.x/16.x and 14.3.0-canary.77 and later canary releases as affected; 13.x/14.x stable, Pages Router and Edge Runtime are not affected by this RCE.
 
 The first Next.js RCE fixes were 15.0.5, 15.1.9, 15.2.6, 15.3.6, 15.4.8, 15.5.7 and 16.0.7, with canary fixes 15.6.0-canary.58 and 16.1.0-canary.12. Affected 14.x canary users were told to return to stable 14.x. These are historical RCE thresholds, not current upgrade targets. Use current supported framework security releases, including subsequent RSC fixes; do not assume upgrading only a top-level React dependency patches a framework-bundled copy. The table above records React’s January 26 follow-up baseline, not a guarantee against every later vulnerability.
 
