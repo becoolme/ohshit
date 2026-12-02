@@ -90,7 +90,7 @@ sources:
   primary: true
 - name: LRM first-party customer notice
   url: https://www.lrm.jp/info/news/info_20261111/
-  says: Identifies its record window and observed business information. November18 adds completed November12 email notices and Notion’s assessment of a separate claimed dataset sale; LRM scope review continues.
+  says: Identifies its record window and observed business information. November 18 adds completed November 12 email notices and Notion’s assessment of a separate claimed dataset sale; LRM scope review continues.
   primary: true
 - name: RECEPTIONIST November 12 issuer filing
   says: Identifies possible exposure in the customer’s own Notion AI records and describes notifications, excluded data and unaffected services.
