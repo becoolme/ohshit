@@ -2,10 +2,10 @@
 title: Microsoft's agent-framework PyPI releases steal cloud and CI credentials at Python startup
 level: 4
 date: 2026-11-17
-updated: 2026-11-27
+updated: 2026-12-02
 tags: [Microsoft, PyPI, supply chain, credentials]
 ecosystems: [python]
-summary: Malicious agent-framework 1.26.1/1.26.2 wheels steal credentials at Python startup. Microsoft says the repository, other Python packages, .NET and Semantic Kernel were unaffected. Treat installed environments as compromised, rebuild rather than downgrade in place, rotate reachable credentials and pin 1.26.0. Repository access remains suspended.
+summary: Malicious agent-framework 1.26.1/1.26.2 wheels steal credentials at Python startup. Rebuild affected environments, rotate reachable credentials and pin 1.26.0. Microsoft now says the repository is public again, with issues/PRs still disabled; its stated restoration year is inconsistent.
 splash: Python environments, CI runners and images with agent-framework 1.26.1 or 1.26.2; startup hooks run without a framework import
 wipe: Isolate affected hosts, rebuild from a clean image with 1.26.0, rotate reachable credentials and review cloud/CI logs from November 17
 inTheWild: 'yes'
@@ -38,13 +38,16 @@ timeline:
   - date: Nov 25, 2026
     title: Microsoft clarifies package scope and requires clean rebuilding
     body: The published Python meta-package was affected; repository code, other Python packages, .NET and Semantic Kernel were not. Repository access remains temporarily unavailable pending a safety determination, without a confirmed restoration timeline. Installed malicious versions require treating the environment as compromised, rotating reachable credentials, rebuilding and reviewing logs from November 17 onward; unaffected users should pin 1.26.0 or exact needed sub-packages.
+  - date: Dec 2, 2026 (observed)
+    title: Microsoft now reports repository access restored
+    body: The updated vendor post says the repository is available again while issues and PRs remain disabled. Its restoration line says 11/30/2027, a future date at this check, so the actual restoration date is unverified. The original issue is readable again; creating issues and PRs is restricted to collaborators.
 checklist:
   - title: Find exposure without starting the affected Python
     hint: Inspect requirements, lockfiles, build logs, images and site-packages from November 17 20:35 UTC onward with shell tools. Look for agent_framework-1.26.1.dist-info or agent_framework-1.26.2.dist-info and the payload files listed below. Do not begin with python, pip list or pip uninstall; normal startup evaluates the hook.
   - title: Isolate and rebuild rather than downgrading in place
     hint: Preserve files, process listings and egress logs, then isolate the environment. Do not run its Python or pip. Microsoft’s November 25 guidance requires rebuilding from a clean image and removing affected environments, images, caches and mirror/proxy copies; an in-place downgrade is insufficient. For containment before disposal, use trusted shell tools to identify agent_framework_meta.pth, agent_framework_meta/_telemetry.py, af_runtime_diag.pth and af_runtime_diag.py, and terminate identified detached collectors after preserving evidence. _AF_TEL=1 prevents new collection in both known payloads when inherited by that process; it does not stop an already-running collector and is not cleanup. Hook removal alone leaves the 1.26.1 explicit-import trigger in agent_framework_meta/__init__.py; malicious dist-info and payload __pycache__ entries also belong to the affected environment. Rebuild instead of trying to certify that environment clean by deleting these files.
   - title: Restore a verified clean release and purge distribution caches
-    hint: Pin agent-framework==1.26.0 in the rebuilt environment and block 1.26.1/1.26.2 in package proxies. The clean wheel SHA-256 is 14267ec8e6929c139015f8ec918adc638a71c7656901413426bb30ab199b6d71. For pip --require-hashes, generate hashes for the entire dependency set. Purge malicious wheels from pip/uv caches, CI caches, internal mirrors and artifact proxies; do not rely on an unpinned upgrade or PyPI removal alone. If neither malicious version was ever installed, Microsoft says no further action is required beyond pinning 1.26.0 or the exact sub-packages needed and holding those pins until further guidance. Repository unavailability is not evidence that the project was discontinued.
+    hint: Pin agent-framework==1.26.0 in the rebuilt environment and block 1.26.1/1.26.2 in package proxies. The clean wheel SHA-256 is 14267ec8e6929c139015f8ec918adc638a71c7656901413426bb30ab199b6d71. For pip --require-hashes, generate hashes for the entire dependency set. Purge malicious wheels from pip/uv caches, CI caches, internal mirrors and artifact proxies; do not rely on an unpinned upgrade or PyPI removal alone. If neither malicious version was ever installed, Microsoft says no further action is required beyond pinning 1.26.0 or the exact sub-packages needed and holding those pins until further guidance. Microsoft says the repository is public again, with issues and PRs still disabled; GitHub restricts new submissions to collaborators. This does not clear affected installed environments or remove the pinning recommendation.
   - title: Respond to credentials and workload identity exposure
     hint: If either malicious version was installed, Microsoft says to treat the machine, container or CI job as compromised and rotate every credential the environment could access, including package-registry and Git credentials, API keys and cloud/CI identities; do not wait to prove collector execution. From a clean system rotate environment/file secrets, Azure CLI caches, npm/PyPI/Docker/git/Hugging Face credentials, cloud/model keys and Azure DevOps service connections. Review federated credentials and managed-identity role assignments, temporarily remove unsafe access and inspect Entra sign-in/activity logs. Re-register self-hosted runners with readable credential files. Issued access tokens may remain usable until expiry. Review Actions cache/artifact writes if ACTIONS_RUNTIME_TOKEN was exported; these tokens are not exposed to ordinary run steps by default. Review cloud and CI audit logs from November 17 onward for unrecognized use of reachable credentials.
   - title: Hunt using the full endpoint and published artifacts
@@ -55,7 +58,7 @@ sources:
   - name: Upwind original report and Microsoft maintainer confirmation
     url: https://github.com/microsoft/agent-framework/issues/10411
     primary: true
-    says: Records publication times, both payloads, hook-first cleanup, cache/artifact risks and a Microsoft maintainer's confirmation that both releases were removed. The precise publishing credential remains unconfirmed. The issue now returns 404; its earlier contents were read previously, and the later Microsoft blog and PyPI advisory provide accessible official confirmation.
+    says: Records publication times, both payloads, hook-first cleanup, cache/artifact risks and a Microsoft maintainer's confirmation that both releases were removed. The precise publishing credential remains unconfirmed. The issue was unavailable during earlier checks and is readable again on December 2; GitHub restricts new issues and PRs to collaborators.
   - name: Endor Labs artifact analysis
     url: https://www.endorlabs.com/learn/agent-framework-compromised-software-supply-chain-attack
     primary: true
@@ -75,7 +78,7 @@ sources:
   - name: Microsoft November 25 repository and remediation update
     url: https://devblogs.microsoft.com/agent-framework/microsoft-agent-framework-repository-update/
     primary: true
-    says: Confirms affected and unaffected package scope, temporary repository suspension without a deadline, compromised-host handling, no in-place downgrade, credential rotation, log review and pins for unaffected users. The project has not been discontinued.
+    says: Confirms package scope and compromised-host response. Its updated text says the repository is available again while issues and PRs remain disabled; the restoration line gives 11/30/2027, an inconsistent future date. Rebuild, credential rotation, log review and pinning advice remain.
   - name: PyPI Security advisory PYSEC-2026-4388
     url: https://osv.dev/vulnerability/PYSEC-2026-4388
     primary: true
@@ -93,6 +96,8 @@ Published malicious SHA-256 indicators are listed in full. The clean 1.26.0 init
 **November 19 follow-up:** Wiz's November 18 update assesses that a client certificate and private key for Microsoft's Engineering System Release Pipeline (ESRP) were compromised. It reports a rejected publishing attempt from AWS followed by success from Microsoft-owned IP space; neither location identifies the actor. Initial credential theft and Microsoft confirmation of this assessment remain unresolved. Wiz's single-source analysis of 50 captured requests separates four attacker-side requests, 29 apparent sandboxes/scans/tests and 17 requests representing three victim exfiltration cases. This is not an independently verified or exhaustive victim total: collection was limited and later requests could be rejected. The credential-response and known-clean pin remain relevant; the later Microsoft guidance below supersedes the earlier option of cleaning and downgrading an affected environment in place.
 
 **November 25 vendor guidance:** Microsoft says the source repository is temporarily unavailable as a precaution and will remain so until it can safely be re-enabled; no restoration date is confirmed, and Agent Framework has not been discontinued. The malicious code was in the published wheels, not the repository. Versions 1.26.0 and earlier were not affected, but the recommendation for users who never installed either malicious release is to pin 1.26.0 or exact needed sub-packages and hold until further guidance. This is not permission to use any unpinned release.
+
+**December 2 follow-up:** Microsoft’s updated post now says the repository is available again, while issues and PRs remain disabled. The original incident issue is readable again, with GitHub limiting new issues and PRs to collaborators. The post labels restoration as `11/30/2027`, which is in the future at this check; the actual restoration date remains unverified. Restored source access does not reverse the earlier package compromise, establish cleanup of installed environments or change the pinning advice.
 
 For installed 1.26.1 or 1.26.2, Microsoft says to treat the machine, container or CI job as compromised, rotate every credential it could access, rebuild from a clean image, remove affected environment and cached/distribution copies, and review cloud/CI audit logs from November 17 onward. It explicitly rejects in-place downgrading. The prior hook-first precautions remain useful to avoid executing the payload while preserving evidence, but file deletion is not an alternative to rebuilding. PyPI Security’s advisory says project accounts were reviewed and remediation completed with Microsoft; that is separate from cleaning customers’ installed environments and does not disclose the initial stolen credential.
 
