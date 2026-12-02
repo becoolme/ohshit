@@ -9,7 +9,8 @@ tags:
   - investigation
 ecosystems:
   - crypto
-summary: Binance says October-incident withdrawal recovery is complete; routine network maintenance can still pause transfers. Its signing-service/EIP-7702 report and 198-token reserve proof do not confirm a completed final review. FBI attributes theft to TraderTraitor. DOJ seeks over $1.1bn USDC; its over $2.9bn frozen/seized/returned total is not repayment.
+summary: >-
+  Binance confirms funds received from BitGo; linked transfer: ~27.824M USD1. Withdrawals restored; routine pauses remain. Signing-service/EIP-7702 findings and 198-token proof do not confirm a final review. FBI names TraderTraitor. DOJ seeks >$1.1bn USDC; its >$2.9bn frozen/seized/returned total is not repayment. Receipt differs from company-funded coverage.
 splash: Binance.com withdrawal users; Aave reports a precautionary freeze of DAO-operated V3/V4 markets
 wipe: Follow official updates, inspect account activity, and use Binance's account-lock procedure if you find unauthorized actions
 inTheWild: yes
