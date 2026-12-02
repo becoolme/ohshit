@@ -6,7 +6,7 @@ wipe: Review vendor notices and exposed data. Revoke and rotate credentials incl
 inTheWildNote: Fireworks and Notion confirmed unauthorized access to affected customer data.
 level: 4
 date: '2026-11-09'
-updated: 2026-11-20
+updated: 2026-12-02
 tags:
 - AI
 - SaaS
@@ -49,9 +49,15 @@ timeline:
 - date: Nov 18, 2026
   title: Infcurion identifies personal information in its Notion AI records
   body: It reports 232 personal-information records, with business-partner information in sales material still under review. Individual notices are planned and a privacy-regulator report has been made.
+- date: Nov 18, 2026
+  title: LRM reports completed notices and a separate sample-data assessment
+  body: Its update says individual email notices finished November 12, with phone contact where needed. It relays Notion’s finding that public samples from a large-dataset sale claim did not match its systems or show compromise of its customer data. LRM’s own scope review continues; this does not retract the previously confirmed affected Insights records.
 - date: Nov 20, 2026
   title: Eole publishes its final downstream findings
   body: Its October 5–24 records contain customer, contractor and employee information; actual third-party acquisition of individual entries is unconfirmed. It says all affected parties were notified by November 18 and excludes credentials and card information from its reviewed scope.
+- date: Dec 1, 2026
+  title: Takuma confirms a downstream Notion AI data leak
+  body: Some October 5–24 inputs and answers contained information about 41 business contacts and others, and 56 employees of Takuma or its group companies. Scope review continues; no secondary misuse is confirmed. It reports to the privacy regulator and plans individual notices where it knows contact details.
 checklist:
 - title: Review the data named in Fireworks notices
   hint: Use your incident notice or the contact listed on the security bulletin. Identify affected datasets, model material, metadata or billing records. Revoke and rotate exposed secrets at their issuers and review associated activity.
@@ -67,6 +73,8 @@ checklist:
   hint: Use https://infcurion.com/contact/ to verify unexpected messages. The company plans individual contacts and warns against unsolicited payment or password requests impersonating it or Notion. For exposed credentials, use the issuer-side revocation and activity checks above.
 - title: Verify any Eole notice against its final report
   hint: Use Eole’s official November 20 notice at https://www.eole.co.jp/news/release/2026/news_post908/ and your established company contact to confirm unexpected messages. Eole says it notified all affected parties by November 18. Its own review excludes authentication credentials and card data; that exclusion does not apply to other Notion workspaces, so retain the transcript review and issuer-side credential checks above.
+- title: Verify Takuma notices through its official contact
+  hint: Takuma’s December 1 PDF lists its Corporate Services / General Affairs contact at 06-6483-2609, weekdays 09:00–17:00 excluding weekends and public holidays. Verify unexpected messages independently through that notice or your established company contact. The company plans individual notices to affected people whose contact details it knows; this does not confirm all notices are complete. Avoid unexpected email/SMS links or attachments and do not enter passwords through them. For any credentials found in your own affected chats, retain the issuer-side revocation and usage checks above; Takuma’s notice does not establish a credential leak.
 sources:
 - name: LayerX downstream notice
   url: https://layerx.co.jp/news/202611161636/
@@ -82,7 +90,7 @@ sources:
   primary: true
 - name: LRM first-party customer notice
   url: https://www.lrm.jp/info/news/info_20261111/
-  says: Identifies the affected customer’s record window, observed business information and notification process.
+  says: Identifies its record window and observed business information. November18 adds completed November12 email notices and Notion’s assessment of a separate claimed dataset sale; LRM scope review continues.
   primary: true
 - name: RECEPTIONIST November 12 issuer filing
   says: Identifies possible exposure in the customer’s own Notion AI records and describes notifications, excluded data and unaffected services.
@@ -120,6 +128,10 @@ sources:
   url: https://kabuyoho-sls-disclose.ifis.co.jp/de1/140120261120584265.pdf
   says: Identifies October5–24 information categories, excluded credentials/cards and the limit that actual acquisition of each entry cannot be confirmed.
   primary: true
+- name: Takuma December 1 original customer notice
+  url: https://www.takuma.co.jp/news/2026/pdf/20261201.pdf
+  says: Confirms leakage of some October5–24 Notion AI inputs and answers, 41 business contacts and others plus 56 company/group employees, variable personal-information fields, ongoing scope review, regulator reporting and planned individual notices where contact details are known. No secondary misuse confirmed.
+  primary: true
 ---
 
 Fireworks says an October 23 incident at its R&D cloud host enabled access to its development machines on October 24. Its investigation found affected resource metadata and billing details, including addresses, payment history, balances and credit usage. Fireworks says payment card numbers were outside scope. It temporarily disabled self-serve dataset uploads and downloads for Batch Inference and dataset-based training. It reports no detected impact to Inference, Training SDK or Nexus in its investigation to date.
@@ -149,3 +161,9 @@ Infcurion’s November 18 filing says Notion notified it on November 13 that som
 Eole (イオレ) published a final downstream report on November 20. Its October 5–24 histories contained two customer-information entries, seven contractor-information entries and eighteen employee-information entries, including one former employee in a five-name category. Depending on the category, these contained company names, full or partial names and email addresses. These are information-entry counts, not a confirmed unique-person total or proof that every entry was taken. Eole cannot establish actual third-party acquisition of each item and is treating them as acquired for its response. It also reviewed business information and meeting content and separately contacted partners whose records warranted attention.
 
 Eole says the reviewed material contained no passwords or other authentication credentials and no credit card information. That customer-specific exclusion does not narrow Fireworks’ incident-wide secrets exposure. It reports completing individual notifications to all affected parties by November 18 and making reports to relevant authorities. This concludes Eole’s public investigation report, not the wider Fireworks investigation; it will handle cases individually unless Notion or Fireworks publishes new facts.
+
+Takuma’s **December 1** notice confirms that some conversations between its employees and Notion AI leaked externally through the Fireworks incident. After receiving Notion’s warning on November 10, Takuma reviewed some **October 5–24** inputs and AI answers. The disclosed scope contains information about **41 business contacts and others**, and **56 employees of Takuma or its group companies**. Depending on the person, fields include names, company names, phone numbers and email addresses. These are Takuma’s two reported groups, not an incident-wide total, and should not be combined with other customers’ record counts.
+
+Takuma says it has reported to Japan’s Personal Information Protection Commission and will individually contact affected people whose contact details it knows. It continues investigating scope and has not confirmed secondary misuse. That is a notification plan with a contact-information limit, not proof that all affected people were reached or that the wider investigation has finished. Its confirmed leakage should also be distinguished from customers that reported only possible exposure.
+
+LRM’s **November 18** update says its individual email notices to customers represented in personal-information records were completed **November 12**, with telephone contact where needed. It also relays Notion’s assessment, completed by November 12, of a claim that a large dataset containing Notion data was being sold: the public material, including posted samples, did not match Notion’s systems and provided no evidence of compromise of its customer data. That assessment concerns the separate sale claim; it does not negate the affected Insights transcripts described in Notion’s incident notice. LRM continues reviewing its records and possible disclosure, so completed notification does not establish final scope or completed investigation.
