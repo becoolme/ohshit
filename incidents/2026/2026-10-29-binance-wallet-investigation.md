@@ -1,8 +1,8 @@
 ---
-title: Binance says October-incident withdrawal recovery is complete; routine network pauses remain
+title: Binance confirms receipt of frozen assets from BitGo; overall asset recovery continues
 level: 4
 date: 2026-10-29
-updated: 2026-11-27
+updated: 2026-12-02
 tags:
   - Binance
   - crypto
@@ -181,6 +181,12 @@ timeline:
   - date: Nov 26, 13:00 UTC
     title: Elliptic updates ETH conversion and cumulative coinjoin estimates
     body: The researcher estimates about 125,000 ETH swapped for about 3,470 BTC since November 17 and at least 6,330 BTC entering coinjoins cumulatively since November 1. The original 18,270 BTC remains stationary in its analysis. These independently unverified tracing estimates are not new losses, returned funds or confirmed cash-out.
+  - date: Dec 1, 21:24:59 UTC
+    title: Transaction later linked by Binance transfers about 27.824 million USD1
+    body: Etherscan records a successful token transfer to the address it labels as a Binance deposit address. The transfer alone does not establish ownership, legal release or total recovery; Binance separately confirms receipt on December 2.
+  - date: Dec 2, 2026
+    title: Binance confirms receipt of funds from BitGo
+    body: The exchange says it has received funds from BitGo as recovery of assets frozen in the hack begins. The statement links the December 1 transaction but gives no new cumulative recovered amount, completed overall recovery or additional customer payment.
   - date: Nov 1, 06:00–09:00 UTC (scheduled)
     title: First withdrawal phase is planned
 
@@ -218,6 +224,9 @@ checklist:
     hint: SEAL’s November 6 revision notes that short-lived sessions and binding at issuance do not stop repeated theft or in-place use on a compromised endpoint. Reduce standing permissions, separate scoped service identities and retire abandoned services. Remove standing local administrator access where feasible. Exercise repository/CI-administrator and token abuse in a controlled environment and verify alerts actually fire. Move toward reviewed pipeline-mediated production changes with scoped identities; defend that concentrated repository/CI path first. These are operator recommendations, not an exchange-wide reset instruction or proof Binance has implemented them.
   - title: Screen newly traced bitcoin payouts and Solana transfers
     hint: For deposit screening, compare XRP-to-BTC payouts and coinjoin exposure against Elliptic’s dated labels and the FBI list. Check the route, timestamps and wallet context before escalating. A match alone cannot establish who controls an address. For Solana, also check the Privacy Cash transactions in Bitquery’s updated report and distinguish them from unrelated use of the mixer. Elliptic’s November 26 report says its customers can screen more than 33,000 linked addresses and also links a public blocklist at https://www.elliptic.co/binance-hack-2026-blocklist/. Consult the report and available screening data for the complete current indicators rather than relying on one historical address sample; its latest route is ETH through THORChain into BTC and then coinjoins coordinated by Kruw. A coordinator does not take custody, and use of any named service alone does not prove criminal involvement. Download the complete public CSV from https://data-cdn.elliptic.co/blocklists/binance-hack-blocklist.csv and refresh it regularly (the guide suggests hourly). It has one address per line without a header or chain label. Screen deposits/withdrawals and historical activity since October 29; lowercase 0x addresses and check them on every supported EVM chain, but preserve exact case for Bitcoin, Tron, Solana and XRP Ledger addresses. Absence from this incident-specific list does not establish low risk.
+  - title: Verify asset-return announcements separately from reimbursement
+    hint: Read Binance’s December 2 receipt statement through its official account or the public embed and compare its linked transaction on Etherscan. The approximately 27.824 million USD1 token transfer is not a new total for stolen, frozen or recovered assets, and a wallet label alone does not establish ownership. No customer claim, wallet connection, signature or fee is requested in that statement. Use the official app or support to verify any purported recovery request; do not send assets to the transaction’s destination as a claim procedure.
+
 sources:
   - name: Binance investigation notice
     url: https://x.com/binance/status/2115915708504900039
@@ -473,6 +482,19 @@ sources:
     primary: true
     says: Provides the complete freely accessible CSV, regular-refresh guidance, October 29 lookback and chain-specific address matching; not a general sanctions or risk clearance.
 
+  - name: Binance December 2 receipt of funds from BitGo
+    url: https://x.com/binance/status/2128121537773576601
+    primary: true
+    says: Full public original confirms receipt from BitGo and continuing recovery work; it links a transaction without stating a cumulative recovery amount or additional customer payment. The displayed post time has no timezone, so only its date is used.
+  - name: Public embed of Binance’s December 2 receipt statement
+    url: https://publish.twitter.com/oembed?url=https%3A%2F%2Fx.com%2Fbinance%2Fstatus%2F2128121537773576601&omit_script=true
+    primary: true
+    says: Complete official post text and December 2 publication date; the same vendor statement, not independent corroboration.
+  - name: Etherscan record of the transaction linked by Binance
+    url: https://etherscan.io/tx/0x531f33a0f688e31f384a3f70635efe484d6f34fe02140a74d2d0bb7d9566f556
+    primary: true
+    says: Successful December 1 21:24:59 UTC transfer of 27,824,039.936896471320891162 USD1 to an explorer-labelled Binance deposit address. Token quantity and transfer status do not establish unrestricted custody, legal title or the full recovered amount.
+
 ---
 
 Binance’s initial notice said it had not confirmed an impact on user funds. The exchange then edited that notice to state that user funds are safe, and subsequently said withdrawals would resume after the security issue is fully resolved. These are the vendor’s statements, not an independently audited reserve or loss assessment. No resumption time or technical containment report was supplied in those notices. The withdrawal notice does not specify affected networks or withdrawal routes; do not infer that every Binance product is affected. Those earlier notices supported L3 because they acknowledged disruption without confirming the suspected theft.
@@ -572,3 +594,8 @@ In a companion analysis, Bitquery estimates that by **November 6 at 10:00 UTC**,
 
 
 **November 18 legal recovery step, checked November 27.** Binance says it obtained an ADGM court order to support recovery of assets connected to the October incident. It explains that some issuers, exchanges or partners require a formal order before releasing or returning frozen assets. The announcement gives no newly returned amount or completed recovery and says the work will take time. This vendor account of a legal pathway must not be added to frozen, seized or repaid totals. The separate Arbitrum proposal’s public discussion includes delegates reporting on-chain votes on November 23–26; those votes do not establish final approval, execution or returned funds.
+
+
+**December 2 asset-return update.** Binance now confirms that it has received funds from BitGo as recovery of assets frozen in the hack begins. This advances its November 18 description of a legal recovery pathway, which gave no newly returned amount. The new statement does not announce completion of overall asset recovery or a new cumulative total. It is distinct from the November 26 completion of incident-related withdrawal restoration and the company-funded coverage described earlier.
+
+The transaction Binance links is recorded by Etherscan as successful at **December 1, 21:24:59 UTC**, transferring **about 27.824 million USD1** to an address the explorer labels as a Binance deposit address. That is a token quantity, not a new independently reconciled dollar loss or total recovered amount. Binance’s own statement supplies the receipt claim; the transfer and explorer label alone do not prove ownership, legal release or unrestricted use. Do not add this transfer to earlier frozen, seized and/or returned totals, whose overlap is unresolved, or interpret it as an additional customer payment. The statement requests no wallet connection, claim signature or fee.
