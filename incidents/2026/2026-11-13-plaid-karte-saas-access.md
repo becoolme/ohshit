@@ -1,7 +1,7 @@
 ---
 title: PLAID confirms KARTE data theft and suspends all projects
 date: '2026-11-13'
-updated: '2026-11-28'
+updated: '2026-12-02'
 level: 4
 inTheWild: 'yes'
 tags:
@@ -78,6 +78,12 @@ timeline:
 - date: Nov 25, 2026
   title: JCB confirms limited downstream record exposure
   body: Its November 24 supplier report confirms up to approximately 150,000 internal notification-management-code records leaked. These do not directly identify or provide contact details for customers; individual notification is planned.
+- date: Nov 26, 2026
+  title: New Balance Japan confirms downstream online-store data exposure
+  body: Its notice reports up to about 3.74 million records with customer numbers, gender, birth dates and last-purchased product names, plus about 120,000 hashed email records. Names, phone numbers, card details and login passwords are excluded; individual email notifications are planned.
+- date: Nov 26, 2026
+  title: Attenir confirms exposure after ending KARTE use in May 2019
+  body: The former customer confirms up to 663,481 records containing internal sequence IDs, gender and birth dates. Contact details, passwords and card data are excluded; individual notifications and joint regulator reporting are in progress or planned, not confirmed complete.
 - date: Mid-January 2027 (target)
   title: Phased service restart targeted after structural improvements
   body: Announced November 20; not a committed date for full restoration. PLAID says it will announce changes to this target.
@@ -112,6 +118,9 @@ checklist:
   hint: Ask PLAID for the affected former-contract data and its eventual deletion confirmation; the November 20 report says records are still preserved for recovery validation and will be deleted afterward, not already erased. Confirm the applicable November/outage-period fee waiver through your normal billing contact. For individual exposure or deletion, end users must contact the original service company; PLAID cannot answer those individual requests. Its general inquiry route is https://plaid.co.jp/notice/202611-faq/ ; that FAQ retains older scope/recovery wording, so use the dated November 20 report for those facts. A fee waiver does not establish compensation for other losses.
 - title: Verify the JCB notice through its published contact
   hint: MyJCB users can call 0120-309-560, 9 AM–5 PM as printed in the notice, November 26–December 25. JCB plans individual contact; do not open unsolicited links or attachments or submit personal information. Its exclusions are specific to JCB, not all KARTE customers.
+
+- title: Verify New Balance Japan and Attenir notices through their own contacts
+  hint: New Balance Japan lists 0120-577-235, 09:30–17:00 excluding weekends, public holidays and company closure days, and https://shop.newbalance.jp/contact-cs. Attenir lists 0120-175-075, 09:00–17:00 on weekdays, with exceptional opening on November 28–29, and center-attenir@fancl.co.jp; its line opened November 27. Neither notice states a timezone. Both plan individual contact; avoid unexpected links or attachments and never provide card numbers, PINs, authentication codes or passwords to purported incident contacts. Attenir directs customers to sign in only through its official site. These notices do not announce a blanket password reset or completed customer notification.
 
 sources:
 - name: Plaid incident notice
@@ -195,6 +204,15 @@ sources:
   primary: true
   says: Confirms limited internal-code records, explicit identifying/contact/credential exclusions, stopped data links, no detected misuse and planned notifications.
 
+- name: New Balance Japan November 26 original downstream notice
+  url: https://store.newbalance.co.jp/press/2026/p-74134
+  primary: true
+  says: Reports affected online-store member fields and category counts, excluded fields, planned individual email notices and official contact channels. The hashed-email description is the company’s claim; no algorithm or salt details are supplied.
+- name: Attenir November 26 original downstream notice
+  url: https://www.attenir.co.jp/news/pdf/news_20261126.pdf
+  primary: true
+  says: Confirms exposure of up to 663,481 records despite ending KARTE use in May 2019; lists sequence IDs, gender and birth dates, exclusions, November 15 and 24 supplier reports, notification/reporting progress and support channels.
+
 ---
 
 PLAID says an attacker exploited a server vulnerability to steal connection credentials, read data from certain databases and take over a PLAID account to access the administration console. The 79,249 figure counts account email addresses, including Wicle. Personal information in imports depends on what each customer uploaded. The shutdown affected all projects. Its November 20 report replaces the earlier unresolved company scope with the categories below; these are not counts of individual people.
@@ -232,3 +250,8 @@ The insurer's customer guide says LINE functions recovered November 14, while MY
 Timee’s November 19 notice reports up to 226,662 employer contacts as of November 17: 226,662 email records, 93,862 surname-or-given-name records, 19,289 phone records and 227,561 customer-management IDs. One email can map to several IDs across establishments; these are not login IDs, and passwords/login credentials and job-seeker/worker data are excluded. Timee says its own systems were not intruded upon and reports no confirmed misuse. It plans to contact affected customers and applied on November 19 to join PLAID’s regulatory report; that is not a completed joint filing.
 
 JCB’s November 25 notice confirms up to approximately **150,000 internal notification-management-code records** leaked through KARTE. These are not 150,000 identified people or stolen card accounts, and must not be added to other KARTE counts. JCB excludes card numbers, names, addresses, phone numbers, email and MyJCB login IDs/passwords. It stopped PLAID data links November 13, received the scope report November 24 and reports no detected related card misuse or MyJCB unauthorized login. This does not establish notification completion or KARTE recovery.
+
+
+**November 26 downstream notices, checked December 2.** New Balance Japan confirms that some data linked to KARTE from its official online store was affected. It lists **up to about 3.74 million records** containing its assigned customer numbers, gender, birth dates and last-purchased product names, alongside **about 120,000 hashed email records**. These are company-reported categories, not an established combined count of unique people. The notice excludes names, phone numbers, credit-card information and login passwords. New Balance describes the email transformation as non-restorable but supplies no algorithm or salt details; that wording does not establish immunity from matching or identification. It plans individual emails to potentially affected customers, without confirming completion.
+
+Attenir’s separate November 26 notice confirms that its customer data leaked even though it used KARTE only until **May 2019**. It learned of the incident on November 13, received exposure confirmation on November 15 and a detailed report on November 24. The scope is **up to 663,481 records** containing internal sequence IDs, gender and birth dates. Attenir says the ID alone cannot identify an individual and excludes names, addresses, phone numbers, email, passwords and card information. It reports no confirmed related misuse or secondary harm as of the notice. Joint reporting with PLAID to Japan’s Personal Information Protection Commission is being advanced, and individual customer contact is planned; neither is confirmed complete. This is a concrete former-customer example of PLAID’s retention failure, not a separate intrusion into Attenir or proof that all former-customer records have since been deleted. Neither customer’s figures should be added to other KARTE categories as unique victims, and neither disclosure establishes KARTE service restoration.
