@@ -5,7 +5,7 @@ date: 2026-11-17
 updated: 2026-12-02
 tags: [Microsoft, PyPI, supply chain, credentials]
 ecosystems: [python]
-summary: Malicious agent-framework 1.26.1/1.26.2 wheels steal credentials at Python startup. Rebuild affected environments, rotate reachable credentials and pin 1.26.0. Microsoft now says the repository is public again, with issues/PRs still disabled; its stated restoration year is inconsistent.
+summary: Malicious agent-framework 1.26.1/1.26.2 wheels steal credentials at Python startup. Microsoft says repository code, other Python packages, .NET and Semantic Kernel were unaffected. Rebuild rather than downgrade, rotate reachable credentials and pin 1.26.0. Repository access is restored; new issues/PRs remain restricted.
 splash: Python environments, CI runners and images with agent-framework 1.26.1 or 1.26.2; startup hooks run without a framework import
 wipe: Isolate affected hosts, rebuild from a clean image with 1.26.0, rotate reachable credentials and review cloud/CI logs from November 17
 inTheWild: 'yes'

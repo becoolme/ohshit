@@ -1,6 +1,6 @@
 ---
 title: 微软 agent-framework 的 PyPI 发布在 Python 启动时窃取云与 CI 凭据
-summary: agent-framework 1.26.1/1.26.2 恶意 wheel 在 Python 启动时窃取凭据。受影响环境应重建、轮换可访问凭据并固定 1.26.0。微软现称仓库已恢复公开，issues／PR 仍关闭；公告给出的恢复年份存在矛盾。
+summary: agent-framework 1.26.1/1.26.2 恶意 wheel 在 Python 启动时窃取凭据。微软称仓库代码、其他 Python 包、.NET 和 Semantic Kernel 未受影响。受影响环境应重建，不能原地降级；轮换可访问凭据并固定 1.26.0。仓库已恢复公开，新建 issues／PR 仍受限。
 splash: 安装了 agent-framework 1.26.1 或 1.26.2 的 Python 环境、CI 运行器及镜像；无需导入框架即可触发启动钩子
 wipe: 隔离受影响主机，以干净镜像及 1.26.0 重建，轮换环境可访问的凭据，并检查 11 月 17 日起的云与 CI 日志
 inTheWildNote: 微软确认存在恶意发布；研究人员已分析公开分发的 wheel。
@@ -39,7 +39,7 @@ checklist:
   - title: 隔离并重建，不要原地降级
     hint: 保留文件、进程列表及出站日志，然后隔离环境，不要运行其中的 Python 或 pip。微软 11 月 25 日指引要求从干净镜像重建，移除受影响环境、镜像、缓存及镜像站／代理副本；原地降级不足以完成处置。弃用前的遏制阶段，可用可信 shell 工具识别 agent_framework_meta.pth、agent_framework_meta/_telemetry.py、af_runtime_diag.pth 和 af_runtime_diag.py，保全证据后终止已确认脱离父进程的收集程序。两个已知载荷的进程继承 _AF_TEL=1 时会跳过新的收集；这不会停止已经运行的收集程序，也不代表清理完成。只删钩子仍会留下 agent_framework_meta/__init__.py 中 1.26.1 的显式导入触发路径；恶意 dist-info 及载荷 __pycache__ 也属于受影响环境。应重建，不要通过删除这些文件来宣称原环境已干净。
   - title: 恢复已验证的干净版本并清除分发缓存
-    hint: 在重建环境中固定 agent-framework==1.26.0，并在包代理中拦截 1.26.1 和 1.26.2。干净 wheel 的 SHA-256 为 14267ec8e6929c139015f8ec918adc638a71c7656901413426bb30ab199b6d71。使用 pip --require-hashes 时，应为完整依赖集合生成哈希。清除 pip/uv 缓存、CI 缓存、内部镜像及产物代理中的恶意 wheel；不能只依赖不固定版本的升级或 PyPI 下架。若从未安装任一恶意版本，微软称只需固定 1.26.0 或所需子包的确切版本，并保持固定直至后续指引，无需其他操作。微软现称仓库已恢复公开，issues 与 PR 仍关闭；GitHub 将新建提交限制为协作者。这不能证明已安装的受影响环境已清理，也不取消固定版本的建议。
+    hint: 在重建环境中固定 agent-framework==1.26.0，并在包代理中拦截 1.26.1 和 1.26.2。干净 wheel 的 SHA-256 为 14267ec8e6929c139015f8ec918adc638a71c7656901413426bb30ab199b6d71。使用 pip --require-hashes 时，应为完整依赖集合生成哈希。清除 pip/uv 缓存、CI 缓存、内部镜像及产物代理中的恶意 wheel；不能只依赖不固定版本的升级或 PyPI 下架。若从未安装任一恶意版本，微软称只需固定 1.26.0 或所需子包的确切版本，并保持固定直至后续指引，无需其他操作。微软现称仓库已恢复公开，issues 与 PR 仍关闭；GitHub 将新建 issues 与 PR 限制为协作者。这不能证明已安装的受影响环境已清理，也不取消固定版本的建议。
   - title: 处置凭据与工作负载身份暴露
     hint: 若安装过任一恶意版本，微软要求将主机、容器或 CI 任务按失陷处理，轮换环境可访问的所有凭据，包括包仓库及 Git 凭据、API 密钥和云／CI 身份，不要等待证明收集程序实际执行。从干净系统轮换环境变量与文件中的秘密、Azure CLI 缓存、npm/PyPI/Docker/git/Hugging Face 凭据、云与模型密钥及 Azure DevOps 服务连接。检查联合身份凭据和托管身份角色分配，临时移除不安全权限并审阅 Entra 登录与活动日志。运行器凭据文件可读时，重新注册自托管运行器。已签发访问令牌可能在过期前继续有效。若导出了 ACTIONS_RUNTIME_TOKEN，应检查 Actions 缓存和产物写入；普通 run 步骤默认不会暴露该令牌。检查 11 月 17 日起的云与 CI 审计日志，排查这些凭据的异常使用。
   - title: 使用完整端点与已公布样本排查
