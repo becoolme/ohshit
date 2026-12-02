@@ -84,6 +84,9 @@ timeline:
 - date: Nov 26, 2026
   title: Attenir confirms exposure after ending KARTE use in May 2019
   body: The former customer confirms up to 663,481 records containing internal sequence IDs, gender and birth dates. Contact details, passwords and card data are excluded; individual notifications and joint regulator reporting are in progress or planned, not confirmed complete.
+- date: Dec 2, 2026 11:19 UTC
+  title: PLAID reports continuing customer contacts and changes update routing
+  body: The status page says individual contacts and question responses continue under the November 20 findings. It will update the status page when service-resumption prospects are available; other notices go through the official incident hub or individual communications. This does not confirm completed notifications or actual restoration.
 - date: Mid-January 2027 (target)
   title: Phased service restart targeted after structural improvements
   body: Announced November 20; not a committed date for full restoration. PLAID says it will announce changes to this target.
@@ -115,7 +118,7 @@ checklist:
 - title: Verify Timee employer-contact notices
   hint: Use Timee’s published support form https://taimee.zendesk.com/hc/ja/requests/new to verify unexpected contacts. Avoid suspicious links or attachments; Timee and PLAID will not request service passwords or credentials by email/SMS. Worker data is excluded from this notice.
 - title: Verify retention and fee handling through official support
-  hint: Ask PLAID for the affected former-contract data and its eventual deletion confirmation; the November 20 report says records are still preserved for recovery validation and will be deleted afterward, not already erased. Confirm the applicable November/outage-period fee waiver through your normal billing contact. For individual exposure or deletion, end users must contact the original service company; PLAID cannot answer those individual requests. Its general inquiry route is https://plaid.co.jp/notice/202611-faq/ ; that FAQ retains older scope/recovery wording, so use the dated November 20 report for those facts. A fee waiver does not establish compensation for other losses.
+  hint: Ask PLAID for the affected former-contract data and its eventual deletion confirmation; the November 20 report says records are still preserved for recovery validation and will be deleted afterward, not already erased. Confirm the applicable November/outage-period fee waiver through your normal billing contact. For individual exposure or deletion, end users must contact the original service company; PLAID cannot answer those individual requests. Its general inquiry route is https://plaid.co.jp/notice/202611-faq/ ; that FAQ retains older scope/recovery wording, so use the dated November 20 report for those facts. A fee waiver does not establish compensation for other losses. PLAID’s December 2 status update directs general progress to https://plaid.co.jp/notice/ or individual communications while reserving status-page updates for service-resumption prospects. Check those routes through known official channels rather than waiting for a status badge alone; customer contacts and question responses are still ongoing.
 - title: Verify the JCB notice through its published contact
   hint: MyJCB users can call 0120-309-560, 9 AM–5 PM as printed in the notice, November 26–December 25. JCB plans individual contact; do not open unsolicited links or attachments or submit personal information. Its exclusions are specific to JCB, not all KARTE customers.
 
@@ -128,7 +131,7 @@ sources:
   url: https://plaid.co.jp/news/20261113/
   primary: true
 - name: KARTE incident status
-  says: Tracks notifications, job impact, delivery of affected imports on request and recovery status.
+  says: Tracks notifications, job impact, delivery of affected imports on request and recovery status. December 2 20:19 JST update says customer contacts and question responses continue; future general notices use the official incident hub or individual communications, with status updates tied to resumption prospects.
   url: https://status.karte.io/incidents/rs1gsmckc197
   primary: true
 - name: PLAID November 16 breach confirmation
@@ -255,3 +258,6 @@ JCB’s November 25 notice confirms up to approximately **150,000 internal notif
 **November 26 downstream notices, checked December 2.** New Balance Japan confirms that some data linked to KARTE from its official online store was affected. It lists **up to about 3.74 million records** containing its assigned customer numbers, gender, birth dates and last-purchased product names, alongside **about 120,000 hashed email records**. These are company-reported categories, not an established combined count of unique people. The notice excludes names, phone numbers, credit-card information and login passwords. New Balance describes the email transformation as non-restorable but supplies no algorithm or salt details; that wording does not establish immunity from matching or identification. It plans individual emails to potentially affected customers, without confirming completion.
 
 Attenir’s separate November 26 notice confirms that its customer data leaked even though it used KARTE only until **May 2019**. It learned of the incident on November 13, received exposure confirmation on November 15 and a detailed report on November 24. The scope is **up to 663,481 records** containing internal sequence IDs, gender and birth dates. Attenir says the ID alone cannot identify an individual and excludes names, addresses, phone numbers, email, passwords and card information. It reports no confirmed related misuse or secondary harm as of the notice. Joint reporting with PLAID to Japan’s Personal Information Protection Commission is being advanced, and individual customer contact is planned; neither is confirmed complete. This is a concrete former-customer example of PLAID’s retention failure, not a separate intrusion into Attenir or proof that all former-customer records have since been deleted. Neither customer’s figures should be added to other KARTE categories as unique victims, and neither disclosure establishes KARTE service restoration.
+
+
+**December 2 vendor progress (11:19 UTC).** PLAID’s status update, stamped 20:19 JST, says it continues individual customer contacts and responses to questions using the November 20 findings. It will update the status page when service-resumption prospects are available and directs other notices to its [official incident hub](https://plaid.co.jp/notice/) or individual communications. This is not a completed-notification or service-restoration announcement and supplies no revised customer counts, new completed validation or replacement for the earlier phased mid-January target.
