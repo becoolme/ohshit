@@ -6,7 +6,7 @@ tags:
 - 凭据窃取
 - 云
 summary: CloudSEK 披露，React2Keys 利用未修复的 React2Shell 服务器窃取凭据、植入 SSH 持久化入口，并借助云身份扩大访问。研究人员估计涉及超过 5 万条凭据和 1.9 万台主机，规模尚未获独立核实；安装补丁不能撤销已被窃取的访问权限。
-splash: 可从互联网访问、尚未修复的 React Server Components；报告中的活动针对 Next.js。
+splash: 可从互联网访问、尚未修复的 RSC 服务器；利用无需认证，报告中的活动针对 Next.js。
 wipe: 部署当前 RSC／框架安全更新，撤销暴露的凭据和会话，并清除持久化入口。
 inTheWildNote: CloudSEK 获取了外传日志、按受害者整理的记录及攻击工具。
 oneLiner: 攻击者通过无需认证的服务器请求执行代码，再把应用可读取的凭据转化为对云、AI 等服务的访问。
@@ -71,7 +71,7 @@ CloudSEK 于 2026 年 11 月 30 日公开 React2Keys，描述了 11 月针对未
 
 研究人员估计涉及超过 5 万条凭据、与超过 400 家组织有关的基础设施，以及超过 1.9 万台主机；图表具体标为 19,043 台存在漏洞的 Next.js 主机。这些规模尚未获独立核实，也不代表研究人员提到的每家组织都确认发生泄露。扫描文件、目标清单条目、凭据、主机和组织是不同统计单位。另有 1,483,686 行目标清单，不能视为新增的已确认失陷数量。
 
-攻击需要能够访问存在漏洞的 RSC 服务器路径。React 公告列出的原始 RCE 受影响版本为 react-server-dom-webpack、react-server-dom-parcel 和 react-server-dom-turbopack 的 19.0.0、19.1.0、19.1.1 和 19.2.0。即使应用没有显式定义 Server Function 端点，也可能暴露。纯客户端 React，以及不使用支持 RSC 的服务器／框架的应用，不在该漏洞影响范围内。Next.js 列出受影响的 App Router 15.x／16.x，以及从 14.3.0-canary.77 起的版本；13.x／14.x 稳定版、Pages Router 和 Edge Runtime 不受此 RCE 影响。
+攻击需要能够访问存在漏洞的 RSC 服务器路径。React 公告列出的原始 RCE 受影响版本为 react-server-dom-webpack、react-server-dom-parcel 和 react-server-dom-turbopack 的 19.0.0、19.1.0、19.1.1 和 19.2.0。即使应用没有显式定义 Server Function 端点，也可能暴露。纯客户端 React，以及不使用支持 RSC 的服务器／框架的应用，不在该漏洞影响范围内。Next.js 列出受影响的 App Router 15.x／16.x，以及 14.3.0-canary.77 和后续 canary 版本；13.x／14.x 稳定版、Pages Router 和 Edge Runtime 不受此 RCE 影响。
 
 Next.js 首批 RCE 修复为 15.0.5、15.1.9、15.2.6、15.3.6、15.4.8、15.5.7 和 16.0.7，canary 修复为 15.6.0-canary.58 与 16.1.0-canary.12。受影响的 14.x canary 用户当时被要求回到 14.x 稳定版。这些是历史 RCE 修复门槛，不是当前升级目标。应选择当前受支持的框架安全版本，并覆盖后续 RSC 修复；不要以为仅升级顶层 React 依赖就能修复框架内置副本。上表记录的是 React 1 月 26 日后续安全更新基线，不保证免受此后所有漏洞影响。
 
