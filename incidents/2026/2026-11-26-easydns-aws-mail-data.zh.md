@@ -1,7 +1,7 @@
 ---
 title: easyDNS 的 AWS 账户入侵涉及客户 AWS 密钥及未加盐的 easyMail 密码哈希
 tags: [easyDNS, AWS, 凭据暴露, 数据泄露]
-summary: easyDNS 报告 AWS 账户入侵、所存 easyRoute53 密钥被冒用，以及联系方式、部分账单资料和未加盐的 easyMail 哈希被窃。应轮换 AWS 密钥、修改邮箱密码并完成控制面板重置。11 月 30 日更新报告加强邮箱哈希，给出恢复估计，并称加密货币付款暂停。
+summary: easyDNS 报告 AWS 账户入侵、部分所存 easyRoute53 密钥被冒用，以及联系方式、部分账单资料和未加盐的 easyMail 哈希被窃。应轮换 AWS 密钥、修改邮箱密码并完成控制面板重置。11 月 30 日更新报告加强邮箱哈希，给出恢复估计，并称加密货币付款暂停。
 splash: 在 easyRoute53 存放 AWS 密钥的客户、easyMail 用户，以及联系方式或部分账单记录遭暴露的客户
 wipe: 停用并替换暴露的 AWS 密钥，调查使用记录，修改 easyMail 密码，并完成下次登录时的控制面板密码重置。
 inTheWildNote: easyDNS 确认 AWS 账户遭入侵，并报告部分所存客户 AWS 密钥被冒用。

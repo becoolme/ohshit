@@ -4,7 +4,7 @@ date: 2026-11-26
 updated: 2026-12-02
 level: 4
 tags: [easyDNS, AWS, Credential exposure, Data breach]
-summary: easyDNS reports AWS intrusion, misuse of stored easyRoute53 keys, contact/partial billing-data exposure and stolen unsalted easyMail hashes. Rotate AWS keys, change mailbox passwords and complete the control-panel reset. Its November 30 update reports stronger mail hashing, a restoration estimate and paused crypto payments.
+summary: easyDNS reports AWS intrusion, misuse of some stored easyRoute53 keys, contact/partial billing-data exposure and stolen unsalted easyMail hashes. Rotate AWS keys, change mailbox passwords and complete the control-panel reset. Its November 30 update reports stronger mail hashing, a restoration estimate and paused crypto payments.
 splash: Customers storing AWS keys for easyRoute53, easyMail users, and customers whose contact or partial billing records were exposed
 wipe: Deactivate and replace exposed AWS keys, investigate their use, change easyMail passwords and complete the next-login control-panel reset.
 inTheWild: yes
