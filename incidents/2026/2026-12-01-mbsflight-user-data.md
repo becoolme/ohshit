@@ -7,7 +7,7 @@ summary: "MBS confirms intrusion and database manipulation in MBSFLight, its pro
 splash: "MBSFLight's registered broadcast-business users; about 1,100 records may be exposed, not a confirmed viewer-data leak"
 wipe: "Use independently verified MBS contacts for transfer arrangements and exposure questions; await the investigation and official instructions"
 inTheWild: 'yes'
-inTheWildNote: "MBS confirms intrusion and database manipulation; actual information leakage is unconfirmed"
+inTheWildNote: "MBS confirms intrusion and database manipulation; actual data leakage is unconfirmed"
 cves: []
 fixed: []
 timeline:
