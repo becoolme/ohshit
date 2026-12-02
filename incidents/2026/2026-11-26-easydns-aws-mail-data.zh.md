@@ -1,7 +1,7 @@
 ---
 title: easyDNS 的 AWS 账户入侵涉及客户 AWS 密钥及未加盐的 easyMail 密码哈希
 tags: [easyDNS, AWS, 凭据暴露, 数据泄露]
-summary: easyDNS 报告其 AWS 账户遭入侵，存放于 easyRoute53 集成中的部分客户 AWS 密钥被冒用。后续披露还涉及联系方式、部分周期扣款资料及未加盐的 easyMail SHA-256 密码哈希。应轮换相关 AWS 密钥、修改 easyMail 密码，并在下次登录时完成控制面板密码重置。
+summary: easyDNS 报告 AWS 账户入侵、所存 easyRoute53 密钥被冒用，以及联系方式、部分账单资料和未加盐的 easyMail 哈希被窃。应轮换 AWS 密钥、修改邮箱密码并完成控制面板重置。11 月 30 日更新报告加强邮箱哈希，给出恢复估计，并称加密货币付款暂停。
 splash: 在 easyRoute53 存放 AWS 密钥的客户、easyMail 用户，以及联系方式或部分账单记录遭暴露的客户
 wipe: 停用并替换暴露的 AWS 密钥，调查使用记录，修改 easyMail 密码，并完成下次登录时的控制面板密码重置。
 inTheWildNote: easyDNS 确认 AWS 账户遭入侵，并报告部分所存客户 AWS 密钥被冒用。
@@ -12,6 +12,9 @@ timeline:
   - date: 2026年11月27日
     title: 披露更广的数据范围及密码操作
     body: easyDNS 列出联系方式、有限的周期扣款资料及 easyMail 哈希暴露。虽然称控制面板密码未泄露，仍要求下次登录时重置，并要求 easyMail 用户修改邮箱密码，承诺进一步复盘。此通报中集成仍停用，周末恢复只是估计。
+  - date: 2026年11月30日
+    title: 厂商报告加强邮箱哈希，修订集成恢复估计
+    body: 更新称，easyMail 自周日起使用具有独立盐及 50,000 轮的 SHA512-CRYPT。公司预计 easyRoute53 于当日晚些时候恢复，没有确认已完成，并称加密货币付款暂停直至另行通知。需要用加密货币续费的客户应提交支持工单。
 checklist:
   - title: 停用并替换存放于 easyDNS 的客户 AWS 密钥
     hint: 11 月 26 日告警指的是为 easyRoute53 保存的自有 AWS 密钥，不是 easyDNS REST API 密钥。对于 IAM 用户，在 AWS IAM > Users > 对应用户 > Security credentials > Access keys，通过 Actions > Deactivate 停用暴露的密钥。创建替代密钥，安全更新合法客户端并验证后，再删除旧密钥。已有冒用报告，不应按普通轮换流程留下旧密钥继续有效的宽限期。若为 root 用户密钥，应联系 AWS Support 并按 AWS 处置指南中的 root 凭据步骤操作。在 easyDNS 确认集成可安全使用前，不向已停用的集成重新提交新密钥。
@@ -20,16 +23,16 @@ checklist:
   - title: 同时处置临时会话和长期密钥
     hint: 若暴露密钥已被用于取得 STS 凭据，仅轮换密钥还不够。按 AWS 针对不同凭据类型的指南设置显式拒绝，包括资源策略授权；仅移除允许策略可能仍留下访问。对于普通 IAM 角色，进入 IAM > Roles > 角色名 > Revoke sessions > Revoke active sessions，勾选知悉警告并确认。这会拒绝较早会话，也会中断合法用户；仍须阻止未授权的新会话。IAM Identity Center 权限集会话须改在 Identity Center 中吊销；服务关联角色会话不能使用这一 IAM 吊销流程。IAM 策略变更不能吊销由 root 派生的临时凭据，此类情况应联系 AWS Support。
   - title: 修改 easyMail 邮箱密码
-    hint: easyMail 用户可自行打开惯用网页邮箱，进入 SETTINGS > PASSWORD，输入密码信息后 SAVE。管理员也可通过域名的 EMAIL > EASYMAIL > USERS > 邮箱 > CHANGE ACCOUNT PASSWORD，输入并确认新密码后 SAVE PASSWORD。随后更新使用旧密码的邮件客户端，并更换在其他服务复用的相同密码。厂商警告，未加盐的 SHA-256 哈希使较弱密码可能被破解；邮箱操作与控制面板重置分别进行。
+    hint: easyMail 用户可自行打开惯用网页邮箱，进入 SETTINGS > PASSWORD，输入密码信息后 SAVE。管理员也可通过域名的 EMAIL > EASYMAIL > USERS > 邮箱 > CHANGE ACCOUNT PASSWORD，输入并确认新密码后 SAVE PASSWORD。随后更新使用旧密码的邮件客户端，并更换在其他服务复用的相同密码。厂商警告，被窃的未加盐 SHA-256 哈希使较弱密码可能被破解。11 月 30 日报告的哈希升级不能保护已经被取走的副本；仍需修改邮箱密码，且与控制面板重置分别进行。
   - title: 通过真实登录页完成控制面板重置
     hint: 自行打开 cp.easydns.com，按下次登录时的要求重置密码。easyDNS 称控制面板密码及哈希未泄露，此次重置仍作为预防措施执行。厂商另称 REST API 密钥及 Argon2id 哈希、动态 DNS 令牌及加盐哈希、安全问题和恢复码未泄露；不要与客户 AWS 密钥或 easyMail 邮箱哈希混淆。
   - title: 核实消息并跟进专门的事件更新
-    hint: 联系方式和部分周期扣款资料可能使钓鱼更具迷惑性。通过 support@easydns.com 或官网核实可疑消息，不发送密钥。11 月 27 日通报称核心 DNS、域名、邮件、证书、转发及网站托管继续运行，easyRoute53 则停用。查看后续事件更新确认实际恢复及承诺的复盘；普通运行状态标记不能证明取证结束或集成已恢复。
+    hint: 联系方式和部分周期扣款资料可能使钓鱼更具迷惑性。通过 support@easydns.com 或官网核实可疑消息，不发送密钥。11 月 27 日通报称核心 DNS、域名、邮件、证书、转发及网站托管继续运行。11 月 30 日更新预计 easyRoute53 于当日晚些时候恢复；重新连接前应取得实际确认，不把已过期的估计当成恢复。该更新称加密货币付款暂停直至另行通知；若需要以加密货币续费，应通过官网提交支持工单获取指引。查看后续事件更新确认实际恢复及承诺的复盘；普通运行状态标记不能证明取证结束或集成已恢复。
 sources:
   - name: easyDNS 11 月 26 日紧急 AWS 密钥告警
     says: 首次公开提醒客户所存 AWS 密钥遭冒用，要求立即轮换，直接通知相关用户并停用 Route53 集成。
-  - name: easyDNS 11 月 27 日数据泄露披露
-    says: 报告 AWS 入侵、更广的数据类别、未加盐的 easyMail SHA-256 哈希、密码操作、未涉及的凭据、持续调查及核心服务与集成的不同状态。
+  - name: easyDNS 11 月 27 日披露及 11 月 30 日更新
+    says: 报告 AWS 入侵、更广的数据类别、被窃的未加盐 easyMail 哈希、密码操作及未涉及的凭据。11 月 30 日补充具有独立盐及 50,000 轮的 SHA512-CRYPT、easyRoute53 当日恢复估计，以及加密货币付款暂停和支持工单指引。
   - name: easyDNS 邮箱密码修改指南
     says: 给出 easyMail 用户通过网页邮箱修改密码，以及管理员另行修改的步骤。
   - name: AWS IAM 访问密钥更新指南
@@ -49,3 +52,5 @@ sources:
 easyMail 涉及邮箱地址及邮箱密码哈希。哈希采用**未加盐的 SHA-256**，不是明文；厂商警告较弱密码可能被破解，并要求 easyMail 用户修改邮箱密码。它与预防性控制面板重置不同：easyDNS 称控制面板密码和哈希、REST API 密钥及其 Argon2id 哈希、动态 DNS 令牌及其加盐 SHA-256 哈希、安全问题答案和恢复码未泄露。
 
 厂商报告已遏制事件，但仍在调查，承诺提供更完整的复盘。未公开技术入口或修复版本，并明确称事件与近期 PHP2Shell 漏洞无关。核心服务继续运行的声明，不能确定客户 AWS 凭据究竟被用于哪些操作。上述 AWS 调查及会话遏制步骤属于官方通用处置指引，不代表被攻破的是 AWS 本身。通报未证明邮箱内容被盗、域名遭劫持或 easyRoute53 已完成恢复。
+
+**11 月 30 日更新：** easyDNS 称，easyMail 密码**自周日起采用具有独立盐及 50,000 轮的 SHA512-CRYPT**。这改变的是当前存储方案，不能改变已经暴露的弱未加盐 SHA-256 副本，因此仍需修改邮箱密码。更新将 easyRoute53 恢复估计改为 11 月 30 日晚些时候，没有宣布已经恢复。公司还称，**加密货币付款暂停直至另行通知**，需要以加密货币续费的客户应提交支持工单。这些是有日期的厂商说明，不能证明集成或付款方式现在已恢复，也不能证明承诺的调查已经完成。
