@@ -19,7 +19,7 @@ fixed: []
 timeline:
 - date: Nov 26, 2026
   title: Azalea becomes aware of unauthorised access
-  body: The company activates incident-response procedures, takes containment measures and engages external cybersecurity specialists.
+  body: Azalea says it subsequently activated incident-response procedures, took containment measures and engaged external cybersecurity specialists; those actions are not separately dated.
 - date: Dec 1, 2026
   title: Company confirms personal-data breach and preliminary affected population
   body: Azalea reports around 87,000 affected investors and bondholders, notification within 30 days and reports to MAS, PDPC and the Singapore Police Force. The full data impact remains under investigation.
@@ -31,7 +31,7 @@ checklist:
 - title: Keep passwords and one-time passwords private
   hint: Azalea’s guidance says never to share passwords or OTPs. Do not treat a request using your name, address or identity number as authenticated. Have the dedicated incident team verify a communication through your usual contact route.
 - title: Check official updates without handling alleged leaked data
-  hint: Azalea asks the public not to access, download or share material claimed to have been taken. Follow its incident FAQ for the completed scope, individual support and investigation findings. Investments and scheduled Astrea payments continue normally according to the company; the notice does not announce a migration, redemption requirement or compensation payout.
+  hint: Azalea asks the public not to access, download or share material claimed to have been taken. Follow its incident FAQ for the completed scope, individual support and investigation findings. Azalea says bondholders need no action regarding their bonds and scheduled Astrea distributions continue as planned. Use the dedicated incident team for communication checks and individual support.
 sources:
 - name: Azalea incident update and complete FAQ
   url: https://www.azalea.com.sg/incidentupdate
