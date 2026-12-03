@@ -31,7 +31,7 @@ sources:
 - name: T'order December 2 personal-information leak notice and apology
   url: https://www.torder.com/ceoGuide/post/notice2
   primary: true
-  says: CEO-signed company notice confirms November 29 intrusion and export, merchant/customer data categories, containment and shutdown, regulator reports, individual notifications, mandatory merchant password changes and dedicated harm-reporting channels. Located through the public notice page's embedded notice-list data and read in full.
+  says: CEO-signed company notice confirms November 29 intrusion and export, merchant/customer data categories, containment and shutdown, regulator reports, individual notifications, merchant password-change instructions and dedicated harm-reporting channels.
 ---
 
 T'order, the Korean restaurant tablet-ordering provider, published a CEO-signed breach notice on December 2. It confirms that an unidentified external attacker unlawfully accessed some company systems and viewed/exported information on November 29. T'order says it detected the activity the same day and immediately blocked the intrusion path. This is rated L4 because the provider confirms actual data theft involving merchant credentials and customer information; the public notice does not give an affected merchant, diner or record count.
