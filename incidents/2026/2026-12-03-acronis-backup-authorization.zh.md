@@ -16,13 +16,13 @@ fixed:
 timeline:
 - date: 2026年12月3日 10:30 UTC
   title: "厂商发布 SEC-12645 及分支对应处置方案"
-  body: "公告说明 cPanel 与 WHM 部署遭有限定向利用，并提供 1.9.3 热修复、1.9.4 回退及 Plesk 更新方案。厂商 API 和 Atom 源提供了该发布时间。"
+  body: "公告说明 cPanel 与 WHM 部署遭有限定向利用，并提供 1.9.3 热修复、1.9.4 回退及 Plesk 更新方案。"
 - date: 2026年12月3日
   title: "CISA 将漏洞加入 KEV"
-  body: "目录列出 12 月 17 日的处置截止日期，并要求遵循厂商缓解措施及适用的 BOD 26-04 指引。是否用于勒索活动未知；该条目不要求取证分诊。"
+  body: "目录列出 12 月 17 日的处置截止日期，并要求遵循厂商缓解措施及适用的 BOD 26-04 指引。是否用于勒索活动未知。"
 checklist:
 - title: 检查每台 Linux 托管服务器的集成及完整构建号
-  hint: "盘点 cPanel 与 WHM 中的 Acronis Backup 插件，以及 Plesk 中的 Acronis Backup 扩展，不能只凭备份代理版本判断安全。CNA 列出的受影响范围为 cPanel 早于 1.9.3.1031 的构建、1.9.4 至 1.9.4.1022，以及 Plesk 早于 1.8.12.659 的构建。在修复构建发布前，应按厂商指引回退 cPanel 1.9.4。"
+  hint: "盘点 cPanel 与 WHM 中的 Acronis Backup 插件，以及 Plesk 中的 Acronis Backup 扩展，不能只凭备份代理版本判断安全。CNA 列出的受影响范围为 cPanel 早于 1.9.3.1031 的构建、1.9.4 至 1.9.4.1022，以及 Plesk 早于 1.8.12.659 的构建。在修复构建发布前，应按厂商指引回退 cPanel 1.9.4。若没有可用的缓解措施，CISA 要求停止使用；应评估互联网暴露情况并遵循适用指引。"
 - title: 修补 cPanel 1.9.3 或回退受影响的 1.9.4
   hint: "将 1.9.3 更新到构建 1.9.3.1031。对于 1.9.4，厂商提供以下须以 root 权限执行的回退命令，按需使用 sudo：rpm -Uvh --oldpackage 'https://dl.acronis.com/u/ci/cpanel/stable/rpm/acronis-backup-cpanel-1.9.3-1031.el7.x86_64.rpm'。核实最终完整插件构建号；回退到任意旧版 1.9.3 并不足够。"
 - title: 即使目录尚未上架，也要将 Plesk 更新到 1.8.12-659
@@ -35,7 +35,7 @@ sources:
 - name: Acronis 编写的 CVE 记录及 CISA 补充信息
   says: "CNA 提供 Linux 受影响构建范围及无需认证的网络攻击 CVSS 向量；CISA 补充信息确认活跃利用。本漏洞为 CVE-2026-87887，与较早的 CVE-2026-87886 权限漏洞不同。"
 - name: CISA 实时已知被利用漏洞目录
-  says: "12 月 3 日新增条目确认已知利用、12 月 17 日截止日期、勒索用途未知且不要求取证分诊，并指向 SEC-12645 及适用的 BOD 26-04 指引。"
+  says: "12 月 3 日新增条目确认已知利用、12 月 17 日截止日期、勒索用途未知，并指向 SEC-12645 及适用的 BOD 26-04 指引。"
 - name: Acronis Plesk 扩展安装及更新指南
   says: "说明 Extensions Catalog 更新路径，以及使用厂商 ZIP 命名规则和 plesk bin extension -g <package-file-name> 进行管理员／root CLI 安装的方式。"
 ---

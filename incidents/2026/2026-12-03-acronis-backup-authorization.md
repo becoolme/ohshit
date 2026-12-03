@@ -28,13 +28,13 @@ fixed:
 timeline:
 - date: Dec 3, 2026, 10:30 UTC
   title: "Vendor publishes SEC-12645 and branch-specific remediation"
-  body: "The advisory describes limited targeted exploitation of cPanel & WHM deployments, a hotfix for 1.9.3, rollback for 1.9.4 and a Plesk update. Its publication time is exposed by the vendor API and Atom feed."
+  body: "The advisory describes limited targeted exploitation of cPanel & WHM deployments, a hotfix for 1.9.3, rollback for 1.9.4 and a Plesk update."
 - date: Dec 3, 2026
   title: "CISA adds the flaw to KEV"
-  body: "The catalog gives a December 17 remediation due date and directs users to vendor mitigations and applicable BOD 26-04 guidance. Ransomware-campaign use is unknown; the record does not require forensic triage."
+  body: "The catalog gives a December 17 remediation due date and directs users to vendor mitigations and applicable BOD 26-04 guidance. Ransomware-campaign use is unknown."
 checklist:
 - title: Check the integration and full build on every Linux hosting server
-  hint: "Inventory the Acronis Backup plugin in cPanel & WHM and the Acronis Backup extension in Plesk, rather than assuming the backup agent version proves safety. The CNA lists cPanel builds before 1.9.3.1031, the 1.9.4 line through 1.9.4.1022, and Plesk builds before 1.8.12.659 as affected. Treat cPanel 1.9.4 as requiring the vendor rollback until a fixed build is published."
+  hint: "Inventory the Acronis Backup plugin in cPanel & WHM and the Acronis Backup extension in Plesk, rather than assuming the backup agent version proves safety. The CNA lists cPanel builds before 1.9.3.1031, the 1.9.4 line through 1.9.4.1022, and Plesk builds before 1.8.12.659 as affected. Treat cPanel 1.9.4 as requiring the vendor rollback until a fixed build is published. If mitigations are unavailable, CISA directs discontinuing use; evaluate internet exposure and follow the applicable guidance."
 - title: Patch cPanel 1.9.3 or roll back affected 1.9.4
   hint: "Update 1.9.3 to build 1.9.3.1031. For 1.9.4, the vendor provides this root-privileged downgrade command, using sudo where appropriate: rpm -Uvh --oldpackage 'https://dl.acronis.com/u/ci/cpanel/stable/rpm/acronis-backup-cpanel-1.9.3-1031.el7.x86_64.rpm'. Verify the resulting full plugin build; downgrading to an arbitrary older 1.9.3 package is insufficient."
 - title: Update Plesk to build 1.8.12-659 even if the catalog lags
@@ -53,7 +53,7 @@ sources:
 - name: CISA live Known Exploited Vulnerabilities catalog
   url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
   primary: true
-  says: "December 3 catalog entry confirms known exploitation, a December 17 due date, unknown ransomware use and no forensic-triage requirement; directs readers to SEC-12645 and applicable BOD 26-04 guidance."
+  says: "December 3 catalog entry confirms known exploitation, a December 17 due date, unknown ransomware use and directs readers to SEC-12645 and applicable BOD 26-04 guidance."
 - name: Acronis Plesk extension installation and update guide
   url: https://www.acronis.com/en/support/documentation/Plesk/installation-update-uninstallation.html
   primary: true
