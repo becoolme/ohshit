@@ -25,7 +25,7 @@ checklist:
 - title: Establish which hotel accounts and reservations are affected
   hint: Contact your existing tripla or subsidiary support channel and obtain the individual hotel notification. Match the notified scope against your booking inventory; the public filing gives about 2,000 hotels, not a guest count, reservation count or complete date range.
 - title: Verify account containment and session revocation
-  hint: Ask the provider to confirm whether your accounts were misused, that their sessions were invalidated and that the November 26 cross-hotel data-access fix covers your service. A password change or login MFA alone does not invalidate an already stolen session; review staff endpoints and sessions if your account was involved.
+  hint: Ask the provider to confirm whether your accounts were misused, that their sessions were invalidated and that the November 26 cross-hotel data-access fix covers your service. Login-time MFA did not stop the session reuse in this incident. Do not assume a password change proves existing sessions were revoked; get confirmation and review staff endpoints and sessions if your account was involved.
 - title: Preserve evidence of unexpected reservation access
   hint: Retain available login, session, booking-access and export records and ask the provider to check access from unfamiliar servers or to other hotels' records. The disclosure publishes no IPs, domains, hashes, detection rule or software version; an anomalous log entry alone does not prove compromise.
 - title: Warn affected guests through established channels
