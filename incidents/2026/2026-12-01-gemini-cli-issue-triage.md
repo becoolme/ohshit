@@ -11,7 +11,7 @@ ecosystems:
 - node
 summary: Google disclosed CVE-2026-85259 in legacy Gemini CLI and run-gemini-cli issue-triage workflows. Crafted public issues can cause runner command execution or sensitive-file reads. Update copied workflows as well as tooling, remove retained credentials and rotate exposed secrets; no exploitation is confirmed.
 splash: Legacy Gemini issue-triage on GitHub Actions; untrusted issue text can reach runner tools and credentials.
-wipe: Disable legacy triage, replace hardened workflow/action/CLI configurations, disable checkout credential persistence and rotate runner secrets.
+wipe: Disable legacy triage; use hardened workflows, action and CLI, disable checkout credential persistence and rotate runner secrets.
 inTheWild: 'no'
 inTheWildNote: CISA enrichment lists exploitation as none on December 2; no victim count is published.
 oneLiner: Issue text meant to choose a label can influence an agent running on a credential-bearing CI machine, crossing from untrusted data into privileged tools.
@@ -45,7 +45,7 @@ checklist:
 - title: Remove unnecessary tools and isolate privileged operations
   hint: Restrict coreTools and avoid unrestricted run_shell_command or --yolo for untrusted issue/PR analysis. Minimize GitHub permissions and cloud identity, and check explicit tokens/API keys as well as checkout authentication. An empty GITHUB_TOKEN environment variable does not erase .git/config credentials. Keep privileged label/write operations in a separately authorized job consuming validated output; a later step on the same runner is not an isolation boundary.
 - title: Rotate secrets available to affected runners and investigate prior runs
-  hint: Google explicitly calls for rotating repository secrets present on those runners, including GEMINI_API_KEY and APP_PRIVATE_KEY. Inventory GitHub App private keys, issued tokens and cloud identities actually exposed to the job, revoke or rotate them through their issuers, and preserve workflow/audit logs for the affected configuration period. Updating YAML cannot revoke a copied secret; no malicious domain, hash or victim list is published in the cited records.
+  hint: Google explicitly calls for rotating repository secrets present on those runners, including GEMINI_API_KEY and APP_PRIVATE_KEY. The historical example names its App secret PRIVATE_KEY; inspect the actual names in your workflows. Inventory GitHub App private keys, issued tokens and cloud identities actually exposed to the job, revoke or rotate them through their issuers, and preserve workflow/audit logs for the affected configuration period. Updating YAML cannot revoke a copied secret; no malicious domain, hash or victim list is published in the cited records.
 - title: Validate the replacement before restoring external triggers
   hint: Use a test repository with dummy credentials. Confirm expected triage, authorization on every trigger, resolved CLI/action revisions, restricted tool behavior and validated outputs before granting write permissions. Review historical network/process evidence where available, without treating a shell invocation or GitHub connection by itself as proof of compromise.
 sources:

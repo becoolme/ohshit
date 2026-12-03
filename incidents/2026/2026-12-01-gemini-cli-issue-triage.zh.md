@@ -7,7 +7,7 @@ tags:
 - 提示注入
 summary: Google 披露 Gemini CLI 与 run-gemini-cli 旧版 issue 分流工作流漏洞 CVE-2026-85259。特制公开 issue 可导致 runner 执行命令或读取敏感文件。必须同步更新复制的工作流和工具、清除保留凭据并轮换暴露密钥；尚无已确认的在野利用。
 splash: 使用 5 月 12 日前 Gemini 自动分流配置的 GitHub Actions：不可信 issue 内容可接触 runner 工具或凭据。
-wipe: 暂停旧版分流，更新加固后的工作流、action 和 CLI 配置，禁用 checkout 凭据保留并轮换 runner 密钥。
+wipe: 暂停旧版分流，使用加固后的工作流、action 和 CLI，禁用 checkout 凭据保留并轮换 runner 密钥。
 inTheWildNote: CISA 在 12 月 2 日的补充记录中标注未见利用；未公布受害者人数。
 oneLiner: 本应用于选择标签的 issue 文本，可影响在携带凭据的 CI 机器上运行的智能体，从不可信数据跨入高权限工具。
 cves:
@@ -38,7 +38,7 @@ checklist:
 - title: 去掉不必要工具，隔离高权限操作
   hint: 限制 coreTools，不要为不可信 issue／PR 分析开放不受限的 run_shell_command 或 --yolo。收紧 GitHub 权限与云身份，同时检查显式令牌、API 密钥和 checkout 认证。清空 GITHUB_TOKEN 环境变量不能清除 .git/config 凭据。将打标签等写操作放入单独授权、使用经验证输出的任务；同一 runner 上的后续步骤不构成隔离边界。
 - title: 轮换受影响 runner 可访问的密钥，调查历史运行
-  hint: Google 明确要求轮换这些 runner 上存在的仓库密钥，包括 GEMINI_API_KEY 与 APP_PRIVATE_KEY。清点实际暴露给任务的 GitHub App 私钥、已签发令牌和云身份，通过签发方吊销或轮换，并保留相关配置运行期间的工作流及审计日志。更新 YAML 无法吊销已被复制的密钥；引用记录未公布恶意域名、哈希或受害者清单。
+  hint: Google 明确要求轮换这些 runner 上存在的仓库密钥，包括 GEMINI_API_KEY 与 APP_PRIVATE_KEY。历史示例的 App 密钥名为 PRIVATE_KEY，应检查自身工作流实际使用的名称。清点实际暴露给任务的 GitHub App 私钥、已签发令牌和云身份，通过签发方吊销或轮换，并保留相关配置运行期间的工作流及审计日志。更新 YAML 无法吊销已被复制的密钥；引用记录未公布恶意域名、哈希或受害者清单。
 - title: 恢复外部触发前验证替代配置
   hint: 使用测试仓库及虚拟凭据，确认正常分流、每类触发的授权、实际解析的 CLI／action 版本、受限工具行为及输出校验后，再授予写权限。有历史网络或进程证据时一并检查，但单次 shell 调用或 GitHub 连接本身不能证明遭到入侵。
 sources:
