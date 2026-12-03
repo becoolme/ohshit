@@ -1,10 +1,10 @@
 ---
 title: "ARTEX 0.7.1 closes 25 advisories after hostile scan targets reach the agent shell"
 level: 3
-date: "'2026-12-01'"
+date: "2026-12-01"
 tags: [ARTEX, prompt injection, RCE, credentials, sandbox]
 ecosystems: [go]
-summary: "A public PoC makes BaaRai/ARTEX execute a scanned page's instructions, read another client's credentials and persist into later scans. Version 0.7.1 closes a 25-advisory batch and makes per-task execution sandboxes mandatory by default. Upgrading alone does not remove old persistence or replace exposed credentials."
+summary: "A scanned page can induce shell execution in BaaRai/ARTEX. Lab tests using that executor identity recover another client's credentials and plant persistence for later tasks. Version 0.7.1 closes 25 advisories and requires per-task sandboxes by default. Upgrade, clear the old shared home and rotate declared credentials."
 splash: "BaaRai/ARTEX through 0.7.0 scanning untrusted targets; additional batch issues include pre-0.7.1 main-only features."
 wipe: "Upgrade to BaaRai/ARTEX 0.7.1 with the required sandbox; clear old shared-home persistence, rotate exposed credentials and reapprove scope."
 inTheWild: 'no'
@@ -23,7 +23,7 @@ fixed:
 timeline:
 - date: "Nov 30, 2026"
   title: "Researcher reproduces command execution, cross-engagement reads and persistence"
-  body: "The lab uses BaaRai/ARTEX 0.7.0, Norma 0.4.11 and gpt-4.1. A hostile page induces a shell command, another task's test credential is recovered from transcripts, and a Python startup hook runs in a later task."
+  body: "The lab uses BaaRai/ARTEX 0.7.0, Norma 0.4.11 and gpt-4.1. A hostile page induces a shell command. Researcher-operated tests as that executor identity then recover another task's test credential and plant a Python hook that runs in a later task."
 - date: "Dec 1, 2026"
   title: "BaaRai releases 0.7.1 and publishes the advisory batch"
   body: "The release closes 25 GHSAs, separates per-task execution from the panel, makes egress operator-owned and requires scope reapproval. Some findings concern unreleased main-branch features rather than every 0.7.0 install."
