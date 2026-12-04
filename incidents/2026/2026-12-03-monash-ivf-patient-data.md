@@ -1,5 +1,5 @@
 ---
-title: Monash IVF confirms sensitive patient-data copying through social engineering and a website flaw
+title: Monash IVF reports patient-data copying after social engineering and website-flaw access
 level: 4
 date: '2026-12-03'
 updated: '2026-12-04'
@@ -7,7 +7,7 @@ tags:
 - Monash IVF
 - health data
 - data breach
-summary: Monash IVF confirms unauthorized access through social engineering and a separate website flaw. Preliminary analysis shows some health and treatment data was copied; other possible fields include Medicare numbers and bank details. Individual scope is unknown. Treatment and stored embryos, eggs and sperm are unaffected.
+summary: Monash IVF confirms social-engineering and website-flaw access, with preliminary evidence of some health/treatment data copying and possible Medicare/bank details. Individual scope remains unknown; treatment and stored embryos, eggs and sperm are unaffected.
 splash: People with data held by Monash IVF, including some sensitive health/treatment data; identities and numbers remain under review.
 wipe: Use Monash IVF support at 1800 628 533, verify individual notices and reject unsolicited links or requests for personal/payment data.
 inTheWildNote: Monash IVF confirms two access routes and preliminary evidence of sensitive-data copying.
