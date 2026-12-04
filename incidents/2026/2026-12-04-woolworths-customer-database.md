@@ -33,7 +33,7 @@ cves: []
 fixed: []
 ---
 
-Woolworths Group disclosed unauthorized access to its customer database on December 4. The accessed fields include first and last names, dates of birth, addresses, email addresses, phone numbers and Everyday Rewards card numbers. Confirmed access to customer records in this large database supports L4, while the company is still assessing how many members and customers were impacted.
+Woolworths Group disclosed unauthorized access to its customer database on December 4. The accessed fields include first and last names, dates of birth, addresses, email addresses, phone numbers and Everyday Rewards card numbers. The company confirms access to customer records while still assessing how many members and customers were impacted.
 
 The database contains approximately 14 million Australian member and customer records. That is a database-size figure, not a verified unique-victim or exfiltrated-record total. The notice does not identify an attacker, intrusion period, discovery date, access vulnerability or CVE. The company says passwords, credit-card information and bank details are unaffected; its full Q&A also excludes government-issued documents such as licences and passports. New Zealand customers are not affected.
 
