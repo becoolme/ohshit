@@ -27,7 +27,7 @@ checklist:
 - title: 盘点并阻止全部八个包名
   hint: 在锁文件、依赖清单、运行器镜像和安装记录中检索 mailreader、confext、colook、basic-crypt、webreader、pafer、resion 和 pafex。当前已分析版本包括 mailreader 2.7.1/2.7.2、confext 0.7.2、colook 1.1.3 及 basic-crypt 1.5.2/1.5.3。尚无可信的安全替代版本；仓库额外列出的 basic-crypt 1.5.4 也未被验证为安全。
 - title: 遏制执行并重建受影响环境
-  hint: 如果导入包或执行过启动钩子，隔离主机或运行器，清理前保留进程、网络及文件系统证据。用可信依赖重建 Python 环境、运行器或镜像；仅运行 pip uninstall 会遗留不归原包管理的启动钩子。不要通过导入可疑包或反序列化 default.config 来测试。
+  hint: 如果导入包或执行过启动钩子，隔离主机或运行器，清理前保留进程、网络及文件系统证据，再停止受影响的 Python 进程。用可信依赖重建环境、运行器或主机镜像；核查所有相关环境及用户级 site-packages 中的钩子，单独重建虚拟环境不会清除其他目录中的持久化。仅运行 pip uninstall 会遗留不归原包管理的文件。不要通过导入可疑包或反序列化 default.config 来测试。
 - title: 排查网络与主机指标
   hint: Island 的 Indicators of compromise 完整表有 32 行，包含哈希、发布账户和主机痕迹，应一并核对。网络指标为 hxxps://api.npoint[.]io/df37d3253fff53e2034f/login、hxxps://frjmzbjbhwvtdnsuodmu[.]supabase[.]co/functions/v1/save 及 hxxps://tzqrmubxuluyccmiialf[.]supabase[.]co/functions/v1/register。检查 py_abi2-log.pth、py_log2/{__init__.py,__cached__.py}、/tmp/pylog.txt、%TEMP%\pylog.txt、~/pip3-update.py、/tmp/file.txt、_distutils_hack/__base__.py，以及被改写的 _distutils_hack/__init__.py/distutils-precedence.pth。将 setuptools 文件与可信原件比较，正常文件名本身不代表恶意。命中指标本身不能证明失陷，不要访问 C2。
 - title: 核定凭据暴露范围，阻止再次引入
