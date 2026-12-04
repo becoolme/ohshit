@@ -39,7 +39,7 @@ cves:
 - id: GHSA-rrhp-x4qc-9hwx
   score: 8.4
   name: Legacy chat topic stored XSS
-  description: A chat-channel administrator can store HTML in a topic name shown to legacy chat agents. CSP blocks inline script, but additional conditions can permit script in the agent session. New desktop/mobile interfaces are unaffected.
+  description: A user delegated chat-channel administration without full administrator rights can store HTML in a topic name shown to legacy chat agents. CSP blocks inline script, but additional conditions can permit script in the agent session. New desktop/mobile interfaces are unaffected.
 fixed:
 - product: Zammad 7.2
   branch: '7.2'
@@ -61,7 +61,7 @@ checklist:
 - title: Check configured OAuth apps and channel permissions
   hint: Identify Google, Microsoft 365, Microsoft Graph and Facebook apps and the users allowed to administer their channels. If exposure is suspected, rotate the affected provider client secret and review app activity; the software fix does not retract a secret already copied.
 - title: Review ticket and chat access where the stated roles apply
-  hint: Check customer changes to SLA/time/statistics fields and shared-organization accounts holding both customer and agent roles. Review unauthorized group/owner/customer changes and internal-note exposure. For legacy chat, review topic names and chat-management permissions; chat being disabled by default is insufficient because that role can enable it.
+  hint: Check customer changes to SLA/time/statistics fields and shared-organization accounts holding both customer and agent roles. Review unauthorized group/owner/customer changes and internal-note exposure. For legacy chat, review topic names and chat-management permissions delegated to non-full-administrators; chat being disabled by default is insufficient because that role can enable it.
 - title: Handle the Ruby runtime separately
   hint: The release also addresses a previously disclosed Ruby batch. Follow the linked Ruby incident for the Zammad package/image and source-installation distinctions; do not treat a development dependency update as proof that production Ruby changed.
 sources:
@@ -93,6 +93,6 @@ sources:
 
 The most broadly exposed path is realtime session handling in a standard installation: an agent only needs to have Zammad open for an unauthenticated caller to read data pushed to that session, including ticket overview fields, contact records and article content in the activity stream. The exposure is limited to pushed data. Chat adds visitor/agent conversation access and messages sent as the visitor. A separate unauthenticated path accepts maliciously complex mail through a monitored email address and can block later email processing. These standard helpdesk exposures justify L3; the advisories do not establish an exploited campaign or victim count.
 
-The other paths depend on privileges. OAuth-secret exposure requires administration of a configured provider channel. Customer ticket-field changes require a customer account and ticket access; self-registration is enabled by default, while an installation with both self-registration disabled and no customer accounts is unaffected by that specific flaw. Reading internal notes through group reassignment additionally requires both customer and agent roles and shared-organization membership. Legacy chat XSS requires chat-management permission and additional conditions beyond the stored HTML: CSP blocks inline scripts. A chat manager can enable the normally disabled chat feature. The new desktop and mobile interfaces are outside that legacy-chat advisory.
+The other paths depend on privileges. OAuth-secret exposure requires administration of a configured provider channel. Customer ticket-field changes require a customer account and ticket access; self-registration is enabled by default, while an installation with both self-registration disabled and no customer accounts is unaffected by that specific flaw. Reading internal notes through group reassignment additionally requires both customer and agent roles and shared-organization membership. Legacy chat XSS affects deployments that delegate chat-management permission to a user without full administrator rights, and requires additional conditions beyond the stored HTML: CSP blocks inline scripts. A chat manager can enable the normally disabled chat feature. The new desktop and mobile interfaces are outside that legacy-chat advisory.
 
 The six identifiers here are Zammad-specific advisories; the listed scores use CVSS 4.0. Five affect versions through 7.2.3 and version 7.3.0, fixed in 7.2.4 and 7.3.1. The legacy chat advisory lists only versions through 7.2.3, fixed in 7.2.4. The release's separate bundled-Ruby advisory concerns the already recorded [seven Ruby memory flaws](/incidents/ruby-string-regexp-memory/), where the distribution-specific update is maintained rather than counting those underlying flaws again here.
