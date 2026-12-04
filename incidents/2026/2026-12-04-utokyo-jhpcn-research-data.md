@@ -17,10 +17,10 @@ timeline:
   body: A JHPCN project-management web server has configuration defects and external unauthorized access. The initial intrusion date is not disclosed.
 - date: Nov 20, 2026
   title: Privacy authority notified
-  body: The university reports to the Personal Information Protection Commission; it also removes the affected files from the server to prevent further leakage, without dating that removal.
+  body: The university reports to the Personal Information Protection Commission.
 - date: Dec 4, 2026
   title: Public notice distinguishes confirmed and possible exposure
-  body: The university lists 470 people in confirmed stolen applications, 1,531 additional people in potentially exposed records, and an overlapping subset of 327 initial-password records. Individual contact and scope/cause investigation continue.
+  body: The university lists 470 people in confirmed stolen applications, 1,531 additional people in potentially exposed records, and an overlapping subset of 327 initial-password records. Individual contact and scope/cause investigation continue. The notice separately says the affected files have already been removed, without giving the removal date.
 checklist:
 - title: Establish which category applies to your notification
   hint: Independently open the university’s December 4 notice and use your known Information Technology Center/JHPCN contact. Confirm whether your data is in the 470 confirmed group, one of the additional possible groups or the 327 initial-password subset; these figures must not be added as separate unique populations.
