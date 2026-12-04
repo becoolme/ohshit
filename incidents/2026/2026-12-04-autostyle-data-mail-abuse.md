@@ -1,5 +1,5 @@
 ---
-title: Autostyle flaw exploited to access customer data and misuse legitimate notification emails
+title: Autostyle confirms flaw exploitation and email abuse, with possible customer-data exposure
 level: 4
 date: '2026-12-04'
 tags:
@@ -19,11 +19,11 @@ timeline:
   title: Server isolated after detection
   body: Autobacs cuts the server’s external connection, stopping unauthorized access. Autostyle service is suspended.
 - date: Dec 4, 2026
-  title: Disclosure and customer notification start
-  body: The notice lists 38,510 member records, 117,170 historical delivery records and about 32,700 recipient notifications sent through the legitimate mail function. Investigation and site repairs continue.
+  title: Disclosure and customer notification plan
+  body: The notice lists 38,510 member records, 117,170 historical delivery records and notifications sent to about 32,700 customer recipients through the legitimate mail function. Investigation and site repairs continue.
 checklist:
 - title: Treat unexpected legitimate-sender emails as untrusted
-  hint: Between November 28 and 30, the abused function sent about 32,700 customer notifications from info@auto-style.jp with subjects 「パスワードの再設定のご案内」, 「退会完了のご連絡」, 「メール受信のご確認」 and 「お問い合わせありがとうございます」. Do not follow their URLs or reply; the company asks recipients to delete unexpected messages. A genuine sender address does not prove the action was yours.
+  hint: Between November 28 and 30, the abused function sent notifications to about 32,700 customer recipients from info@auto-style.jp with subjects 「パスワードの再設定のご案内」, 「退会完了のご連絡」, 「メール受信のご確認」 and 「お問い合わせありがとうございます」. Do not follow their URLs or reply; the company asks recipients to delete unexpected messages. A genuine sender address does not prove the action was yours.
 - title: Verify account state through independent support
   hint: Open the December 4 notice or FAQ independently, or call 0120-989-257 (09:00–17:30; weekend/holiday support through December 28). The company has not confirmed unauthorized password changes or account takeovers; an unexpected cancellation-completed email does not itself establish actual cancellation. The FAQ says no password change or other customer procedure is currently required.
 - title: Check the notification against member and delivery data separately
@@ -48,4 +48,4 @@ Autobacs Seven disclosed on December 4 that attackers exploited a vulnerability 
 
 The scope is up to 38,510 members, with 38,510 member records and 117,170 historical delivery records. These are different counting units, not an additive unique-person total. The FAQ adds mobile and fax numbers to the main notice’s member contact fields. Delivery recipients may differ from members. The FAQ excludes password leakage and says cards and bank-account information were not held. The main notice separately says no unauthorized password changes or account takeovers have been confirmed.
 
-About 32,700 customer notifications were sent through the legitimate info@auto-style.jp function without recipients’ actions. They concern password resets, account cancellation, email confirmation and inquiries. A cancellation message alone does not prove actual cancellation. The company asks users to avoid links/replies and delete unexpected messages, and says no password change is currently required. Individual notices start December 4; a restart follows safety confirmation, with no date provided. No CVE, authentication prerequisites, published patch version or public IoCs are supplied.
+Notifications to about 32,700 customer recipients were sent through the legitimate info@auto-style.jp function without recipients’ actions. They concern password resets, account cancellation, email confirmation and inquiries. A cancellation message alone does not prove actual cancellation. The company asks users to avoid links/replies and delete unexpected messages, and says no password change is currently required. Phased individual notices are planned from December 4; a restart follows safety confirmation, with no date provided. No CVE, authentication prerequisites, published patch version or public IoCs are supplied.
