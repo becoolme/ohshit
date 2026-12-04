@@ -63,7 +63,7 @@ sources:
   says: Public documentation explains Service Health Security Advisories Impacted Resources and role-limited access to sensitive details. Customer-specific notices and affected-resource lists were not accessed for this report.
 ---
 
-**Microsoft confirms active exploitation** of an authorization flaw in Azure API Management. An unauthenticated network attacker could perform unauthorized administrative operations, including secrets management. The affected service family is **Classic Developer, Basic, Standard and Premium**, subject to the exposure criteria in each customer's **MZK9-GH0** Service Health notice. APIM **v2 and Consumption are unaffected**. No public victim count, attacker attribution or per-customer secret-access total was verified.
+**Microsoft confirms exploitation in the wild** of an authorization flaw in Azure API Management. An unauthenticated network attacker could perform unauthorized administrative operations, including secrets management. The affected service family is **Classic Developer, Basic, Standard and Premium**, subject to the exposure criteria in each customer's **MZK9-GH0** Service Health notice. APIM **v2 and Consumption are unaffected**. No public victim count, attacker attribution or per-customer secret-access total was verified.
 
 Microsoft remediated the platform on **November 19**, notified customers on **November 21** and sent an updated notice on **November 24**. Its public CVE advisory was released on **December 3**. The earlier notification dates are preserved; the public report is not dated from the later KEV addition. This is separate from the October ConnectWise cloud-backup incident, whose article mentions a precautionary APIM rotation notice; that mention does not establish a shared cause.
 
