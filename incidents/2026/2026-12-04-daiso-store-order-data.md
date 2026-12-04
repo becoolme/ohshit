@@ -21,13 +21,13 @@ timeline:
   title: Authorities notified
   body: DAISO reports to the Personal Information Protection Commission and contacts the local police.
 - date: Dec 4, 2026
-  title: Public disclosure and individual notifications begin
-  body: The company identifies 266,080 special-order records and begins SMS, phone and email notifications; website and store notices cover customers difficult to reach individually.
+  title: Public disclosure and individual notification plan
+  body: The company identifies 266,080 special-order records and plans phased SMS, phone and email notifications from December 4; website and store notices cover customers difficult to reach individually.
 checklist:
 - title: Check your special-order notice through a known DAISO channel
   hint: Independently open the December 4 company notice or use DAISO customer support at 0120-152-206, 09:00–17:30 excluding Sundays and holidays. The scope concerns store special orders placed during the stated period; it is not all shoppers or all online accounts.
 - title: Do not trust a message just because it knows your order
-  hint: The company warns about impersonation using product names. Do not open unexpected links or attachments or enter personal information in response. DAISO says it will not ask for card numbers, PINs or passwords by email, SMS or phone. Verify an individual notification independently; genuine outreach also begins December 4.
+  hint: The company warns about impersonation using product names. Do not open unexpected links or attachments or enter personal information in response. DAISO says it will not ask for card numbers, PINs or passwords by email, SMS or phone. Verify an individual notification independently; genuine outreach is also planned from December 4.
 - title: Separate the paused service from unaffected purchases
   hint: New special-order acceptance is stopped across all stores. DAISO says normal store operations, its Net Store and Online Shop remain available, and already accepted special orders can still be collected normally. Ask your store through a known channel about an existing order; do not pay a new fee demanded by an unsolicited message.
 - title: Track the final investigation and your own affected fields
@@ -46,4 +46,4 @@ DAISO disclosed the breach on December 4. An attacker obtained administrator pri
 
 The affected set comprises 266,080 records for store special-order applications made from February 18, 2021 through November 30, 2026. This is the registration/order period, not a proven intrusion window or unique victim count. Fields are names, phone numbers, some voluntarily registered email addresses and order details (product, quantity and collection store). DAISO says the system held no card data, bank accounts, addresses, dates of birth or passwords.
 
-After a November 30 disruption, DAISO investigated and changed the administrator ID. It closed the system on December 1, then confirmed data acquisition from logs. Regulatory and police reports followed December 3. Individual notifications start December 4. New special orders are paused, while ordinary stores, online shops and collection of already accepted orders remain available. No resulting secondary harm has been confirmed; this does not rule out future targeted phishing. Investigation and security improvements continue.
+After a November 30 disruption, DAISO investigated and changed the administrator ID. It closed the system on December 1, then confirmed data acquisition from logs. Regulatory and police reports followed December 3. Phased individual notifications are planned from December 4. New special orders are paused, while ordinary stores, online shops and collection of already accepted orders remain available. No resulting secondary harm has been confirmed; this does not rule out future targeted phishing. Investigation and security improvements continue.
