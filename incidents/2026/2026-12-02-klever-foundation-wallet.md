@@ -23,7 +23,7 @@ timeline:
   body: The project reports the involved cloud credentials disabled. Forensics, credential rotation, operational-wallet re-keying and fund tracing remain ongoing; exchange and law-enforcement contact are among its next steps.
 - date: Dec 3, 2026
   title: KuCoin announces a KLV deposit and withdrawal suspension
-  body: KuCoin cites essential maintenance without explicitly linking it to this security incident. It gives no reopening date and says no further restoration announcement will follow. The displayed time has no timezone, so only the date is used.
+  body: KuCoin cites essential maintenance without explicitly linking it to this security incident. It gives no reopening date and says no further restoration announcement will follow.
 checklist:
 - title: Verify incident instructions through official Klever channels
   hint: Read the full @klever_org statement and subsequent official notices. It reports no evidence of a protocol/consensus exploit or direct impact to user funds/accounts, and says user private keys were not involved. Do not give a seed phrase or signing key to a purported recovery agent; the notice does not call for an emergency user-wallet migration or client upgrade.
