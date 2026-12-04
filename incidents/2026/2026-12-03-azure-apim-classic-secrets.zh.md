@@ -3,7 +3,7 @@ title: Azure API Management Classic 漏洞已遭利用，平台修复后仍须�
 summary: 微软确认 Azure API Management 的 CVE-2026-139934 已遭利用。Classic Developer、Basic、Standard 和 Premium 客户须按 Service Health 通知核实暴露情况，轮换受影响的 APIM 及引用的 Key Vault 密钥。11 月 19 日平台修复不会使已暴露凭据失效；v2 和 Consumption 不受影响。
 splash: 满足 Service Health 通知 MZK9-GH0 暴露条件的 Azure API Management Classic Developer、Basic、Standard 和 Premium 实例；不包括 v2 和 Consumption。
 wipe: 核对 MZK9-GH0，在签发方及 APIM 更新受影响凭据，测试后吊销旧值，并调查下游访问。
-inTheWildNote: 微软标记已检测到利用，CISA 于 12 月 4 日收入 KEV。已读材料未公开受害者人数或受影响客户名单。
+inTheWildNote: 微软确认利用；CISA 于 12 月 4 日将 CVE-2026-139934 收入 KEV。
 cves:
 - name: APIM 授权错误
   description: 未认证网络攻击者可执行未经授权的管理操作，包括密钥管理。
@@ -44,7 +44,7 @@ sources:
   says: 公开文档解释 Service Health Security Advisories 的 Impacted Resources 及敏感详情的角色限制。本报告未访问客户特定通知或受影响资源名单。
 ---
 
-**微软确认 Azure API Management 授权缺陷已遭实际利用**。未认证网络攻击者可执行未经授权的管理操作，包括密钥管理。范围为 **Classic Developer、Basic、Standard 和 Premium**，具体暴露条件须按各客户 **MZK9-GH0** Service Health 通知核对。APIM **v2 和 Consumption 不受影响**。尚未核实公开受害者人数、攻击者归因或各客户密钥访问总量。
+**微软确认 Azure API Management 授权缺陷已遭在野利用**。未认证网络攻击者可执行未经授权的管理操作，包括密钥管理。范围为 **Classic Developer、Basic、Standard 和 Premium**，具体暴露条件须按各客户 **MZK9-GH0** Service Health 通知核对。APIM **v2 和 Consumption 不受影响**。尚未核实公开受害者人数、攻击者归因或各客户密钥访问总量。
 
 微软于 **11 月 19 日**修复平台、**11 月 21 日**通知客户，并于 **11 月 24 日**发出更新通知；公开 CVE 公告在 **12 月 3 日**发布。保留早期通知日期，不能把后来的 KEV 收录日当作公开报告日期。这与 10 月 ConnectWise 云备份事件分别处理；后者文章提及的预防性 APIM 轮换通知，不能证明两者具有共同原因。
 
