@@ -37,7 +37,7 @@ timeline:
   body: PeckShield reports about 5.7 million USDT lost and identifies a holding wallet using the shortened label 0x25D21c...ccceD2. This is corroboration of the reported exploit and approximate amount, not an audited customer-loss total or a final recovery balance.
 - date: Nov 30, 2026
   title: BitOK reports the same two-sale total
-  body: BitOK's own analysis reports 101 billion IBS minted and about 5.72 million USDT drained in two sales 62 seconds apart, following treasury redirection. Its later fund tracing is a research attribution, not proof of individual ownership, insider involvement or completed customer reimbursement.
+  body: BitOK's own analysis reports 101 billion IBS minted and about 5.72 million USDT drained in two sales 62 seconds apart, following treasury redirection. It also reports only $1,100 returned after a request for 90% back to the treasury. That return and its wallet attributions are not independently verified here, and are not evidence of completed customer reimbursement.
 - date: Dec 1, 2026
   title: SigIntZero publishes transaction reconstruction and permission analysis
   body: The researcher distinguishes 5,724,519 USDT of swap output from 5,726,655 USDT received by the redirected treasury, which also includes ordinary RBS flows and an existing stabilizer balance. It reports the stabilizer implementation is unverified and cannot rule out unseen checks; stolen-key versus insider use remains unconfirmed.
@@ -80,7 +80,7 @@ sources:
 - name: BitOK original two-sale analysis
   url: https://x.com/BitOK_org/status/2127413225121890792
   primary: true
-  says: November 30 original research reports treasury redirection, 101B IBS minted and about 5.72M USDT drained across two sales 62 seconds apart. Later transfers and address attribution do not establish final customer losses or compensation.
+  says: November 30 original research reports treasury redirection, 101B IBS minted and about 5.72M USDT drained across two sales 62 seconds apart. Also reports a $1,100 return after a 90% return request; the return and wallet attributions are not independently verified here and do not establish final customer losses or compensation.
 - name: ScaleBit original IBS POTS CONTRACT audit
   url: https://scalebit.xyz/reports/IBS-POTS-CONTRACT-Audit-Report-5-1-2026.pdf
   primary: true
@@ -96,7 +96,7 @@ Blockaid's follow-up identifies the exact token, pool and contract plus three ex
 
 Blockaid called the attack ongoing when it posted. That wording does not establish its present status. No project incident explanation, verified containment or recovery plan, safe replacement contract/version, victim count or completed compensation has been verified in the material read. General approval review does not repair protocol mint permissions or recover assets already transferred. Keep later transfers, frozen funds, replacement funding and compensation separate from the reported pool outflow. A transaction, price change or wallet label alone cannot establish cause, ownership or an individual customer's loss.
 
-**December follow-up:** SigIntZero's December 1 reconstruction and BitOK's November 30 report expand the original account to **101 billion IBS minted across two sales, about 5.72 million USDT in combined swap output**. The initial 1-billion/5.71-million figures remain the earlier reports' estimates; SigIntZero's first swap alone closely matches that amount. Its higher treasury-receipt total includes routine flows and an existing balance and must not be added to the swap total as extra theft. Post-sale transfers likewise are not customer compensation.
+**December follow-up:** SigIntZero's December 1 reconstruction and BitOK's November 30 report expand the original account to **101 billion IBS minted across two sales, about 5.72 million USDT in combined swap output**. The initial 1-billion/5.71-million figures remain the earlier reports' estimates; SigIntZero's first swap alone closely matches that amount. Its higher treasury-receipt total includes routine flows and an existing balance and must not be added to the swap total as extra theft. BitOK also claims only $1,100 was returned after a request for 90% back to the treasury; this single-researcher return figure is unverified here. Neither it nor later transfers establishes customer compensation.
 
 The reported treasury change preceded the first large mint by 32 minutes 41 seconds. SigIntZero observes privileged calls accepting caller-selected mint sizes; its conclusion about off-chain bot enforcement is an inference because the stabilizer implementation was unverified. Neither this reconstruction nor BitOK establishes whether the executor key was stolen or misused by an insider. No specific code flaw or independently usable emergency pause is demonstrated.
 
