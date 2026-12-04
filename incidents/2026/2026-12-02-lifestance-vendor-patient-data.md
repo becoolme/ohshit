@@ -8,7 +8,7 @@ tags:
 - data breach
 - third party
 - patient data
-summary: LifeStance confirms unauthorized access to patient names, phone numbers, email addresses and other data still being assessed at an external patient engagement vendor. It reports no compromise of its own systems or indication of EHR-system access. Some patients received messages from the actor linking to alleged leaked data.
+summary: LifeStance confirms unauthorized access at an external patient engagement vendor and believes patient names, phone numbers, emails and other data still being assessed were involved. It reports no compromise of its systems or indication of EHR-system access. Some patients received actor messages linking to alleged leaked data.
 splash: LifeStance patients whose information was stored by the affected external patient engagement vendor; exact scope remains under review.
 wipe: Do not open alleged data-download links; verify messages through known LifeStance channels and follow the official patient notice.
 inTheWild: 'yes'
