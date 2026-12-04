@@ -10,7 +10,7 @@ summary: Defimon reports flash-loan manipulation of an Ethereum PEAKDEFI fund’
 splash: The Ethereum PeakDeFiFund instance identified by Defimon; commission redemption trusts a temporary balance rather than sustained deposits.
 wipe: Verify your fund address against the report, preserve transaction records and await verified project guidance; reject recovery-signature requests.
 inTheWild: 'yes'
-inTheWildNote: Defimon describes an observed referral exploit and links its transaction, attacker and fund.
+inTheWildNote: Defimon reports a referral exploit and links its transaction, attacker and fund.
 cves: []
 fixed: []
 timeline:
