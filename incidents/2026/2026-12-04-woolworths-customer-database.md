@@ -6,7 +6,7 @@ tags:
 - Woolworths
 - Everyday Rewards
 - data breach
-summary: Woolworths confirms unauthorized access to its Australian customer database and restricts the Everyday Rewards app and website. The database holds about 14 million records, but the affected population is still being assessed. Contact details, birth dates and Rewards card numbers were accessed; passwords and payment details are unaffected.
+summary: Woolworths confirms access to Australian customer data and restricts Everyday Rewards app/site access; contact details, birth dates and Rewards card numbers were accessed. Its database holds about 14 million records, but individual impact is still assessed; passwords and payment details are unaffected.
 splash: Australian members/customers in the affected Woolworths database; individual scope under review. New Zealand customers are unaffected.
 wipe: Verify updates independently, reject unsolicited links or requests for data, and check official Everyday Rewards service guidance.
 inTheWildNote: Woolworths confirms unauthorized access to its customer database.

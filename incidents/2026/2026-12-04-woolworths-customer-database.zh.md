@@ -4,7 +4,7 @@ tags:
 - Woolworths
 - Everyday Rewards
 - 数据泄露
-summary: Woolworths 确认澳大利亚客户数据库遭未授权访问，限制 Everyday Rewards 应用和网站。数据库约有 1,400 万条记录，但实际受影响人数仍在核查。已访问字段包括联系资料、生日及 Rewards 卡号；密码和支付资料未受影响。
+summary: Woolworths 确认澳大利亚客户数据遭访问并限制 Everyday Rewards 应用／网站，已访问字段包括联系资料、生日及 Rewards 卡号。数据库约有 1,400 万条记录，但个人影响仍在评估；密码及支付资料未受影响。
 splash: 受影响 Woolworths 数据库中的澳大利亚会员及客户；个人范围仍在核查，新西兰客户不受影响。
 wipe: 独立核实更新，拒绝意外链接或索取资料的请求，查看 Everyday Rewards 官方服务指引。
 inTheWildNote: Woolworths 确认客户数据库遭未授权访问。
