@@ -11,7 +11,7 @@ summary: Klever confirms a cloud intrusion exposed the signing key of one Founda
 splash: One operational Klever Foundation wallet and part of the project’s cloud environment; user private keys were not involved, Klever says.
 wipe: Use official updates; operators should isolate exposed cloud access and wallet signing authority, rotate credentials and reconcile transfers.
 inTheWild: 'yes'
-inTheWildNote: Klever confirms cloud access, theft of a wallet signing key and unauthorized token transfers.
+inTheWildNote: Klever confirms cloud access, a stolen wallet signing key and unauthorized transfers.
 cves: []
 fixed: []
 timeline:
