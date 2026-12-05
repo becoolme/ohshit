@@ -7,7 +7,7 @@ tags:
 - IONOS
 - cloud
 - credential exposure
-summary: IONOS confirms platform credential/configuration access and some customer-system intrusion; data theft remains under investigation. Its VPN recovery plan now asks customers to rotate credentials and certificates, validate settings and reconnect tunnels manually. December 6 at 22:00 UTC is an estimated return, not confirmed restoration.
+summary: IONOS confirms platform/customer-system intrusion; data theft remains unresolved. It reset passwords and is renewing keys and rebuilding systems. VPN users must rotate credentials/certificates, validate settings and reconnect manually. December 6 at 22:00 UTC is an estimated return, pending recovery checks.
 splash: Notified IONOS customers, including Public Cloud and selected Bare-Metal/VPS users; scope and affected-customer count are undisclosed.
 wipe: Verify IONOS notices; rotate VPN credentials/certificates, validate settings and reconnect manually as managed service returns.
 inTheWild: 'yes'
@@ -39,7 +39,7 @@ checklist:
 - title: Verify credential recovery and inspect your own systems
   hint: IONOS reports precautionary password resets and ongoing platform credential/key renewal. Follow your verified individual notice through the usual account/support route, and ask which customer-system access was observed and which logs or credentials need review. Platform rebuilding does not prove every customer system is clean; customer-data reading/exfiltration and possible changes remain under investigation. Do not infer confirmed theft of every VPN key or all hosting data.
 - title: Prepare the managed VPN reconnection safely
-  hint: Open https://status.ionos.cloud/incidents/5wm6hxsyvsmf and your verified IONOS instructions. The December 5 update asks customers to rotate credentials and certificates in use, validate the VPN configuration, then reconnect tunnels themselves: tunnels will not reconnect automatically. IONOS plans to share current configurations; this is not confirmation they have already been delivered. VPN Gateway and Load Balancer IP assignments are expected to remain, so verify the actual assignments and configuration before switching routes. Provisioning jobs depending on VPN or underlying network services may still fail during recovery. Keep the interim setup until the managed connection has been validated, then follow the guide’s route/resource cleanup steps.
+  hint: Open https://status.ionos.cloud/incidents/5wm6hxsyvsmf and your verified IONOS instructions. The December 5 update asks customers to rotate credentials and certificates in use, validate the VPN configuration, then reconnect tunnels themselves. Tunnels will not reconnect automatically. IONOS plans to share current configurations; this is not confirmation they have already been delivered. VPN Gateway and Load Balancer IP assignments are expected to remain, so verify the actual assignments and configuration before switching routes. Provisioning jobs depending on VPN or underlying network services may still fail during recovery. Keep the interim setup until the managed connection has been validated, then follow the guide’s route/resource cleanup steps.
 - title: Use the vendor’s interim VPN guide only for affected connectivity
   hint: If the managed VPN outage affects you, review https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html for site-to-site, VDC-to-VDC or client-to-site setup. It needs an existing VDC, ionosctl/jq, SSH keys and a dedicated non-admin token with required resource permissions. Use fresh tunnel keys, non-overlapping subnets, per-NIC tunnel-port rules and static routes on each participating VM; account for OS forwarding/firewalls, test from a non-gateway VM and plan cleanup after managed service returns. The guide is an interim connectivity procedure, not a security fix or evidence old keys were stolen.
 - title: Track restoration and reject phishing
@@ -56,7 +56,7 @@ sources:
 - name: IONOS original VPN disruption history
   url: https://status.ionos.cloud/incidents/5wm6hxsyvsmf
   primary: true
-  says: November 29 outage, December 4 validation and December 5 at 20:42 UTC recovery plan: estimated December 6 availability, credential/certificate rotation, settings validation and manual tunnel reconnection. An outage timestamp is not an intrusion timestamp.
+  says: November 29 outage, December 4 validation and December 5 at 20:42 UTC recovery plan with estimated December 6 availability, credential/certificate rotation, settings validation and manual tunnel reconnection. An outage timestamp is not an intrusion timestamp.
 - name: IONOS original self-managed interim VPN guide
   url: https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html
   primary: true
