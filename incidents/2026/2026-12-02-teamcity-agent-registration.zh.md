@@ -3,7 +3,7 @@ title: TeamCity 代理注册绕过可暴露构建密钥，watchTowr 报告攻击
 summary: CVE-2026-136858 允许未认证攻击者冒充已授权 TeamCity 代理，截获构建或篡改产物。watchTowr 报告 12 月 3 日蜜罐攻击尝试；应升级至 2026.1.7、2026.2.3 或 2026.3，或核实已安装本漏洞补丁插件。
 splash: 攻击者可通过 HTTP(S) 访问的未修复 TeamCity 自管版；需猜中有效代理 ID。云版已修正。
 wipe: 升级或核实补丁插件；保留日志、调查非空令牌不匹配，轮换可能暴露的构建密钥。
-inTheWildNote: watchTowr 报告 12 月 3 日蜜罐利用尝试，并非已确认客户失陷。
+inTheWildNote: watchTowr 报告 12 月 3 日蜜罐攻击尝试，客户失陷未获证实。
 cves:
 - name: 冒充已授权构建代理
   description: 未认证代理注册绕过可顶替代理、暴露构建密钥并篡改构建结果或产物。

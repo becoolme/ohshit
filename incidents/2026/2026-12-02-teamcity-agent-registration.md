@@ -10,7 +10,7 @@ summary: CVE-2026-136858 lets an unauthenticated attacker impersonate an authori
 splash: Unpatched TeamCity On-Premises reachable over HTTP(S); attackers must guess a valid agent ID. TeamCity Cloud is already corrected.
 wipe: Upgrade or verify the security patch plugin; preserve logs, investigate non-empty token mismatches and rotate exposed build secrets.
 inTheWild: 'yes'
-inTheWildNote: watchTowr reports Dec 3 honeypot exploitation attempts, not confirmed customer compromises.
+inTheWildNote: watchTowr reports Dec 3 honeypot attempts; customer compromises are unconfirmed.
 cves:
 - id: CVE-2026-136858
   score: 9.1
