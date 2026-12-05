@@ -1,0 +1,66 @@
+---
+title: IONOS confirms platform credential access and intrusion into some customer systems
+level: 4
+date: '2026-12-02'
+tags:
+- IONOS
+- cloud
+- credential exposure
+summary: IONOS confirms access to platform credential/configuration data and some customer systems, while customer-data reading or theft remains under investigation. It has reset passwords, is renewing credentials/keys and rebuilding components; service recovery still requires security checks.
+splash: Notified IONOS customers, including Public Cloud and selected Bare-Metal/VPS users; scope and affected-customer count are undisclosed.
+wipe: Check account-contact mailboxes and IONOS instructions, verify resets independently, and assess your own systems and interim connectivity.
+inTheWild: 'yes'
+inTheWildNote: IONOS confirms unauthorized platform-data access and access to some customer systems.
+cves: []
+fixed: []
+timeline:
+- date: Nov 29, 2026
+  title: Public VPN outage notice begins
+  body: The original service report starts at 09:28 UTC; this operational notice is not itself public confirmation of a cyberattack or the intrusion start.
+- date: Dec 2, 2026
+  title: Company confirmation appears in public reporting
+  body: The dated German report relays IONOS’s confirmation to heise. No timezone is given for its article time, so only the date is used.
+- date: Dec 3, 2026
+  title: Company publishes security notice and detailed FAQ
+  body: IONOS confirms platform access/configuration data and some customer-system access, second-half-November detection, password resets/key renewal and component rebuilding. Customer-data reading or extraction remains under investigation; the status advisory is posted at 15:00 UTC.
+- date: Dec 4, 2026, 14:45 UTC
+  title: VPN infrastructure still under validation
+  body: The service-detail page says provisioning maintenance is complete, but managed VPN remains unavailable and has no reliable restoration time. This does not establish completed security remediation.
+checklist:
+- title: Review the account-holder notifications and ask for your scope
+  hint: Independently open IONOS’s original newsroom FAQ and status advisory. Check the registered contact address, generic/shared mailboxes and spam folder. IONOS says it directly informed affected account holders and sends specific required actions individually; obtain your own instructions rather than treating the provider’s group-wide customer total as an affected count.
+- title: Verify credential recovery and inspect your own systems
+  hint: IONOS reports precautionary password resets and ongoing platform credential/key renewal. Follow your verified individual notice through the usual account/support route, and ask which customer-system access was observed and which logs or credentials need review. Platform rebuilding does not prove every customer system is clean; customer-data reading/exfiltration and possible changes remain under investigation. Do not infer confirmed theft of every VPN key or all hosting data.
+- title: Use the vendor’s interim VPN guide only for affected connectivity
+  hint: If the managed VPN outage affects you, review https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html for site-to-site, VDC-to-VDC or client-to-site setup. It needs an existing VDC, ionosctl/jq, SSH keys and a dedicated non-admin token with required resource permissions. Use fresh tunnel keys, non-overlapping subnets, per-NIC tunnel-port rules and static routes on each participating VM; account for OS forwarding/firewalls, test from a non-gateway VM and plan cleanup after managed service returns. The guide is an interim connectivity procedure, not a security fix or evidence old keys were stolen.
+- title: Track restoration and reject phishing
+  hint: Use https://status.ionos.cloud/incidents/3pxl5h24h79m and the linked service-detail reports, not just green component badges. VPN’s December 4 update still requires infrastructure validation. IONOS warns all customers about phishing; independently verify reset/support messages. Its notice says customers acting as data controllers assess their own notification duties with available IONOS information; do not assume the provider’s reports discharge your own assessment.
+sources:
+- name: IONOS original December 3 statement and complete FAQ
+  url: https://www.ionos.de/newsroom/news/angriff-durch-cyberkriminelle-bei-ionos-schutzmassnahmen-fuer-kunden-eingeleitet/
+  primary: true
+  says: Confirms platform credential/configuration access, some customer-system access, approximate detection, resets/key renewal/rebuild, individual notices, affected service categories and unresolved customer-data scope.
+- name: IONOS original security incident detail
+  url: https://status.ionos.cloud/incidents/3pxl5h24h79m
+  primary: true
+  says: 'December 3 at 15:00 UTC: unauthorized public-cloud access, precautionary restrictions, customer notification and ongoing investigation; links the detailed company FAQ.'
+- name: IONOS original VPN disruption history
+  url: https://status.ionos.cloud/incidents/5wm6hxsyvsmf
+  primary: true
+  says: November 29 outage start and December 4 validation status, unresolved VPN recovery time and vendor interim-guide link; an outage timestamp is not an intrusion timestamp.
+- name: IONOS original self-managed interim VPN guide
+  url: https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html
+  primary: true
+  says: Setup prerequisites, scoped token, fresh keys, per-NIC firewall, per-VM static routes, non-overlapping subnets, testing and cleanup. No vendor scripts were executed.
+- name: December 2 German reporting of the company confirmation
+  url: https://www.teltarif.de/ionos-cyberangriff-cloud-vps-stoerung/news/108205.html
+  says: Establishes public reporting by December 2, relaying IONOS’s statement to heise. Used for disclosure chronology, not as independent technical corroboration or proof of anonymous key-theft claims.
+---
+
+IONOS’s intrusion was publicly reported by December 2; its detailed December 3 statement confirms unauthorized access to **credential and configuration data in parts of its platform**, plus access to some customers’ systems. This confirmed cloud-platform and customer-system intrusion supports L4, without implying that every hosted customer was affected or that a mass data theft is established.
+
+Detection was in the second half of November, while the initial intrusion time remains under investigation. VPN disruptions began November 29; an operational outage does not date the attack or prove each concurrent incident has the same cause. IONOS describes restrictions affecting Public Cloud and selected Bare-Metal/VPS products, direct customer notices, password resets, ongoing key/credential renewal and rebuilding central components from a checked system state.
+
+Whether customer data was read or extracted remains unresolved. IONOS reports no current indication of encryption, deletion or sabotage, but continues checking for changes to data or components. Its disclosures do not substantiate anonymous claims that every VPN key was stolen or all identity management was taken over, nor provide a customer total, CVE, final forensic report or compensation scheme. It is working with BSI, police and privacy authorities.
+
+The December 4 VPN report says provisioning maintenance is complete but gateway infrastructure still needs validation; managed VPN remains unavailable with no reliable restoration time. The provider’s self-managed VPN guide is an interim option with fresh keys, scoped credentials, route/firewall prerequisites, testing and eventual cleanup. It is not a declaration that security remediation or customer recovery is complete.
