@@ -6,7 +6,7 @@ updated: '2026-12-05'
 tags: [CLOMO MDM, SaaS, Data breach]
 summary: CLOMO MDM customer data leaked after an intrusion. Japan's fire agency now confirms theft of client-certificate information held through a reseller service. Certificates were invalidated and some tablet connections suspended; the agency reports no intrusion into its own system. Wider scope remains undisclosed.
 splash: Affected CLOMO MDM customers, including a Nishinomiya fire-service deployment holding certificates for a national response system.
-wipe: Verify your notice with CLOMO or your reseller; confirm affected certificate invalidation and approved reconnection before resuming access.
+wipe: Verify your CLOMO/reseller notice; if certificates were affected, confirm invalidation and required reconnection checks with the operator.
 inTheWild: 'yes'
 inTheWildNote: The vendor confirmed unauthorized access and a data leak.
 timeline:
@@ -41,7 +41,7 @@ sources:
   says: Identifies CLOMO MDM in the reseller chain, Nishinomiya's certificate exposure, invalidation and precautionary tablet-connection suspension. Excludes intrusion and resulting leakage in FDMA's system; restart follows security checks.
 ---
 
-i Cubed Systems detected suspicious access on November 2 in systems that operate services including CLOMO MDM, its enterprise mobile device management service. The company later confirmed that some information customers had registered in CLOMO MDM leaked. It is investigating the cause and scope and has withheld the entry method, data fields and number of affected customers. As of its disclosure, the vendor had seen no confirmed misuse or impact on its other products or services.
+i Cubed Systems detected suspicious access on November 2 in systems that operate services including CLOMO MDM, its enterprise mobile device management service. The company later confirmed that some information customers had registered in CLOMO MDM leaked. Its November 16 disclosure left the cause and scope under investigation and withheld the entry method, data fields and number of affected customers. At that point, the vendor had seen no confirmed misuse or impact on its other products or services.
 
 The vendor says affected organizations get details and instructions at their registered system administrator address. It blocked the access route it identified and kept the service running under increased monitoring.
 
