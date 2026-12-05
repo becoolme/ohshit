@@ -9,7 +9,7 @@ tags:
 - ransomware
 ecosystems: []
 summary: Moncucco confirms a ransomware-type attack affecting its Moncucco and Santa Chiara clinics. The group says clinical operations continued, while the attack’s scope and data potentially open to misuse remain under investigation.
-splash: Former patients of Clinica Moncucco and Clinica Santa Chiara; individual data exposure has not been established.
+splash: People who have received care at Clinica Moncucco or Clinica Santa Chiara; individual data exposure is not established.
 wipe: Verify unexpected messages through official clinic channels; do not provide credentials, identity documents or bank/payment details.
 inTheWild: 'yes'
 inTheWildNote: The hospital group confirms an actual attack; data theft and its scale are unresolved.
