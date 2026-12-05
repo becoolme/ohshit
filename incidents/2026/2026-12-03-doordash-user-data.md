@@ -25,7 +25,7 @@ checklist:
 - title: Reject unexpected credential and payment requests
   hint: Do not share passwords or login codes. Open the app independently to verify suspicious messages; accurate names, phone numbers and addresses can be copied into phishing.
 - title: Keep account protections without assuming password theft
-  hint: DoorDash says this incident does not require a password change. Keep a strong unique password and review the consumer FAQ’s account-security link for MFA/passkeys.
+  hint: DoorDash says this incident does not require a password change. Keep a strong unique password. For passkeys, update the iOS Consumer app, then Profile → Settings → Manage Account → Set up passkey. Other sign-in methods remain; the linked guide limits passkeys to iOS consumers.
 sources:
 - name: DoorDash complete consumer incident FAQ
   url: https://help.doordash.com/en-us/consumers/article/november-2026-security-incident
@@ -39,8 +39,12 @@ sources:
   url: https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/
   primary: false
   says: Dated reporting anchors public disclosure; undated live FAQs provide the substantive evidence.
+- name: DoorDash account and iOS passkey guide
+  url: https://help.doordash.com/en-us/consumers/article/received-a-password-reset-required-email-from-doordash
+  primary: true
+  says: Linked by the consumer incident FAQ; passkeys currently iOS Consumer only, with exact setup path and retained alternative sign-in methods.
 ---
 
-DoorDash’s consumer and Dasher notices confirm access mainly to names, email/phone details and delivery addresses or drop-off locations. Some Dashers may also have work/referral details exposed. The company excludes government IDs, driver’s licence information, passwords, full bank accounts and payment cards for both groups. Confirmed access across user groups supports L4; no headcount is published.
+DoorDash’s consumer and Dasher notices confirm access mainly to names, email/phone details and delivery addresses or drop-off locations. For a small Dasher subset, possible additional fields are completed/assigned delivery counts, first-delivery date and certain referral bonus amounts. The company excludes government IDs, driver’s licence information, passwords, full bank accounts and payment cards for both groups. Confirmed access across user groups supports L4; no headcount is published.
 
 DoorDash attributes the attack to automated AI tools, without identifying the actor, motive or vulnerability. That does not establish an autonomous AI agent. It reports no evidence of harm from the accessed information; individual scope and final technical findings remain unresolved.
