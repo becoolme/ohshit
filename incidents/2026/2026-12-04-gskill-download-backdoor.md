@@ -40,6 +40,6 @@ sources:
   says: 'Read December 5: only the 2019 user guide remains in the download table; no incident statement or clean installer is established by this page.'
 ---
 
-BleepingComputer’s original analysis found an unsigned MSI abusing an unmodified, signed Twake executable to load altered JavaScript. The backdoor persists at logon, reports host/user identifiers, and accepts code or additional payloads about every three minutes. This demonstrated malicious distribution supports L4; RAM ownership or merely visiting the website does not establish infection.
+BleepingComputer analyzed an installer posing as Trident Z Lighting Control: an unsigned MSI used legitimate, unmodified Twake.exe to load malicious resources/app.asar and gui/main.js. The backdoor persists at logon, reports host/user identifiers and polls roughly every three minutes; commands can execute JavaScript or fetch more payloads. A signed host executable does not authenticate its adjacent archive. This demonstrated malicious distribution supports L4; RAM ownership or merely visiting the website does not establish infection.
 
 No affected-user total, intrusion start, final payload inventory or verified clean software release is available in these sources. Domain registration is not the intrusion date. The live download-page change does not prove that previously affected machines are clean.
