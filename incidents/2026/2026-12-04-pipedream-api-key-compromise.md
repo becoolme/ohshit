@@ -16,10 +16,13 @@ timeline:
   body: Its later statement reports response activation, containment and external forensics; intrusion start remains undisclosed.
 - date: Dec 4, 2026
   title: Service disabled and API-key compromise disclosed
-  body: Pipedream publicly reports the incident at 17:27 UTC and confirms end-user key compromise at 21:37 UTC. Perplexity separately reports malicious static-key use, disables Pipedream connectors, urges rotation and later says affected customers were contacted. Its displayed times lack a timezone.
-- date: Dec 5, 2026
+  body: Pipedream publicly reports the incident at 17:27 UTC and confirms end-user key compromise at 21:37 UTC. Perplexity reports malicious static-key use and immediate rotation advice at 18:40 UTC, with Pipedream connectors disabled.
+- date: Dec 4, 2026, 23:59 UTC
   title: Perplexity confirms Slack-key access
   body: A small number of customers’ Slack API keys were accessed. Slack for Computer remains disabled while Perplexity works with Slack; this is not a completed recovery announcement.
+- date: Dec 5, 2026, 02:03 UTC
+  title: Perplexity says affected customers have been contacted
+  body: Its third-party connector update says all customers with affected credentials were contacted. Pipedream connectors remain disabled.
 checklist:
 - title: Rotate affected static keys at their issuing services
   hint: Perplexity explicitly urges immediate rotation of static API keys connected through Pipedream-powered connectors. Use the issuing provider’s official credential controls to revoke/replace those keys, then update legitimate consumers. Disabling a connector does not invalidate a copied key.
@@ -35,11 +38,11 @@ sources:
 - name: Perplexity complete third-party connector incident history
   url: https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE
   primary: true
-  says: Malicious static-key use, immediate rotation advice, contacted affected customers and disabled connectors; distinguishes credentials held on Perplexity and OAuth tokens.
+  says: Malicious static-key use, immediate rotation advice, contacted affected customers and disabled connectors; distinguishes credentials held on Perplexity and OAuth tokens. Public page metadata gives UTC publication times despite localized display times.
 - name: Perplexity complete Slack incident history
   url: https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF
   primary: true
-  says: December 5 confirmation of access to some customers’ Slack API keys and continuing connector disablement; same Perplexity origin as the other notice.
+  says: December 4 at 23:59 UTC in public page metadata confirms access to some customers’ Slack API keys and continuing connector disablement; same Perplexity origin as the other notice.
 ---
 
 Confirmed malicious use of integration credentials supports L4. Pipedream confirms keys of end users of a subset of customers were compromised; neither customer nor end-user totals are given. Its broad outage-component list is not a list of proven credential thefts.

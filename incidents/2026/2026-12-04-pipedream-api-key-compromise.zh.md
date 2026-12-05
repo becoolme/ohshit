@@ -13,10 +13,13 @@ timeline:
   body: 后续声明称启动响应、遏制及外部取证；未披露入侵起点。
 - date: 2026年12月4日
   title: 停用服务并披露 API 密钥泄露
-  body: Pipedream 于 17:27 UTC 公开事件，21:37 UTC 确认终端用户密钥被攻破。Perplexity 另行报告静态密钥被恶意使用，停用 Pipedream 连接器并要求轮换，后称已联系受影响客户。其页面显示的时刻未注明时区。
-- date: 2026年12月5日
+  body: Pipedream 于 17:27 UTC 公开事件，21:37 UTC 确认终端用户密钥被攻破。Perplexity 于 18:40 UTC 报告静态密钥被恶意使用，要求立即轮换，并停用 Pipedream 连接器。
+- date: 2026年12月4日 23:59 UTC
   title: Perplexity 确认 Slack 密钥遭访问
   body: 少量客户的 Slack API 密钥遭访问。Perplexity 正与 Slack 协作，Slack for Computer 仍停用；这并非恢复完成公告。
+- date: 2026年12月5日 02:03 UTC
+  title: Perplexity 称已联系受影响客户
+  body: 第三方连接器更新称，已联系所有凭据受影响的客户。Pipedream 连接器仍停用。
 checklist:
 - title: 在签发服务中轮换受影响的静态密钥
   hint: Perplexity 明确要求立即轮换通过 Pipedream 连接器提交的静态 API 密钥。使用签发服务的官方凭据管理功能吊销和替换密钥，再更新合法使用方。停用连接器不会使已复制的密钥失效。
@@ -28,9 +31,9 @@ sources:
 - name: Pipedream 完整原始安全事件历史
   says: 12 月 3 日获悉，12 月 4 日公开及确认终端用户密钥被攻破；遏制、取证、客户联系及持续停用。
 - name: Perplexity 第三方连接器完整事件历史
-  says: 静态密钥恶意使用、立即轮换建议、已联系受影响客户及连接器停用，并区分保存在 Perplexity 的凭据和 OAuth 令牌。
+  says: 静态密钥恶意使用、立即轮换建议、已联系受影响客户及连接器停用，并区分保存在 Perplexity 的凭据和 OAuth 令牌。页面显示时刻已本地化，公开页面元数据提供 UTC 发布时间。
 - name: Perplexity Slack 完整事件历史
-  says: 12 月 5 日确认部分客户的 Slack API 密钥遭访问，连接器持续停用；与另一公告同属 Perplexity 来源。
+  says: 公开页面元数据标明 12 月 4 日 23:59 UTC 确认部分客户的 Slack API 密钥遭访问，连接器持续停用；与另一公告同属 Perplexity 来源。
 ---
 
 已确认的集成凭据恶意使用支持评为 L4。Pipedream 确认部分客户的终端用户密钥被攻破，未公布客户或终端用户人数。大范围的故障组件清单不能视为已证实的凭据窃取清单。
