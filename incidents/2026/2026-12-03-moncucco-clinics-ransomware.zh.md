@@ -6,7 +6,7 @@ tags:
 - 医疗
 - 勒索软件
 summary: Moncucco 确认旗下 Moncucco 及 Santa Chiara 诊所遭勒索软件类型攻击。集团称临床运营始终保持，攻击范围及哪些资料可能被滥用仍在调查。
-splash: Clinica Moncucco 及 Clinica Santa Chiara 的既往患者；尚未确定个人资料暴露情况。
+splash: 曾在 Clinica Moncucco 或 Clinica Santa Chiara 就诊的人士；尚未确定个人资料暴露情况。
 wipe: 通过诊所官方渠道核实意外消息；不要提供凭据、身份证明文件或银行／支付资料。
 inTheWildNote: 医院集团确认实际攻击；数据是否被盗及其规模仍待明确。
 cves: []
