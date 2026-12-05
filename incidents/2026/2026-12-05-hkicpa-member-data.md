@@ -37,4 +37,4 @@ sources:
 
 HKICPA confirms theft involving approximately 110,000 people, supporting L4. Listed data includes names, identity-document numbers, correspondence addresses, telephone numbers and email addresses. This does not establish that every field was taken for everyone.
 
-The notice does not disclose an entry mechanism, intrusion start, CVE or public indicators. Its relevant-password resets are institutional response measures, not an announced universal member reset. Investigation and email notification remain ongoing; no final remediation or compensation is announced.
+The notice does not disclose an entry mechanism, intrusion start, CVE or public indicators. Its relevant-password resets are institutional response measures, not an announced universal member reset. Investigation continues and individual email notifications are forthcoming; no final remediation or compensation is announced.
