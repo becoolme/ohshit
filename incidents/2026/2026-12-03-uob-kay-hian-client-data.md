@@ -3,7 +3,7 @@ title: UOB Kay Hian confirms personal-data theft potentially affecting about 85,
 level: 4
 date: '2026-12-03'
 tags: [UOB Kay Hian, data breach, identity data, brokerage]
-summary: UOB Kay Hian confirms personal-data exfiltration from some account-opening and e-Statement systems, with about 85,000 individuals potentially affected. It reports no evidence of stolen login credentials or unauthorized asset movements. Individual notices and investigation continue; Endowus accounts are excluded.
+summary: UOB Kay Hian confirms personal-data exfiltration from some account-opening and e-Statement systems, with about 85,000 individuals potentially affected. It reports no evidence of stolen login credentials or unauthorized asset movements. It promises direct notices as investigation continues; Endowus accounts are excluded.
 splash: Individuals with affected UOBKH account-opening or e-Statement records; separate direct UTRADE accounts may be involved.
 wipe: Verify your notice with UOBKH; use the official app or typed login address, and immediately report suspicious contact or account activity.
 inTheWild: 'yes'
