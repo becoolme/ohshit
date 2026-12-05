@@ -6,7 +6,7 @@ tags:
 - Bears
 - data breach
 - household services
-summary: Bears confirms core-system data theft affecting 97,572 customers and 86,314 employees. Exposed categories include bank-account, key-management and staff-login information, varying by person. Access paths were blocked and authentication information changed; individual email notices are promised.
+summary: Bears confirms core-system data theft affecting 97,572 customers and 86,314 employees, with bank-account, key-management and staff-login fields varying by person. Access paths were blocked and authentication information changed; individual email notices are promised.
 splash: Bears customers and employees whose core-system records were taken; fields differ by person.
 wipe: Verify your notice with Bears, ask about exposed bank/key-management or staff-login details, and reject unexpected links.
 inTheWild: 'yes'
