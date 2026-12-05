@@ -6,7 +6,7 @@ tags:
 - Osaka Gas
 - service disruption
 - unauthorized access
-summary: Osaka Gas confirms unauthorized access and suspends nine household and business online services. It has blocked external access and is investigating whether information leaked. Gas and electricity supply are unaffected; the My Osaka Gas page gives no restart time.
+summary: Osaka Gas confirms unauthorized access and suspends nine household and business online services; external access is blocked while information leakage remains under investigation. Gas and electricity supply are unaffected, and My Osaka Gas gives no restart time.
 splash: Users of the suspended Osaka Gas household and business online services; physical gas/electricity supply is unaffected.
 wipe: Check Osaka Gas’s incident notice for availability; use its published inquiry line and independently verify restart messages.
 inTheWild: 'yes'
