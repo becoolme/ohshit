@@ -3,7 +3,7 @@ title: Bebop 结算签名验证遭利用，两家做市商受影响，524 万美
 summary: Bebop 报告 12 月 5 日结算合约签名验证遭利用，影响两家做市商，涉及约 530 万美元，其中 524 万美元被冻结。项目称用户钱包及授权未暴露。Options 已恢复，RFQA 及 bopAMM 仍待恢复；冻结不等于资金已返还。
 splash: 使用受影响 Bebop 结算合约的做市商；项目称用户钱包及授权未暴露。
 wipe: 受影响做市商应通过 Bebop 原有渠道核实修复，恢复结算前分别确认各产品可用状态。
-inTheWildNote: Bebop 确认结算合约签名验证遭实际利用，影响两家做市商。
+inTheWildNote: Bebop 确认结算签名遭实际利用，影响两家做市商。
 cves: []
 fixed: []
 timeline:

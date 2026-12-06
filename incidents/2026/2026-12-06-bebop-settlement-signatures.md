@@ -7,7 +7,7 @@ summary: Bebop reports a December 5 settlement-contract signature-validation exp
 splash: Market makers exposed to the affected Bebop settlement contract; the project says user wallets and approvals were not exposed.
 wipe: Affected makers should verify remediation through Bebop’s established channels; confirm product availability before resuming settlement.
 inTheWild: 'yes'
-inTheWildNote: Bebop confirms exploitation of settlement-contract signature validation affecting two makers.
+inTheWildNote: Bebop confirms a settlement-signature exploit affecting two market makers.
 cves: []
 fixed: []
 timeline:
