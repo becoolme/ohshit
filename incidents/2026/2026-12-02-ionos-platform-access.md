@@ -7,7 +7,7 @@ tags:
 - IONOS
 - cloud
 - credential exposure
-summary: IONOS confirms platform/customer-system intrusion; data theft remains unresolved. It reset passwords and is renewing keys and rebuilding systems. VPN users must rotate credentials/certificates, validate settings and reconnect manually. December 6 at 22:00 UTC is an estimated return, pending recovery checks.
+summary: IONOS confirms platform/customer-system intrusion; data theft is unresolved. It reset passwords and is renewing keys/rebuilding systems. Existing Kubernetes cluster management is restored; new-cluster creation is disabled. VPN return is estimated for Dec 6, 22:00 UTC: rotate credentials/certificates, validate settings and reconnect manually.
 splash: Notified IONOS customers, including Public Cloud and selected Bare-Metal/VPS users; scope and affected-customer count are undisclosed.
 wipe: Verify IONOS notices; rotate VPN credentials/certificates, validate settings and reconnect manually as managed service returns.
 inTheWild: 'yes'
@@ -36,6 +36,12 @@ timeline:
 - date: Dec 5, 2026, 20:42 UTC
   title: VPN recovery plan requires customer credential rotation and reconnection
   body: IONOS plans gradual VPN restoration and lifting NAT Gateway/Load Balancer restrictions, estimating availability by December 6 at 22:00 UTC. It asks customers to rotate credentials and certificates, validate settings and reconnect tunnels manually; this is not a completed recovery report.
+- date: Dec 6, 2026, 10:09 UTC
+  title: Existing Kubernetes cluster management reported restored
+  body: IONOS says customers should again be able to fully manage existing clusters. New-cluster creation remains disabled; this service update does not establish final security remediation or restored API audit logging.
+- date: Dec 6, 2026, 10:25 UTC
+  title: VPN recovery and configuration communications remain in preparation
+  body: IONOS still expects gradual VPN recovery that day and is preparing customer communications containing current configurations. NAT Gateway and Load Balancer recovery approaches are still being aligned; the next regular update is planned for 17:00 UTC.
 - date: Dec 6, 2026, 22:00 UTC (estimated)
   title: Estimated managed VPN availability
   body: This is the target in the December 5 status update, subject to recovery progress. It does not establish that VPN, NAT Gateways or Load Balancers are already restored.
@@ -49,9 +55,9 @@ checklist:
 - title: Use the vendor’s interim VPN guide only for affected connectivity
   hint: If the managed VPN outage affects you, review https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html for site-to-site, VDC-to-VDC or client-to-site setup. It needs an existing VDC, ionosctl/jq, SSH keys and a dedicated non-admin token with required resource permissions. Use fresh tunnel keys, non-overlapping subnets, per-NIC tunnel-port rules and static routes on each participating VM; account for OS forwarding/firewalls, test from a non-gateway VM and plan cleanup after managed service returns. The guide is an interim connectivity procedure, not a security fix or evidence old keys were stolen.
 - title: Track restoration and reject phishing
-  hint: Use https://status.ionos.cloud/incidents/3pxl5h24h79m and the linked service-detail reports, not just green component badges. The December 5 plan depends on Kubernetes control-plane recovery and estimates availability by December 6 at 22:00 UTC; it does not confirm restoration or lifting every restriction. IONOS warns all customers about phishing; independently verify reset/support messages. Its notice says customers acting as data controllers assess their own notification duties with available IONOS information; do not assume the provider’s reports discharge your own assessment.
+  hint: Use https://status.ionos.cloud/incidents/3pxl5h24h79m and the linked service-detail reports, not just green component badges. The December 6 10:25 UTC update still describes gradual VPN recovery and configuration communications as preparations, with NAT Gateway and Load Balancer recovery approaches being aligned. The earlier 22:00 UTC target is an estimate, not confirmation of restored services or lifted restrictions. IONOS warns all customers about phishing; independently verify reset/support messages. Its notice says customers acting as data controllers assess their own notification duties with available IONOS information; do not assume the provider’s reports discharge your own assessment.
 - title: Verify Kubernetes recovery changes and logging availability
-  hint: Check https://status.ionos.cloud/incidents/8pzb4n5kmcnl . IONOS says changes to the cluster-admin ServiceAccount on December 3–4 are expected recovery work; verify your change against that notice, without treating every admin change as benign. The December 3 report says API audit logs were unavailable, so confirm current availability with support and retain other available logs. Check actual node-pool and new-cluster operations before relying on recovery estimates.
+  hint: Check https://status.ionos.cloud/incidents/8pzb4n5kmcnl . IONOS says changes to the cluster-admin ServiceAccount on December 3–4 are expected recovery work; verify your change against that notice, without treating every admin change as benign. The December 3 report says API audit logs were unavailable, so confirm current availability with support and retain other available logs. The December 6 10:09 UTC update says existing-cluster management should be restored, while new-cluster creation remains disabled. Validate existing-cluster operations in your environment and wait for an explicit new-cluster recovery notice before relying on that function.
 sources:
 - name: IONOS original December 3 statement and complete FAQ
   url: https://www.ionos.de/newsroom/news/angriff-durch-cyberkriminelle-bei-ionos-schutzmassnahmen-fuer-kunden-eingeleitet/
@@ -64,7 +70,7 @@ sources:
 - name: IONOS original VPN disruption history
   url: https://status.ionos.cloud/incidents/5wm6hxsyvsmf
   primary: true
-  says: November 29 outage, December 4 validation and December 5 at 20:42 UTC recovery plan with estimated December 6 availability, credential/certificate rotation, settings validation and manual tunnel reconnection. An outage timestamp is not an intrusion timestamp.
+  says: November 29 outage, December 4 validation and December 5 at 20:42 UTC recovery plan with estimated December 6 availability, credential/certificate rotation, settings validation and manual tunnel reconnection. The December 6 10:25 UTC update still prepares configuration communications and gradual VPN recovery, with NAT/Load Balancer recovery approaches being aligned. An outage timestamp is not an intrusion timestamp.
 - name: IONOS original self-managed interim VPN guide
   url: https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html
   primary: true
@@ -75,7 +81,7 @@ sources:
 - name: IONOS complete original Managed Kubernetes incident history
   url: https://status.ionos.cloud/incidents/8pzb4n5kmcnl
   primary: true
-  says: Reports maintenance-related API audit-log unavailability, registry reactivation, staged control-plane recovery estimates and expected December 3–4 cluster-admin ServiceAccount changes. No final security clearance or full recovery confirmation.
+  says: Reports maintenance-related API audit-log unavailability, registry reactivation, staged control-plane recovery estimates and expected December 3–4 cluster-admin ServiceAccount changes. December 6 10:09 UTC reports existing-cluster management restored, with new-cluster creation still disabled. No final security clearance or audit-log restoration confirmation.
 ---
 
 IONOS’s intrusion was publicly reported by December 2; its detailed December 3 statement confirms unauthorized access to **credential and configuration data in parts of its platform**, plus access to some customers’ systems. This confirmed cloud-platform and customer-system intrusion supports L4, without implying that every hosted customer was affected or that a mass data theft is established.
@@ -89,3 +95,5 @@ The December 4 VPN report says provisioning maintenance is complete but gateway 
 At 20:42 UTC on December 5, IONOS announced a gradual VPN recovery plan as key Kubernetes control-plane functions were about to return, alongside intended removal of NAT Gateway and Load Balancer restrictions. It estimated availability by 22:00 UTC on December 6. Customers must rotate credentials and certificates in use, validate settings and reconnect VPN tunnels manually; IP assignments are expected to remain for VPN Gateways and Load Balancers. Configuration sharing is planned, and dependent provisioning jobs may still encounter problems. This plan supersedes the earlier absence of an estimate, without establishing completed recovery or proving that every old credential was stolen.
 
 The linked Kubernetes history adds operator guidance: API audit logs were reported unavailable during maintenance on December 3. On December 5 the registry was reactivated, then control-plane recovery began with US locations, with Europe to follow. Node-pool management had a four-hour estimate; new-cluster creation would follow later. These are staged recovery reports, not confirmation every operation is restored. IONOS also identifies December 3–4 changes to the `cluster-admin` ServiceAccount as expected recovery work. Verify the specific change against its notice; this does not clear unrelated administrative activity or establish that audit logging has returned.
+
+At 10:09 UTC on December 6, IONOS reported that customers should again be able to fully manage **existing Kubernetes clusters**, while **new-cluster creation remains disabled**. This updates the earlier control-plane recovery estimate; it does not confirm that API audit logging has returned or that the intrusion investigation is complete. At 10:25 UTC, the VPN report still expected gradual recovery that day and said customer communications with current configurations were being prepared. NAT Gateway and Load Balancer recovery approaches were still being aligned. Neither configuration delivery nor full network-service restoration was confirmed; the next regular update was planned for 17:00 UTC.
