@@ -17,20 +17,20 @@ timeline:
     title: Attacker penetrates inward from staging
     body: The later report dates internal intrusion from the staging environment to this day; it does not confirm intrusion into the production core database.
   - date: Nov 11, 2026
-    title: Investigation identifies a possible data outflow
-    body: Rakuten Securities dates the suspected exposure of test-environment information to this day.
+    title: Customer data is extracted
+    body: The initial notice suspected outflow on this date; the December 4 report confirms it retrospectively. This is not the discovery date.
   - date: Nov 15–16, 2026
     title: Further customer-data exfiltration
     body: The December 4 report confirms extraction on November 11 and November 15–16, revising the initial suspected-outflow account.
   - date: Nov 16, 2026
     title: The company detects suspicious access and blocks the affected area
-    body: It reports access blocking and corrections; the cause and detailed sequence remain under investigation.
+    body: The initial notice reports blocking and corrections. The December 4 report specifies all staging servers were stopped and attack-source IPs blocked.
   - date: Nov 17, 2026
     title: Rakuten Securities publishes the affected data categories
     body: It has identified affected customers and plans individual notifications, with two upper-bound account counts.
   - date: Nov 24, 2026
     title: Second report confirms theft and revises the populations
-    body: About 4.41 million personal-data records include 3.22 million existing account holders and 1.19 million applicant records; duplicates are possible. Identifier-only data covers about 11.98 million accounts.
+    body: About 4.41 million personal-data records include 3.22 million records relating to existing account holders and 1.19 million applicant records; duplicates are possible. Identifier-only data covers about 11.98 million accounts.
   - date: Dec 4, 2026
     title: Third report identifies SQL injection, WAF gaps and unmasked staging data
     body: The company reports missing controls to block direct WAF-bypassing access, malicious-program insertion via an API flaw, and an omitted exception approval for using production data. Investigation and monitoring expansion continue; compensation is conditional consideration.
@@ -64,7 +64,6 @@ sources:
     url: https://www.rakuten-sec.co.jp/web/company/newsrelease/pdf/press2026120401.pdf
     primary: true
     says: Same company report as the December 4 HTML; not independent corroboration. No confirmed production-core intrusion, password/PIN leak or resulting account abuse.
-
 ---
 
 Rakuten Securities initially reported possible theft from a test environment on November 17. Its November 24 report confirms theft and revises the populations; the December 4 report identifies staging SQL injection and control failures. Confirmed mass exposure of personal and financial records supports L4. Investigation continues; the provider has not identified the API supplier, a CVE or a software fix version.
@@ -73,8 +72,7 @@ The initial November 17 notice listed two maximum account populations. It descri
 
 The company has not confirmed exposure of login passwords, PINs or other information needed for transactions, or related unauthorized access or trading resulting from this incident. That does not remove phishing risks from exposed identifiers or personal information. The December 4 report says individual notifications through signed-in notices and expanded support have been underway since November 17; it does not declare notification complete. Access blocking and corrections are containment steps, not independent verification that copied information has been recovered.
 
-
-The November 24 second report confirms about **4.41 million personal-data records**, comprising about 3.22 million existing account holders and 1.19 million applicant records. Repeat applications can create duplicates. It separately identifies about **11.98 million accounts with branch/customer codes and login IDs only**. Seven additional fields are gender, nationality, fax number, deposit-destination account information belonging to Rakuten Securities, account opening/application/closure status, registration questionnaire information and registration status. Product-level assets cover about 1.68 million records, declared income about 14,000 and declared assets about 2.71 million. Declared income/assets are selected-option numbers, not detailed amounts; product-level assets exclude held securities, transactions and Money Bridge balances.
+The November 24 second report confirms about **4.41 million personal-data records**, comprising about 3.22 million records relating to existing account holders and 1.19 million applicant records. Repeat applications can create duplicates. It separately identifies about **11.98 million accounts with branch/customer codes and login IDs only**. Seven additional fields are gender, nationality, fax number, deposit-destination account information belonging to Rakuten Securities, account opening/application/closure status, registration questionnaire information and registration status. Product-level assets cover about 1.68 million records, declared income about 14,000 and declared assets about 2.71 million. Declared income/assets are selected-option numbers, not detailed amounts; product-level assets exclude held securities, transactions and Money Bridge balances.
 
 The December 4 report dates API attacks to October 27, inward intrusion from staging to November 8, and extraction to November 11 and November 15–16. Missing controls allowed access that bypassed the WAF; SQL injection against a third-party API inserted a malicious program. Unmasked production data had been copied into staging for database-update testing without the required exception approval. Staging monitoring and firewall controls were weaker than production. This does not establish that production's core database was breached.
 
