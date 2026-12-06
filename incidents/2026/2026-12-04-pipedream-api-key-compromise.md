@@ -4,7 +4,7 @@ level: 4
 date: '2026-12-04'
 updated: '2026-12-06'
 tags: [Pipedream, Perplexity, API keys, supply chain]
-summary: Pipedream reports December 2 development/code access and a separate December 3 invitation flaw used to steal static keys and call third-party systems. It remains offline and seeks affected-key revocation. Perplexity urges rotation and confirms some Slack-key access; its affected connectors remain disabled.
+summary: Pipedream confirms two intrusions, static-key theft and third-party calls. It targets Connect restoration by December 9 at 01:00 UTC, with Workflows within 24 hours, and has resumed OAuth Heartbeat. Perplexity still disables Pipedream connectors but reports Slack recovery with reinstall and channel-restoration steps. Rotate affected static keys.
 splash: End users whose API keys were stored through affected Pipedream customer integrations, including Perplexity Computer connectors.
 wipe: Rotate static API keys supplied through affected connectors at their issuing services; verify notices and review credential activity.
 inTheWild: 'yes'
@@ -30,18 +30,29 @@ timeline:
 - date: Dec 5, 2026, 20:22 UTC
   title: Preliminary findings separate two vulnerabilities and request key revocation
   body: Pipedream describes the December 2 and 3 intrusions, additional December 4 suspicious attempts, continued shutdown and requests for customers to notify impacted end users and vendors to revoke affected end-user keys. Restoration and broader remediation remain pending.
+- date: Dec 6, 2026, 17:49 UTC
+  title: Pipedream announces restoration targets and further hardening
+  body: The provider says exploited perimeter issues are patched, but broader remediation and architectural changes continue. Connect is targeted for December 8 at 17:00 PST (December 9 at 01:00 UTC), with Workflows following within 24 hours. These are estimates, not completed restoration.
+- date: Dec 6, 2026, 18:01 UTC
+  title: Perplexity publishes Slack recovery and workspace instructions
+  body: Perplexity says Slack re-enabled its app on the evening of December 4 US Eastern, and Slack for Computer and the Slack connector now work. Some workspaces need reinstall, channel restoration or renewed sign-in; Pipedream-powered connectors remain separately disabled.
+- date: Dec 6, 2026, 18:10 UTC
+  title: OAuth Heartbeat resumes before full service restoration
+  body: Pipedream says the service that maintains, refreshes and validates OAuth connections is running again, so integrated applications should expect requests from Pipedream systems. It repeats its Connect and Workflows targets; this is not full recovery or a revocation-completion announcement.
 checklist:
 - title: Rotate affected static keys at their issuing services
   hint: Perplexity explicitly urges immediate rotation of static API keys connected through Pipedream-powered connectors. Use the issuing provider’s official credential controls to revoke/replace those keys, then update legitimate consumers. Disabling a connector does not invalidate a copied key. Pipedream is asking vendors to revoke affected end-user keys; do not assume the request means revocation is already complete.
 - title: Verify notices and review credential use
   hint: Check your established Pipedream or Perplexity account/contact route. Pipedream contacted affected customers; Perplexity says it contacted all customers with affected credentials. As defensive follow-up, review issuing-service audit logs for unexpected key use and escalate findings to that provider. Pipedream asks its customers to notify impacted end users and is contacting vendors with known impact. If you operate an affected integration, reconcile your vendor notice with the end-user keys you stored, notify those users through established channels and confirm issuing-provider revocation. No public hunting indicators are supplied.
 - title: Confirm recovery before resuming dependent work
-  hint: Follow the original incident pages below. Pipedream remains offline; Perplexity’s Pipedream and Slack Computer connectors remain disabled. Check failed workflow/connector jobs before retrying under your normal recovery process. Perplexity says its core web/app Computer service remains available.
+  hint: Follow the original incident pages below. Pipedream targets Connect for December 9 at 01:00 UTC and Workflows within 24 hours afterward; confirm actual availability before retrying failed jobs under your normal recovery process. OAuth Heartbeat has resumed, so requests from Pipedream systems can be expected; this does not make every request benign or establish key revocation. Perplexity’s Pipedream connectors remain disabled; Slack has a separate recovery procedure. Core web/app Computer service remains available.
+- title: Restore Slack workspace access through Perplexity’s documented steps
+  hint: If Computer is unresponsive, a Slack admin should reinstall from https://www.perplexity.ai/rest/slackbot/install. Reinstallation does not restore channel membership. For one channel, use /invite @Computer, add it through the channel apps tab, or mention @Computer in a task and approve Slack’s prompt. For multiple channels, send !restore-channels as the entire message in a direct message with Computer, wait for its channel list and estimate, then reply OK or specify exclusions; no channels are added before your reply. It adds up to 30 per minute and reports successes/failures. Each person must run this for their own channels with Slack connected under Perplexity Connectors. Sign in again or reconnect Slack in connector settings if prompted. Continue affected-key rotation separately.
 sources:
 - name: Pipedream complete original security-incident history
   url: https://status.pipedream.com/incidents/b0z0nrj3gdk9
   primary: true
-  says: December 4 disclosure and December 5 at 20:22 UTC preliminary findings, including December 2 development/code access, separate December 3 workspace invitation exploitation, containment, rotations, notification/revocation requests and continued shutdown.
+  says: December 4 disclosure and December 5 at 20:22 UTC preliminary findings, including December 2 development/code access, separate December 3 workspace invitation exploitation, containment, rotations, notification/revocation requests; December 6 at 17:49/18:10 UTC adds estimated Connect/Workflows recovery, further hardening and resumed OAuth Heartbeat.
 - name: Perplexity complete third-party connector incident history
   url: https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE
   primary: true
@@ -49,7 +60,7 @@ sources:
 - name: Perplexity complete Slack incident history
   url: https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF
   primary: true
-  says: December 4 at 23:59 UTC in public page metadata confirms access to some customers’ Slack API keys and continuing connector disablement; same Perplexity origin as the other notice.
+  says: December 4 at 23:59 UTC in public page metadata confirms access to some customers’ Slack API keys and then-disabled connector; December 6 at 18:01 UTC metadata dates the Slack recovery notice with complete reinstall/channel/sign-in steps. Same Perplexity origin as the other notice.
 ---
 
 Confirmed malicious use of integration credentials supports L4. Pipedream confirms keys of end users of a subset of customers were compromised; neither customer nor end-user totals are given. Its broad outage-component list is not a list of proven credential thefts.
@@ -60,4 +71,8 @@ Pipedream’s December 5 preliminary report adds an earlier development-environm
 
 For December 3, Pipedream reports mitigating the invitation flaw, removing all known attacker access from those workspaces, halting suspicious requests and rotating credentials widely. Additional suspicious attempts to regain access on December 4 preceded its precautionary shutdown for broader remediation. It describes the speed, scale and tactics as consistent with agentic-framework attacks; that is its assessment, not identification of a particular framework or actor.
 
-Pipedream has contacted customers and vendors with known impact, asked customers to notify affected end users and is proactively asking vendors to revoke affected end-user API keys. Those requests do not establish completed notification of every end user or completed revocation of every copied key. The service remains offline while it checks and patches outstanding vulnerabilities; the reported mitigations are not a final security clearance or recovery announcement.
+Pipedream has contacted customers and vendors with known impact, asked customers to notify affected end users and is proactively asking vendors to revoke affected end-user API keys. Those requests do not establish completed notification of every end user or completed revocation of every copied key. Full service restoration remains pending while broader remediation continues; the reported mitigations are not a final security clearance.
+
+**December 6 recovery update:** At 17:49 UTC, Pipedream said the perimeter security issues used by the attacker had been patched, while further threat remediation and architecture changes continue. Its target for Connect is **December 8 at 17:00 PST, or December 9 at 01:00 UTC**, with Workflows following within 24 hours. At 18:10 UTC, it reported resuming **OAuth Heartbeat**, which maintains, refreshes and validates OAuth connections. Requests from Pipedream systems are therefore expected again; this is neither full restoration nor evidence that copied static keys have been invalidated.
+
+Perplexity’s **December 6 at 18:01 UTC** Slack notice reports Slack re-enabled its app on the evening of December 4 in US Eastern time. Slack for Computer and the Slack connector are available again, but some workspaces require reinstall, channel restoration and sign-in or reconnection. Follow the complete steps above. This recovery is separate from Perplexity’s still-disabled Pipedream connectors and does not replace static-key rotation or establish final forensic closure.
