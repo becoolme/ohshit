@@ -2,7 +2,7 @@
 title: IONOS confirms platform credential access and intrusion into some customer systems
 level: 4
 date: '2026-12-02'
-updated: '2026-12-05'
+updated: '2026-12-06'
 tags:
 - IONOS
 - cloud
@@ -21,12 +21,18 @@ timeline:
 - date: Dec 2, 2026
   title: Company confirmation appears in public reporting
   body: The dated German report relays IONOS’s confirmation to heise. No timezone is given for its article time, so only the date is used.
+- date: Dec 3, 2026, 12:23 UTC
+  title: Kubernetes API audit logs unavailable during maintenance
+  body: The Kubernetes incident report says the team is working to restore logging; it does not give a restoration timestamp.
 - date: Dec 3, 2026
   title: Company publishes security notice and detailed FAQ
   body: IONOS confirms platform access/configuration data and some customer-system access, second-half-November detection, password resets/key renewal and component rebuilding. Customer-data reading or extraction remains under investigation; the status advisory is posted at 15:00 UTC.
 - date: Dec 4, 2026, 14:45 UTC
   title: VPN infrastructure still under validation
   body: The service-detail page says provisioning maintenance is complete, but managed VPN remains unavailable and has no reliable restoration time. This does not establish completed security remediation.
+- date: Dec 5, 2026, 20:25 UTC
+  title: Kubernetes recovery begins with US locations
+  body: Earlier that day the registry was reactivated. Node-pool management recovery is estimated within four hours, with Europe following the US and new-cluster creation later. IONOS identifies December 3–4 changes to the cluster-admin ServiceAccount as expected recovery work.
 - date: Dec 5, 2026, 20:42 UTC
   title: VPN recovery plan requires customer credential rotation and reconnection
   body: IONOS plans gradual VPN restoration and lifting NAT Gateway/Load Balancer restrictions, estimating availability by December 6 at 22:00 UTC. It asks customers to rotate credentials and certificates, validate settings and reconnect tunnels manually; this is not a completed recovery report.
@@ -44,6 +50,8 @@ checklist:
   hint: If the managed VPN outage affects you, review https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html for site-to-site, VDC-to-VDC or client-to-site setup. It needs an existing VDC, ionosctl/jq, SSH keys and a dedicated non-admin token with required resource permissions. Use fresh tunnel keys, non-overlapping subnets, per-NIC tunnel-port rules and static routes on each participating VM; account for OS forwarding/firewalls, test from a non-gateway VM and plan cleanup after managed service returns. The guide is an interim connectivity procedure, not a security fix or evidence old keys were stolen.
 - title: Track restoration and reject phishing
   hint: Use https://status.ionos.cloud/incidents/3pxl5h24h79m and the linked service-detail reports, not just green component badges. The December 5 plan depends on Kubernetes control-plane recovery and estimates availability by December 6 at 22:00 UTC; it does not confirm restoration or lifting every restriction. IONOS warns all customers about phishing; independently verify reset/support messages. Its notice says customers acting as data controllers assess their own notification duties with available IONOS information; do not assume the provider’s reports discharge your own assessment.
+- title: Verify Kubernetes recovery changes and logging availability
+  hint: Check https://status.ionos.cloud/incidents/8pzb4n5kmcnl . IONOS says changes to the cluster-admin ServiceAccount on December 3–4 are expected recovery work; verify your change against that notice, without treating every admin change as benign. The December 3 report says API audit logs were unavailable, so confirm current availability with support and retain other available logs. Check actual node-pool and new-cluster operations before relying on recovery estimates.
 sources:
 - name: IONOS original December 3 statement and complete FAQ
   url: https://www.ionos.de/newsroom/news/angriff-durch-cyberkriminelle-bei-ionos-schutzmassnahmen-fuer-kunden-eingeleitet/
@@ -64,6 +72,10 @@ sources:
 - name: December 2 German reporting of the company confirmation
   url: https://www.teltarif.de/ionos-cyberangriff-cloud-vps-stoerung/news/108205.html
   says: Establishes public reporting by December 2, relaying IONOS’s statement to heise. Used for disclosure chronology, not as independent technical corroboration or proof of anonymous key-theft claims.
+- name: IONOS complete original Managed Kubernetes incident history
+  url: https://status.ionos.cloud/incidents/8pzb4n5kmcnl
+  primary: true
+  says: Reports maintenance-related API audit-log unavailability, registry reactivation, staged control-plane recovery estimates and expected December 3–4 cluster-admin ServiceAccount changes. No final security clearance or full recovery confirmation.
 ---
 
 IONOS’s intrusion was publicly reported by December 2; its detailed December 3 statement confirms unauthorized access to **credential and configuration data in parts of its platform**, plus access to some customers’ systems. This confirmed cloud-platform and customer-system intrusion supports L4, without implying that every hosted customer was affected or that a mass data theft is established.
@@ -75,3 +87,5 @@ Whether customer data was read or extracted remains unresolved. IONOS reports no
 The December 4 VPN report says provisioning maintenance is complete but gateway infrastructure still needs validation; managed VPN remains unavailable with no reliable restoration time. The provider’s self-managed VPN guide is an interim option with fresh keys, scoped credentials, route/firewall prerequisites, testing and eventual cleanup. It is not a declaration that security remediation or customer recovery is complete.
 
 At 20:42 UTC on December 5, IONOS announced a gradual VPN recovery plan as key Kubernetes control-plane functions were about to return, alongside intended removal of NAT Gateway and Load Balancer restrictions. It estimated availability by 22:00 UTC on December 6. Customers must rotate credentials and certificates in use, validate settings and reconnect VPN tunnels manually; IP assignments are expected to remain for VPN Gateways and Load Balancers. Configuration sharing is planned, and dependent provisioning jobs may still encounter problems. This plan supersedes the earlier absence of an estimate, without establishing completed recovery or proving that every old credential was stolen.
+
+The linked Kubernetes history adds operator guidance: API audit logs were reported unavailable during maintenance on December 3. On December 5 the registry was reactivated, then control-plane recovery began with US locations, with Europe to follow. Node-pool management had a four-hour estimate; new-cluster creation would follow later. These are staged recovery reports, not confirmation every operation is restored. IONOS also identifies December 3–4 changes to the `cluster-admin` ServiceAccount as expected recovery work. Verify the specific change against its notice; this does not clear unrelated administrative activity or establish that audit logging has returned.
