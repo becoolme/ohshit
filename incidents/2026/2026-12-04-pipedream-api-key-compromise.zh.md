@@ -1,7 +1,7 @@
 ---
 title: Pipedream 确认终端用户 API 密钥泄露，Perplexity 停用相关连接器
 tags: [Pipedream, Perplexity, API 密钥, 供应链]
-summary: 12 月 2 日开发环境／代码访问及 3 日邀请漏洞导致静态密钥泄露和第三方调用。Pipedream 正要求吊销密钥，目标于 12 月 9 日 01:00 UTC 恢复 Connect，随后 24 小时内恢复 Workflows；OAuth Heartbeat 已重启。Perplexity 确认部分 Slack 密钥遭访问；Slack 已恢复，Pipedream 连接器仍停用。应轮换受影响密钥。
+summary: Pipedream 报告 12 月 2 日开发环境／代码遭访问，另一个邀请漏洞于 3 日被用于窃取静态密钥及调用第三方系统。公司正要求吊销密钥，目标于 12 月 9 日 01:00 UTC 恢复 Connect，随后 24 小时内恢复 Workflows；OAuth Heartbeat 已重启。Perplexity 确认 Slack 密钥遭访问：Slack 已恢复，Pipedream 连接器仍停用。应轮换受影响静态密钥。
 splash: 通过受影响 Pipedream 客户集成保存 API 密钥的终端用户，包括 Perplexity Computer 连接器用户。
 wipe: 在密钥签发服务中轮换通过受影响连接器提交的静态 API 密钥，核实通知并检查凭据活动。
 inTheWildNote: Perplexity 检测到存放在 Pipedream 的静态密钥被恶意使用。
