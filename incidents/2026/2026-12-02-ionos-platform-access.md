@@ -7,7 +7,7 @@ tags:
 - IONOS
 - cloud
 - credential exposure
-summary: IONOS confirms platform/customer-system intrusion; data theft is unresolved. It reset passwords and is renewing keys/rebuilding systems. Existing Kubernetes cluster management is restored; new-cluster creation is disabled. VPN return is estimated for Dec 6, 22:00 UTC: rotate credentials/certificates, validate settings and reconnect manually.
+summary: "IONOS confirms platform/customer-system intrusion; data theft is unresolved. It reset passwords and is renewing keys/rebuilding systems. Existing Kubernetes cluster management is restored; new-cluster creation is disabled. VPN return is estimated for Dec 6, 22:00 UTC: rotate credentials/certificates, validate settings and reconnect manually."
 splash: Notified IONOS customers, including Public Cloud and selected Bare-Metal/VPS users; scope and affected-customer count are undisclosed.
 wipe: Verify IONOS notices; rotate VPN credentials/certificates, validate settings and reconnect manually as managed service returns.
 inTheWild: 'yes'
