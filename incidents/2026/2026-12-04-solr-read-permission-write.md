@@ -24,11 +24,11 @@ timeline:
     body: The security page recommends 9.11.0 and 10.1.0; the Apache CNA record is also published this day. This is later than the public December 4 mailing-list notice.
 checklist:
   - title: Check the authorization configuration and exposed handlers
-    hint: Review whether your deployment uses RuleBasedAuthorizationPlugin, its permission list relies on the predefined read permission, and a role has read without update or collection-admin-edit. All three are required by Apache's advisory. Check access to /solr/{core}/replication separately from the Collections API; the extraction route additionally needs the extraction module and /update/extract configured on a core. A blocked /update request alone does not prove the extraction route is protected.
+    hint: As an administrator with security-edit permission, open Admin UI > Security and inspect Security Settings, Roles and Permissions. Review whether your deployment uses RuleBasedAuthorizationPlugin, its permission list relies on the predefined read permission, and a role has read without update or collection-admin-edit. All three are required by Apache's advisory. Check access to /solr/{core}/replication separately from the Collections API; the extraction route additionally needs the extraction module and /update/extract configured on a core. A blocked /update request alone does not prove the extraction route is protected.
   - title: Upgrade the affected deployment
     hint: Compare the deployed version with Apache's affected ranges, 6.0.0 through 9.10.1 and 10.0.0, then plan an upgrade to 9.11.0 or 10.1.0 as appropriate for your deployment. These versions come from the current vendor security page; do not treat the older issue-resolution date or a newer CVE publication date as the patch version.
   - title: Limit read permission while preparing the upgrade
-    hint: Apache's interim option is to rework the permission list so the predefined read permission is given only to fully trusted users. This may be impractical where readers are intentionally less trusted. Verify effective access for each affected role and handler after changing the configuration; removing higher permissions alone leaves the faulty read mapping in place.
+    hint: Apache's interim option is to rework the permission list so the predefined read permission is given only to fully trusted users. This may be impractical where readers are intentionally less trusted. In Security > Permissions, keep an explicit trusted role assignment; leaving the role selection empty assigns the permission to anonymous users when anonymous access is allowed. Verify effective access for each affected role and handler after changing the configuration; removing higher permissions alone leaves the faulty read mapping in place.
   - title: Validate write restrictions without damaging production data
     hint: On an isolated test core, verify a read-only role cannot perform replication state changes or index via /update/extract after remediation, while intended writer access still works. The issue records describe index overwrite, snapshot deletion, replication disruption and document injection; avoid exercising destructive commands against live indexes or backups. These are capability checks, not published attack indicators or proof of compromise.
 sources:
@@ -39,7 +39,7 @@ sources:
   - name: Apache original oss-security message
     url: https://www.openwall.com/lists/oss-security/2026/12/04/12
     primary: true
-    says: Public message dated December 4 at 23:08:58 +0000; same CVE and issue batch, affected versions and mitigation. Read via ordinary public HTML after the web reader failed.
+    says: Public message dated December 4 at 23:08:58 +0000; same CVE and issue batch, affected versions and mitigation.
   - name: Apache SOLR-18225 replication authorization issue
     url: https://issues.apache.org/jira/browse/SOLR-18225
     primary: true
@@ -51,7 +51,11 @@ sources:
   - name: Apache CNA record
     url: https://cveawg.mitre.org/api/cve/CVE-2026-48963
     primary: true
-    says: December 5 publication confirms affected ranges and important severity without a numeric CVSS score; references the vendor message. Read through the public JSON API.
+    says: December 5 publication confirms affected ranges and important severity without a numeric CVSS score; references the vendor message.
+  - name: Apache Solr Security UI reference
+    url: https://solr.apache.org/guide/solr/latest/deployment-guide/security-ui.html
+    primary: true
+    says: Shows the administrator Security Settings, Roles and Permissions panels; empty role selection assigns a permission to anonymous users unless anonymous access is blocked.
 ---
 
 CVE-2026-48963 covers two incorrect authorization mappings in Apache Solr. A reader can reach state-changing replication commands or, when the extraction handler is enabled, inject indexed documents. The replication issue describes restoring over live index data, deleting snapshots and stopping replication. This is a mainstream search-platform authorization failure supporting L3; the cited sources do not establish active exploitation or a victim count.
