@@ -27,11 +27,11 @@ sources:
 - name: Ethereum Foundation original BN254 security warning
   url: https://blog.ethereum.org/en/2026/12/06/bn254-security-warning
   primary: true
-  says: December 6 warning by Justin Drake and Antonio Sanso, classical-attacker scope, Tornado Cash withdrawal/note/interface precautions, other BN254 dependencies and Ethereum L1/ordinary-wallet exclusions. Full article read via ordinary public HTTP after the web reader failed.
+  says: December 6 warning by Justin Drake and Antonio Sanso, classical-attacker scope, Tornado Cash withdrawal/note/interface precautions, other BN254 dependencies and Ethereum L1/ordinary-wallet exclusions.
 ---
 
-The Ethereum Foundation's December 6 warning says **BN254 should be treated as insecure, including against classical, non-quantum attackers**. This affects the assumptions of systems relying on BN254 SNARK proofs. The warning names Tornado Cash, RAILGUN and Privacy Pools and calls for defence-in-depth review by affected rollups, bridges and applications on any chain.
+The Ethereum Foundation's December 6 warning advises treating **BN254 as unsafe even when an attacker uses classical computing**. This affects the assumptions of systems relying on BN254 SNARK proofs. The warning names Tornado Cash, RAILGUN and Privacy Pools and calls for defence-in-depth review by affected rollups, bridges and applications on any chain.
 
 This is rated L3 because a widely used cryptographic dependency has an explicit security warning and user-action guidance. The notice does not describe a concrete exploit, technical attack method, stolen amount, affected-user count, CVE or replacement release. It does not establish that every dependent application has been exploited.
 
-Tornado Cash users are advised to withdraw calmly over the coming weeks, with one transaction per deposit, to wallets they control. Notes must stay private. Other applications need their own guidance; the notice does not prescribe the Tornado Cash procedure for them. **Ethereum L1 and ETH or tokens held in ordinary wallets are not affected and need no action**, according to the Foundation; most Ethereum applications remain unaffected.
+Tornado Cash users are advised to withdraw calmly over the coming weeks, with one transaction per deposit, to wallets they control. Notes must stay private. Other applications need their own guidance; the notice does not prescribe the Tornado Cash procedure for them. The Foundation excludes **Ethereum's base layer and balances in ordinary wallets** from this warning, with no action required for those holders. Most Ethereum applications remain unaffected.
