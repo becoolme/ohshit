@@ -1,7 +1,7 @@
 ---
 title: ApeChain 原生收益漏洞虚增 APE 余额，链已暂停
 tags: [ApeChain, ApeCoin, 加密资产, 运行时]
-summary: ApeCoin 复盘确认原生收益回滚漏洞，1.38 亿 APE 在以太坊释放。Figge 称 DEX 流动性及 Binance／Coinbase／OKX 充提已恢复，但 ApeChain 出入路径仍受限。Blue 测试网补丁初测成功；主网恢复及库存补足仍待完成。
+summary: ApeChain 原生收益回滚漏洞将 1 APE 虚增为约 2.68 亿：1.38 亿在以太坊释放，约 1.304 亿冻结。Yuga 为 1.38 亿补足支持仍是计划。DEX 流动性及 Binance／Coinbase／OKX 充提已恢复，但 ApeChain 出入仍受限。Blue 测试网补丁初测成功，进一步验证及主网恢复仍待完成。
 splash: ApeChain 原生收益记账及 APE 跨链、质押流动性；这条链级攻击路径不需要受害者签署恶意交易。
 wipe: 等待官方确认排序器及跨链恢复；向接收方核对 APE 转账限制，保存受影响交易记录。
 inTheWildNote: ApeCoin 确认攻击及停链，Blockaid 与 Yuga 描述了实际资金提取。
