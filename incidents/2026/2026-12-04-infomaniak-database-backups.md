@@ -9,7 +9,7 @@ tags:
 - backups
 - web hosting
 ecosystems: []
-summary: "Infomaniak limits the December 4 backup download to one server. An encryption key was compromised, so encrypted copies are treated as exposed. Fewer than 0.2% of customers are potentially affected and were emailed. Access was blocked, keys replaced and the flaw fixed; exact fields and customer count remain undisclosed."
+summary: "Infomaniak limits the December 4 backup download to one server. An encryption key was compromised, so encrypted copies are treated as exposed. Fewer than 0.2% of customers are potentially affected and were emailed that evening. Access was blocked, keys replaced and the flaw fixed; exact fields and customer count remain undisclosed."
 splash: Customers whose website database backups were involved; Infomaniak says it emailed affected customers on December 4.
 wipe: Verify your notice with Infomaniak, identify the data in affected backups and assess any exposed credentials and personal records.
 inTheWild: 'yes'
