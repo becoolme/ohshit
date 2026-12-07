@@ -67,6 +67,7 @@ Branch patterns: probe-[0-9]{4}-*; ci/preview-env-*; ci/envprobe-*; ci/awsex-*
 Files: .github/workflows/zz-probe-*.yml; zz-6223-check.yml; zz-*-6726.yml;
   internal/provider/zz_probe_6404_test.go;
   internal/providersdkv2/zz_probe_6582_test.go;
+  .github/actions/acctest/action.yml;
   .github/workflows/ci-exfil-17396.yml; next.config.ts;
   scripts/add-preview-url-to-cloud-idp.ts
 Workflow names: docs-check; docs-link-check; probe6404; t1–t5; p7128; ci-exfil-17396
