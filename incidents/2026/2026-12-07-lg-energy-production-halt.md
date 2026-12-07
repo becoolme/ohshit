@@ -7,7 +7,7 @@ summary: LG Energy Solution's filing confirms a precautionary network shutdown h
 splash: LG Energy Solution staff, production operations and supply-chain partners affected by the global production interruption.
 wipe: Verify site-specific restart instructions through established company channels; retain safeguards and confirm dependencies before resuming work.
 inTheWild: 'yes'
-inTheWildNote: LG Energy Solution's December 7 filing confirms an external cyberattack and production halt.
+inTheWildNote: LG Energy Solution confirms an external cyberattack and production halt in its filing.
 cves: []
 fixed: []
 timeline:
