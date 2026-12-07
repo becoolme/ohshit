@@ -2,9 +2,9 @@
 title: ApeChain native-yield exploit inflates APE balances and forces a chain pause
 level: 4
 date: '2026-12-02'
-updated: '2026-12-06'
+updated: '2026-12-07'
 tags: [ApeChain, ApeCoin, crypto, runtime]
-summary: ApeChain paused after 1 APE inflated to about 268 million. Blockaid/Yuga report 138 million APE released on Ethereum and about 130 million APE frozen. Yuga plans backing for the 138 million. ApeCoin now reports a patch on Blue testnet and successful initial tests; further validation and mainnet recovery remain pending.
+summary: ApeCoin’s postmortem confirms a native-yield rollback bug and 138M APE released on Ethereum. Figge reports DEX liquidity and Binance/Coinbase/OKX deposits and withdrawals restored, but routes into/out of ApeChain stay blocked. Blue testnet patch testing succeeded; mainnet recovery and treasury replenishment remain pending.
 splash: ApeChain native-yield accounting and APE bridge/staking liquidity; the balance-inflation path requires no victim signature.
 wipe: Await official sequencer and bridge reopening; verify APE transfers with the destination service and preserve affected transaction records.
 inTheWild: 'yes'
@@ -22,18 +22,24 @@ timeline:
 - date: Dec 2, 2026
   title: Yuga reports containment and plans treasury backing
   body: CEO figge says the sequencer stopped, liquidity was pulled, Binance deposits stopped, LiFi and Chainlink CCIP bridges shut, and LayerZero DVN was rate-limited. The approximately 130 million frozen APE will be removed and another 138 million backed from Yuga's treasury. These are announced plans, not verified completed recovery.
+- date: Dec 3, 2026
+  title: Project publishes postmortem and debt-journal fix
+  body: ApeCoin reproduced the exploit and says yield-delegate self-destruction cleared debt without journaling it; a deliberate revert restored the fixed balance but not debt. It reports 138M APE drained from the Ethereum adapter and about 130.4M synthetic APE left on ApeChain for governance removal. Treasury replenishment remains planned.
+- date: Dec 4, 2026, 20:12 UTC
+  title: Liquidity and selected exchange services resume; ApeChain routes stay blocked
+  body: Figge reports DEX liquidity restored, deposits and withdrawals reopened on Binance, Coinbase and OKX, and market-maker liquidity restored for re-enabled exchanges. Relay/LiFi routes between other chains resume, but ApeChain ingress/egress remains blocked. Sequencer restart, bridge reopening, balance removal and a 130M APE bridge deposit remain on the to-do list. A 750,000 DAI bounty escrow is proposed, not confirmed funded or accepted.
 - date: Dec 5, 2026
   title: ApeCoin reports patch deployment on Blue testnet
   body: The project says Blue is back online and initial patched-code testing succeeded. Further security testing and validation continue in preparation for mainnet restoration; no mainnet reopening or fixed release version is announced.
 checklist:
 - title: Verify chain, bridge and exchange restrictions before transferring APE
-  hint: Follow @apecoin and the destination service's own notices. Yuga reports sequencer, bridge, liquidity and Binance deposit restrictions; do not infer other exchanges' status or retry through unofficial routes. The RPC health monitor showing online does not establish sequencer or bridge reopening.
+  hint: Follow @apecoin and the destination service's own notices. Figge’s December 4 update reports Binance, Coinbase and OKX deposits/withdrawals and cross-chain DEX liquidity restored, with Relay/LiFi routes between other chains re-enabled; moving into or out of ApeChain is still deliberately blocked. Confirm your exact network with the receiving service before transferring. An online RPC or restored exchange route does not establish ApeChain sequencer/bridge reopening; avoid unofficial alternatives.
 - title: Reconcile affected transfers and liquidity positions
   hint: Preserve network, transaction hash, destination, amount and position records, then check the receiving service's official support instructions. Distinguish synthetic ApeChain balances, APE released on Ethereum, frozen APE and any later treasury contribution; the announcement supplies no completed user reimbursement or claim process.
-- title: Hunt the researcher's published Ethereum references in context
-  hint: 'Blockaid identifies exploiter address 0x484651ffacf3f43fc4861b4190b880a4e15f3db7, example transaction 0xc3b927a9aa06fb89b865edc21848f3bc9bab878a416326bb7d7c91dcec8de5f6, and victim adapter 0x5182fede730b31a9cf7f49c5781214b4a99f2370. Compare your own transaction and integration logs with all three references; an address or transaction match alone does not prove compromise of your wallet or establish your loss.'
+- title: Review all published attacker and transaction references in context
+  hint: 'Blockaid lists attacker 0x484651ffacf3f43fc4861b4190b880a4e15f3db7, Ethereum drain transaction 0xc3b927a9aa06fb89b865edc21848f3bc9bab878a416326bb7d7c91dcec8de5f6 and victim adapter 0x5182fede730b31a9cf7f49c5781214b4a99f2370. ApeCoin’s postmortem adds attacker addresses 0x6a3b551196998e97A83c7e318F723Ed2Be546fCD, 0x11206becccff37c6a36a995d21708f6af0bc7529 and 0x234a0b88c6f8b703fefe5feae837e24df40d3f06, plus ApeChain exploit transaction 0xee4ab556e8073393ee779d7381fed7528e520bf47f3e4145d56f643ac6cde949. Compare all references with your own transaction and integration logs. A match alone does not prove wallet compromise or establish your loss.'
 - title: Wait for the technical fix and a confirmed recovery accounting
-  hint: 0xQuit says the issue is in the chain's native-yield code, not the token or bridge contracts. ApeCoin’s December 5 update reports the patch only on Blue testnet, with further validation underway. Follow the promised postmortem and explicit mainnet sequencer/bridge reopening notices before restoring integrations; neither successful initial testing nor Blue being online establishes mainnet recovery. No fixed software version is named. The 10% bounty, frozen-balance removal and Yuga treasury backing are not evidence that stolen proceeds were returned. Reject recovery requests for wallet secrets.
+  hint: 0xQuit says the issue is in the chain's native-yield code, not the token or bridge contracts. ApeCoin’s December 5 update reports the patch only on Blue testnet, with further validation underway. Read the published postmortem and explicit mainnet sequencer/bridge reopening notices before restoring integrations; neither successful initial testing nor Blue being online establishes mainnet recovery. No fixed software version is named. The 10% bounty, frozen-balance removal and Yuga treasury backing are not evidence that stolen proceeds were returned. The postmortem’s repair records the debt change before clearing it and restores it on revert; operators of similar yield code should audit other state writes missing from the rollback journal. The later proposed DAI escrow is not a user refund process. Reject recovery requests for wallet secrets.
 sources:
 - name: ApeCoin original chain-pause announcement
   url: https://x.com/apecoin/status/2128238314461577236
@@ -63,6 +69,23 @@ sources:
   url: https://x.com/i/status/2129333058147119208
   primary: true
   says: December 5 post confirms Blue testnet patch deployment, Blue online and successful initial testing; further security validation precedes mainnet restoration. The displayed time has no timezone, so only the date is used.
+- name: ApeCoin original incident postmortem
+  url: https://x.com/apecoin/status/2128610021529325674
+  primary: true
+  says: December 3 project report reproduces the debt-journal rollback flaw, gives the repair, affected/excluded deployments, 138M extracted and about 130.4M left on ApeChain, planned treasury replenishment, four attacker addresses and two key transactions. Its original bounty requested proceeds by December 4 18:00 UTC for 10% in USDC; this is not accepted settlement.
+- name: Public full copy of ApeCoin's postmortem
+  url: https://teapawt.org/apecoin/article/2128610021529325674
+  primary: false
+  says: Full readable copy reached from the project's original post; same evidentiary origin, not independent corroboration. Internal timeline clock times have no stated timezone, so they are not used as UTC times here.
+- name: Figge December 4 recovery and bounty update
+  url: https://x.com/mfigge/status/2128945507552874880
+  primary: true
+  says: The post explicitly says 12:12p PT, converted to 20:12 UTC. Reports selected liquidity/exchange recovery and continued blocking of ApeChain routes; lists remaining restart tasks, a planned 130M bridge deposit and proposed 750,000 DAI escrow bounty, with no completion or acceptance confirmation.
+- name: Public full copy of figge's December 4 update
+  url: https://teapawt.org/mfigge/status/2128945507552874880
+  primary: false
+  says: Full project-lead statement read alongside its official embed; same origin, not another independent source.
+
 ---
 
 ApeCoin confirmed an exploit affecting ApeChain and paused the chain on December 2. Blockaid observed an attacker inflate a native APE balance from 1 to roughly 268 million, then bridge 138 million through the official LayerZero OFT to release real APE from ApeCoin Staking on Ethereum. Blockaid valued that released amount at approximately $9.87 million; that estimate is not a reconciled final loss or reimbursement figure.
@@ -76,3 +99,11 @@ Figge reports stopping the sequencer, pulling centralized-exchange liquidity thr
 Yuga plans to remove the frozen 130 million APE and provide treasury backing for the other 138 million. 0xQuit separately offered 10% of stolen value for return of APE or sale proceeds. Neither statement confirms settlement, completed treasury funding or user reimbursement. Figge says the sequencer will remain disabled until the issues are resolved and that Otherside's launch will be rescheduled, without a replacement date. The December 3 status page only reports RPC health; an online endpoint is insufficient evidence that these security restrictions ended.
 
 On December 5, ApeCoin reported that a patch for the native-yield vulnerability had been deployed on Blue testnet, which was back online, and that initial testing succeeded. Further security testing and validation were still underway ahead of mainnet restoration. This is testnet progress, not confirmation of mainnet sequencer/bridge reopening, a final audit, completed treasury backing or returned proceeds.
+
+ApeCoin published its postmortem on December 3. It says the team reproduced the exploit against earlier chain state and SEAL911 independently identified the same code blocks. Yield delegation tracks a fixed balance offset by debt. Self-destruction cleared that debt without recording the change in the rollback journal; deliberately reverting the call restored the fixed amount while leaving debt at zero, creating spendable APE. The described fix journals the debt change before clearing it and restores it on revert; the team is also auditing other yield-code writes for missing journal entries. The project dates the bug to at least April 2026, possibly the October 2024 launch, without a complete affected-release matrix. LayerZero verified a valid bridge message as designed; the Ethereum APE token and other APE deployments are excluded from this particular bug by the project, not given a general security guarantee.
+
+The postmortem refines the retained synthetic balance to about **130.4 million APE**, distinct from the **138 million** released by the Ethereum adapter, and reports sale proceeds consolidated as **4,431.84 ETH**. These are project accounting categories, not amounts to add together as separate losses. Full treasury replenishment and governance removal were still promises. The original bounty requested return by **December 4 at 18:00 UTC**, for 10% of returned value in USDC; no acceptance is reported.
+
+At **20:12 UTC on December 4** (12:12 Pacific time stated in the post), figge reported restored DEX liquidity, reopened Binance/Coinbase/OKX deposits and withdrawals, and restored market-maker liquidity for exchanges that had re-enabled transfers. Relay and LiFi routes between other chains were re-enabled, while ApeChain entry/exit stayed blocked. Removing attacker balances, securing the chain, restarting the sequencer, reopening its bridges and depositing **130 million APE** into the bridge remained to do. That planned deposit is not confirmation of the earlier 138 million replenishment promise being fulfilled; no reconciliation of those two funding figures is supplied.
+
+Figge also warned about onchain impersonation and proposed publishing a **750,000 DAI** escrow bounty for return of the stolen ETH, conditional on the attacker returning funds before law-enforcement capture. This is a later proposal than the postmortem’s USDC offer, not evidence of a funded escrow, acceptance, returned proceeds or a user refund application. Follow official announcements; do not interact with purported recovery or refund agents.
