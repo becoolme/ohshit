@@ -7,7 +7,7 @@ tags:
 summary: Principal 称 12 月 2 日晚发现可疑活动后主动将全部系统下线。公司称活动已遏制，调查未发现客户数据或账户受影响；系统仍在恢复，部分客户仍会遇到延迟。原因、完整范围及恢复期限未公布。
 splash: 依赖 Principal 账户、退休金、保险及支持系统的客户和业务用户。
 wipe: 通过 Principal 自身恢复公告及既有支持渠道核实服务可用性，保留延迟请求记录。
-inTheWildNote: Principal 报告可疑活动，未披露具体漏洞利用或攻击机制。
+inTheWildNote: Principal 报告可疑活动；漏洞利用机制未披露。
 cves: []
 fixed: []
 timeline:
