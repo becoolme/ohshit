@@ -38,7 +38,7 @@ timeline:
   body: Perplexity says Slack re-enabled its app on the evening of December 4 US Eastern, and Slack for Computer and the Slack connector now work. Some workspaces need reinstall, channel restoration or renewed sign-in; Pipedream-powered connectors remain separately disabled.
 - date: Dec 6, 2026, 18:10 UTC
   title: OAuth Heartbeat resumes before full service restoration
-  body: Pipedream says the service that maintains, refreshes and validates OAuth connections is running again, so integrated applications should expect requests from Pipedream systems. It repeats its Connect and Workflows targets; this is not full recovery or a revocation-completion announcement.
+  body: Pipedream now explicitly dates resumption of the service that maintains, refreshes and validates OAuth connections to December 6 at 02:41 UTC, earlier than this notice, so integrated applications should expect requests from Pipedream systems. It repeats its Connect and Workflows targets; this is not full recovery or a revocation-completion announcement.
 - date: Dec 6, 2026, 20:42 UTC
   title: Internal usage-reporting and trace-logging services resume
   body: Pipedream says it has restarted the internal services enabling usage reporting and trace logging for Connect customers. It repeats the December 8 17:00 PST / December 9 01:00 UTC Connect target, with Workflows within 24 hours. This is partial service recovery, not full Connect availability or a statement about historical log completeness.
@@ -86,3 +86,5 @@ Perplexity’s **December 6 at 18:01 UTC** Slack notice reports Slack re-enabled
 At **20:42 UTC on December 6**, Pipedream reported restarting the internal services that enable **Connect usage reporting and trace logging**. Its Connect and Workflows restoration estimates remain unchanged. This is another partial recovery step; it does not establish that customer-facing Connect is fully available, that all historical traces are complete, or that credential revocation and forensics have finished.
 
 At **04:19 UTC on December 7**, Pipedream said it was bringing additional backend services supporting **Connect action executions** online. It still targeted Connect availability by **December 8 at 17:00 PST / December 9 at 01:00 UTC**, with Workflows within 24 hours. This is another backend recovery step, not an announcement that customer-facing Connect or every dependent connector has reopened; affected static-key revocation remains necessary.
+
+The provider has clarified that OAuth Heartbeat actually resumed at **02:41 UTC on December 6**; **18:10 UTC** is the announcement time. Use the earlier timestamp when comparing expected OAuth maintenance activity with your own logs, while continuing to investigate unrelated suspicious requests. It does not date full service restoration or completed static-key revocation.
