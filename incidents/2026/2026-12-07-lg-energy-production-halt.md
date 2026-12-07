@@ -3,7 +3,7 @@ title: LG Energy Solution reports global production halt after an external cyber
 level: 4
 date: '2026-12-07'
 tags: [LG Energy Solution, manufacturing, cyberattack, service disruption]
-summary: LG Energy Solution's filing confirms a precautionary network shutdown halted global production after a Dec 6 cyberattack. It plans staged restarts after security checks. Aju later reports partial recovery, but its exact facility count is unverified here. The cause, data impact and final financial effect remain unresolved.
+summary: LG Energy Solution's filing confirms a precautionary network shutdown halted global production after a Dec 6 cyberattack. It plans staged restarts after security checks. Aju later reports partial recovery, but its exact facility count is unverified here. The cause, data impact and final financial impact remain unresolved.
 splash: LG Energy Solution staff, production operations and supply-chain partners affected by the global production interruption.
 wipe: Verify site-specific restart instructions through established company channels; retain safeguards and confirm dependencies before resuming work.
 inTheWild: 'yes'
