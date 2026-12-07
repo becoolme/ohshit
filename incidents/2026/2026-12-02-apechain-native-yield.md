@@ -4,7 +4,7 @@ level: 4
 date: '2026-12-02'
 updated: '2026-12-07'
 tags: [ApeChain, ApeCoin, crypto, runtime]
-summary: ApeCoin’s postmortem confirms a native-yield rollback bug and 138M APE released on Ethereum. Figge reports DEX liquidity and Binance/Coinbase/OKX deposits and withdrawals restored, but routes into/out of ApeChain stay blocked. Blue testnet patch testing succeeded; mainnet recovery and treasury replenishment remain pending.
+summary: ApeChain’s native-yield rollback bug grew 1 APE to ~268M: 138M released on Ethereum, ~130.4M frozen. Yuga’s 138M backing remains planned. DEX liquidity and Binance/Coinbase/OKX transfers resumed, but ApeChain routes stay blocked. Blue testnet patch tests succeeded; further validation/mainnet recovery remain pending.
 splash: ApeChain native-yield accounting and APE bridge/staking liquidity; the balance-inflation path requires no victim signature.
 wipe: Await official sequencer and bridge reopening; verify APE transfers with the destination service and preserve affected transaction records.
 inTheWild: 'yes'
