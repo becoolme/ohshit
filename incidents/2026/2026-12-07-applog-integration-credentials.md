@@ -42,6 +42,10 @@ sources:
   url: https://tdnet-pdf.kabutan.jp/20261207/140120261207592725.pdf
   primary: true
   says: Company's reference translation explicitly gives JST for discovery and suspension. It corroborates the scope and response of the Japanese notice, which takes precedence; this is the same evidentiary origin.
+- name: ORO separate October 20 Studio website-form notice
+  url: https://www.oro.com/ja/pressrelease/2026/20261020.html
+  primary: true
+  says: Earlier, distinct incident concerned website contact-form submissions through Studio, not the December applog service and stored integration-credential incident. Used only to distinguish events.
 ---
 
 ORO disclosed on December 7 that an intruder stole information from its SaaS management service **applog, formerly dxeco**. Its investigation traces unauthorized access to December 4 onward. Confirmed theft of credentials for customers' external integrations creates a risk beyond the service itself and supports L4, even though the affected-customer and record counts are still unknown.
