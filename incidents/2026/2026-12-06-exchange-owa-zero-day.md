@@ -9,7 +9,7 @@ tags:
 - zero-day
 ecosystems:
 - exchange
-summary: Microsoft confirms exploitation of CVE-2026-145693 in on-premises Exchange OWA. Exchange SE at every update level is affected; Exchange Online is not. An emergency mitigation is available, with browser limitations and known side effects; a permanent SE security update is still pending.
+summary: Microsoft confirms CVE-2026-145693 exploitation in on-premises Exchange OWA; all SE update levels are affected, Exchange Online is not. Updated EOMT now directly supports this CVE; EEMS rollout continues. The mitigation has browser limits and known side effects; a permanent SE update remains pending.
 splash: On-premises Exchange SE OWA users who open a crafted email and meet interaction conditions; unsupported 2016/2019 also remain vulnerable.
 wipe: Apply and verify Microsoft’s emergency mitigation on every affected server; avoid IE/IE mode and track the pending Exchange SE update.
 inTheWild: 'yes'
@@ -32,11 +32,16 @@ timeline:
 - date: Dec 7, 2026
   title: Microsoft staff explains that mitigation metadata is still rolling out
   body: In replies on the disclosure, Microsoft staff member Bhalchandra_Atre-MSFT says the mitigation XML is still deploying. EOCS version 1.0.21 is old; version 1.0.23 should allow mitigation application. This is a rollout check, not proof that any individual server has applied protection.
+- date: Dec 7, 2026
+  title: Microsoft updates EOMT and the recommended CVE parameter
+  body: The Exchange Team says EOMT has been updated and now instructs administrators to use CVE-2026-145693 directly. EEMS XML is still propagating, with full availability estimated within several hours rather than confirmed complete. EOMT documentation explains the shared May/December IIS rules and original-CVE backup requirement for rollback; no permanent SE fix is announced.
 checklist:
 - title: Check every affected server and its mitigation state
   hint: Inventory on-premises Exchange SE and unsupported 2016/2019. In Exchange Management Shell, use Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked, then inspect the current Exchange Health Checker HTML report’s EEMS results at https://aka.ms/ExchangeHealthChecker. Check blocked entries as well as applied ones; Microsoft Learn maps this protection to M2. A June or later build alone is not proof of mitigation for the December flaw.
 - title: Apply the emergency protection and verify it actually took effect
-  hint: Microsoft recommends enabled Exchange EM Service on Exchange SE updated to June 2026 or later; older builds cannot fetch new mitigations through that service. Check organization/server MitigationsEnabled settings and Office Config Service connectivity. If M2 is blocked, remove only that relevant entry while preserving other blocked mitigations, then let EM reapply it. For disconnected or otherwise unable-to-use-EM servers, obtain the latest EOMT through https://aka.ms/UnifiedEOMT and run .\EOMT.ps1 -CVE "CVE-2026-42897" in elevated Exchange Management Shell on each target. The May CVE parameter is intentional. Recheck the effective rule and Health Checker result afterward; a skipped server or a “code fix” result for the May CVE is not proof that the December mitigation is applied. If the current tool cannot apply it, seek Microsoft support rather than assuming protection.
+  hint: Microsoft recommends enabled Exchange EM Service on Exchange SE updated to June 2026 or later; older builds cannot fetch new mitigations through that service. Check organization/server MitigationsEnabled settings and Office Config Service connectivity. Review M2/M2.1.0 applied and blocked entries; remove only relevant blocks while preserving unrelated ones, then let EM reapply protection. If EM cannot be used, download the latest EOMT through https://aka.ms/UnifiedEOMT and run .\EOMT.ps1 -CVE "CVE-2026-145693" in elevated Exchange Management Shell. For the fleet, Microsoft gives Get-ExchangeServer | Where-Object { $_.ServerRole -ne "Edge" } | .\EOMT.ps1 -CVE "CVE-2026-145693". This December 7 instruction supersedes its earlier May-CVE command. Recheck the effective rule and Health Checker afterward; a skipped target or May-only code-fix result is not proof of December protection. Escalate persistent failures.
+- title: Check prerequisites and preserve the shared-rule backup
+  hint: "EOMT requires administrator rights, PowerShell 3 or later, IIS and its URL Rewrite Module; remote targeting also needs Exchange Management Shell and WinRM. Missing prerequisites or unreachable targets can be skipped. Preview with .\\EOMT.ps1 -WhatIf -CVE \"CVE-2026-145693\". On disconnected systems install URL Rewrite beforehand and use -SkipAutoUpdate; MSERT downloads require internet. Preserve EOMT's per-CVE JSON backup under %WINDIR%\\System32\\inetsrv\\config\\. May and December use identical IIS rules: if one is already enabled, applying the other skips changes and creates no second backup. Rollback must use the CVE that originally applied the rule; the other ID can fail for lack of a backup. Removing the shared rule removes mitigation for both CVEs, whose permanent fixes must be checked separately; legacy scripts require their own rollback mechanism. Do not roll back current protection merely because May was patched."
 - title: Inspect failures using the documented service checks
   hint: 'Microsoft Learn provides Test-MitigationServiceConnectivity.ps1 in the Exchange V15\Scripts directory and Get-Mitigations.ps1 for applied, blocked or failed mitigations. Run them on Mailbox servers, not management-tools-only systems. Review Windows Application events from MSExchange Mitigation Service, especially error 1008, and the Exchange V15\Logging\MitigationService log directory. These are mitigation diagnostics, not published attack indicators. In a December 7 reply, Microsoft staff directs administrators to open https://officeclient.microsoft.com/getexchangemitigations from the affected Exchange server: EOCS version 1.0.21 means old metadata still being rolled out; 1.0.23 should allow application. Recheck the applied rule afterward; a feed version or successful connectivity test alone is not proof of protection. Escalate persistent application failures.'
 - title: Move OWA access out of IE mode and plan for known side effects
@@ -47,7 +52,7 @@ sources:
 - name: Microsoft Exchange Team December 6 disclosure and mitigation instructions
   url: https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588
   primary: true
-  says: Confirms exploitation, all Exchange SE update levels affected, Exchange Online excluded, unsupported older releases, EM/EOMT options, IE limitation, known issues and pending permanent update. December 7 Microsoft staff replies describe still-deploying EOCS metadata and the 1.0.21/1.0.23 distinction, separate from community reports.
+  says: Confirms exploitation, scope, EM/EOMT options, browser limitations, known issues and pending permanent update. December 7 revision says EOMT is updated, changes the command to CVE-2026-145693 and estimates EEMS XML availability within several hours. Earlier staff replies describe EOCS 1.0.21/1.0.23 rollout checks, not proof of per-server application.
 - name: Microsoft Learn Exchange Emergency Mitigation service documentation
   url: https://learn.microsoft.com/en-us/exchange/plan-and-deploy/post-installation-tasks/security-best-practices/exchange-emergency-mitigation-service?view=exchserver-2019
   primary: true
@@ -55,7 +60,15 @@ sources:
 - name: Microsoft CSS-Exchange EOMT documentation
   url: https://microsoft.github.io/CSS-Exchange/Security/EOMT/
   primary: true
-  says: Documents EOMT usage and prerequisite checks, including skipping servers where a code fix or mitigation is found, plus status, disabled-rule and name-conflict handling. Does not establish that a May code-fix result repairs the December vulnerability.
+  says: December 7 documentation lists CVE-2026-145693 as the default, direct apply/status commands, prerequisites and skipped targets, disabled-rule/name-conflict handling and shared-rule rollback. Applying the second CVE to an already mitigated server creates no second backup; rollback uses the originally applied CVE and removes shared protection.
+- name: Microsoft published EOMT script
+  url: https://github.com/microsoft/CSS-Exchange/releases/latest/download/EOMT.ps1
+  primary: true
+  says: Read-only inspection of version 26.12.07.1526 confirms a separate CVE-2026-145693 definition and December-CVE command support. Its internal code-fix threshold is not a published Exchange fixed-release announcement; no script was executed during verification.
+- name: CERT-EU advisory 2026-023
+  url: https://cert.europa.eu/publications/security-advisories/2026-023/
+  primary: true
+  says: December 7 advisory reinforces per-server mitigation verification, M2.1.0 applied/blocked checks, avoiding IE modes and migration from unsupported releases. Its May-CVE EOMT examples reflect the earlier Microsoft instructions; the newer vendor revision now specifies the December CVE.
 updated: '2026-12-07'
 ---
 
@@ -63,9 +76,13 @@ Microsoft disclosed **CVE-2026-145693** on December 6 and says exploitation has 
 
 Every update level of on-premises Exchange Server Subscription Edition is affected. Exchange Online is excluded. Microsoft treats unsupported Exchange 2016 and 2019 as permanently vulnerable. There is no permanent SE security update yet; the published response is an interim mitigation identical to the one for **CVE-2026-42897**. This is a separate December disclosure, not a new count of the May bug.
 
-Apply protection and verify the result on each server. The current EOMT documentation describes skipping targets with a code fix or existing mitigation. Because the vendor instructs administrators to reuse a May-CVE tool path for this new flaw, a May “code fix” result alone cannot establish December protection. Check the effective mitigation, including disabled or blocked state, and escalate application failures to Microsoft. The disclosure’s comment thread contains administrator reports of skips; those reports do not establish the state of every installation.
+Apply protection and verify the result on each server. Earlier instructions reused the May-CVE tool path, and administrators reported targets being skipped. On December 7, Microsoft updated EOMT and its instructions to use **CVE-2026-145693 directly**. Obtain the latest script rather than modifying an older copy to bypass checks. The published script read during verification identifies itself as version 26.12.07.1526 and includes a separate December-CVE definition; this is a tool version, not an Exchange security update. A May-only code-fix result, skipped target or running service alone does not prove December protection. Check enabled, blocked and effective mitigation state and escalate failures to Microsoft.
 
 The CSP protection does not work in IE or Edge IE mode. It also affects OWA calendar printing, inline images, the OWACalendar.Proxy healthset and published calendars. These operational limits do not change Microsoft’s confirmed exploitation finding. No victim count, campaign attribution or attack IoCs are published in the cited vendor instructions.
 
 On December 7, Microsoft staff member Bhalchandra_Atre-MSFT explains in the vendor’s disclosure thread that mitigation XML deployment is still in progress. Check the feed from the affected Exchange server: the reply identifies EOCS 1.0.21 as old metadata and 1.0.23 as the version that should permit application. Neither that version check nor a running EM service replaces verification that the effective mitigation is present.
+
+The updated main announcement still describes EEMS XML propagation and estimates full availability within several hours. It does not confirm completion or give an exact completion timestamp. CERT-EU's December 7 advisory also calls for immediate verification and checking that M2.1.0 is not blocked; its earlier May-CVE command examples should be read alongside Microsoft's newer December-CVE instructions.
+
+EOMT's May and December mitigations share the same IIS rules. Applying the second CVE to a server already protected by those rules skips changes and creates no additional per-CVE backup. If rollback becomes appropriate under later vendor guidance, use the CVE that originally applied the rule and its saved backup; rolling it back removes protection for **both** CVEs. A completed May patch does not authorize removal while the December security update remains pending. The tool documentation's generic rollback/status descriptions and internal version thresholds are not evidence that a permanent December fix has shipped.
 
