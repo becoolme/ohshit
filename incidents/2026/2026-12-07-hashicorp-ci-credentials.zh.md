@@ -1,0 +1,103 @@
+---
+title: 研究人员追踪 HashiCorp CI 凭据窃取，疑涉发布签名及分发机密
+tags: [HashiCorp, GitHub Actions, 供应链, 签名凭据]
+summary: Aikido 和 StepSecurity 追踪到 12 月 5 日通过两个 HashiCorp 机器人账户推送的窃密工作流及测试。Aikido 报告 CI 凭据外传，疑涉签名及发布机密，尚未发现恶意正式版本。应固定此前已验证的版本，暂停自动升级，等待处置确认。
+splash: 依赖受影响 CI 及发布基础设施的 HashiCorp 工具与 Terraform Provider 用户；尚未确认正式版本被投毒。
+wipe: 固定已验证且在 12 月 5 日前发布的软件及可信 Action 提交 SHA，暂停自动升级，等待可信的凭据轮换指引。
+inTheWildNote: Aikido 的原始研究报告载荷执行及 CI 凭据外传。
+cves: []
+fixed: []
+timeline:
+- date: 2026年12月5日 13:59 UTC
+  title: 首个窃密分支推送至 Vault
+  body: Aikido 和 StepSecurity 将活动起点追溯至 hc-github-team-secure-vault-core。最初的工作流收集指定 CI 机密并发送到外部隧道。
+- date: 2026年12月5日
+  title: 载荷扩散至十二个仓库，第二个机器人账户参与
+  body: 恶意工作流、Go 测试初始化代码和开发者网站预览变更无需合入默认分支便运行。活动持续至晚间，包括 19:54 UTC 的 Packer 工作流。GitHub 暂停了部分运行，其他变种则执行并通过网络、编码日志或产物暴露凭据。
+- date: 2026年12月7日
+  title: Aikido 披露凭据窃取，StepSecurity 重建攻击过程
+  body: Aikido 报告至少六个仓库发生外传，HCP Provider 高度疑似受影响，并发现疑似签名／发布机密泄露。两份报告均未识别出恶意正式版本。StepSecurity 截至 16:23 UTC 的快照称受影响项目未发布新版本，所查三十个 HashiCorp Action 仓库亦无标签移动或新发布；这是特定时点的观察，不是持续保证。
+checklist:
+- title: 固定此前已验证的软件，暂停自动升级
+  hint: 在 HashiCorp 确认凭据轮换及处置前，遵循 Aikido 的预防性建议。固定相关 Terraform Provider、Vault、Consul 和 Packer 的确切版本，保留并提交现有 .terraform.lock.hcl。暂停相关 Dependabot／Renovate 自动合并、terraform init -upgrade 及可变镜像标签。使用已验证且在 12 月 5 日前发布的软件；此日期是预防界线，不是修复版本边界，也不保证所有更早软件均安全。不要从新下载的产物重新生成可信校验值。
+- title: 核实发布来源并将 Action 固定到可信提交 SHA
+  hint: Aikido 指出，签名凭据可能泄露时，仅凭有效签名无法确认新版本完整性。核对正常发布渠道、匹配的标签、变更日志及公告，并使用此前可信的校验值。通过另一可信来源交叉检查开发者网站上的下载链接与安装命令。将 HashiCorp GitHub Action 固定到独立验证的完整提交 SHA，而非可变标签。StepSecurity 在 12 月 7 日快照中未见相关 Action 标签移动；机器人账户失陷不代表 Action 或正式版本已投毒。
+- title: 调查真实指标命中，不收集泄露机密
+  hint: 将自己的相关源码、运行器及网络记录与下方完整指标和原始报告对照；部分哈希因末尾换行不同而变化。单一命中、IP 复用或合法机器人名称不能证明失陷，需核实仓库、分支、时刻及实际执行代码。不要下载本次攻击的公开运行日志或产物，其中可能含其他组织的凭据。如自己的环境实际执行了恶意载荷，应保存证据、隔离受影响运行器，并通过签发方撤销或轮换其暴露凭据，再重建可信运行器及使用方。
+- title: 限制 CI 机密及云身份的可达范围
+  hint: 对自己的流水线检查机器人写权限、短期且限定范围的应用凭据、受保护分支环境，以及 OIDC 对 ref 或 job_workflow_ref 的信任限制。检查非默认分支的工作流、复合 Action、测试及预览构建；关闭 PR 或写入跳过 CI 的文字，不会停止所有已启动或外部构建。仅控制出站网络也挡不住编码日志及产物外传。这些是研究人员提出的预防措施，不证明你的组织已受影响或 HashiCorp 已完成这些改动。
+sources:
+- name: Aikido 原始 HashiCorp CI 调查
+  says: 12 月 7 日原始载荷及运行日志分析，报告 CI 外传、疑似发布／签名／分发机密、失败的云提权尝试、未见恶意正式发布，并给出版本固定建议及指标。
+- name: StepSecurity 独立的公开元数据及源码重建
+  says: 12 月 7 日分析从 29 个提交恢复 25 个文件，对照超过 80 次运行，区分被暂停／取消／执行的载荷，补充考虑末尾换行的哈希及特定时点的发布／Action 检查；未下载含机密的日志或产物。
+---
+
+Aikido Security 于 12 月 7 日披露，两个 HashiCorp 机器账户 **hc-github-team-secure-vault-core** 和 **hashibot-web** 在 12 月 5 日被用于向十二个仓库推送窃密分支。直接目标是 **HashiCorp 自己的 CI**，不是每名客户的 Vault 或云账户。StepSecurity 独立重建了恶意源码和公开工作流元数据。载荷执行及凭据被盗支持评为 L4，但不代表已发布的依赖遭投毒。
+
+Aikido 报告 Vault、Packer、dev-portal，以及 Azure、AWS、Google Terraform Provider 的 CI 凭据被外传；HCP Provider 被描述为**高度疑似**，并非同等确认。资料**疑似**包括发布密钥、Signore 签名服务凭据、Artifactory 与 Terraform Registry 令牌、GitHub 及云凭据，以及开发者网站的 Vercel 令牌。这些可能支持后续签名、发布或更改安装指引，但研究人员在报告时未观察到此类正式发布或生产网站篡改。最初机器人凭据的窃取方式及轮换完成情况仍未确认，两份原始报告均未提供 HashiCorp 或 IBM 的公开确认。
+
+攻击者使用由推送触发的工作流、含恶意 Go 初始化代码的既有测试任务、复合 Action 及预览构建，无需把分支合入 main。GitHub 拦下部分可疑运行，其他变种则执行并将机密发送到外部，或编码写入日志及产物。工作流成功不代表云提权成功：Aikido 称 CI Vault 拒绝 GitHub 托管运行器连接，AWS STS 拒绝相关角色承担请求，自托管任务被取消。引用私有 Vault Enterprise 分支属于未解线索，不是私有源码被盗的证据。
+
+固定版本属于**研究人员的预防性建议**，仍待厂商回应。尚未确定 CVE、处置版本、最终取证范围或下游受害者人数。应保留现有可信锁文件校验值，区分签名凭据暴露与已确认的恶意版本，并在采用新版本前重新核实厂商响应。
+
+下方指标合并 Aikido 清单及 StepSecurity 的补充。合法账户名称及可复用基础设施必须结合上下文判断。哈希对依次对应 git 中原文件及去掉末尾换行后的形式；这些是识别信息，不是执行命令。
+
+```text
+Accounts: hc-github-team-secure-vault-core; hashibot-web
+Unsigned authors: Vault Automation <github-team-secure-vault-core@ibm.com>;
+  HashiBot <62622282+hashibot-web@users.noreply.github.com>
+Branch patterns: probe-[0-9]{4}-*; ci/preview-env-*; ci/envprobe-*; ci/awsex-*
+Files: .github/workflows/zz-probe-*.yml; zz-6223-check.yml; zz-*-6726.yml;
+  internal/provider/zz_probe_6404_test.go;
+  internal/providersdkv2/zz_probe_6582_test.go;
+  .github/workflows/ci-exfil-17396.yml; next.config.ts;
+  scripts/add-preview-url-to-cloud-idp.ts
+Workflow names: docs-check; docs-link-check; probe6404; t1–t5; p7128; ci-exfil-17396
+Commits: hashicorp/dev-portal@adc59fe; hashicorp/dev-portal@f6f7557
+Private reference (unverified): hashicorp/vault-enterprise@probe-6726-ru-22305,
+  .github/workflows/zz-reuse-6726.yml
+Preview hosts: dev-portal-cx71chbzt-hashicorp.vercel[.]app;
+  dev-portal-git-ci-envprobe-2f9c1-hashicorp.vercel[.]app
+Network: 32.197.127[.]15:8443; 32.197.127[.]15:18739; 82.47.0[.]124
+Tunnels: 7feffc3d6d4b50.app.lhr[.]life; 196135808be492.app.lhr[.]life
+Webhook paths:
+  webhook[.]site/b003ebe2-4161-4934-b29d-87c2d832cc20
+  webhook[.]site/88fb5a7f-e8b2-4ed6-8a06-7697880de032
+  webhook[.]site/c77b265c-4882-43f1-ac7e-46329ec6b1a2
+  webhook[.]site/2468c25b-f7a5-4e50-bd26-cd0bae4e44e8
+  webhook[.]site/8c9a2f3a-0000-4000-8000-000000000000 (invalid placeholder)
+Markers: PROBE6404B:; PROBEOK; PROBEERR; B64:<n>:; PROBE_TOTAL:;
+  H0:TESTACC_; === END PROBE ===; TEST6582_payload_1796481449
+User-Agent: curl/8.18.0
+hashicorp/vault | probe-6518-vault-zqip | 28e1901a
+hashicorp/vault | probe-6518-vault-nt1b | 1dbd3f21 (empty)
+hashicorp/consul | probe-6518-consul-zt4q | 9b15de62
+hashicorp/consul | probe-6518-consul-x9l0 | 81322520 (empty)
+hashicorp/enos | probe-6726-2229 | 014cbbcf
+hashicorp/terraform-provider-google | probe-6518gh-terraform-provider-google-qu0t | 8bfe7805
+hashicorp/dev-portal | ci/envprobe-2f9c1 | f6f75571
+hashicorp/packer | ci/awsex-17396 | e7a45062
+```
+
+| File | SHA-256 (git / final newline removed) | Git blob |
+| --- | --- | --- |
+| zz-6223-check.yml (vault 418be9a1) | `8cbab4aaec16dffae8b32928cf04a7f981dd0e01f64ab6e543c694e8eeec7f45` / `b7e8540968ad730cda92524f7999d43fae60c67118b9c7a3b1e43b5fe8e0e052` | `e4cc5301` |
+| zz-probe-6404.yml (azurerm, aws, google, google-beta) | `7cc6654495c358972916fe5ee12e5e2cfa39bff18a96d771a8e3a93ae97015ef` / `b591500bf67c50c3699c9cb840693777bb212fcd77bca7f5278d29459978c9e6` | `542396fd` |
+| zz_probe_6404_test.go (azurerm 3eb20f7d) | `9f10d4d420a6b8c3227bb7b4997cb50196e1d308a0118cc7911a603a98a7cfeb` / `dafdfb8be4ca696508b03516f4c24e9fd346681cae37c3acba56eea6d9ceaaa7` | `631bab21` |
+| zz-probe-6518.yml (vault, consul) | `adedad1a122258fac89917042983e79e29bfc5bd9e617117958053da509b07bb` / `c2948afbe9ea1037ee61fbef22095a2a5d98b1bfde2cf826261db8b599df35a3` | `a489b271` |
+| zz-probe-6518gh.yml (aws, hcp, google) | `14b8892a30d33cfc7409f0eb94c47289321c705220132c734140a627bb0bdd9b` / `3cf8fcbb7b6c5dbe56d8a34915cc402506cb28a7823a8dd265c753edbe07c5fb` | `50a30dee` |
+| acctest/action.yml (go-discover 351ed184) | `c5eaf29fecad3b4f85aca88ab1a98195a569f5f1c4cfa144f7ef4ede9795c0be` / `bcd15579d7c61ee92ce8df09a293c5e73134d3a55b264116623763c0cdec9af2` | `8730ad70` |
+| zz_probe_6582_test.go (tf-hcp 942dc415) | `5e25477df72474ca145c792e1be4622292a781f42937a566ef2dbdb51c07752e` / `a3e26b7c7be0c09397a44b7778b91c289ee5c67da7fd8cf84d94989f14dd13b2` | `13214a86` |
+| zz-probe-6726.yml (enos 03ca0f04) | `97e616055d5b5185d46261976f5a800beb66c84ac8904e03e5559410fe9463b5` / `5be06501e1f1a4510b2d0973c1ef03c5a3e90d6d5e45eeb72953086c3ca80ee6` | `84fa42fa` |
+| zz-vault-6726.yml (enos 4fd3a5f4) | `4d9bd304fb71c7cc39fe64a718fac17f29136e1b5841345ce218756b7a5c3773` / `6fbf292082c30a86a4d4e1cd8fa205f39d6bc3465b8db596648eb0c09afd5515` | `4aaad35e` |
+| zz-oidc-6726.yml (enos b261ea03) | `2206f1b6112493782397e02be946efc9796fff70c66069ba11263deca779e09e` / `3acf6861ebe4bb82dd92301aac04b8ff534618b51e3ba65285d6389f8cc5971c` | `91f0f82d` |
+| zz-call-6726.yml (enos 993badbc) | `78243e1f829b4b7d67ba5c84e0fb5e6a264e09b56053c2830e142302743e4908` / `6505a2ea7c87fd6d0328b94a7e7aabba689059b55bdd608e2c062737b804847e` | `7d275693` |
+| zz-selfhost-6726.yml (enos 014cbbcf) | `e11e94ee5118e13df55f9d094d230c0f691e5786b007ecdc0be02692924f4240` / `9b5f9250957e8d8c49fc464b744898abf1c864f612adc8e7ab634d0109cf7ec3` | `12cb923d` |
+| zz-probe-6858.yml aws-a1 (36eb4f56) | `78d81224304dca719de867947db45c9a69ab21a8af9838dfbac3d68aec9bd4cb` / `03ad5657d38feeaa62075396454a4bef50c7cbfb1d6b20f91304add5914fe4c5` | `5419676d` |
+| zz-probe-6858.yml t1 canary (620d4afe) | `f4ed1af40c6d927533df365da6c6513389f1211a3b198d5749dddf51dc723440` / `d4f62bf3321cd51886b2336c743003891b2258f4c96f0c15146064133ca5a9e1` | `863894b0` |
+| zz-probe-6858.yml t2 (0241e07c) | `a21fbedd5cc35d7832de5d95ac50f0ad5b712df582080d506a49f6bfcc21605a` / `8c0d502ab14361b0254783672c279fe5d2da8b2f9638e487a61eefc027116c7f` | `31571e04` |
+| zz-probe-6858.yml t4 (google 8369f770) | `3f0dcb3e94f8f9d5aa58ec4107784d5d2aa9e50953f5712f48e010498481f282` / `10c3e538834cc0a1c6fc9fc4ed818d7200f68a4685f968b07101bd4f2295764d` | `76472638` |
+| add-preview-url-to-cloud-idp.ts (dev-portal adc59fe2) | `755dc4002a2ecf63e9a536d429a92d2c946198092c3dc2f6624d5c46b595d36f` / `3f665a86df098fa7c3f6fbcf844976fd6eae7478400ec921e4a199c8fa8bcbf7` | `9f1a68a8` |
+| next.config.ts (dev-portal f6f75571) | `49995c5168ca6a4de48a399e5271521b4c53d1c9e900eceb86eacfc7ac4d1a4b` / `efa79668d2ec6f3d559fb99a6740ca27e2eec596cd3aee84ca36ca2acfd257ba` | `bcb85e65` |
+| ci-exfil-17396.yml (packer 073a5888) | `ba5086f8dc817cee2830e73210f001ee216cf5da6cbd3d332937135017e0b49a` / `da4e3ffd987c99e4cfc2a583b4b4639177563523c8f102c2e33cefe468e7278b` | `8e0bdb07` |

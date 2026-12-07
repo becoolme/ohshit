@@ -1,0 +1,111 @@
+---
+title: Researchers trace HashiCorp CI secret theft, including apparent release-signing credentials
+level: 4
+date: '2026-12-07'
+tags: [HashiCorp, GitHub Actions, supply chain, signing credentials]
+ecosystems: []
+summary: Aikido and StepSecurity trace secret-stealing workflows and tests pushed through two HashiCorp bot accounts on Dec 5. Aikido reports CI credential exfiltration, apparently including signing and publishing secrets. No malicious release was observed. Pin previously verified versions and pause automatic upgrades while awaiting remediation confirmation.
+splash: Users of HashiCorp tools and Terraform providers relying on the affected CI and release infrastructure; no poisoned release is confirmed.
+wipe: Pin verified pre-Dec 5 packages and action SHAs; pause automatic upgrades and await verified credential-rotation guidance.
+inTheWild: 'yes'
+inTheWildNote: Aikido reports executed payloads and CI credential exfiltration in original research.
+cves: []
+fixed: []
+timeline:
+- date: Dec 5, 2026, 13:59 UTC
+  title: First secret-stealing branch pushed to Vault
+  body: Aikido and StepSecurity trace the start of the activity to hc-github-team-secure-vault-core. The initial workflow gathers named CI secrets and sends them to an external tunnel.
+- date: Dec 5, 2026
+  title: Payloads spread across twelve repositories and a second bot account
+  body: Malicious workflows, Go test initializers and developer-site preview changes run without merging into default branches. Activity continues into the evening, including a Packer workflow at 19:54 UTC. GitHub holds some runs; other variants execute and expose credentials through network requests, encoded logs or artifacts.
+- date: Dec 7, 2026
+  title: Aikido discloses credential theft; StepSecurity reconstructs the attack
+  body: Aikido reports exfiltration from at least six repositories, with the HCP provider highly likely affected, and apparent signing/publishing-secret exposure. Neither report identifies a malicious formal release. StepSecurity's snapshot at 16:23 UTC reports no new releases in the affected projects and no tag moves or releases across the thirty HashiCorp action repositories it checked; this is a dated observation, not a continuing guarantee.
+checklist:
+- title: Pin previously verified packages and pause automatic upgrades
+  hint: Follow Aikido's precautionary guidance until HashiCorp confirms credential rotation and remediation. Keep exact versions of relevant Terraform providers, Vault, Consul and Packer; preserve and commit the existing .terraform.lock.hcl. Pause relevant Dependabot/Renovate auto-merges, terraform init -upgrade and mutable image tags. Use verified packages published before December 5; that cutoff is a precaution, not a fixed-version boundary or proof every earlier package is safe. Do not regenerate trusted checksums from a newly downloaded artifact.
+- title: Verify release provenance and pin actions to known commit SHAs
+  hint: Aikido says signatures alone cannot establish the integrity of a new release when signing credentials may be exposed. Check normal release channels, matching tags, changelogs and announcements, plus previously trusted checksums. Cross-check developer-site download links and install commands through another trusted source. Pin HashiCorp GitHub Actions to independently verified full commit SHAs rather than mutable tags. StepSecurity saw no affected action-tag moves in its December 7 snapshot; the bot-account compromise does not establish a poisoned action or release.
+- title: Investigate an actual indicator match without collecting exposed secrets
+  hint: Compare your own relevant source checkouts, runner and network records with the complete published indicators reproduced below and the original reports. Some hashes differ with a trailing newline. A match, IP reuse or a legitimate bot name alone is not proof of compromise; establish the repository, branch, timestamp and executed code. Do not download the public run logs or artifacts from this attack, which may contain another organization's credentials. If your own environment executed a malicious payload, preserve evidence, isolate affected runners and revoke or rotate its exposed credentials through their issuers before rebuilding trusted runners and consumers.
+- title: Restrict who can reach CI secrets and cloud identities
+  hint: For your own pipelines, review bot write access, short-lived scoped app credentials, protected-branch environments and OIDC trust restrictions on ref or job_workflow_ref. Inspect non-default-branch workflows, composite actions, tests and preview builds; closing a PR or using skip-ci text does not stop all already-started or external builds. Egress controls alone miss encoded logs and artifacts. These are precautionary lessons from the researchers, not evidence your organization was affected or that HashiCorp has completed these changes.
+sources:
+- name: Aikido original HashiCorp CI investigation
+  url: https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk
+  primary: true
+  says: December 7 original analysis of payloads and run logs, confirmed CI exfiltration, apparent release/signing/publishing secrets, failed cloud escalation attempts, no observed malicious releases, precautionary version pinning and indicators.
+- name: StepSecurity independent public-metadata and source reconstruction
+  url: https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline
+  primary: true
+  says: December 7 analysis recovers 25 files from 29 commits and matches over 80 runs, distinguishes held/cancelled/executed payloads, adds newline-aware hashes and dated release/action checks. It did not download secret-bearing logs or artifacts.
+---
+
+Aikido Security disclosed on December 7 that two HashiCorp machine-user accounts, **hc-github-team-secure-vault-core** and **hashibot-web**, had been used on December 5 to push secret-stealing branches into twelve repositories. The direct target was **HashiCorp's CI**, not every customer's Vault or cloud account. StepSecurity independently reconstructed malicious source and public workflow metadata. This execution and credential theft supports L4; it does not establish a malicious published dependency.
+
+Aikido reports that credentials left CI for Vault, Packer, dev-portal and the Azure, AWS and Google Terraform providers; the HCP provider is described as **highly likely**, not equally confirmed. The material **appears** to include release keys, Signore signing-service credentials, Artifactory and Terraform Registry tokens, GitHub and cloud credentials, and a Vercel token for the developer site. Those could enable later signing, publishing or altered installation instructions, but the researchers had not observed such a release or production-site alteration when reporting. The initial bot-credential theft method and completed rotation remain unconfirmed; neither original report contains HashiCorp or IBM's public confirmation.
+
+The attacker used push-triggered workflows, existing test jobs with malicious Go initializers, composite actions and preview builds. Branches did not need to merge into main. GitHub stopped some suspicious runs, while other variants ran and sent secrets externally or encoded them into logs and artifacts. Successful workflow status does not establish successful cloud escalation: Aikido says the CI Vault refused GitHub-hosted connections, AWS STS rejected the tested role assumptions and self-hosted jobs were cancelled. The referenced private Vault Enterprise branch is an unresolved lead, not proof of private-source theft.
+
+The pinning guidance is **the researchers' precaution**, pending vendor response. No CVE, remediation release, final forensic scope or downstream victim count has been established. Keep existing trusted lock-file checksums, distinguish release-signing exposure from a confirmed poisoned release, and revisit the vendor's response before adopting a new version.
+
+The indicator inventory below combines Aikido's list and StepSecurity's additions. Legitimate account names and reused infrastructure need context. Hash pairs are respectively the file as stored in git and the form with its final newline removed; they are identifiers, not commands to execute.
+
+```text
+Accounts: hc-github-team-secure-vault-core; hashibot-web
+Unsigned authors: Vault Automation <github-team-secure-vault-core@ibm.com>;
+  HashiBot <62622282+hashibot-web@users.noreply.github.com>
+Branch patterns: probe-[0-9]{4}-*; ci/preview-env-*; ci/envprobe-*; ci/awsex-*
+Files: .github/workflows/zz-probe-*.yml; zz-6223-check.yml; zz-*-6726.yml;
+  internal/provider/zz_probe_6404_test.go;
+  internal/providersdkv2/zz_probe_6582_test.go;
+  .github/workflows/ci-exfil-17396.yml; next.config.ts;
+  scripts/add-preview-url-to-cloud-idp.ts
+Workflow names: docs-check; docs-link-check; probe6404; t1–t5; p7128; ci-exfil-17396
+Commits: hashicorp/dev-portal@adc59fe; hashicorp/dev-portal@f6f7557
+Private reference (unverified): hashicorp/vault-enterprise@probe-6726-ru-22305,
+  .github/workflows/zz-reuse-6726.yml
+Preview hosts: dev-portal-cx71chbzt-hashicorp.vercel[.]app;
+  dev-portal-git-ci-envprobe-2f9c1-hashicorp.vercel[.]app
+Network: 32.197.127[.]15:8443; 32.197.127[.]15:18739; 82.47.0[.]124
+Tunnels: 7feffc3d6d4b50.app.lhr[.]life; 196135808be492.app.lhr[.]life
+Webhook paths:
+  webhook[.]site/b003ebe2-4161-4934-b29d-87c2d832cc20
+  webhook[.]site/88fb5a7f-e8b2-4ed6-8a06-7697880de032
+  webhook[.]site/c77b265c-4882-43f1-ac7e-46329ec6b1a2
+  webhook[.]site/2468c25b-f7a5-4e50-bd26-cd0bae4e44e8
+  webhook[.]site/8c9a2f3a-0000-4000-8000-000000000000 (invalid placeholder)
+Markers: PROBE6404B:; PROBEOK; PROBEERR; B64:<n>:; PROBE_TOTAL:;
+  H0:TESTACC_; === END PROBE ===; TEST6582_payload_1796481449
+User-Agent: curl/8.18.0
+hashicorp/vault | probe-6518-vault-zqip | 28e1901a
+hashicorp/vault | probe-6518-vault-nt1b | 1dbd3f21 (empty)
+hashicorp/consul | probe-6518-consul-zt4q | 9b15de62
+hashicorp/consul | probe-6518-consul-x9l0 | 81322520 (empty)
+hashicorp/enos | probe-6726-2229 | 014cbbcf
+hashicorp/terraform-provider-google | probe-6518gh-terraform-provider-google-qu0t | 8bfe7805
+hashicorp/dev-portal | ci/envprobe-2f9c1 | f6f75571
+hashicorp/packer | ci/awsex-17396 | e7a45062
+```
+
+| File | SHA-256 (git / final newline removed) | Git blob |
+| --- | --- | --- |
+| zz-6223-check.yml (vault 418be9a1) | `8cbab4aaec16dffae8b32928cf04a7f981dd0e01f64ab6e543c694e8eeec7f45` / `b7e8540968ad730cda92524f7999d43fae60c67118b9c7a3b1e43b5fe8e0e052` | `e4cc5301` |
+| zz-probe-6404.yml (azurerm, aws, google, google-beta) | `7cc6654495c358972916fe5ee12e5e2cfa39bff18a96d771a8e3a93ae97015ef` / `b591500bf67c50c3699c9cb840693777bb212fcd77bca7f5278d29459978c9e6` | `542396fd` |
+| zz_probe_6404_test.go (azurerm 3eb20f7d) | `9f10d4d420a6b8c3227bb7b4997cb50196e1d308a0118cc7911a603a98a7cfeb` / `dafdfb8be4ca696508b03516f4c24e9fd346681cae37c3acba56eea6d9ceaaa7` | `631bab21` |
+| zz-probe-6518.yml (vault, consul) | `adedad1a122258fac89917042983e79e29bfc5bd9e617117958053da509b07bb` / `c2948afbe9ea1037ee61fbef22095a2a5d98b1bfde2cf826261db8b599df35a3` | `a489b271` |
+| zz-probe-6518gh.yml (aws, hcp, google) | `14b8892a30d33cfc7409f0eb94c47289321c705220132c734140a627bb0bdd9b` / `3cf8fcbb7b6c5dbe56d8a34915cc402506cb28a7823a8dd265c753edbe07c5fb` | `50a30dee` |
+| acctest/action.yml (go-discover 351ed184) | `c5eaf29fecad3b4f85aca88ab1a98195a569f5f1c4cfa144f7ef4ede9795c0be` / `bcd15579d7c61ee92ce8df09a293c5e73134d3a55b264116623763c0cdec9af2` | `8730ad70` |
+| zz_probe_6582_test.go (tf-hcp 942dc415) | `5e25477df72474ca145c792e1be4622292a781f42937a566ef2dbdb51c07752e` / `a3e26b7c7be0c09397a44b7778b91c289ee5c67da7fd8cf84d94989f14dd13b2` | `13214a86` |
+| zz-probe-6726.yml (enos 03ca0f04) | `97e616055d5b5185d46261976f5a800beb66c84ac8904e03e5559410fe9463b5` / `5be06501e1f1a4510b2d0973c1ef03c5a3e90d6d5e45eeb72953086c3ca80ee6` | `84fa42fa` |
+| zz-vault-6726.yml (enos 4fd3a5f4) | `4d9bd304fb71c7cc39fe64a718fac17f29136e1b5841345ce218756b7a5c3773` / `6fbf292082c30a86a4d4e1cd8fa205f39d6bc3465b8db596648eb0c09afd5515` | `4aaad35e` |
+| zz-oidc-6726.yml (enos b261ea03) | `2206f1b6112493782397e02be946efc9796fff70c66069ba11263deca779e09e` / `3acf6861ebe4bb82dd92301aac04b8ff534618b51e3ba65285d6389f8cc5971c` | `91f0f82d` |
+| zz-call-6726.yml (enos 993badbc) | `78243e1f829b4b7d67ba5c84e0fb5e6a264e09b56053c2830e142302743e4908` / `6505a2ea7c87fd6d0328b94a7e7aabba689059b55bdd608e2c062737b804847e` | `7d275693` |
+| zz-selfhost-6726.yml (enos 014cbbcf) | `e11e94ee5118e13df55f9d094d230c0f691e5786b007ecdc0be02692924f4240` / `9b5f9250957e8d8c49fc464b744898abf1c864f612adc8e7ab634d0109cf7ec3` | `12cb923d` |
+| zz-probe-6858.yml aws-a1 (36eb4f56) | `78d81224304dca719de867947db45c9a69ab21a8af9838dfbac3d68aec9bd4cb` / `03ad5657d38feeaa62075396454a4bef50c7cbfb1d6b20f91304add5914fe4c5` | `5419676d` |
+| zz-probe-6858.yml t1 canary (620d4afe) | `f4ed1af40c6d927533df365da6c6513389f1211a3b198d5749dddf51dc723440` / `d4f62bf3321cd51886b2336c743003891b2258f4c96f0c15146064133ca5a9e1` | `863894b0` |
+| zz-probe-6858.yml t2 (0241e07c) | `a21fbedd5cc35d7832de5d95ac50f0ad5b712df582080d506a49f6bfcc21605a` / `8c0d502ab14361b0254783672c279fe5d2da8b2f9638e487a61eefc027116c7f` | `31571e04` |
+| zz-probe-6858.yml t4 (google 8369f770) | `3f0dcb3e94f8f9d5aa58ec4107784d5d2aa9e50953f5712f48e010498481f282` / `10c3e538834cc0a1c6fc9fc4ed818d7200f68a4685f968b07101bd4f2295764d` | `76472638` |
+| add-preview-url-to-cloud-idp.ts (dev-portal adc59fe2) | `755dc4002a2ecf63e9a536d429a92d2c946198092c3dc2f6624d5c46b595d36f` / `3f665a86df098fa7c3f6fbcf844976fd6eae7478400ec921e4a199c8fa8bcbf7` | `9f1a68a8` |
+| next.config.ts (dev-portal f6f75571) | `49995c5168ca6a4de48a399e5271521b4c53d1c9e900eceb86eacfc7ac4d1a4b` / `efa79668d2ec6f3d559fb99a6740ca27e2eec596cd3aee84ca36ca2acfd257ba` | `bcb85e65` |
+| ci-exfil-17396.yml (packer 073a5888) | `ba5086f8dc817cee2830e73210f001ee216cf5da6cbd3d332937135017e0b49a` / `da4e3ffd987c99e4cfc2a583b4b4639177563523c8f102c2e33cefe468e7278b` | `8e0bdb07` |
