@@ -33,21 +33,24 @@ timeline:
   title: Perplexity 公布 Slack 恢复及工作区操作指引
   body: Perplexity 称 Slack 于美国东部时间 12 月 4 日晚重新启用其应用，Slack for Computer 及 Slack 连接器现已可用。部分工作区需重装、恢复频道或重新登录；Pipedream 连接器仍单独停用。
 - date: 2026年12月6日 18:10 UTC
-  title: OAuth Heartbeat 先于完整服务恢复而重启
-  body: 公司现已明确实际重启时刻为 12 月 6 日 02:41 UTC，早于本条通知。 Pipedream 称维护、刷新及验证 OAuth 连接的服务已重新运行，集成应用将再次收到来自 Pipedream 系统的请求。公司重申 Connect 及 Workflows 恢复目标；这不代表全面恢复或密钥吊销全部完成。
+  title: 供应商公告 OAuth Heartbeat 已于更早时刻重启
+  body: 公司现已明确实际重启时刻为 12 月 6 日 02:41 UTC，早于本条通知。Pipedream 称维护、刷新及验证 OAuth 连接的服务已重新运行，集成应用将再次收到来自 Pipedream 系统的请求。公司重申 Connect 及 Workflows 恢复目标；这不代表全面恢复或密钥吊销全部完成。
 - date: 2026年12月6日 20:42 UTC
   title: 内部用量报告及追踪日志服务重启
   body: Pipedream 称已重启为 Connect 客户提供用量报告及追踪日志的内部服务。公司重申 Connect 目标于 12 月 8 日 17:00 PST／12 月 9 日 01:00 UTC 恢复，Workflows 随后 24 小时内恢复。这是部分服务恢复，不是 Connect 全面可用或历史日志完整性的声明。
 - date: 2026年12月7日 04:19 UTC
   title: 继续恢复支持 Connect 操作执行的后端服务
   body: Pipedream 称正将更多支持 Connect 操作执行的后端服务上线。Connect 仍目标于 12 月 8 日 17:00 PST／12 月 9 日 01:00 UTC 恢复，Workflows 随后 24 小时内恢复。这是进一步部分恢复，不是面向客户的 Connect 重新开放。
+- date: 2026年12月7日 18:20 UTC
+  title: 触发器后端较早启动，订阅 webhook 仍未收到事件
+  body: Pipedream 称，部分支持触发器调用和事件发出的后端服务自 12 月 6 日 03:12 UTC 开始上线，但仍未向订阅的 webhook 发出这些事件。Connect 和 Workflows 目标不变；本条公告不是客户侧触发器恢复通知。
 checklist:
 - title: 在签发服务中轮换受影响的静态密钥
   hint: Perplexity 明确要求立即轮换通过 Pipedream 连接器提交的静态 API 密钥。使用签发服务的官方凭据管理功能吊销和替换密钥，再更新合法使用方。停用连接器不会使已复制的密钥失效。Pipedream 正要求供应商吊销受影响终端用户密钥；不能把提出要求视为吊销已完成。
 - title: 核实通知并检查凭据使用记录
   hint: 使用既有 Pipedream 或 Perplexity 账户及联系渠道核实。Pipedream 已联系受影响客户；Perplexity 称已联系所有凭据受影响的客户。作为防御性后续措施，检查签发服务审计日志中异常的密钥使用，并向该服务报告发现。Pipedream 要求客户通知受影响终端用户，并正联系已知受影响供应商。若你运营相关集成，应将厂商通知与保存的终端用户密钥逐一核对，通过既有渠道通知用户，并确认签发服务已吊销密钥。未提供公开排查指标。
 - title: 确认恢复后再恢复依赖任务
-  hint: 跟踪下方原始事件页面。Pipedream 目标于 12 月 9 日 01:00 UTC 恢复 Connect，随后 24 小时内恢复 Workflows；应确认实际可用后，再按正常恢复流程重试失败任务。OAuth Heartbeat 已重启，来自 Pipedream 系统的请求可能是预期活动，但不代表所有请求均正常或密钥已吊销。Perplexity 的 Pipedream 连接器仍停用，Slack 则有独立恢复流程。网页及应用中的 Computer 核心服务仍可用。Pipedream 的 20:42 UTC 更新称，支持 Connect 用量报告和追踪日志的内部服务已重启；可将现有记录与密钥签发服务审计日志结合检查，但不能假定历史记录完整或 Connect 已全面恢复。12 月 7 日 04:19 UTC 更新补充操作执行后端恢复，但全面恢复目标不变；应等待明确可用通知后再恢复依赖任务。
+  hint: 跟踪下方原始事件页面。Pipedream 目标于 12 月 9 日 01:00 UTC 恢复 Connect，随后 24 小时内恢复 Workflows；应确认实际可用后，再按正常恢复流程重试失败任务。OAuth Heartbeat 已重启，来自 Pipedream 系统的请求可能是预期活动，但不代表所有请求均正常或密钥已吊销。Perplexity 的 Pipedream 连接器仍停用，Slack 则有独立恢复流程。网页及应用中的 Computer 核心服务仍可用。Pipedream 的 20:42 UTC 更新称，支持 Connect 用量报告和追踪日志的内部服务已重启；可将现有记录与密钥签发服务审计日志结合检查，但不能假定历史记录完整或 Connect 已全面恢复。12 月 7 日 04:19 UTC 更新补充操作执行后端恢复，但全面恢复目标不变；应等待明确可用通知后再恢复依赖任务。 12 月 7 日 18:20 UTC 公告称，触发器调用／事件发出后端于 12 月 6 日 03:12 UTC 开始上线，但仍未向订阅 webhook 发出事件。不能将后端启动视为 webhook 已交付，也不能据此在核实恢复公告及下游状态前重放任务。
 - title: 按 Perplexity 完整指引恢复 Slack 工作区访问
   hint: 若 Computer 无响应，由 Slack 管理员通过 https://www.perplexity.ai/rest/slackbot/install 重装。重装不会恢复频道成员关系。恢复单个频道时，可用 /invite @Computer、从频道应用标签添加，或在任务中提及 @Computer 后批准 Slack 提示。恢复多个频道时，在与 Computer 的私信中仅发送 !restore-channels，等待频道列表及预计耗时，再回复 OK 或说明排除哪些频道；回复前不会添加频道。系统每分钟最多添加 30 个频道，并报告成功及失败情况。每个人需自行恢复其所属频道，且须在 Perplexity 的 Connectors 下连接 Slack。若提示，应重新登录或在连接器设置中重新连接 Slack。受影响密钥仍需另行轮换。
 sources:
@@ -78,3 +81,5 @@ Perplexity 的 **12 月 6 日 18:01 UTC** Slack 通知称，Slack 已于美国�
 **12 月 7 日 04:19 UTC**，Pipedream 称正将更多支持 **Connect 操作执行**的后端服务上线。Connect 仍目标于 **12 月 8 日 17:00 PST／12 月 9 日 01:00 UTC** 恢复，Workflows 随后 24 小时内恢复。这是另一项后端恢复进展，不是面向客户的 Connect 或每个依赖连接器均重新开放的公告；受影响静态密钥仍需吊销。
 
 供应商已明确，OAuth Heartbeat 实际于 **12 月 6 日 02:41 UTC** 重启；**18:10 UTC** 是公告时刻。对照自己的日志核实预期 OAuth 维护活动时，应使用较早的实际时刻，并继续调查无关的可疑请求。这不代表全面恢复或静态密钥吊销完成。
+
+**12 月 7 日 18:20 UTC**，Pipedream 称，部分支持触发器调用及事件发出的后端自 **12 月 6 日 03:12 UTC** 开始上线，但**仍未向订阅的 webhook 发出这些事件**。Connect 及 Workflows 恢复目标不变。后端启动不等于实际 webhook 交付，重放任务前应核实最新恢复公告及下游状态。
