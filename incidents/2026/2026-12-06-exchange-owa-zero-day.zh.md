@@ -5,7 +5,7 @@ tags:
 - Microsoft
 - OWA
 - 零日漏洞
-summary: Microsoft 确认 Exchange OWA 零日漏洞遭利用；CISA 已纳入 KEV，列出 12 月 10 日联邦处置期限及取证要求。本地 SE 所有更新级别受影响，Exchange Online 不受影响。应应用并验证 EEMS 或新版 EOMT；分发仍在进行，浏览器限制及副作用仍存在，永久 SE 更新待发布。
+summary: Microsoft 确认 Exchange OWA 遭利用；CISA 列出 12 月 10 日联邦处置期限及取证要求。本地 SE 所有更新级别受影响，Exchange Online 不受影响。EEMS 元数据已完成全球分发，仍须验证实际保护或使用新版 EOMT。浏览器限制及副作用仍存在，永久 SE 更新待发布。
 splash: 本地 Exchange SE OWA 用户打开特制邮件并满足交互条件时受影响；已停止支持的 2016／2019 版本也仍有风险。
 wipe: 逐台应用并验证 Microsoft 紧急缓解；避免 IE／IE 模式，跟踪待发布的 Exchange SE 更新。
 inTheWildNote: Microsoft 确认利用；CISA 于 12 月 7 日将 CVE-2026-145693 纳入 KEV。
@@ -30,13 +30,16 @@ timeline:
 - date: 2026年12月7日
   title: CISA 纳入 KEV，列出取证要求及 12 月 10 日期限
   body: KEV 要求立即应用并核实 Microsoft 缓解，永久更新发布后再安装；列出 12 月 10 日联邦处置期限及取证要求，适用范围和资产优先级依 BOD 26-04 判断。这增加独立利用确认，不代表 Exchange 修复已发布或某个组织已失陷。
+- date: 2026年12月7日
+  title: Microsoft 报告缓解元数据已完成全球分发
+  body: Exchange 团队公告第 8 次修订称，更新后的 EEMS XML 定义已在全球服务中分发，取代此前数小时的估计。启用 EM 的服务器应自动应用，但每台目标仍须验证实际缓解；尚未宣布永久 SE 安全更新。
 checklist:
 - title: 核实 CISA 期限适用范围并调查此前是否失陷
   hint: CISA KEV 为本漏洞列出 2026 年 12 月 10 日及 Forensic Triage Yes。适用的 FCEB 机构须遵循 BOD 26-04，包括资产暴露及所链接的取证要求；该指令不是对私营组织普遍适用的法律期限。CISA 鼓励所有组织优先处置 KEV 漏洞。应立即应用并验证厂商缓解，不要等到 12 月 10 日，也不要认为永久补丁已经发布。厂商缓解不可用时，KEV 要求停止使用受影响产品，应与响应及服务负责人协调落实。
 - title: 协调证据保全、缓解及遏制
   hint: 与响应团队遵循所链接的 CISA 实施指引：确定受影响系统／服务范围，建立带外通信。在可能时，变更系统前收集 RAM 等易失证据及相关持久记录，记录每项证据、来源系统、收集时刻和人员。协调关键缓解、系统稳定及遏制，避免证据丢失，并记录隔离操作。分析未授权访问、攻击者存在、横向移动、持久化及资料暂存／外传，验证指标并检查环境内其他位置。在分诊报告记录发现、时间线、遏制及下一步；确认失陷时升级至完整事件响应并使用适用报告渠道，疑似时继续调查，未发现证据时加强监控。CISA 示例步骤时限是建议，并非独立强制期限。缓解检查成功不能排除此前失陷，本 KEV 条目没有提供该 CVE 的专门攻击指标。
 - title: 检查每台受影响服务器及缓解状态
-  hint: 盘点本地 Exchange SE 及已停止支持的 2016／2019。在 Exchange Management Shell 使用 Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked，并查看 https://aka.ms/ExchangeHealthChecker 当前 HTML 报告中的 EEMS 结果。同时检查已应用和已阻止项；Microsoft Learn 将此保护对应为 M2。仅有 2026 年 6 月或之后的版本，不能证明已缓解 12 月漏洞。
+  hint: 盘点本地 Exchange SE 及已停止支持的 2016／2019。在 Exchange Management Shell 使用 Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked，并查看 https://aka.ms/ExchangeHealthChecker 当前 HTML 报告中的 EEMS 结果。同时检查已应用和已阻止项；Microsoft Learn 将此保护对应为 M2。仅有 2026 年 6 月或之后的版本，不能证明已缓解 12 月漏洞。Microsoft 现报告 EEMS 元数据已完成全球分发，但服务中可获取不代表本机已应用规则。
 - title: 应用紧急保护，确认实际生效
   hint: Microsoft 建议在已更新至 2026 年 6 月或之后的 Exchange SE 上启用 Exchange EM Service；更早版本无法通过该服务获取新缓解。检查组织和服务器的 MitigationsEnabled 设置及 Office Config Service 连通性。核对 M2／M2.1.0 已应用和已阻止项，只移除相关阻止项，保留其他项，再让 EM 重新应用保护。Exchange SE 无法使用 EM 时，通过 https://aka.ms/UnifiedEOMT 下载最新 EOMT，在提权 Exchange Management Shell 中运行 .\EOMT.ps1 -CVE "CVE-2026-145693"。全组织命令为 Get-ExchangeServer | Where-Object { $_.ServerRole -ne "Edge" } | .\EOMT.ps1 -CVE "CVE-2026-145693"。12 月 7 日的新指引取代了先前的 5 月 CVE 命令。在每台目标上使用 .\EOMT.ps1 -ShowMitigationStatus -CVE "CVE-2026-145693" 及 Health Checker 核实；目标被跳过或只有 5 月代码修复结果，不能证明已保护 12 月漏洞。持续失败时应升级处理。
 - title: 检查前提并保留共用规则的备份
@@ -49,7 +52,7 @@ checklist:
   hint: 通过 Exchange 团队跟踪待发布的 Exchange SE 安全更新；当前没有修复构建号或交付日期。Microsoft 要求将已停止支持的 Exchange 2016／2019 视为持续存在漏洞，应计划迁移到受支持版本，不要把仅适用于 SE 的工具步骤理解为恢复旧版支持。5 月缓解仍生效的服务器已得到缓解，但过去的补丁、服务运行状态或旧版移除缓解说明不能证明当前已覆盖。移除保护前应遵循新的厂商指导。
 sources:
 - name: Microsoft Exchange 团队 12 月 6 日披露及缓解步骤
-  says: 确认利用、范围、EM／EOMT 方案、浏览器限制、已知问题及待发布的永久更新。12 月 7 日修订称 EOMT 已针对 Exchange SE 更新，命令改为 CVE-2026-145693，预计 EEMS XML 数小时内全面可用。先前员工回复说明 EOCS 1.0.21／1.0.23 分发检查，不能证明具体服务器已应用。
+  says: 确认利用、范围、EM／EOMT 方案、浏览器限制、已知问题及待发布的永久更新。12 月 7 日修订更新了 Exchange SE 的 EOMT 及 12 月 CVE 命令。第 8 次修订报告 EEMS XML 已完成全球服务分发，取代此前数小时估计。先前员工 EOCS 1.0.21／1.0.23 分发检查属于历史记录，不能证明具体服务器已应用。
 - name: Microsoft Learn Exchange Emergency Mitigation 服务文档
   says: 将 M2 对应到两个 CVE，说明已应用／阻止状态、设置、连通性、重新应用、脚本及服务日志。缓解适用表不等于永久修复版本表。
 - name: Microsoft CSS-Exchange EOMT 文档
@@ -76,9 +79,11 @@ Microsoft 于 12 月 6 日披露 **CVE-2026-145693**，明确表示已检测到�
 
 12 月 7 日，Microsoft 员工 Bhalchandra_Atre-MSFT 在厂商公告讨论区说明，缓解 XML 仍在部署。应从受影响 Exchange 服务器检查元数据：回复将 EOCS 1.0.21 指明为旧版本，1.0.23 为应允许应用的版本。无论版本检查还是 EM 服务正在运行，都不能替代对实际缓解已生效的核实。
 
-更新后的主公告仍称 EEMS XML 正在分发，预计数小时内全面可用，未确认已完成，也没有准确完成时刻。CERT-EU 的 12 月 7 日公告同样要求立即核实，并确认 M2.1.0 未被阻止；其先前使用 5 月 CVE 的命令示例应结合 Microsoft 更新后的 12 月 CVE 指引阅读。
+较早的 12 月 7 日修订称 EEMS XML 仍在分发，预计数小时内全面可用。**第 8 次修订现称元数据已完成全球服务分发**，取代此前估计，但未给出确切完成时刻。启用 EM 的服务器应自动应用；这是元数据分发进展，不代表每台服务器已完成保护。CERT-EU 的 12 月 7 日公告仍要求逐台核实，并确认 M2.1.0 未被阻止；其先前使用 5 月 CVE 的命令示例应结合 Microsoft 更新后的 12 月 CVE 指引阅读。
 
 EOMT 的 5 月和 12 月缓解共用相同 IIS 规则。服务器已经通过这些规则获得保护时，应用另一个 CVE 会跳过更改，不会额外创建按 CVE 保存的备份。若按厂商指引修复禁用／冲突规则，或后续永久修复使回滚适用，必须使用最初应用规则的 CVE 及其备份；回滚将移除**两个 CVE** 的保护。12 月安全更新仍待发布，不能因为 5 月已修补就移除保护。工具文档中的通用回滚／状态说明及内部版本阈值，不能证明永久的 12 月修复已经发布。
 
 
 **12 月 7 日 KEV 更新：** CISA 将 **CVE-2026-145693** 纳入目录，独立确认已遭利用。条目列出 **2026 年 12 月 10 日**联邦处置期限，并要求开展**取证分诊**。BOD 26-04 适用于相关 FCEB 系统，按资产暴露及风险确定优先级；不是对私营部门普遍适用的期限，所有组织仍应紧急行动。CISA 明确要求立即应用并验证 Microsoft 缓解，永久安全更新发布后再安装。条目未提供修复构建号、受害者数量或专门攻击指标，勒索活动使用情况为未知。响应时应保存并分析此前可能失陷的证据；今天应用缓解，不能证明邮箱或服务器此前从未受影响。
+
+**12 月 7 日稍后厂商修订：** Microsoft 第 8 次修订确认 EEMS XML 已完成全球分发。仍须逐台检查启用、应用、阻止及实际缓解状态，并保留上述浏览器限制及副作用检查。这并非永久更新公告，不能取消取证要求，也不能据此回滚 5 月／12 月共用 IIS 保护。
