@@ -31,9 +31,9 @@ checklist:
 - title: 检查每台受影响服务器及缓解状态
   hint: 盘点本地 Exchange SE 及已停止支持的 2016／2019。在 Exchange Management Shell 使用 Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked，并查看 https://aka.ms/ExchangeHealthChecker 当前 HTML 报告中的 EEMS 结果。同时检查已应用和已阻止项；Microsoft Learn 将此保护对应为 M2。仅有 2026 年 6 月或之后的版本，不能证明已缓解 12 月漏洞。
 - title: 应用紧急保护，确认实际生效
-  hint: Microsoft 建议在已更新至 2026 年 6 月或之后的 Exchange SE 上启用 Exchange EM Service；更早版本无法通过该服务获取新缓解。检查组织和服务器的 MitigationsEnabled 设置及 Office Config Service 连通性。核对 M2／M2.1.0 已应用和已阻止项，只移除相关阻止项，保留其他项，再让 EM 重新应用保护。无法使用 EM 时，通过 https://aka.ms/UnifiedEOMT 下载最新 EOMT，在提权 Exchange Management Shell 中运行 .\EOMT.ps1 -CVE "CVE-2026-145693"。全组织命令为 Get-ExchangeServer | Where-Object { $_.ServerRole -ne "Edge" } | .\EOMT.ps1 -CVE "CVE-2026-145693"。12 月 7 日的新指引取代了先前的 5 月 CVE 命令。之后再次核对实际规则及 Health Checker；目标被跳过或只有 5 月代码修复结果，不能证明已保护 12 月漏洞。持续失败时应升级处理。
+  hint: Microsoft 建议在已更新至 2026 年 6 月或之后的 Exchange SE 上启用 Exchange EM Service；更早版本无法通过该服务获取新缓解。检查组织和服务器的 MitigationsEnabled 设置及 Office Config Service 连通性。核对 M2／M2.1.0 已应用和已阻止项，只移除相关阻止项，保留其他项，再让 EM 重新应用保护。无法使用 EM 时，通过 https://aka.ms/UnifiedEOMT 下载最新 EOMT，在提权 Exchange Management Shell 中运行 .\EOMT.ps1 -CVE "CVE-2026-145693"。全组织命令为 Get-ExchangeServer | Where-Object { $_.ServerRole -ne "Edge" } | .\EOMT.ps1 -CVE "CVE-2026-145693"。12 月 7 日的新指引取代了先前的 5 月 CVE 命令。在每台目标上使用 .\EOMT.ps1 -ShowMitigationStatus -CVE "CVE-2026-145693" 及 Health Checker 核实；目标被跳过或只有 5 月代码修复结果，不能证明已保护 12 月漏洞。持续失败时应升级处理。
 - title: 检查前提并保留共用规则的备份
-  hint: EOMT 需要管理员权限、PowerShell 3 或之后版本、IIS 及 URL Rewrite Module；远程目标还需要 Exchange Management Shell 和 WinRM。缺少前提或无法连接的目标可能被跳过。可用 .\EOMT.ps1 -WhatIf -CVE "CVE-2026-145693" 预览。离线系统先安装 URL Rewrite，并使用 -SkipAutoUpdate；下载 MSERT 需要联网。保留 %WINDIR%\System32\inetsrv\config\ 下按 CVE 保存的 JSON 备份。5 月和 12 月共用相同 IIS 规则：其中一项已启用时，应用另一项会跳过更改，不会创建第二份备份。回滚必须使用最初应用规则的 CVE；另一编号可能因缺少备份失败。移除共用规则会同时移除两个 CVE 的缓解，各自的永久修复必须分别检查；旧脚本创建的规则应使用其原有回滚机制。不要仅因 5 月已修补就撤销当前保护。
+  hint: EOMT 需要管理员权限、PowerShell 3 或之后版本、IIS 及 URL Rewrite Module；远程目标还需要 Exchange Management Shell 和 WinRM。缺少前提或无法连接的目标可能被跳过。可用 .\EOMT.ps1 -WhatIf -CVE "CVE-2026-145693" 预览。离线系统先安装 URL Rewrite，并使用 -SkipAutoUpdate；下载 MSERT 需要联网。保留 %WINDIR%\System32\inetsrv\config\ 下按 CVE 保存的 JSON 备份。5 月和 12 月共用相同 IIS 规则：其中一项已启用时，应用另一项会跳过更改，不会创建第二份备份。回滚必须使用最初应用规则的 CVE；另一编号可能因缺少备份失败。移除共用规则会同时移除两个 CVE 的缓解，各自的永久修复必须分别检查；旧脚本创建的规则应使用其原有回滚机制。若返回 DISABLED 或 CONFLICT，应按文档使用原始备份回滚并重新应用，再核实新规则已启用。不要仅因 5 月已修补就撤销当前保护。
 - title: 通过官方服务检查排查失败
   hint: Microsoft Learn 提供 Exchange V15\Scripts 目录中的 Test-MitigationServiceConnectivity.ps1，以及用于查看已应用、阻止或失败缓解的 Get-Mitigations.ps1。应在 Mailbox 服务器运行，不要在仅安装管理工具的系统运行。查看来源为 MSExchange Mitigation Service 的 Windows 应用程序事件，特别是错误 1008，以及 Exchange V15\Logging\MitigationService 日志目录。这些用于缓解诊断，不是厂商公布的攻击指标。 Microsoft 员工在 12 月 7 日回复中要求管理员从受影响 Exchange 服务器打开 https://officeclient.microsoft.com/getexchangemitigations：EOCS 1.0.21 表示元数据仍旧、分发尚在进行；1.0.23 应允许应用。之后仍要复查实际规则；看到某个元数据版本或连通测试成功，都不能单独证明已受保护。持续应用失败时应升级处理。
 - title: 停止使用 IE 模式访问 OWA，并评估已知副作用
@@ -65,5 +65,5 @@ Microsoft 于 12 月 6 日披露 **CVE-2026-145693**，明确表示已检测到�
 
 更新后的主公告仍称 EEMS XML 正在分发，预计数小时内全面可用，未确认已完成，也没有准确完成时刻。CERT-EU 的 12 月 7 日公告同样要求立即核实，并确认 M2.1.0 未被阻止；其先前使用 5 月 CVE 的命令示例应结合 Microsoft 更新后的 12 月 CVE 指引阅读。
 
-EOMT 的 5 月和 12 月缓解共用相同 IIS 规则。服务器已经通过这些规则获得保护时，应用另一个 CVE 会跳过更改，不会额外创建按 CVE 保存的备份。若后续厂商指引允许回滚，必须使用最初应用规则的 CVE 及其备份；回滚将移除**两个 CVE** 的保护。12 月安全更新仍待发布，不能因为 5 月已修补就移除保护。工具文档中的通用回滚／状态说明及内部版本阈值，不能证明永久的 12 月修复已经发布。
+EOMT 的 5 月和 12 月缓解共用相同 IIS 规则。服务器已经通过这些规则获得保护时，应用另一个 CVE 会跳过更改，不会额外创建按 CVE 保存的备份。若按厂商指引修复禁用／冲突规则，或后续永久修复使回滚适用，必须使用最初应用规则的 CVE 及其备份；回滚将移除**两个 CVE** 的保护。12 月安全更新仍待发布，不能因为 5 月已修补就移除保护。工具文档中的通用回滚／状态说明及内部版本阈值，不能证明永久的 12 月修复已经发布。
 
