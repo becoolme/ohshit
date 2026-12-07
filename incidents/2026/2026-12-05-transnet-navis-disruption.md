@@ -1,0 +1,61 @@
+---
+title: Transnet isolates NAVIS after malware detection, disrupting five container terminals
+level: 4
+date: '2026-12-05'
+updated: '2026-12-07'
+tags: [Transnet, ports, malware, service disruption]
+ecosystems: []
+summary: Transnet confirms malware detection and precautionary NAVIS isolation affecting five container terminals. It declared force majeure and has begun phased restoration. Customer-facing links await completion and stability checks. Durban Gateway Terminal is unaffected; Transnet's interim assessment reports no company-data compromise.
+splash: Customers using Transnet's five affected container terminals; Durban Gateway Terminal uses separate systems and is unaffected.
+wipe: Confirm terminal-specific arrangements directly, prioritise refrigerated cargo and wait for official customer-link restoration notices.
+inTheWild: 'yes'
+inTheWildNote: Transnet confirms malware detection, server isolation and operational disruption.
+oneLiner: Containing malicious software in a shared terminal operating system interrupts cargo operations while services are restored in stages.
+cves: []
+fixed: []
+timeline:
+- date: Dec 4, 2026
+  title: Malware detected; affected servers quarantined
+  body: Transnet's December 5 statements date detection to Friday afternoon. Its initial assessment finds no data compromise; external response specialists assist.
+- date: Dec 5, 2026
+  title: Transnet publishes initial incident and containment statements
+  body: The company confirms malicious activity, continuity measures and ongoing analysis of scope and corrective actions. Separately operated Durban Gateway Terminal is unaffected.
+- date: Dec 6, 2026
+  title: Force majeure declared after extended NAVIS downtime
+  body: The company confirms operational impact at five container terminals and prioritises refrigerated containers with terminal-specific customer arrangements. Its latest assessment still reports no company-data compromise.
+- date: Dec 7, 2026
+  title: NAVIS recovery work completed; staged service restoration begins
+  body: Transnet says technical recovery efforts are complete, with internal functionality being restored first, starting at Durban Container Terminal Pier 1 and activating two terminals at a time. Each stage requires checks. Customer-facing links will be re-enabled only after all terminals are restored and stability confirmed, with direct customer notification. The notice's planned Pier 1 operating time has no timezone and does not confirm completion.
+checklist:
+- title: Confirm your terminal and refrigerated-cargo arrangements
+  hint: Use your established terminal or shipping contact to obtain the terminal-specific continuity arrangements described in Transnet's December 6 statement. Refrigerated containers are prioritised. Confirm collection, delivery and handling instructions before dispatch; do not assume Durban Gateway Terminal's separate unaffected system means other Durban facilities are working normally.
+- title: Wait for direct confirmation of customer-link restoration
+  hint: The December 7 statement restores internal NAVIS functions before customer-facing links. Check Transnet's Media Centre and your known terminal contact for direct availability notices. Technical recovery or a planned operating time does not establish that all five terminals or external portals are fully operational. Continue agreed continuity procedures until your own service is confirmed.
+- title: Keep security and operational clearance together
+  hint: Operators should follow their authorised incident-response process, preserve relevant system and access records, and coordinate with Transnet's response teams before reconnecting isolated dependencies. Transnet requires system recovery, stability and data-integrity checks before bringing further terminals online. Do not bypass isolation simply to restore a customer connection; no public customer-side patch or universal reconnect command is supplied.
+- title: Track the investigation through official statements
+  hint: Follow the Transnet Media Centre for recovery and scope changes. The company currently reports no company-data compromise, but its investigation remains ongoing. It has not published a malware family, entry flaw, CVE, public attack indicators, ransom demand or quantified cargo/revenue loss. Verify unusual incident-related instructions through an existing contact and retain disruption records for your own continuity review.
+sources:
+- name: Transnet initial malware-detection statement
+  url: https://www.transnet.net/getFile.ashx?id=36152
+  primary: true
+  says: December 5 statement dates malware detection to Friday afternoon, confirms quarantine, interim no-data-compromise assessment, external responders and separate unaffected Durban Gateway Terminal.
+- name: Transnet containment and investigation update
+  url: https://www.transnet.net/getFile.ashx?id=36189
+  primary: true
+  says: December 5 confirms containment, ongoing scope and corrective-action analysis and business continuity during safe restoration.
+- name: Transnet force-majeure statement
+  url: https://www.transnet.net/getFile.ashx?id=36220
+  primary: true
+  says: December 6 identifies NAVIS isolation, five affected container terminals, extended downtime, refrigerated-container priority and terminal-specific arrangements; no company-data compromise in its latest assessment.
+- name: Transnet phased NAVIS restoration statement
+  url: https://www.transnet.net/getFile.ashx?id=36243
+  primary: true
+  says: December 7 reports completed technical recovery efforts, staged internal restoration starting with Pier 1, two terminals at a time, stability/data-integrity checks and later customer-link restoration with direct notification. No timezone accompanies its planned operating time.
+---
+
+Transnet Port Terminals first publicly confirmed the incident on December 5, after detecting malware the previous afternoon. Precautionary isolation of its NAVIS terminal operating system caused extended disruption at **five container terminals**, prompting force majeure on December 6. Confirmed malware and disruption to port infrastructure support L4. This does not establish a vulnerability in all NAVIS deployments or an attack on the software supplier.
+
+The independently operated **Durban Gateway Terminal remains unaffected** because it uses separate systems. Transnet prioritises refrigerated containers and makes arrangements with customers at each terminal. Its December 7 statement distinguishes completed technical recovery work from **phased restoration of operational functionality**, beginning with internal services at Durban Container Terminal Pier 1. Its unzoned planned operating time is not evidence that this or every terminal has resumed full operations. Customer-facing links remain contingent on restoration of all terminals and confirmed stability.
+
+Transnet says its assessments indicate that early containment prevented company-data compromise; this is the company's interim finding, not completed independent forensics. It has not disclosed the intrusion method, malware family, extortion demand, public indicators or a loss total. Customers should obtain terminal-specific instructions through established contacts and await direct confirmation before relying on restored external services.
