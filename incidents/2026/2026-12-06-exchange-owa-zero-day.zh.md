@@ -26,12 +26,12 @@ timeline:
   body: 在公告回复中，Microsoft 员工 Bhalchandra_Atre-MSFT 表示缓解 XML 仍在部署。EOCS 1.0.21 为旧版本，1.0.23 应允许应用缓解。这用于检查分发进度，不能证明某台服务器已经应用保护。
 - date: 2026年12月7日
   title: Microsoft 更新 EOMT 及推荐使用的 CVE 参数
-  body: Exchange 团队称 EOMT 已更新，现要求管理员直接使用 CVE-2026-145693。EEMS XML 仍在分发，预计数小时内全面可用，未确认完成。EOMT 文档说明 5 月和 12 月共用 IIS 规则，回滚必须使用最初应用规则时的 CVE 备份；尚未宣布永久 SE 修复。
+  body: Exchange 团队称 EOMT 已针对 Exchange SE 更新，现要求管理员直接使用 CVE-2026-145693。EEMS XML 仍在分发，预计数小时内全面可用，未确认完成。EOMT 文档说明 5 月和 12 月共用 IIS 规则，回滚必须使用最初应用规则时的 CVE 备份；尚未宣布永久 SE 修复。
 checklist:
 - title: 检查每台受影响服务器及缓解状态
   hint: 盘点本地 Exchange SE 及已停止支持的 2016／2019。在 Exchange Management Shell 使用 Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked，并查看 https://aka.ms/ExchangeHealthChecker 当前 HTML 报告中的 EEMS 结果。同时检查已应用和已阻止项；Microsoft Learn 将此保护对应为 M2。仅有 2026 年 6 月或之后的版本，不能证明已缓解 12 月漏洞。
 - title: 应用紧急保护，确认实际生效
-  hint: Microsoft 建议在已更新至 2026 年 6 月或之后的 Exchange SE 上启用 Exchange EM Service；更早版本无法通过该服务获取新缓解。检查组织和服务器的 MitigationsEnabled 设置及 Office Config Service 连通性。核对 M2／M2.1.0 已应用和已阻止项，只移除相关阻止项，保留其他项，再让 EM 重新应用保护。无法使用 EM 时，通过 https://aka.ms/UnifiedEOMT 下载最新 EOMT，在提权 Exchange Management Shell 中运行 .\EOMT.ps1 -CVE "CVE-2026-145693"。全组织命令为 Get-ExchangeServer | Where-Object { $_.ServerRole -ne "Edge" } | .\EOMT.ps1 -CVE "CVE-2026-145693"。12 月 7 日的新指引取代了先前的 5 月 CVE 命令。在每台目标上使用 .\EOMT.ps1 -ShowMitigationStatus -CVE "CVE-2026-145693" 及 Health Checker 核实；目标被跳过或只有 5 月代码修复结果，不能证明已保护 12 月漏洞。持续失败时应升级处理。
+  hint: Microsoft 建议在已更新至 2026 年 6 月或之后的 Exchange SE 上启用 Exchange EM Service；更早版本无法通过该服务获取新缓解。检查组织和服务器的 MitigationsEnabled 设置及 Office Config Service 连通性。核对 M2／M2.1.0 已应用和已阻止项，只移除相关阻止项，保留其他项，再让 EM 重新应用保护。Exchange SE 无法使用 EM 时，通过 https://aka.ms/UnifiedEOMT 下载最新 EOMT，在提权 Exchange Management Shell 中运行 .\EOMT.ps1 -CVE "CVE-2026-145693"。全组织命令为 Get-ExchangeServer | Where-Object { $_.ServerRole -ne "Edge" } | .\EOMT.ps1 -CVE "CVE-2026-145693"。12 月 7 日的新指引取代了先前的 5 月 CVE 命令。在每台目标上使用 .\EOMT.ps1 -ShowMitigationStatus -CVE "CVE-2026-145693" 及 Health Checker 核实；目标被跳过或只有 5 月代码修复结果，不能证明已保护 12 月漏洞。持续失败时应升级处理。
 - title: 检查前提并保留共用规则的备份
   hint: EOMT 需要管理员权限、PowerShell 3 或之后版本、IIS 及 URL Rewrite Module；远程目标还需要 Exchange Management Shell 和 WinRM。缺少前提或无法连接的目标可能被跳过。可用 .\EOMT.ps1 -WhatIf -CVE "CVE-2026-145693" 预览。离线系统先安装 URL Rewrite，并使用 -SkipAutoUpdate；下载 MSERT 需要联网。保留 %WINDIR%\System32\inetsrv\config\ 下按 CVE 保存的 JSON 备份。5 月和 12 月共用相同 IIS 规则：其中一项已启用时，应用另一项会跳过更改，不会创建第二份备份。回滚必须使用最初应用规则的 CVE；另一编号可能因缺少备份失败。移除共用规则会同时移除两个 CVE 的缓解，各自的永久修复必须分别检查；旧脚本创建的规则应使用其原有回滚机制。若返回 DISABLED 或 CONFLICT，应按文档使用原始备份回滚并重新应用，再核实新规则已启用。不要仅因 5 月已修补就撤销当前保护。
 - title: 通过官方服务检查排查失败
@@ -39,10 +39,10 @@ checklist:
 - title: 停止使用 IE 模式访问 OWA，并评估已知副作用
   hint: Microsoft 明确表示，基于 CSP 的缓解不能保护 Internet Explorer 或 Edge 的 Internet Explorer 模式，应使用受支持浏览器。已知问题包括 OWA 日历打印失败、内嵌图片显示异常、OWACalendar.Proxy 健康告警，以及已发布日历可能返回 HTTP 500。日历打印或图片问题可按 Microsoft 建议改用 Outlook Desktop，图片也可作为附件发送。只结合上下文评估公告所述健康告警，不要屏蔽无关安全告警。
 - title: 确认永久修复前保留缓解
-  hint: 通过 Exchange 团队跟踪待发布的 Exchange SE 安全更新；当前没有修复构建号或交付日期。Microsoft 要求将已停止支持的 Exchange 2016／2019 视为持续存在漏洞。5 月缓解仍生效的服务器已得到缓解，但过去的补丁、服务运行状态或旧版移除缓解说明不能证明当前已覆盖。移除保护前应遵循新的厂商指导。
+  hint: 通过 Exchange 团队跟踪待发布的 Exchange SE 安全更新；当前没有修复构建号或交付日期。Microsoft 要求将已停止支持的 Exchange 2016／2019 视为持续存在漏洞，应计划迁移到受支持版本，不要把仅适用于 SE 的工具步骤理解为恢复旧版支持。5 月缓解仍生效的服务器已得到缓解，但过去的补丁、服务运行状态或旧版移除缓解说明不能证明当前已覆盖。移除保护前应遵循新的厂商指导。
 sources:
 - name: Microsoft Exchange 团队 12 月 6 日披露及缓解步骤
-  says: 确认利用、范围、EM／EOMT 方案、浏览器限制、已知问题及待发布的永久更新。12 月 7 日修订称 EOMT 已更新，命令改为 CVE-2026-145693，预计 EEMS XML 数小时内全面可用。先前员工回复说明 EOCS 1.0.21／1.0.23 分发检查，不能证明具体服务器已应用。
+  says: 确认利用、范围、EM／EOMT 方案、浏览器限制、已知问题及待发布的永久更新。12 月 7 日修订称 EOMT 已针对 Exchange SE 更新，命令改为 CVE-2026-145693，预计 EEMS XML 数小时内全面可用。先前员工回复说明 EOCS 1.0.21／1.0.23 分发检查，不能证明具体服务器已应用。
 - name: Microsoft Learn Exchange Emergency Mitigation 服务文档
   says: 将 M2 对应到两个 CVE，说明已应用／阻止状态、设置、连通性、重新应用、脚本及服务日志。缓解适用表不等于永久修复版本表。
 - name: Microsoft CSS-Exchange EOMT 文档
@@ -57,7 +57,7 @@ Microsoft 于 12 月 6 日披露 **CVE-2026-145693**，明确表示已检测到�
 
 本地 Exchange Server Subscription Edition 的所有更新级别均受影响，Exchange Online 不受影响。Microsoft 将已停止支持的 Exchange 2016 和 2019 视为持续存在漏洞。永久 SE 安全更新尚未发布，目前响应是与 **CVE-2026-42897** 相同的临时缓解。这是独立的 12 月披露，不是对 5 月漏洞重复计数。
 
-应逐台应用保护并核实结果。先前指引复用 5 月 CVE 的工具路径，管理员曾报告目标被跳过。12 月 7 日，Microsoft 更新 EOMT 及步骤，现改为**直接使用 CVE-2026-145693**。应获取最新脚本，不要修改旧副本来绕过检查。核实时读取的发布脚本标记为 26.12.07.1526，并包含独立的 12 月 CVE 定义；这是工具版本，不是 Exchange 安全更新。仅有 5 月代码修复结果、目标被跳过或服务运行，不能证明已保护 12 月漏洞。应检查启用、阻止及实际缓解状态，失败时向 Microsoft 升级处理。
+应逐台应用保护并核实结果。先前指引复用 5 月 CVE 的工具路径，管理员曾报告目标被跳过。12 月 7 日，Microsoft 更新 EOMT 及步骤，现改为**直接使用 CVE-2026-145693**。更新后的厂商流程明确适用于 Exchange SE，不代表恢复 Exchange 2016／2019 支持。应获取最新脚本，不要修改旧副本来绕过检查。核实时读取的发布脚本标记为 26.12.07.1526，并包含独立的 12 月 CVE 定义；这是工具版本，不是 Exchange 安全更新。仅有 5 月代码修复结果、目标被跳过或服务运行，不能证明已保护 12 月漏洞。应检查启用、阻止及实际缓解状态，失败时向 Microsoft 升级处理。
 
 基于 CSP 的保护不适用于 IE 或 Edge 的 IE 模式，也会影响 OWA 日历打印、内嵌图片、OWACalendar.Proxy 健康状态和已发布日历。这些运行限制不改变 Microsoft 已确认的利用结论。所引厂商指导未公布受害者数量、攻击活动归属或攻击 IoC。
 
