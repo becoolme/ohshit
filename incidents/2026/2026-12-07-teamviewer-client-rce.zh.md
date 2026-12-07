@@ -43,7 +43,7 @@ checklist:
 - title: 无法立即更新时停止受影响应用和服务
   hint: TeamViewer 明确建议在完成更新前停止受影响设备上的相关应用和服务。通过既有终端管理工具确认已停止，重新启用前核实修复版本。服务端仅允许先前连接伙伴的限制不能替代这一措施，也不能证明终端安全。
 - title: 为受支持的托管客户端设置每日更新检查
-  hint: 公告链接下方官方更新策略指引。对持有 Business、Premium、Corporate 或 Tensor 许可的 Full Client 及 Host，打开 Admin settings > Policies，编辑已分配给设备的策略，或新建策略并选择 TeamViewer 产品。添加 Check for new version，频率设为每日，并添加 Install new versions automatically；指引建议 All updates（包括新主版本）。可选强制设置以防终端用户修改，然后 Save。编辑已有且已分配的策略会作用于其设备；对新策略，按所链接分配指引在 TeamViewer Remote 选择 Company > Policies，选中该策略并点击 Assign，选择目标设备或设备组，再次点击 Assign；之后核实安装版本。这不能替代 Quick Support、Portable、移动、SDK 或旧版的独立更新渠道，也不能作为让未修补应用继续运行的理由。
+  hint: 公告链接下方官方更新策略指引。对持有 Business、Premium、Corporate 或 Tensor 许可的 Full Client 及 Host，打开 Admin settings > Policies，编辑已分配给设备的策略，或新建策略并选择 TeamViewer 产品。添加 Check for new version，频率设为每日，并添加 Install new versions automatically；指引建议 All updates（包括新主版本）。可选强制设置以防终端用户修改，然后 Save。编辑已有且已分配的策略会作用于其设备；对新策略，按所链接分配指引在 TeamViewer Remote 选择 Company > Policies，选中该策略并点击 Assign，选择目标设备或设备组，再次点击 Assign；若分配到设备组，还须为每台设备指定继承组：Devices > All managed devices > 选择设备 > Edit > TeamViewer policies > Inherit policy from group > 选择对应组策略 > Save。在 Device information > TeamViewer policy 核实结果，再检查安装版本；仅向设备组分配并不足够。这不能替代 Quick Support、Portable、移动、SDK 或旧版的独立更新渠道，也不能作为让未修补应用继续运行的理由。
 - title: 核实部署并跟踪后续技术披露
   hint: 检查公告修订，并按厂商建议启用客户端自动更新。通过既有事件响应流程调查意外会话，但不要仅凭公告认定失陷。公告未给出攻击指标、利用细节或完整的受影响版本范围；尚无已报告利用不能保证今后不会遭攻击。
 sources:
@@ -52,7 +52,7 @@ sources:
 - name: TeamViewer 官方更新策略配置指引
   says: 修订后的 12 月 7 日公告引用 5 月 29 日指引，说明 Full Client／Host、适用许可、更新检查及自动安装设置、可选强制、保存和新策略分配；较早指引日期不是新漏洞披露。
 - name: TeamViewer 官方策略分配步骤
-  says: 说明通过 Company > Policies > Assign 选择设备或设备组并再次确认 Assign，以及设备组策略的替代分配方式；用于完成新策略部署。
+  says: 说明通过 Company > Policies > Assign 选择设备或设备组并再次确认 Assign，以及设备组策略的替代分配和逐设备明确指定继承组的要求；仅向组分配并不足够，用于完成新策略部署。
 ---
 
 TeamViewer 于 2026 年 12 月 7 日披露 **CVE-2026-125690**。其漏洞悬赏计划发现一条漏洞链，可能在 **TeamViewer Remote、Tensor 和 ONE** 使用的客户端中导致远程代码执行。厂商的 CVSS 3.1 向量表明攻击可经网络进行，无需权限或用户交互。公告尚未给出机制、完整的受影响版本范围或其他前提，不能据此认定每一种网络配置均同样可达。
