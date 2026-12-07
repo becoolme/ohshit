@@ -1,7 +1,7 @@
 ---
 title: LG Energy Solution 确认网络攻击后预防性断网，全球生产一度暂停
 tags: [LG Energy Solution, 制造业, 网络攻击, 服务中断]
-summary: LG Energy Solution 公告确认，12 月 6 日网络攻击后预防性断网导致全球生产暂停，计划经安全检查后分阶段恢复。Aju 后续报道部分复产，但其具体工厂数量在此仍未核实。原因、资料影响及最终财务损失仍未明确。
+summary: LG Energy Solution 公告确认，12 月 6 日网络攻击后预防性断网导致全球生产暂停，计划经安全检查后分阶段恢复。Aju 后续报道部分复产，但其具体工厂数量在此仍未核实。原因、资料影响及最终财务影响仍未明确。
 splash: 全球生产中断影响的 LG Energy Solution 员工、生产运营及供应链合作伙伴。
 wipe: 通过既有公司渠道核实具体厂区复产指引；保留防护措施，确认依赖系统后再恢复工作。
 inTheWildNote: LG Energy Solution 在公告中确认外部网络攻击及生产暂停。
