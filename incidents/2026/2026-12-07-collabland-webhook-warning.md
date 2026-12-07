@@ -1,17 +1,18 @@
 ---
-title: Collab.Land warns against bot-created webhook links amid drainer reports
-level: 3
+title: Collab.Land confirms bot-permission abuse; admins must remove malicious webhooks
+level: 4
 date: '2026-12-07'
+updated: '2026-12-07'
 tags:
 - Collab.Land
 - Discord
 - webhooks
 - wallet drainer
-summary: Collab.Land is investigating reports and warns users not to click links posted through webhooks created by its bot. Quit reports drainer messages and recommends removing the bot as a precaution. The vendor has not confirmed the entry point, scope, losses or completed remediation.
-splash: Discord communities using the Collab.Land bot and members encountering links from webhooks it created.
-wipe: Do not click the flagged webhook links; admins should review the bot and its webhooks, preserve evidence and follow official updates.
-inTheWild: unknown
-inTheWildNote: Quit reports drainer messages; the vendor has not confirmed the mechanism or losses.
+summary: Collab.Land confirms unauthorized parties abused bot admin permissions on specific servers to create channels and post malicious links. It says identified Discord and Telegram issues are fixed, but admins must delete existing malicious webhooks and messages. Root cause, full scope and losses remain unconfirmed; bot removal is not currently required.
+splash: Servers where Collab.Land held admin permissions and members exposed to malicious links; the vendor also reports a Telegram fix.
+wipe: Delete existing malicious webhooks and messages; do not follow old links, connect wallets or sign through them. Track the ongoing investigation.
+inTheWild: 'yes'
+inTheWildNote: Collab.Land confirms unauthorized bot-permission abuse and malicious link posting.
 cves: []
 fixed: []
 timeline:
@@ -24,13 +25,19 @@ timeline:
 - date: Dec 7, 2026
   title: Vendor warns against bot-created webhook links
   body: Collab.Land advises users not to click any links posted through webhooks created by its bot. It does not announce completed containment, bot-token rotation or a safe restart.
+- date: Dec 7, 2026
+  title: Project reports Discord fix, then Telegram fix
+  body: Successive updates say the affected method can no longer create new malicious webhooks or post new links, then report the Telegram issue resolved. Existing malicious Discord webhooks must still be deleted by server admins; earlier links remain unsafe.
+- date: Dec 7, 2026
+  title: Vendor confirms permission abuse and publishes cleanup FAQ
+  body: Collab.Land confirms an incident on specific servers where the bot had administrative permissions, used to create channels and post malicious links. It says identified Discord and Telegram issues are fixed, but root cause and full scope remain under investigation. Deleting messages alone is insufficient; admins must remove existing malicious webhooks. The FAQ says bot removal is not currently required.
 checklist:
 - title: Stop following links from the flagged webhooks
   hint: Use Collab.Land’s official @collabland notices below, opened independently. Its December7 warning specifically covers links posted through webhooks created by the bot. Do not use a verification or recovery link from such a message, even if its name/avatar looks familiar.
 - title: Review the bot and its webhooks in your server
-  hint: 'Quit recommends removing the bot as a precaution. For admins, Discord documents Server Settings > Integrations: inspect the bot/app, its requested permissions and associated webhooks, including who added each webhook, when and which channel it posts to. Preserve message links and screenshots, and remove suspicious webhooks through those controls. Review the webhooks as well as the bot entry; no vendor-confirmed all-clear or restart procedure is published in the cited notices.'
+  hint: 'Discord documents Server Settings > Integrations: inspect the bot/app, its administrative permissions and associated webhooks, including creator, creation time and destination channel. Preserve message links/screenshots, then delete malicious webhooks and remove malicious messages. Collab.Land says deleting messages alone is insufficient and existing webhooks survive the fix. Quit initially recommended bot removal as a precaution; the later vendor FAQ says removal is not currently required. Neither retaining nor removing the bot replaces webhook cleanup or establishes that every server is unaffected.'
 - title: Reject requests to move funds or reveal wallet secrets
-  hint: Collab.Land’s normal verification is documented as read-only access to public holdings, not permission to act for your wallet. Its support will not contact you first or request a private key/seed phrase. Stop if a message asks for a transfer, token approval or secret; if you already signed, preserve the transaction/signature details and review them through your wallet provider’s independently opened support rather than signing another message claiming to reverse it.
+  hint: Collab.Land’s normal verification is read-only access to public holdings, not permission to move funds. Its support will not contact you first or request a private key/seed phrase. Do not connect a wallet, sign transactions or share information through incident links, even after the service fix. The vendor says anyone who connected or signed should review wallet activity with their wallet provider or a trusted security resource. Preserve transaction/signature details and use independently opened support; do not sign another message claiming to reverse a loss.
 - title: Preserve and report the actual sender and message
   hint: Use the support-ticket link in Collab.Land’s Report Scams documentation. Include the sender user ID, full bot-profile screenshot, Discord message link (right click/long press > Copy Message Link), server invite URL and suspicious website URL without visiting it. The documentation lists legitimate bot ID 704521096837464076; that is an identity reference, not a malicious indicator or proof a message is safe. A name or ID match alone does not prove compromise or wallet loss.
 sources:
@@ -62,12 +69,34 @@ sources:
   url: https://docs.collab.land/help-docs/FAQ/report-scams/
   primary: true
   says: Lists legitimate bot ID and support-ticket evidence requirements; normal identity references are not attacker indicators.
+- name: Collab.Land Discord containment update
+  url: https://x.com/collabland/status/2129951967971779045
+  primary: true
+  says: Reports the Discord issue resolved and new posting/webhook creation through the affected method stopped, while existing malicious webhooks require admin deletion and Telegram investigation initially continues.
+- name: Collab.Land Telegram containment update
+  url: https://x.com/collabland/status/2129953845312971020
+  primary: true
+  says: Engineering reports Telegram resolved as well; existing Discord webhook cleanup and avoidance of earlier malicious links are still required.
+- name: Collab.Land confirmed-incident statement
+  url: https://x.com/collabland/status/2129962330729685196
+  primary: true
+  says: Confirms an incident affecting specific servers and unauthorized channel creation/malicious posting through the bot, while root cause/full scope remain under investigation and normal wallet connections remain read-only.
+- name: Collab.Land security incident FAQ
+  url: https://x.com/collabland/status/2129970963655839913
+  primary: true
+  says: Confirms abuse of bot administrative permissions, fixes for identified Discord/Telegram issues, mandatory deletion of existing malicious webhooks as well as messages, connected/signed-wallet review and no current requirement to remove the bot. No full scope, root cause or loss accounting is provided.
+- name: Public copy of Collab.Land incident FAQ
+  url: https://teapawt.org/collabland/status/2129970963655839913
+  primary: false
+  says: Full readable copy checked against the original project statement; same evidentiary origin, not independent corroboration.
 ---
 
-Collab.Land has issued a precautionary warning about links posted through webhooks created by its bot, after security researcher Quit reported drainer messages in Discord servers and an apparent bot compromise. The project acknowledges the reports and is investigating. This is a warning about an active reported distribution route, not a completed technical explanation of how access was obtained.
+Collab.Land initially warned against links posted through webhooks created by its bot after researcher Quit reported drainer messages and apparent bot compromise. Later on December 7, the vendor **confirmed an incident affecting specific servers where the bot had administrative permissions**. Unauthorized parties used those permissions to create channels and post malicious links. This confirms abuse of the service's bot permissions, while the technical root cause and full scope remain under investigation.
 
-L3 reflects actionable vendor guidance concerning a widely integrated community-verification service while scope and mechanism remain unresolved. The cited project notices do not confirm that all Collab.Land infrastructure, every installed bot, Discord itself or individual wallets were compromised. They do not establish token theft, an affected-server/user count or a confirmed loss total. The researcher’s suspicion must not be promoted to a vendor-confirmed platform breach.
+The entry moves from L3 to **L4** because the vendor now confirms malicious use of bot administrative permissions, beyond the earlier reports and precautionary warning. The notices do not establish that all Collab.Land infrastructure, every installed bot, Discord or Telegram itself, or individual wallets were compromised. No affected-server/user count, token theft or confirmed loss total is supplied. Normal read-only wallet verification does not authorize moving funds, but that does not make signatures obtained through malicious links safe.
 
-The affected route in the warning is **messages from webhooks created by the Collab.Land bot**. Discord documents that webhooks can have their own name, avatar and destination channel, and associated webhooks are visible under the bot/app integration. Admins should inspect the actual integration and webhooks, preserve evidence and remove suspicious posting paths; members should avoid the flagged links. Normal read-only verification does not justify signing a token approval or supplying a seed phrase.
+The project first reported the Discord issue fixed and the affected method unable to create new malicious webhooks or post new links, then said the Telegram issue was also resolved. Its later FAQ says the identified issues on both platforms have been addressed; these are vendor containment claims, not a completed forensic report. **Existing malicious webhooks must still be deleted by server admins. Deleting messages alone is insufficient.** Remove malicious messages too and continue avoiding old links. Discord's integration controls expose webhook names, avatars, creators and destination channels for review; bot removal alone is not the prescribed cleanup.
 
-The vendor has not announced a vulnerable release, CVE, patch version, completed token rotation, full containment or a safe re-enable procedure in the cited notices. It has not supplied malicious domains or wallet addresses in those statements. The researcher’s attached screenshot was inaccessible through its public media URL; this entry does not claim to have extracted its indicators. No loss is inferred from replies, an unsolicited message or onchain transfers alone. Follow the original project account for the investigation and recovery instructions, and submit evidence through independently opened official support.
+Quit's early precautionary recommendation was to remove the bot. The later vendor FAQ says removal is **not currently required** as part of remediation, while webhook and message deletion remains necessary. Members who connected a wallet or signed through a malicious link should review their wallet activity and seek guidance through their wallet provider or a trusted security resource. Do not reconnect, sign or disclose secrets through those links.
+
+The vendor has not published a vulnerable release, CVE, patch version, completed token rotation, final root cause or loss accounting. Its statements contain no malicious domains or wallet addresses. The researcher's attached screenshot was inaccessible through its public media URL; no screenshot-only indicators are inferred. No loss is inferred from replies, unsolicited messages or onchain transfers alone. Follow the original project account for verified findings and use independently opened official support to submit evidence.
