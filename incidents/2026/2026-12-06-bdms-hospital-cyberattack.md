@@ -7,7 +7,7 @@ summary: BDMS confirms cyberattacks at certain network hospitals over several we
 splash: Patients at the unnamed BDMS network hospitals affected by the attacks; the notice does not identify individual exposure.
 wipe: Ask your usual hospital about your exposure through a known contact; verify unexpected messages and follow BDMS's original notice.
 inTheWild: 'yes'
-inTheWildNote: BDMS confirms attacks at certain hospitals; the exact data access and scope remain under review.
+inTheWildNote: BDMS confirms attacks at certain hospitals; data access and scope remain under review.
 cves: []
 fixed: []
 timeline:
