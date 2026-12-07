@@ -10,7 +10,7 @@ summary: Principal says it took all systems offline after detecting suspicious a
 splash: Principal customers and business users dependent on its account, retirement, insurance and support systems.
 wipe: Check Principal’s own restoration notice and established support channels; verify service availability and preserve records of delayed requests.
 inTheWild: unknown
-inTheWildNote: Principal reports suspicious activity; no specific exploit or attack mechanism is disclosed.
+inTheWildNote: Principal reports suspicious activity; the exploit mechanism is undisclosed.
 cves: []
 fixed: []
 timeline:
