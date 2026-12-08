@@ -20,7 +20,7 @@ timeline:
   body: LG Energy Solution reports that response solutions have been applied across systems and plans sequential restarts by entity after security and facility safety checks. At filing time it gives no restart date and is still assessing the effect on financial performance.
 - date: Dec 7, 2026
   title: Later reporting describes partial production resumption
-  body: Aju Press attributes a 10-of-15-facilities restart update to the company. That exact count is unverified here because a directly published company recovery statement or independently readable corroboration was not obtained. The report says remaining facilities await safety inspections; it does not establish full recovery or final remediation. Its bare clock times are not converted to UTC.
+  body: Aju Press attributes a 10-of-15-facilities restart update to the company. SBS's later Korean account corroborates that intermediate stage before the subsequent 13-plant update. The remaining facilities still awaited checks; the count does not establish full recovery or final remediation. Aju's bare clock times are not converted to UTC.
 - date: Dec 7, 2026, 23:00 UTC
   title: Two independent reports corroborate the company's 13-of-15 restart update
   body: SBS and Yonhap report that 13 plants had resumed after system checks by December 8 at 08:00 KST. The remaining plants are in Indonesia and China; SBS identifies HLI Green Power in Karawang and Nanjing No. 2. This is attributed operational recovery, not a completed forensic investigation or confirmation that every plant is ready.
@@ -40,7 +40,7 @@ sources:
   says: Original Korean filing confirms December 6 external cyberattack detection, precautionary network shutdown and global production halt, response solutions applied, staged restarts after checks and unknown final impact. The 32.4% revenue figure is a domestic-entity historical comparison, not a loss estimate.
 - name: Aju Press later partial-restart report
   url: https://www.ajupress.com/view/20261207230070970
-  says: December 7 report attributes 10 of 15 facilities restarting to the company, with the remainder awaiting inspections. Exact recovery count is unverified here; this is not a directly obtained company recovery statement or proof of final remediation.
+  says: December 7 report attributes 10 of 15 facilities restarting to the company, with the remainder awaiting inspections. SBS's later account corroborates this intermediate count; it remains reported company information, not proof of final remediation.
 - name: SBS Korean report on 13 plants restarting
   url: https://news.sbs.co.kr/news/endPage.do?news_id=N1008882249
   says: December 8 report states the company had restored 13 of 15 plants by 08:00 Korean time and names the two still pending. Remaining restarts are forecasts, not completed recovery; the original Korean article was read alongside its English translation.
@@ -51,7 +51,7 @@ sources:
 
 LG Energy Solution's **December 7 DART filing** confirms that it identified an external cyberattack early on December 6 and proactively blocked network systems to prevent further damage. Production stopped across **all domestic and overseas production facilities**, including Ochang 1 and 2. A company-confirmed attack causing this scale of industrial interruption supports L4. The shutdown does not prove that attackers took control of every production or safety system.
 
-The original filing says cyber-response solutions have been applied across systems and that production will resume sequentially after security verification and facility safety inspections. It gives no restart date at filing time. **Later December 7 reporting by Aju Press** attributes a restart at **10 of 15 facilities** to the company. That exact count is **unverified here**: the original recovery statement and independently readable corroboration were not obtained. The report indicates partial recovery rather than every facility remaining stopped, but cannot establish each site's readiness or a completed investigation. Bare report times are kept as date-only.
+The original filing says cyber-response solutions have been applied across systems and that production will resume sequentially after security verification and facility safety inspections. It gives no restart date at filing time. **Later December 7 reporting by Aju Press** attributes a restart at **10 of 15 facilities** to the company. This intermediate count was previously unverified here; **SBS's later Korean account now corroborates it**, before the subsequent 13-plant update. These reports indicate partial recovery rather than every facility remaining stopped, but cannot establish each site's readiness or a completed investigation. Aju's bare report times are kept as date-only.
 
 **SBS and Yonhap now independently report the company's later figure of 13 of 15 plants restarted after checks**, as of **December 8 at 08:00 KST**, or **December 7 at 23:00 UTC**. The two remaining facilities are in Indonesia and China; SBS names Karawang's HLI Green Power and Nanjing No. 2. Their restart remains prospective. This corroborates partial operational recovery, without establishing full restoration or a final security conclusion. The original company recovery release was not obtained directly; the figure remains explicitly attributed through these reports.
 
