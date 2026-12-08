@@ -1,6 +1,10 @@
 ---
 title: HashiCorp 调查 CI 凭据暴露，限制新版本发布
-tags: [HashiCorp, GitHub Actions, 供应链, 签名凭据]
+tags:
+- HashiCorp
+- GitHub Actions
+- 供应链
+- 签名凭据
 summary: HashiCorp 正调查构建、签名及分发凭据可能遭访问，并限制新版本发布，目前未发现已发布版本遭篡改的证据。研究人员报告 CI 凭据被盗。厂商建议检查日志、保留依赖锁文件、使用官方分发渠道，并暂时避免自动升级。
 splash: 依赖受影响 CI 及发布基础设施的 HashiCorp 工具与 Terraform Provider 用户；尚未确认正式版本被投毒。
 wipe: 固定已验证且在 12 月 5 日前发布的软件及可信 Action 提交 SHA，暂停自动升级，等待可信的凭据轮换指引。
@@ -20,6 +24,9 @@ timeline:
 - date: 2026年12月7日 18:51 UTC
   title: HashiCorp 发布 HCSEC-2026-64，限制新版本发布
   body: 厂商称于 12 月 5 日发现可能的恶意 CI 活动，正在调查潜在凭据访问及版本影响。凭据识别、轮换及验证仍在进行。目前未发现已发布社区版或企业版遭篡改的证据，建议检查日志、使用依赖锁文件及官方 Provider 分发渠道，并暂时避免自动升级。
+- date: 2026年12月8日 06:55 UTC
+  title: 研究人员复查发现六个攻击者分支已被删除
+  body: StepSecurity 报告，自 12 月 7 日 17:30 UTC 至本次快照，八个已知遗留分支中的六个已删除；Vault 和 Consul 仍各有一个空分支。三个恶意提交已无法经公开 API 解析。复查未见受影响项目发布新版本，所查三十个 HashiCorp Action 仓库亦无标签移动或新发布。这一公开资料快照不能证明凭据轮换完成、私有仓库未遭访问或事件最终结束。
 checklist:
 - title: 固定此前已验证的软件，暂停自动升级
   hint: HCSEC-2026-64 现建议，在调查及签名凭据轮换期间，使用依赖锁文件并暂时避免 Terraform、Provider 及其他 HashiCorp 软件自动升级。固定相关 Provider、Vault、Consul 和 Packer 的确切版本，保留并提交现有 .terraform.lock.hcl。暂停相关 Dependabot／Renovate 自动合并、terraform init -upgrade 及可变镜像标签。Aikido 提出的已验证且在 12 月 5 日前发布的软件界线仍是研究人员的预防措施，不是厂商修复版本边界，也不保证所有更早软件均安全。不要从新下载的产物重新生成可信校验值。
@@ -36,6 +43,8 @@ sources:
   says: 12 月 7 日分析从 29 个提交恢复 25 个文件，对照超过 80 次运行，区分被暂停／取消／执行的载荷，补充考虑末尾换行的哈希及特定时点的发布／Action 检查；未下载含机密的日志或产物。
 - name: HashiCorp HCSEC-2026-64 原始安全公告
   says: 12 月 7 日官方调查可能的恶意 CI 活动、潜在构建／签名／分发凭据访问，轮换及验证仍在进行，限制新版本发布，目前未见已发布版本遭篡改证据，提供四项用户预防措施及五项指标。论坛元数据给出 18:51 UTC 的发布时刻。
+- name: StepSecurity 12 月 8 日分支清理及版本复查
+  says: 06:55 UTC 快照报告八个遗留分支中的六个已删除，两个空分支仍在，三个提交无法解析，且未见受影响项目新版本或 Action 标签变化。初始凭据如何失窃及私有仓库的影响范围仍未确定；未下载含机密的日志／制品。与原报告属于同一研究来源。
 ---
 
 Aikido Security 于 12 月 7 日披露，两个 HashiCorp 机器账户 **hc-github-team-secure-vault-core** 和 **hashibot-web** 在 12 月 5 日被用于向十二个仓库推送窃密分支。直接目标是 **HashiCorp 自己的 CI**，不是每名客户的 Vault 或云账户。StepSecurity 独立重建了恶意源码和公开工作流元数据。载荷执行及凭据被盗支持评为 L4，但不代表已发布的依赖遭投毒。
@@ -107,3 +116,5 @@ hashicorp/packer | ci/awsex-17396 | e7a45062
 | add-preview-url-to-cloud-idp.ts (dev-portal adc59fe2) | `755dc4002a2ecf63e9a536d429a92d2c946198092c3dc2f6624d5c46b595d36f` / `3f665a86df098fa7c3f6fbcf844976fd6eae7478400ec921e4a199c8fa8bcbf7` | `9f1a68a8` |
 | next.config.ts (dev-portal f6f75571) | `49995c5168ca6a4de48a399e5271521b4c53d1c9e900eceb86eacfc7ac4d1a4b` / `efa79668d2ec6f3d559fb99a6740ca27e2eec596cd3aee84ca36ca2acfd257ba` | `bcb85e65` |
 | ci-exfil-17396.yml (packer 073a5888) | `ba5086f8dc817cee2830e73210f001ee216cf5da6cbd3d332937135017e0b49a` / `da4e3ffd987c99e4cfc2a583b4b4639177563523c8f102c2e33cefe468e7278b` | `8e0bdb07` |
+
+**12 月 8 日 06:55 UTC 研究人员复查：** StepSecurity 报告，自 12 月 7 日 17:30 UTC 至本次快照，八个已知遗留攻击者分支中的六个已删除，涉及 Vault、Consul、Enos、Google Provider、开发者门户和 Packer。Vault 和 Consul 仍各有一个空分支，三个恶意提交已无法经 GitHub 公开 API 解析。研究人员还复查，未见受影响项目发布新版本，所查三十个 HashiCorp Action 仓库亦无标签移动或新发布。这些只是有明确时间范围的公开资料观察，不能证明凭据已全部轮换或私有源码未遭访问。即使分支或提交不可访问，也应保留上方历史指标；客户预防措施及厂商持续调查中的评估仍不变。
