@@ -52,7 +52,7 @@ sources:
   says: 14:30 UTC 扫描覆盖全部 946 个公开仓库。修订分析区分任务成功与机密送达、账户权限与未知的令牌范围，以及等待批准与未经证实的检测机制；分支删除者仍未知。与此前快照属于同一报告及研究来源。
 ---
 
-Aikido Security 于 12 月 7 日披露，两个 HashiCorp 机器账户 **hc-github-team-secure-vault-core** 和 **hashibot-web** 在 12 月 5 日被用于向十二个仓库推送窃密分支。直接目标是 **HashiCorp 自己的 CI**，不是每名客户的 Vault 或云账户。StepSecurity 独立重建了恶意源码和公开工作流元数据。载荷执行及凭据被盗支持评为 L4，但不代表已发布的依赖遭投毒。
+Aikido Security 于 12 月 7 日披露，两个 HashiCorp 机器账户 **hc-github-team-secure-vault-core** 和 **hashibot-web** 在 12 月 5 日被用于向十二个仓库推送窃密分支。直接目标是 **HashiCorp 自己的 CI**，不是每名客户的 Vault 或云账户。StepSecurity 独立重建了恶意源码和公开工作流元数据。研究人员报告载荷执行及凭据被盗，但不代表已发布的依赖遭投毒。
 
 Aikido 报告 Vault、Packer、dev-portal，以及 Azure、AWS、Google Terraform Provider 的 CI 凭据被外传；HCP Provider 被描述为**高度疑似**，并非同等确认。资料**疑似**包括发布密钥、Signore 签名服务凭据、Artifactory 与 Terraform Registry 令牌、GitHub 及云凭据，以及开发者网站的 Vercel 令牌。这些可能支持后续签名、发布或更改安装指引，但研究人员在报告时未观察到此类正式发布或生产网站篡改。最初机器人凭据的窃取方式及轮换完成情况仍未确认。
 
