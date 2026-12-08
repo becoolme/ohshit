@@ -38,7 +38,7 @@ sources:
   says: Dates the linked license-reissuance notice to December 7, 2026. Same vendor origin; establishes publication date, not an independent investigation.
 ---
 
-Fortra’s Cobalt Strike team disclosed a security event in its **December 7** notice and revoked current license keys while taking the download server offline. Its investigation is ongoing. The team currently believes that Cobalt Strike customer information and download packages were unaffected; this is an interim vendor assessment, not confirmation of a poisoned customer release.
+The Cobalt Strike team’s **December 7** notice reports a Fortra security event, a download server already taken offline and revocation of current license keys. December 7 is the publication date; the blog does not date security detection or those actions. Its investigation is ongoing. The team currently believes that Cobalt Strike customer information and download packages were unaffected; this is an interim vendor assessment, not confirmation of a poisoned customer release.
 
 The migration is to **4.13.1**, which the vendor describes as functionally equivalent to **4.13** but accepting newly issued 4.13.1 licenses and rejecting 4.13 licenses. Customer Operations has started replacement-license delivery, with an end-of-week goal. Download-service reinstatement is also underway. Neither action is reported complete. Existing 4.13 engagements can continue until their 4.13 license expires.
 
