@@ -9,7 +9,7 @@ tags:
 - supply chain
 - signing credentials
 ecosystems: []
-summary: HashiCorp found no evidence of Signore1 key theft or unauthorized successful signing in its Dec 4–8 review; reviewed Vault binaries passed checks. Other credential/release checks continue, with new releases restricted. Researchers report CI secret theft. Keep log review, dependency locks, official channels and paused automated upgrades.
+summary: HashiCorp found no evidence of Signore1 key theft. Its Dec 4–8 recorded signing review found no unauthorized successes; reviewed Vault binaries had no integrity issues. Other credential/release checks continue, with new releases restricted. Researchers report CI secret theft. Keep log review, dependency locks, official channels and paused automated upgrades.
 splash: Users of HashiCorp tools and Terraform providers relying on the affected CI and release infrastructure; no poisoned release is confirmed.
 wipe: Pin verified pre-Dec 5 packages and action SHAs; pause automatic upgrades and await verified credential-rotation guidance.
 inTheWild: 'yes'
