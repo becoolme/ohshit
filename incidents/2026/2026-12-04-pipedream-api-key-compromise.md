@@ -82,7 +82,7 @@ sources:
   says: Posted at 17:38 UTC; additional deployed-trigger services began coming up at 15:58 UTC. Inbound application events are accepted, but emission to subscribed webhooks and workflows remains paused. Same provider and incident history as the first source; no new recovery deadline or retention/replay assurance.
 ---
 
-Confirmed malicious use of integration credentials supports L4. Pipedream confirms keys of end users of a subset of customers were compromised; neither customer nor end-user totals are given. Its broad outage-component list is not a list of proven credential thefts.
+Perplexity confirms malicious use of integration credentials. Pipedream confirms keys of end users of a subset of customers were compromised; neither customer nor end-user totals are given. Its broad outage-component list is not a list of proven credential thefts.
 
 Perplexity says data and credentials stored on its own platform were not compromised and there is no current indication that user OAuth tokens were affected. Those statements do not negate the static-key abuse at Pipedream. Pipedream has now described two entry paths in preliminary findings, while full scope and final remediation remain under investigation; no CVE, clean-release version or compensation is announced.
 
