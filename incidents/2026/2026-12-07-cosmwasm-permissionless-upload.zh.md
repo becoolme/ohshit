@@ -42,7 +42,7 @@ checklist:
 - title: 通过本链获授权的流程限制新上传
   hint: 检查链上 code_upload_access 参数。新指引建议用 ACCESS_TYPE_NOBODY，仅允许治理或指定 wasm authority 上传；也可用 ACCESS_TYPE_ANY_OF_ADDRESSES 限定少量可信账户。ACCESS_TYPE_EVERYBODY 允许任意账户上传。多数链以 x/gov 为权限主体，须经验证者通过提案；修改本地文件不证明链上参数已改变。应核实实际生效的链上值，Hub 草案不会自动修改你的链。
 - title: 与验证者协调应用既有匹配编译器补丁
-  hint: 表格保留 CWA-2026-006 历史最低修复版本；部署应使用状态说明中的当前维护配对，而非旧门槛。用 go list -m github.com/CosmWasm/wasmd 检查，修改 go.mod 到选定的受支持版本，执行 go mod tidy 后提交，并与验证者协调破坏共识兼容性的链升级。libwasmvm_muslc.aarch64.a 或 libwasmvm_muslc.x86_64.a 静态库须与 wasmvm 版本一致。部署后运行 <appd> query wasm libwasmvm-version，确认已加载版本与选定发布及 go.sum 一致（当前受支持 wasmd 分支配对为 3.0.10 或 2.3.7）。停止维护的分支不提供补丁，应迁移到维护中的分支，不能仅因二进制版本看起来较新就认为足够。
+  hint: 表格保留 CWA-2026-006 历史最低修复版本；部署应使用状态说明中的当前维护配对，而非旧门槛。用 go list -m github.com/CosmWasm/wasmd 检查，修改 go.mod 到选定的受支持版本，执行 go mod tidy 后提交，再次核对模块版本。不使用 wasmd 的集成须直接更新适用修复分支的 wasmvm 依赖，并核实其当前支持状态。与验证者协调破坏共识兼容性的链升级。libwasmvm_muslc.aarch64.a 或 libwasmvm_muslc.x86_64.a 静态库须与 wasmvm 版本一致。部署后运行 <appd> query wasm libwasmvm-version，确认已加载版本与选定发布及 go.sum 一致（当前受支持 wasmd 分支配对为 3.0.10 或 2.3.7）。停止维护的分支不提供补丁，应迁移到维护中的分支，不能仅因二进制版本看起来较新就认为足够。
 - title: 审计已存储代码及仍保留上传权的地址
   hint: 上传门槛仅检查新上传。审查已存储合约，并通过治理撤销不再需要的白名单权限。限制 code_upload_access 或 instantiate_default_permission 能提高投递门槛，但不能移除编译器漏洞或消除既有恶意合约风险。公告还描述了禁用 MsgStoreCode、MsgInstantiateContract 及 MsgInstantiateContract2 来阻断新投递；协调修改前须评估应用依赖。仅重启节点不能撤销恶意增发余额。怀疑失陷时应保存证据并协调链专属处置；来源未给出公开攻击指标。
 - title: 区分 Hub 提案规划与实际生效的保护
