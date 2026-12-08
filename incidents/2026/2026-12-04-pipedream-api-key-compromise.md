@@ -4,7 +4,7 @@ level: 4
 date: '2026-12-04'
 updated: '2026-12-08'
 tags: [Pipedream, Perplexity, API keys, supply chain]
-summary: Pipedream confirms two intrusions, static-key theft and third-party calls. Recovery timing is under review; update due Dec 8 20:00 UTC. Earlier Connect Dec 9 01:00 UTC / Workflows +24h targets are unconfirmed. OAuth Heartbeat resumed. Perplexity Slack is restored; Pipedream connectors stay off. Rotate affected static keys.
+summary: "Pipedream reports Dec 2 dev/code access and Dec 3 invitation-flaw key theft/third-party calls. Recovery timing is under review; update due Dec 8 20:00 UTC. Connect Dec 9 01:00 UTC/Workflows +24h estimates are unconfirmed. OAuth Heartbeat resumed. Perplexity confirms Slack-key access: Slack restored, Pipedream connectors off. Rotate affected static keys."
 splash: End users whose API keys were stored through affected Pipedream customer integrations, including Perplexity Computer connectors.
 wipe: Rotate static API keys supplied through affected connectors at their issuing services; verify notices and review credential activity.
 inTheWild: 'yes'
