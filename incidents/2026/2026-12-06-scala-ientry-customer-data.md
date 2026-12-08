@@ -50,4 +50,4 @@ The possible fields are names, addresses, telephone numbers, email addresses and
 
 SIGMA’s access-window clock times have no stated timezone, so this timeline uses dates only. It is investigating with the provider and proceeding with regulatory reports; that does not establish completed reporting or final remediation. The December 7 update adds support contacts, not a final forensic result or compensation.
 
-Use a unique password elsewhere immediately if you reused the affected password. Other i-entry customers should establish their own scope with the provider; do not extrapolate SIGMA’s count to the whole service. The provider’s separate, earlier i-ask incident is not evidence that these two services share an intrusion or root cause.
+Use a unique password elsewhere immediately if you reused the affected password. Other i-entry customers should establish their own scope with the provider; do not extrapolate SIGMA’s count to the whole service.
