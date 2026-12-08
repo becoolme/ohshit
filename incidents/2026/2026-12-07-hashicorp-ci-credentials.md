@@ -2,8 +2,12 @@
 title: HashiCorp restricts new releases while investigating CI credential exposure
 level: 4
 date: '2026-12-07'
-updated: '2026-12-07'
-tags: [HashiCorp, GitHub Actions, supply chain, signing credentials]
+updated: '2026-12-08'
+tags:
+- HashiCorp
+- GitHub Actions
+- supply chain
+- signing credentials
 ecosystems: []
 summary: HashiCorp is investigating potential build, signing and distribution credential access and restricting new releases. It has found no evidence of compromised published releases so far. Researchers report CI secret theft. The vendor recommends log review, dependency locks, official distribution channels and temporarily avoiding automated upgrades.
 splash: Users of HashiCorp tools and Terraform providers relying on the affected CI and release infrastructure; no poisoned release is confirmed.
@@ -25,6 +29,9 @@ timeline:
 - date: Dec 7, 2026, 18:51 UTC
   title: HashiCorp publishes HCSEC-2026-64 and restricts new releases
   body: The vendor says it identified potentially malicious CI activity on December 5 and is investigating potential credential access and release impacts. Credential identification, rotation and validation remain ongoing. It reports no evidence so far of compromised published community or enterprise releases and recommends log review, dependency locks, official provider distribution and temporarily avoiding automated upgrades.
+- date: Dec 8, 2026, 06:55 UTC
+  title: Researcher recheck finds six attacker branches removed
+  body: StepSecurity reports that six of eight known leftover branches were deleted between December 7 17:30 UTC and this snapshot; two empty branches remain in Vault and Consul. Three malicious commits no longer resolve through the public API. It rechecks that no affected project has published a new release and no tag moves/new releases occurred across thirty HashiCorp action repositories. This public-data snapshot does not establish credential-rotation completion, absence of private-repository access or final incident closure.
 checklist:
 - title: Pin previously verified packages and pause automatic upgrades
   hint: HCSEC-2026-64 now recommends dependency lock files and temporarily avoiding automated upgrades of Terraform, providers and other HashiCorp software during investigation and signing-credential rotation. Keep exact versions of relevant providers, Vault, Consul and Packer; preserve and commit the existing .terraform.lock.hcl. Pause relevant Dependabot/Renovate auto-merges, terraform init -upgrade and mutable image tags. Aikido's verified pre-December 5 package cutoff remains a researcher precaution, not a vendor fixed-version boundary or proof every earlier package is safe. Do not regenerate trusted checksums from a newly downloaded artifact.
@@ -47,6 +54,10 @@ sources:
   url: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
   primary: true
   says: December 7 official investigation of potentially malicious CI activity, potential build/signing/distribution credential access, ongoing rotation and validation, restricted new releases, no evidence so far of compromised published releases, four customer precautions and five indicators. Forum metadata dates publication to 18:51 UTC.
+- name: StepSecurity December 8 branch-cleanup and release recheck
+  url: https://www.stepsecurity.io/blog/hashicorp-ci-bot-compromise-timeline
+  primary: true
+  says: The 06:55 UTC snapshot reports six of eight leftover branches deleted, two empty branches remaining, three commits no longer resolving, and no new affected-project releases/action-tag changes. How the initial credentials were stolen and the private-repository scope remain unresolved; no secret-bearing logs/artifacts were downloaded. Same researcher origin as its original report.
 ---
 
 Aikido Security disclosed on December 7 that two HashiCorp machine-user accounts, **hc-github-team-secure-vault-core** and **hashibot-web**, had been used on December 5 to push secret-stealing branches into twelve repositories. The direct target was **HashiCorp's CI**, not every customer's Vault or cloud account. StepSecurity independently reconstructed malicious source and public workflow metadata. This execution and credential theft supports L4; it does not establish a malicious published dependency.
@@ -118,3 +129,5 @@ hashicorp/packer | ci/awsex-17396 | e7a45062
 | add-preview-url-to-cloud-idp.ts (dev-portal adc59fe2) | `755dc4002a2ecf63e9a536d429a92d2c946198092c3dc2f6624d5c46b595d36f` / `3f665a86df098fa7c3f6fbcf844976fd6eae7478400ec921e4a199c8fa8bcbf7` | `9f1a68a8` |
 | next.config.ts (dev-portal f6f75571) | `49995c5168ca6a4de48a399e5271521b4c53d1c9e900eceb86eacfc7ac4d1a4b` / `efa79668d2ec6f3d559fb99a6740ca27e2eec596cd3aee84ca36ca2acfd257ba` | `bcb85e65` |
 | ci-exfil-17396.yml (packer 073a5888) | `ba5086f8dc817cee2830e73210f001ee216cf5da6cbd3d332937135017e0b49a` / `da4e3ffd987c99e4cfc2a583b4b4639177563523c8f102c2e33cefe468e7278b` | `8e0bdb07` |
+
+**December 8, 06:55 UTC researcher recheck:** StepSecurity reports removal of six of the eight known leftover attacker branches between December 7 at 17:30 UTC and this snapshot, covering Vault, Consul, Enos, the Google provider, developer portal and Packer. Two empty branches remain in Vault and Consul; three malicious commits no longer resolve through GitHub’s public API. The researcher also rechecks the absence of new releases in affected projects and of tag moves/new releases across thirty HashiCorp action repositories. These are bounded public-data observations, not proof that credential rotation is complete or private-source access did not occur. Preserve the historical indicators above even when their branches or commits become inaccessible; customer precautions and the ongoing vendor assessment remain unchanged.
