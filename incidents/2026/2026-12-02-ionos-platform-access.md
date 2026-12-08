@@ -2,12 +2,12 @@
 title: IONOS confirms platform credential access and intrusion into some customer systems
 level: 4
 date: '2026-12-02'
-updated: '2026-12-07'
+updated: '2026-12-08'
 tags:
 - IONOS
 - cloud
 - credential exposure
-summary: "IONOS confirms platform/customer-system intrusion; data theft is unresolved. Passwords were reset; key renewal/rebuilding continues. Existing Kubernetes management is restored; cluster creation stays disabled. VPN recovery is delayed beyond Dec 6. Follow verified instructions, rotate credentials/certificates, validate settings and reconnect manually."
+summary: IONOS confirms platform/customer-system intrusion; data theft is unresolved. Passwords were reset; key renewal/rebuilding continues. Existing Kubernetes management is restored; cluster creation stays disabled. Most VPN Gateways recovered Dec 8. Follow verified instructions, rotate credentials/certificates, validate settings and reconnect manually.
 splash: Notified IONOS customers, including Public Cloud and selected Bare-Metal/VPS users; scope and affected-customer count are undisclosed.
 wipe: Verify IONOS notices; rotate VPN credentials/certificates, validate settings and reconnect manually as managed service returns.
 inTheWild: 'yes'
@@ -57,13 +57,16 @@ timeline:
 - date: Dec 7, 2026, 16:28 UTC
   title: Internal VPN Gateways start up ahead of customer recovery
   body: IONOS is bringing up its first internal VPN Gateways in preparation for the recovery rollout. It will announce customer-facing VPN or underlying-network improvements when available; none is confirmed in this update. The next regular network update is December 8 at 11:00 UTC.
+- date: Dec 8, 2026, 09:02 UTC
+  title: Most VPN Gateways reported recovered
+  body: IONOS says most VPN Gateways recovered overnight and downgrades the service incident severity. This is partial service recovery, not confirmation that every gateway, NAT Gateway, Load Balancer or Kubernetes cluster-creation operation is restored. It does not close the security investigation or supersede customer credential/certificate rotation, configuration validation and manual reconnection instructions.
 checklist:
 - title: Review the account-holder notifications and ask for your scope
   hint: Independently open IONOS’s original newsroom FAQ and status advisory. Check the registered contact address, generic/shared mailboxes and spam folder. IONOS says it directly informed affected account holders and sends specific required actions individually; obtain your own instructions rather than treating the provider’s group-wide customer total as an affected count.
 - title: Verify credential recovery and inspect your own systems
   hint: IONOS reports precautionary password resets and ongoing platform credential/key renewal. Follow your verified individual notice through the usual account/support route, and ask which customer-system access was observed and which logs or credentials need review. Platform rebuilding does not prove every customer system is clean; customer-data reading/exfiltration and possible changes remain under investigation. Do not infer confirmed theft of every VPN key or all hosting data.
 - title: Prepare the managed VPN reconnection safely
-  hint: Open https://status.ionos.cloud/incidents/5wm6hxsyvsmf and your verified IONOS instructions. The December 5 update asks customers to rotate credentials and certificates in use, validate the VPN configuration, then reconnect tunnels themselves. Tunnels will not reconnect automatically. IONOS has begun sending customer instructions; verify your own notice, without assuming every customer has received it. The December 6 20:43 UTC notice says these steps can be carried out once IONOS has recovered the service on its side; do not attempt managed reconnection merely because instructions arrived. VPN Gateway and Load Balancer IP assignments are expected to remain, so verify the actual assignments and configuration before switching routes. Provisioning jobs depending on VPN or underlying network services may still fail during recovery. Keep the interim setup until the managed connection has been validated, then follow the guide’s route/resource cleanup steps.
+  hint: Open https://status.ionos.cloud/incidents/5wm6hxsyvsmf and your verified IONOS instructions. The December 5 update asks customers to rotate credentials and certificates in use, validate the VPN configuration, then reconnect tunnels themselves. Tunnels will not reconnect automatically. IONOS has begun sending customer instructions; verify your own notice, without assuming every customer has received it. The December 6 20:43 UTC notice says these steps can be carried out once IONOS has recovered the service on its side; do not attempt managed reconnection merely because instructions arrived. VPN Gateway and Load Balancer IP assignments are expected to remain, so verify the actual assignments and configuration before switching routes. Provisioning jobs depending on VPN or underlying network services may still fail during recovery. Keep the interim setup until the managed connection has been validated, then follow the guide’s route/resource cleanup steps. The December 8 09:02 UTC report says most VPN Gateways have recovered; verify your own gateway is ready before carrying out reconnection steps. A service-severity downgrade does not establish full recovery or final security clearance.
 - title: Use the vendor’s interim VPN guide only for affected connectivity
   hint: If the managed VPN outage affects you, review https://s3.eu-central-3.ionoscloud.com/vpngwmanual/index.html for site-to-site, VDC-to-VDC or client-to-site setup. It needs an existing VDC, ionosctl/jq, SSH keys and a dedicated non-admin token with required resource permissions. Use fresh tunnel keys, non-overlapping subnets, per-NIC tunnel-port rules and static routes on each participating VM; account for OS forwarding/firewalls, test from a non-gateway VM and plan cleanup after managed service returns. The guide is an interim connectivity procedure, not a security fix or evidence old keys were stolen.
 - title: Track restoration and reject phishing
@@ -100,6 +103,10 @@ sources:
   url: https://docs.ionos.com/cloud/tools-cli
   primary: true
   says: Introduces IonosCTL as an API-authenticated resource-management tool. Linked from the December 7 incident update for the specific provisioning workaround; CLI documentation is not proof of service restoration. No CLI or vendor script was executed.
+- name: IONOS VPN Gateway December 8 recovery update
+  url: https://status.ionos.cloud/incidents/5wm6hxsyvsmf
+  primary: true
+  says: At 09:02 UTC, reports that most VPN Gateways recovered overnight and lowers the operational incident severity. Does not confirm every gateway or other service recovered, withdraw customer rotation/reconnection steps or close security remediation. Same original incident history.
 ---
 
 IONOS’s intrusion was publicly reported by December 2; its detailed December 3 statement confirms unauthorized access to **credential and configuration data in parts of its platform**, plus access to some customers’ systems. This confirmed cloud-platform and customer-system intrusion supports L4, without implying that every hosted customer was affected or that a mass data theft is established.
@@ -121,3 +128,5 @@ At 10:09 UTC on December 6, IONOS reported that customers should again be able t
 **December 7 update:** At **10:26 UTC**, IONOS offered a limited provisioning route: customers whose VDC provisioning is blocked in DCD because of pending VPN, NAT Gateway or Load Balancer changes can submit VM, Storage and VM-level network requests through the API or API-based tools such as IonosCTL. The provider is still restoring those network services. At **10:29 UTC**, Kubernetes cluster creation also remained under restoration. Both reports now promise an update by **17:00 UTC on December 7**, superseding the previous update deadline without supplying a restoration target. This does not change the VPN credential/certificate rotation, settings validation and manual reconnection requirements, or establish audit-log recovery or final remediation.
 
 **December 7, 16:28 UTC:** IONOS is bringing up the first **internal** VPN Gateways to prepare the recovery rollout. It promises a separate update when customer-facing VPN or underlying-network improvements are available; this is not such a restoration announcement. The next regular **network** update is **December 8 at 11:00 UTC**. The Kubernetes history still has no newer cluster-creation notice beyond 10:29 UTC; its earlier update deadline does not establish recovery. All customer credential, configuration and reconnection steps remain necessary.
+
+**December 8, 09:02 UTC:** IONOS reports that **most VPN Gateways recovered overnight** and lowers the service incident severity. This is a customer-facing recovery update beyond the December 7 internal-gateway preparation. Verify your own gateway before rotating credentials/certificates, validating settings and manually reconnecting under the existing instructions. The report does not establish that every gateway, NAT Gateway or Load Balancer is restored; the Kubernetes history still has no newer cluster-creation confirmation. No audit-log restoration, completed data-theft assessment or final security remediation is announced. The service-severity change does not change this incident’s security assessment.
