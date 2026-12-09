@@ -4,7 +4,7 @@ level: 4
 date: '2026-12-07'
 updated: '2026-12-09'
 tags: [Latitude.sh, Megaport, cloud, credentials]
-summary: Megaport confirms five compromised physical servers among 20 accessed, after reviewing logs for about 13,000 of more than 16,000 customer servers. A limited customer-information database appears accessed. APIs and the portal are back with limitations; VM recovery is not confirmed. Customers must still change root passwords, review SSH keys and rotate secrets.
+summary: Megaport confirms five compromised physical servers among 20 accessed, after reviewing logs for about 13,000 of more than 16,000 customer servers. A limited customer-information database appears accessed. APIs and the portal are back with limits; VM recovery is not confirmed. Customers must still change root passwords, review SSH keys and rotate secrets.
 splash: Latitude.sh customers, including operators keeping application credentials or signing keys on hosted servers.
 wipe: Change root passwords, inspect SSH keys, rotate server secrets and monitor accounts; ask Latitude.sh to confirm your server’s exposure.
 inTheWild: 'yes'
