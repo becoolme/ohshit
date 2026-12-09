@@ -18,7 +18,7 @@ fixed: []
 timeline:
 - date: Nov 30, 15:38 UTC
   title: Fortra takes the Cobalt Strike download server offline
-  body: Fortra’s status history dates the shutdown to this time. It describes precautionary disabling of externally facing Cobalt Strike, Brand Protection, SEA and CEP services and an external response firm; this does not date initial security detection or establish each product’s final impact.
+  body: Fortra’s status history dates the shutdown to this time. It describes precautionary disabling of externally facing Cobalt Strike, Brand Protection, SEA and CEP services and an external response firm; these other measures have no separate timestamps, and this does not date initial security detection or establish each product’s final impact.
 - date: Dec 7, 2026
   title: Vendor publishes license-reissuance and migration guidance
   body: 'The dated official blog archive links the full notice: current keys revoked, download server offline, 4.13.1 being released and new licenses being issued. Customer Operations has started reissuance, targeting the end of the week; neither completed delivery nor restored downloads is announced.'
