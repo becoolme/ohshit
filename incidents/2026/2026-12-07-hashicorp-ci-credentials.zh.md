@@ -19,7 +19,7 @@ timeline:
   title: 载荷扩散至十二个仓库，第二个机器人账户参与
   body: 恶意工作流、Go 测试初始化代码和开发者网站预览变更无需合入默认分支便运行。活动持续至晚间，包括 19:54 UTC 的 Packer 工作流。部分运行因等待批准而暂停，公开元数据未说明触发原因。其他变种执行；Aikido 另行报告凭据外传，StepSecurity 则重建网络、编码日志及产物载荷，未读取含机密的日志或产物。
 - date: 2026年12月5日
-  title: HCP 单元测试及验收任务在取消前运行
+  title: HCP 单元测试完成，验收任务在取消前运行
   body: 'StepSecurity 确认 HCP PR #1560 两个成功单元测试执行了 init()。后续修订称，独立的 TestAcc Platform 任务于 14:39:42 至 14:45:31 UTC 被取消前，对含恶意文件的包运行 go test，环境中含 HCP、AWS 和 Azure 凭据；init() 也高度可能在此执行。取消不代表从未执行，执行本身亦不证明送达。早期 Vault／Consul probe-6518 自托管任务未取得运行器，后续 GitHub 托管变种应另行区分。'
 - date: 2026年12月7日
   title: Aikido 披露凭据窃取，StepSecurity 重建攻击过程

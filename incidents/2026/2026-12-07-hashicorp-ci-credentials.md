@@ -24,7 +24,7 @@ timeline:
   title: Payloads spread across twelve repositories and a second bot account
   body: Malicious workflows, Go test initializers and developer-site preview changes run without merging into default branches. Activity continues into the evening, including a Packer workflow at 19:54 UTC. Some runs are held for approval; public metadata does not identify what triggered the hold. Other variants execute; Aikido separately reports credential exfiltration, while StepSecurity reconstructs network, encoded-log and artifact payloads without reading secret-bearing logs or artifacts.
 - date: Dec 5, 2026
-  title: HCP unit and acceptance jobs run before cancellation
+  title: HCP unit jobs complete; acceptance job runs before cancellation
   body: 'StepSecurity confirms two successful HCP PR #1560 unit jobs executed init(). Its later revision says the separate TestAcc Platform job ran go test on the malicious package from 14:39:42 to cancellation at 14:45:31 UTC with HCP, AWS and Azure credentials; init() very likely ran there too. Cancellation does not mean it never executed, and execution alone does not prove delivery. Early Vault/Consul probe-6518 self-hosted jobs never obtained runners; later GitHub-hosted variants are distinct.'
 - date: Dec 7, 2026
   title: Aikido discloses credential theft; StepSecurity reconstructs the attack
