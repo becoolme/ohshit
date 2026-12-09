@@ -4,7 +4,7 @@ updated: 2026-12-09
 level: 4
 date: 2026-12-01
 tags: [Movable Type, PowerCMS, RCE, active exploitation]
-summary: "Six Apart confirms CVE-2026-125615 attacks. Update Movable Type to 9.3.2, 9.0.12 or 8.8.8, or matching Premium fixes; EOL versions from 3.3 are affected. PowerCMS is also affected: delete mt-wizard.cgi, or obtain the December 9 vendor correction file if deletion is not possible."
+summary: "Six Apart confirms CVE-2026-125615 attacks. Update Movable Type to 9.3.2, 9.0.12 or 8.8.8, or matching Premium fixes; delete the wizard if upgrading must wait. EOL versions from 3.3 are affected. PowerCMS is also affected: delete mt-wizard.cgi, or obtain the December 9 vendor correction file if deletion is not possible."
 splash: "Unpatched Movable Type 3.3+ or affected PowerCMS with reachable mt-wizard.cgi; no login required."
 wipe: "Install the matching fixed release or delete mt-wizard.cgi immediately; investigate wizard requests and possible compromise."
 inTheWild: 'yes'
@@ -23,7 +23,7 @@ fixed:
   - {product: Movable Type Premium / Advanced Edition MT8, version: '2.20', status: Based on Movable Type 8.8.8}
   - {product: Movable Type / Premium Cloud, version: managed update, status: "Vendor says all customer environments updated December 1, including those with automatic updates disabled"}
   - {product: EOL Movable Type from 3.3 and Premium 1.x / 2.0–2.19, version: none, status: Remove wizard now and migrate; 8.0.14 is not a fix for this issue}
-  - {product: PowerCMS 7.2 / 6.84 / 5.44 / 4.74 correction files, version: vendor correction file, status: Affected version labels, not fixed releases; obtain licensed instructions or delete the wizard}
+  - {product: PowerCMS 7.2 / 6.84 / 5.44 / 4.74 correction files, version: vendor correction file, status: "Affected version labels, not fixed releases; obtain licensed instructions or delete the wizard"}
   - {product: PowerCMS Cloud, version: managed mitigation, status: Vendor says wizard disabled in all environments by December 4; no customer action}
 timeline:
   - date: Dec 1, 2026
@@ -35,6 +35,9 @@ timeline:
   - date: Dec 1, 2026
     title: PowerCMS confirms the same vulnerability applies
     body: Alfasado confirms PowerCMS 7.2, 6.84, 5.44 and earlier, including unsupported versions, are affected; remove mt-wizard.cgi after installation, including PSGI deployments.
+  - date: Dec 3, 2026
+    title: Six Apart emphasizes deleting the file rather than changing execute permissions
+    body: The vendor adds that server differences, such as Windows file associations, can change execution-permission behavior, so it recommends deletion of mt-wizard.cgi itself.
   - date: Dec 4, 2026
     title: PowerCMS Cloud mitigation completed across all environments
     body: The vendor updates its notice to say mt-wizard.cgi functionality is disabled in every cloud environment. This is separate from Six Apart’s December 1 cloud maintenance.
@@ -43,7 +46,7 @@ timeline:
     body: The public correction-file title lists 7.2, 6.84, 5.44 and 4.74 for customers unable to remove the wizard. Files and detailed instructions require licensed support login. Customers who deleted the wizard and cloud customers need no action. JVN#47533099 uses the same CVE, not a new vulnerability; these notices do not separately confirm attacks against PowerCMS.
 checklist:
   - title: "Remove the vulnerable wizard while arranging the correct update"
-    hint: "Locate every Movable Type installation, including old copies and EOL versions, and delete mt-wizard.cgi if an immediate upgrade is not possible. Six Apart says it is needed only for initial installation. Check the actual deployed CGI directory and confirm the script is no longer publicly reachable; do not assume an already-installed site is safe or rely on Dynamic Publishing settings."
+    hint: "Locate every Movable Type installation, including old copies and EOL versions, and delete mt-wizard.cgi if an immediate upgrade is not possible. Six Apart says it is needed only for initial installation. Check the actual deployed CGI directory and confirm the script is no longer publicly reachable; do not assume an already-installed site is safe or rely on Dynamic Publishing settings. Six Apart’s December 3 addition warns that server differences such as Windows file associations can defeat execution-permission assumptions; delete the file itself, rather than only changing permissions."
   - title: "Upgrade the correct product and maintenance line"
     hint: "Use 9.3.2, 9.0.12 or 8.8.8 for Movable Type, Advanced and AMI; Premium and Advanced Edition use 9.3.2, 9.0.12 or MT8-based 2.20. Back up the database first; the vendor strongly recommends installing the software update in a separate directory instead of overwriting the old installation. Follow the edition-specific upgrade guide and test the migrated site. AMI marketplace publication follows AWS review, so verify availability rather than assuming every listing is already updated. EOL 8.0, including 8.0.14, requires migration."
   - title: "Investigate possible exploitation before declaring recovery"

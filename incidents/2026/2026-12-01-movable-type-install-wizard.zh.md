@@ -1,6 +1,6 @@
 ---
 title: "Movable Type 安装向导遭利用；PowerCMS 为同一 RCE 提供修正文件"
-summary: "Six Apart 确认 CVE-2026-125615 遭利用。Movable Type 更新至 9.3.2、9.0.12 或 8.8.8，Premium 使用对应修复版；3.3 起停止支持版本也受影响。PowerCMS 同样受影响，应删除 mt-wizard.cgi；12 月 9 日厂商为无法删除者提供修正文件。"
+summary: "Six Apart 确认 CVE-2026-125615 遭利用。Movable Type 更新至 9.3.2、9.0.12 或 8.8.8，Premium 使用对应修复版；若暂不能升级则先删除向导，3.3 起停止支持版本也受影响。PowerCMS 同样受影响，应删除 mt-wizard.cgi；12 月 9 日厂商为无法删除者提供修正文件。"
 splash: "3.3 起未修复的 Movable Type 或受影响 PowerCMS，且 mt-wizard.cgi 可访问；无需登录。"
 wipe: "安装对应修复版或立即删除 mt-wizard.cgi，并检查向导请求及潜在入侵。"
 inTheWildNote: "Six Apart 确认已观察到攻击，JVN 与 JPCERT/CC 转述该确认。"
@@ -30,6 +30,9 @@ timeline:
   - date: 2026年12月1日
     title: PowerCMS 确认同一漏洞影响
     body: Alfasado 确认 PowerCMS 7.2、6.84、5.44 及更早版本（包括停止支持版本）同样受影响；安装完成后应删除 mt-wizard.cgi，PSGI 亦适用。
+  - date: 2026年12月3日
+    title: Six Apart 强调删除文件本身，不只更改执行权限
+    body: 厂商补充，不同服务器（例如 Windows 文件关联）对执行权限的处理可能不同，因此建议删除 mt-wizard.cgi 文件本身。
   - date: 2026年12月4日
     title: PowerCMS Cloud 全部环境完成缓解
     body: 厂商更新说明，所有云环境已禁用 mt-wizard.cgi；这与 Six Apart 在 12 月 1 日完成的云维护属于不同产品。
@@ -38,7 +41,7 @@ timeline:
     body: 厂商为无法删除向导的客户发布修正文件，公开标题列出 7.2、6.84、5.44、4.74；文件及安装细节须登录授权支持站点。已删除向导者无需此文件，云客户无需操作。JVN#47533099 使用同一 CVE，不是新漏洞；这些资料未单独确认针对 PowerCMS 的攻击。
 checklist:
   - title: "安排对应升级前先移除脆弱向导"
-    hint: "清点每份 Movable Type 安装，包括旧副本及停止支持版本；无法立即升级时删除 mt-wizard.cgi。Six Apart 表示，该文件仅在首次安装时需要。检查实际部署的 CGI 目录并确认脚本不再能从公网访问；不能因为站点已经安装完成而认定安全，也不能依赖 Dynamic Publishing 设置。"
+    hint: "清点每份 Movable Type 安装，包括旧副本及停止支持版本；无法立即升级时删除 mt-wizard.cgi。Six Apart 表示，该文件仅在首次安装时需要。检查实际部署的 CGI 目录并确认脚本不再能从公网访问；不能因为站点已经安装完成而认定安全，也不能依赖 Dynamic Publishing 设置。Six Apart 在 12 月 3 日强调，Windows 文件关联等服务器差异可能影响执行权限的效果，应删除文件本身，不要只更改权限。"
   - title: "按产品和维护分支升级"
     hint: "Movable Type、Advanced、AMI 使用 9.3.2、9.0.12 或 8.8.8；Premium、Advanced Edition 使用 9.3.2、9.0.12 或基于 MT8 的 2.20。先备份数据库；厂商强烈建议将软件更新安装到独立目录，不要覆盖旧安装。遵循对应版本升级文档并测试迁移后的站点。AMI 在 AWS 审核后上架，应核实可用性，不要假定每个商品都已更新。停止支持的 8.0（含 8.0.14）需要迁移。"
   - title: "宣告恢复前排查潜在利用"
