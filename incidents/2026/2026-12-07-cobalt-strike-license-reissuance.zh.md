@@ -14,7 +14,7 @@ fixed: []
 timeline:
 - date: 11月30日 15:38 UTC
   title: Fortra 关闭 Cobalt Strike 下载服务器
-  body: Fortra 状态历史将停服时间定为此刻，并说明预防性关闭 Cobalt Strike、Brand Protection、SEA 及 CEP 对外服务，聘请外部响应公司；这并非安全事件最初发现时刻，也不能确定各产品的最终影响。
+  body: Fortra 状态历史将停服时间定为此刻，并说明预防性关闭 Cobalt Strike、Brand Protection、SEA 及 CEP 对外服务，聘请外部响应公司；这些其他措施未分别注明时间；这并非安全事件最初发现时刻，也不能确定各产品的最终影响。
 - date: 2026年12月7日
   title: 厂商发布许可证重发及迁移指引
   body: 官方博客目录标明发布日期并链接完整通知：撤销现有密钥、下载服务器离线、正在发布 4.13.1 并签发新许可证。Customer Operations 已开始重发，目标为本周末前；未宣布全部送达或下载已恢复。
