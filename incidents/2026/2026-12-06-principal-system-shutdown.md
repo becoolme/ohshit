@@ -7,7 +7,7 @@ tags:
 - Principal Financial
 - service disruption
 - security incident
-summary: Principal’s support page, updated Dec 8, confirms core trading and claims processing with possible delays; retirement transactions remain pending. It will contact individuals as personal-data impact is determined. The FAQ gives no full-restoration date; investigation and limited access continue.
+summary: Principal’s support page, updated Dec 8, says core trading operates and insurance claims are being processed, with possible claim delays; retirement transactions remain pending. It will contact individuals as personal-data impact is determined. The FAQ gives no full-restoration date; investigation and limited access continue.
 splash: Principal customers and business users dependent on its account, retirement, insurance and support systems.
 wipe: Check Principal’s own restoration notice and established support channels; verify service availability and preserve records of delayed requests.
 inTheWild: unknown
