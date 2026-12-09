@@ -1,7 +1,7 @@
 ---
 title: Latitude.sh confirms five compromised servers while its control plane remains restricted
 level: 4
-date: '2026-12-08'
+date: '2026-12-07'
 tags: [Latitude.sh, Megaport, cloud, credentials]
 summary: Megaport confirms five compromised physical servers among 20 accessed, after reviewing logs for about 13,000 of more than 16,000 customer servers. A limited customer-information database appears accessed. Latitude.sh control-plane and VM access remain restricted; all customers are told to change root passwords, review SSH keys and rotate secrets.
 splash: Latitude.sh customers, including operators keeping application credentials or signing keys on hosted servers.
@@ -19,7 +19,7 @@ timeline:
   body: Latitude.sh later confirms VM access is suspended; running bare-metal servers remain online.
 - date: Dec 8, 01:16 UTC
   title: Provider publishes urgent security precautions for all customers
-  body: Change root passwords, check SSH keys for unexpected entries, rotate secrets on servers and monitor account/server activity. This dated official security guidance establishes the disclosure date used here; the public disruption began December 7.
+  body: Change root passwords, check SSH keys for unexpected entries, rotate secrets on servers and monitor account/server activity. The security precautions follow the December 7 public platform-incident notice.
 - date: Dec 8, 10:17 UTC
   title: External cybersecurity firm joins forensic investigation
   body: VM, API and control-plane restoration continues. Megaport’s separate core network remains operational.
@@ -50,6 +50,6 @@ Latitude.sh’s parent Megaport confirms that hosted infrastructure was compromi
 
 A back-office database containing limited customer information **appears to have been accessed**. The provider does not specify the fields, record count or confirmed exfiltration. Customers currently known to be impacted have been notified, which does not establish that every potentially affected customer has been identified.
 
-The public disruption began December 7; December 8’s official security precautions are the disclosure used here. Early status notices said running bare-metal services were unaffected; the later investigation confirms some physical servers were compromised. Continued operation is distinct from confidentiality or integrity. All active bare metal remains operational, but API/control-plane and VM access remain restricted. The separately operated Megaport Network is reported unimpacted.
+The public incident notice began December 7, the disclosure date used here; the provider added explicit security precautions on December 8 and compromise findings on December 9. Early status notices said running bare-metal services were unaffected; the later investigation confirms some physical servers were compromised. Continued operation is distinct from confidentiality or integrity. All active bare metal remains operational, but API/control-plane and VM access remain restricted. The separately operated Megaport Network is reported unimpacted.
 
 The company isolated platform components, reset authentication keys and credentials as a precaution, enhanced monitoring, engaged external specialists and notified the Australian Cyber Security Centre. Customers still need to follow the separate root-password, SSH-key and server-secret advice. Root cause, entry conditions, individual exposure, final recovery time and any financial losses remain undisclosed. Reports of crypto-wallet losses are not treated here as a verified loss total or proof of a platform-wide wallet compromise.
