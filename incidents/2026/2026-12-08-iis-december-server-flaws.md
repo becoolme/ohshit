@@ -125,13 +125,13 @@ Install **both** applicable update families. The tables below reproduce all 13 .
 | Windows 10 Version 22H2 for 32-bit Systems; Windows 10 Version 22H2 for ARM64-based Systems; Windows 10 Version 22H2 for x64-based Systems | KB5134642 | 10.0.19045.7940 |
 | Windows Server 2022; Windows Server 2022 (Server Core installation) | KB5133464 | 10.0.20348.6016 |
 | Windows 11 Version 24H2 for ARM64-based Systems; Windows 11 Version 24H2 for x64-based Systems | KB5135566 | 10.0.26100.10248 |
-| Windows 11 Version 24H2 for ARM64-based Systems; Windows 11 Version 24H2 for x64-based Systems | KB5135659 | 10.0.26100.10185 |
+| Windows 11 Version 24H2 for ARM64-based Systems; Windows 11 Version 24H2 for x64-based Systems | KB5135659 (Hotpatch) | 10.0.26100.10185 |
 | Windows 11 Version 25H2 for ARM64-based Systems; Windows 11 Version 25H2 for x64-based Systems | KB5135566 | 10.0.26200.10248 |
-| Windows 11 Version 25H2 for ARM64-based Systems; Windows 11 Version 25H2 for x64-based Systems | KB5135659 | 10.0.26200.10185 |
+| Windows 11 Version 25H2 for ARM64-based Systems; Windows 11 Version 25H2 for x64-based Systems | KB5135659 (Hotpatch) | 10.0.26200.10185 |
 | Windows 11 Version 26H2 for ARM64-based Systems; Windows 11 Version 26H2 for x64-based Systems | KB5135566 | 10.0.26300.10248 |
-| Windows 11 Version 26H2 for ARM64-based Systems; Windows 11 Version 26H2 for x64-based Systems | KB5135659 | 10.0.26300.10185 |
+| Windows 11 Version 26H2 for ARM64-based Systems; Windows 11 Version 26H2 for x64-based Systems | KB5135659 (Hotpatch) | 10.0.26300.10185 |
 | Windows Server 2025; Windows Server 2025 (Server Core installation) | KB5134635 | 10.0.26100.34029 |
-| Windows Server 2025; Windows Server 2025 (Server Core installation) | KB5134633 | 10.0.26100.33917 |
+| Windows Server 2025; Windows Server 2025 (Server Core installation) | KB5134633 (Hotpatch) | 10.0.26100.33917 |
 | Windows 11 Version 26H1 for ARM64-based Systems; Windows 11 version 26H1 for x64-based Systems | KB5135564 | 10.0.28000.3779 |
 
 The separate [Exchange OWA zero-day](/incidents/exchange-owa-zero-day/) still requires its own mitigation; these platform updates do not establish that CVE-2026-145693 is permanently fixed.
