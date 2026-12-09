@@ -7,7 +7,7 @@ summary: Megaport confirms five compromised physical servers among 20 accessed, 
 splash: Latitude.sh customers, including operators keeping application credentials or signing keys on hosted servers.
 wipe: Change root passwords, inspect SSH keys, rotate server secrets and monitor accounts; ask Latitude.sh to confirm your server’s exposure.
 inTheWild: 'yes'
-inTheWildNote: Megaport confirms five physical servers compromised; the remaining-server review continues.
+inTheWildNote: Megaport confirms five physical servers compromised; remaining-server analysis continues.
 cves: []
 fixed: []
 timeline:
