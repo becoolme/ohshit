@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2026-12-10T22:37:45.315Z",
-  "windowStart": "2026-11-10T22:37:45.315Z",
+  "syncedAt": "2026-12-11T15:01:48.574Z",
+  "windowStart": "2026-11-11T15:01:48.574Z",
   "kev": [
     "CVE-2026-136858",
     "CVE-2026-147577",
@@ -1830,5 +1830,5 @@
     "CVE-2020-29583"
   ],
   "kevUpdatedAt": "2026-12-10T20:48:33.541Z",
-  "recordCount": 20784
+  "recordCount": 20698
 }
