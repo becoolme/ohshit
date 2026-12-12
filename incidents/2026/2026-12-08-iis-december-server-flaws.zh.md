@@ -1,9 +1,9 @@
 ---
 title: IIS 十二月漏洞可致未认证 RCE 及机密泄露；NemesIIS 已有利用报告
-summary: NemesIIS 可在启用 ASP.NET Framework 的 IIS 上实现认证前 RCE；Searchlight 转述 GreyNoise 已观测到利用。另一漏洞 iis2bleed 可读取 HTTP.sys 内存，可能泄露 web.config 密钥或令主机崩溃。须同时安装十二月 .NET Framework 和 Windows 更新，调查入侵后再轮换暴露机密。
+summary: NemesIIS 可导致 ASP.NET Framework 未认证 RCE；Huntress 遥测报告至少 3,374 台服务器受影响。独立的 iis2bleed 可泄露 HTTP.sys 内存／密钥或使主机崩溃。应安装两类匹配 .NET／Windows 更新并整机重启，调查持久化，轮换暴露密钥／机密，并检查云身份及会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
-inTheWildNote: Searchlight 转述 GreyNoise 记录到 NemesIIS 利用；HTTP.sys 漏洞利用尚未确认。
+inTheWildNote: 微软、CISA 及事件响应遥测确认 NemesIIS 利用；HTTP.sys 在野利用仍未确认。
 cves:
 - name: NemesIIS ASP.NET 运行时编译代码注入
   description: 未认证请求可将代码注入 ASP.NET Framework 动态编译。研究人员在启用 ASP.NET 的默认 IIS 上展示 RCE，无需自定义 ASP.NET 网站。.NET Core 和 .NET 5+ 不受影响。
@@ -29,9 +29,18 @@ timeline:
 - date: 2026年12月9日
   title: CISA 将 NemesIIS 加入 KEV
   body: CVE-2026-142748 被收录，联邦机构修复期限为 12 月 12 日，并要求取证分诊；这不证明 CVE-2026-145705 已遭利用，也不是受害者数量。
+- date: 2026年12月9日 09:22 UTC
+  title: Acronis 标明自身最早识别到的恶意活动
+  body: 12 月 10 日第二版更正活动起点，报告后续植入、机密窃取及不含常见测试标记的第二波；这是该公司遥测边界，不是全球攻击起点。
+- date: 2026年12月10日
+  title: Acronis 扩充恢复及持久化指引
+  body: 第二版基于截至 12 月 10 日 10:00 UTC 的遥测，描述密码窃取器、借签名 Zoom／DLL 侧加载且由五分钟看门狗重装的植入物、云身份窃取及备份恢复后的密钥处置。
 - date: 2026年12月11日
   title: 微软区分新增 IIS 带外修复并要求整机重启
   body: 微软确认 NemesIIS 已遭利用，并在许多攻击中直接观察到 ARTEX；预测该框架将用于独立 IIS 漏洞不等于已观察到归属。指引区分 NemesIIS 与由 12 月 10 日 Windows 带外更新修复的 CVE-2026-105519。仍须安装适用 .NET Framework 更新；带外 Windows 累积包替代 12 月 8 日 Windows 包，不替代 .NET 修复。服务器更新路径不能仅重启 IIS 或回收应用池。
+- date: 2026年12月11日 22:31 UTC
+  title: Huntress 报告扩大后的有限遥测范围及持续访问风险
+  body: 最新更新称至少 3,374 台服务器、约 3,051 家组织及 1,591 家合作伙伴涉及，近三分之一出现初始利用以外的活动。这是 Huntress 观察，不是全球受害者总数，也不能与其他厂商数字相加。初稿将观察起点列为 9 日，后续回溯改称 8 日。
 checklist:
 - title: 盘点暴露的运行时及 HTTP.sys 服务
   hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。 适用时还须安装 CVE-2026-105519 的独立 12 月 10 日带外修复，十九行 Windows／Visual Studio 对应见关联事件；此处 12 月 8 日阈值不能证明已防护该后续漏洞。
@@ -45,6 +54,14 @@ checklist:
   hint: 修补或关闭泄露路径后，调查并更换显式 ASP.NET machine key、连接串密码，以及 web.config／configSource 中或应用池身份可读取的其他机密。修补后被盗密钥仍可使用；未关闭泄露就轮换可能再次泄露新密钥。先备份并确认应用影响：旧 ViewState／表单认证票据会失效，旧密钥加密资料可能无法读取。单服务器可评估受支持的自动生成密钥；Web 场须在所有节点使用同一新密钥。遵循应用厂商流程并复查功能；仅轮换不会清除已有 Webshell。 移除显式密钥不能证明注册表中既有自动生成密钥已被替换，应按微软支持的流程核实有效替换。
 - title: 仅在修补期间按运行时范围应用 .NET 配置防护
   hint: 微软 12 月 11 日指引要求限制访问，并分别应用两个 CVE 的 WAF 规则。NemesIIS 的 .NET Framework4.x 应用中，测试关闭所有已启用的 Switch.System.IO.UseLegacyPathHandling：包括 runtime AppContextSwitchOverrides、appSettings 的 AppContext.SetSwitch:Switch.System.IO.UseLegacyPathHandling、HKLM\SOFTWARE\Microsoft\.NETFramework\AppContext 及启动代码 AppContext.SetSwitch。若 httpRuntime targetFramework 缺失或 ≤4.6.1，应使用已安装且支持的 ≥4.6.2 目标或显式 false 开关；compilation targetFramework 不足以关闭它，Server2016／2019 也不能使用 4.8.1。Framework2.0–3.5 无法关闭旧路径处理。所有适用应用（包括站点根）中，关闭已设为 true 的 compilation urlLinePragmas 及 Page／Control／Master LinePragmas，默认值原为 false。这些设置仅针对 NemesIIS，可能改变应用行为，不能替代修补及重启。保留 Defender 云保护／EDR 阻止模式，核查两个框架路径及 tempDirectory 覆盖并移除 ASP.NET 编译目录的杀毒排除。Exchange 应安装适用更新、保持 AMSI 集成，并核实 HttpRequestFilteringModule 仍存在。SharePoint 应安装适用更新并完成产品配置向导；逐个 Web 应用核查 AMSI，对旧版可配置构建启用 Antimalware Scanning 功能。自 2025 年 9 月公共更新起集成为强制要求。Defender Antivirus 应以活动模式作为 AMSI 提供方。
+- title: 关联载体访问、编译及密钥查找
+  hint: 清理前保留 IIS 日志、生成的编译文件及 EDR。Huntress 建议启用成功 File System 审计，并为相应 WinSxS aspnet_webadmin/default.aspx 载体设置 ReadData SACL；Event4663 的 AccessList %%4416 比要求 AccessMask 恰为 0x1 更稳妥。为实际 Temporary ASP.NET Files 目录设置可继承 WriteData／AppendData SACL，核查 Framework／Framework64 及 tempDirectory 覆盖；%%4417／%%4418 与 Sysmon1／11／23 可关联编译写入及可选的删除文件归档。按主机、SubjectLogonId 及约十秒窗口关联，不要求工作进程和编译器 PID 相同。ASP.NET 注册表密钥排查另需成功 Registry 审计／SACL、%%4416／%%4419，并与 w3wp 后代的同一进程关联。普通编译或单一载体读取不是失陷证明；良性读取金丝雀只验证了遥测，编译／YARA 关联仍属候选检测。没有子进程或测试标记不能排除失陷。
+- title: 清除重装机制并恢复各暴露信任边界
+  hint: 疑似主机应先隔离并保留易失证据和日志，再重启。检查 Security4720／4732、陌生 svc_iis<6hex> 账户、WinRM／RDP、IIS 模块、Webshell 及 Defender 排除。Acronis 列出 WinComponent、WinUpdate、每五分钟 WinWatchdog 任务，WinComponent Run 值／启动快捷方式、winsvc.exe，以及从 %TEMP%\W<digits> 加载 WINMM.dll 的签名 zoom.exe；先清除重装任务再删除载荷，核实不会回生。Huntress 另报告 %TEMP%\EdgeComponentStaging Python、%Startup%\MicrosoftEdgeUpdate.cmd、<8hex>_svc.cmd 及 MicrosoftEdgeUpdateTask<4hex>。重新联网前须修补及整机重启，停止支持的 Server2012／2012R2 应保持隔离或迁移。按支持的恢复流程替换每个受影响站点的显式及自动生成 ASP.NET 密钥，备份恢复后也须处理。密码窃取器执行时，重置曾在主机使用的账户、吊销会话／令牌并核查 VPN／双因素登记。按签发方流程吊销／替换暴露 AWS／Azure／GCP 工作负载身份并检查云日志。替换应用／服务机密及证书、排查横向移动，完整性不确定时优先可信重建；恢复镜像也须修补并使用新密钥。按适用情况评估通知义务，不能假定所有主机或用户均经历全部观察活动。
+- title: 对照完整 Acronis 活动清单
+  hint: Acronis 第二版列出 22 行网络指标、9 个 SHA-256 及主机痕迹；哈希、路径及 User-Agent 完整清单见所引 PDF。网络清单：hxxp://149.104.111[.]71/x；hxxp://38.33.137[.]165:30858/Wmdrb；38.33.137[.]165:21053 (/Swagger/Display/ver2/, /Swagger/Define/ver2/)；hxxp://95.179.136[.]140:8443/ and /f；hxxp://132.243.175[.]158:8008/FinalNimAgent.exe and /filebase64；hxxp://45.39.198[.]18/install.ps1；c05.45-39-198-18.sslip[.]io:443；151.2.181[.]218:443；hxxp://130.94.92[.]168/test.txt；hxxp://38.242.137[.]130:7000/get/J4I2BWp1pD/netsrv.exe；129.226.91[.]205:8081；hxxps://webcast-lou-operating-fellowship.trycloudflare[.]com/py2bd/install_user.ps1；hxxps://github[.]com/BeichenDream/GodPotato/releases/download/V1.20/；144.31.6[.]10:7444 and :443；hxxps://filebin[.]net/nemesiis2026/<name>.ps1；179.43.175[.]22:443 and 179.43.175.22.nip[.]io；hxxps://179.43.175.22.nip[.]io/dl/avkiller_2d.zip, /dl/v8agent.exe, /dl/credscan6.ps1；hxxp://45.86.68[.]64/1.ps1；hxxp://130.94.109[.]54/x.ps1；friend-longest-interested-clients.trycloudflare[.]com；hxxp://182.255.88[.]100/install-1.bat；hxxp://2.57.122[.]129:9099/inst<digits>.hta。另排查应用池请求云元数据 169.254.169.254 及 management.azure.com，这是被滥用来访问凭据的合法端点，不是恶意目的地。关联来源、时刻、主机及进程；单一命中不能证明失陷，未命中也不能排除。按恶意 URL／路径限定控制，不要整体封禁 GitHub、filebin、Zoom 或共享云服务。
+- title: 对照 Huntress 指标，不将所有列出的服务当作恶意
+  hint: 所引 Huntress CSV 有 45 个不同网络字段值、20 行 SHA-256（19 个不同哈希）；博客另提供请求／命令模式及后续持久化语境。全部非网络指标应对照两份完整原文。网络字段值：c05.45-39-198-18.sslip[.]io；kaquanhao.oss-cn-hongkong.aliyuncs[.]com；td-pool-01.f1push-eino.workers[.]dev；watchtowr[.]com；129.226.91[.]205；149.104.111[.]71；194.36.178[.]241；38.102.85[.]181；45.39.198[.]18；45.86.68[.]64；104.243.43[.]115:443；129.226.91[.]205:8081；132.243.175[.]158:8008；134.255.225[.]217:8082；149.56.17[.]168:8384；180.71.194[.]241:4999；180.71.194[.]241:5999；193.239.166[.]54:81；38.242.137[.]130:7000；59.96.60[.]100:6767；ftp://194.36.178[.]241/upsupx3.txt；hxxp://132.243.175[.]158:8008/FinalNimAgent.exe；hxxp://134.255.225[.]217:8082/get/IQUdpHFmpA/tesst.json；hxxp://134.255.225[.]217:8082/get/uicaNWXeUJ/netsrv.exe；hxxp://149.104.111[.]71/nw.exe；hxxp://149.104.111[.]71/x；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc.ps1；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/EfsRuntime.cs.gz?v=904f2ba6d5a4d7d1；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ps1；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc-result.json；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.err；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ok；hxxp://180.71.194[.]241:4999/s；hxxp://180.71.194[.]241:5999/s；hxxp://193.239.166[.]54:81/ip；hxxp://193.239.166[.]54:81/report；hxxp://193.239.166[.]54:81/report.php；hxxp://193.239.166[.]54:81/upsupx3.txt；hxxp://38.242.137[.]130:7000/get/J4I2BWp1pD/netsrv.exe；hxxp://45.39.198[.]18/install.ps1；hxxp://59.96.60[.]100:6767/f；hxxps://kaquanhao.oss-cn-hongkong.aliyuncs[.]com/svchost.exe；hxxps://pub-9156483da38d45109355f96a7ae12cc1.r2[.]dev/agent-windows.exe；hxxps://pub-9156483da38d45109355f96a7ae12cc1.r2[.]dev/agent-windows-stable；hxxps://un.info[.]np/users/app_protected_files/af8edbbd-f352-4266-b02d-8c58c5c2206b/profile/20261294730111.aspx。博客另列 MoneroOcean 矿池。这是来源清单，不是全部封禁列表，其中包含合法／共享域及普通工具，包括 watchtowr[.]com；需结合上下文和进程祖先，单一命中不能证明失陷。CSV 有截断的通用路径字段，一处 URL 关联哈希另带多余末尾 A；该产物应使用有效的独立 SHA-256 行及博客，不要采用畸形关联值。不要下载所列载荷或所谓被盗资料。
 sources:
 - name: Searchlight 初次 NemesIIS 披露
   says: 12 月 8 日披露：启用 ASP.NET 的默认 IIS 无需自定义应用即可被利用，影响 Server 2012–2025，12 月 2 日联合报告并暂缓技术细节。
@@ -66,6 +83,12 @@ sources:
   says: NemesIIS 于 12 月 9 日收录，12 月 12 日到期，要求取证分诊；未确认 HTTP.sys 利用。
 - name: 微软 12 月 11 日利用及响应指引
   says: 区分两个已遭利用 CVE、两类适用更新、整机重启及失陷后密钥／持久化处置。
+- name: Acronis TRU NemesIIS 活动报告第二版
+  says: 12 月 10 日第二版，遥测截至 10:00 UTC；更正最早观察时间，列出密码窃取、自动重装植入、完整网络／哈希／主机指标，以及云身份／会话恢复；不代表所有主机均遭每种载荷。
+- name: Huntress NemesIIS 原始调查及完整更新历史
+  says: 更新历史包括 12 月 11 日 22:31 UTC 有限遥测 3,374 台、持久化及再入侵，带验证边界的源码／审计指引，以及密钥查找。早期未见窃取的有限观察不能覆盖后续活动，人数并非全球总计。
+- name: Huntress 维护的公开指标 CSV
+  says: 研究人员维护，含 19 个不同独立 SHA-256 及 45 个不同网络字段值；存在重复及噪声／截断条目，与博客同一来源，不是独立佐证。
 ---
 
 这是 Microsoft 十二月八日发布批次中的两项不同平台漏洞，本文按 CERT-EU 2026-024 公告合并记录。**NemesIIS** 是 IIS 与 .NET Framework 上 ASP.NET 的认证前代码执行链，可使用 Windows 已有 ASPX 文件，因此没有自定义 ASP.NET 应用并不能排除风险。仍需启用 ASP.NET，不代表每台 Windows 都暴露。**ASP.NET Core 和 .NET 5+ 不在该漏洞范围内。**
@@ -120,3 +143,9 @@ NemesIIS 的 Microsoft .NET Framework 更新覆盖受支持 Windows 10／11 及 
 微软还在许多 NemesIIS 攻击中直接观察到智能体攻击框架 ARTEX。其后用于 CVE-2026-105519 属于预测，不是已确认的框架归属。已观察到的入侵后活动包括搜索应用机密及尝试导出私钥；应关联编译、子进程与请求证据，不能仅凭框架标记认定失陷。
 
 微软于 12 月 9 日修订 NemesIIS 更新清单，移除错误列出的行。当前 CVRF 有十二行 .NET 对应，本文删除此前 Windows11 23H2／KB5137286 行。移除不代表独立确认未列出的配置安全，应按实际主机核对当前公告及生命周期指引。
+
+**独立响应遥测：** Acronis 第二版（12 月 10 日，遥测截至 10:00 UTC）描述多种工具集，并将自身最早识别的恶意活动更正为 **12 月 9 日 09:22 UTC**。第二波不含常见测试标记；签名 Zoom 侧加载及每五分钟运行的任务看门狗说明，仅删除植入文件不够。被盗浏览器会话、工作负载身份及自动生成 machineKey 均须分别恢复，备份恢复后旧机密仍须替换。
+
+Huntress 后续更新报告，截至 **12 月 11 日 22:31 UTC，至少 3,374 台服务器、约 3,051 家组织及 1,591 家合作伙伴**涉及。这些是该提供商的遥测范围，不是全球总计，不能与其他厂商数字相加。近三分之一出现后续载荷、持久化或人工命令。初始有限快照在当时资料中未见凭据窃取／横向移动，后续修订则记录机密访问及其他入侵后活动。初稿将观察起点列为 9 日，后续回顾改称 8 日；本文保留差异，不静默指定一个通用起点。最新更新称新增失陷趋缓，不代表恢复完成；未修补主机重新联网后曾在五至十五分钟内再次失陷。
+
+载体读取审计仅使用良性金丝雀测试，并非已成功利用的验证。普通动态编译、复制的检测样本、矿池域或工具名不能独立定案；应关联请求、载体读取、编译及后续行为，没有 shell 子进程或磁盘 Webshell 也不能证明安全。这些研究针对 NemesIIS，不能独立证明 HTTP.sys 漏洞已遭利用，亦不确认其与后续 IIS 带外漏洞有关联。
