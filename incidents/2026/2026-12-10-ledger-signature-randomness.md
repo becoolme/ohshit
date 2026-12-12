@@ -33,9 +33,6 @@ fixed:
 - product: Ledger Nano S Plus OS
   version: 1.7.2
   status: Update, then reinstall latest affected device apps
-- product: Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi, Solar device apps
-  version: Latest via My Ledger
-  status: Vendor says fixes available; individual app version numbers not supplied in the notice
 timeline:
 - date: Nov 12, 2026
   title: Bitcoin app 2.6.0 predates public security disclosure
@@ -51,7 +48,7 @@ timeline:
   body: Ledger identifies Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi and Solar, provides five OS update versions and requires affected apps to be reinstalled. It attributes biased one-time secrets to SDK range conversion, not the Secure Element hardware RNG or recovery-phrase generation; the full technical report is pending.
 - date: Dec 11, 2026
   title: Galaxy revises correlated sweeps, without proving exploit losses
-  body: Its later count is 25 sweeps totaling 5.67 BTC, replacing 22 and 1.1 BTC. The update adds an initially missed December 5 sweep, an owner-reported November 24 sweep and one after the warning. These are unverified correlations, not a confirmed Ledger victim or theft total.
+  body: Its later count is 25 sweeps totaling 5.67 BTC, the earlier sample was 22 emptied addresses and 1.1 BTC. The update adds an initially missed December 5 sweep, an owner-reported November 24 sweep and one after the warning. These are unverified correlations, not a confirmed Ledger victim or theft total.
 checklist:
 - title: Identify the affected app, account type and prior signing
   hint: For Bitcoin, check whether the account uses Taproot (bc1p) and ever sent bitcoin with a Ledger Bitcoin app older than 2.6.0. Ledger says receive-only Taproot, Native SegWit (bc1q), nested SegWit and legacy are outside this Bitcoin issue. The threshold is the Bitcoin app version, not a universal Ledger OS version. For Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi or Solar, review repeated signing from the same address/key. The vendor does not give a universal safe signature count; do not use Galaxy’s approximate 55-input research filter to clear an account.
@@ -80,7 +77,7 @@ sources:
   primary: true
 - name: Galaxy original scope-measurement thread
   url: https://x.com/glxyresearch/status/2131256199534280881
-  says: Initial 22 sweeps/1.1 BTC and approximate signing-count screen; 52,000 addresses/1,211 BTC includes all signers, not only Ledger. These are research correlations, not independently confirmed exploit losses.
+  says: Initial 22 emptied addresses/1.1 BTC and approximate signing-count screen; 52,000 addresses/1,211 BTC includes all signers, not only Ledger. These are research correlations, not independently confirmed exploit losses.
   primary: true
 - name: Galaxy original revised sweep count
   url: https://x.com/glxyresearch/status/2131439309857169701
@@ -100,4 +97,4 @@ For Nano S Plus, Nano X, Nano Gen5, Flex and Stax, update Ledger OS if needed an
 
 The broader SDK response requires **Stax OS 1.11.2, Flex 1.7.2, Nano Gen5 1.2.2, Nano X 2.8.2 or Nano S Plus 1.7.2**, followed by reinstalling the affected device apps. For the original Nano S, the seven app updates are available on OS 2.1.0. The vendor does not provide the seven individual app version numbers in this notice. Repeated signers using those apps should migrate to a new account after updating. These are separate model/app prerequisites, not one universal version checker.
 
-Clarke reports helping people whose Taproot balances were drained. Galaxy’s latest, **unverified correlation** is **25 sweeps and 5.67 BTC**, replacing its initial **22 and 1.1 BTC**; the revised set includes a November 24 owner-reported event as well as December events. Its broader **52,000-address/1,211-BTC** estimate excludes exchanges/bridges but includes any signer and is not a Ledger-only exposure or victim total. Neither a sweep nor this screen proves that the SDK flaw caused a theft. This remains L3 for a confirmed mainstream-wallet key-exposure flaw with disputed exploitation attribution; the vendor has not established a final loss total or compensation outcome in the cited notices.
+Clarke reports helping people whose Taproot balances were drained. Galaxy’s latest, **unverified correlation** is **25 sweeps and 5.67 BTC**, compared with its initial sample of **22 emptied addresses and 1.1 BTC**; the revised set includes a November 24 owner-reported event as well as December events. Its broader **52,000-address/1,211-BTC** estimate excludes exchanges/bridges but includes any signer and is not a Ledger-only exposure or victim total. Neither a sweep nor this screen proves that the SDK flaw caused a theft. This remains L3 for a confirmed mainstream-wallet key-exposure flaw with disputed exploitation attribution; the vendor has not established a final loss total or compensation outcome in the cited notices.
