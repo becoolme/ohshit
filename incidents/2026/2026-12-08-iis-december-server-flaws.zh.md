@@ -26,9 +26,15 @@ timeline:
 - date: 2026年12月9日
   title: NemesIIS 技术链及利用报告公开
   body: VulnCheck 发布 PoC 后，Searchlight 公布完整链，转述 GreyNoise 已记录在野利用。CERT-EU 发布 2026-024，建议两套补丁、入侵调查及机密轮换。所引资料未证实 iis2bleed 遭在野利用或受害者人数。
+- date: 2026年12月9日
+  title: CISA 将 NemesIIS 加入 KEV
+  body: CVE-2026-142748 被收录，联邦机构修复期限为 12 月 12 日，并要求取证分诊；这不证明 CVE-2026-145705 已遭利用，也不是受害者数量。
+- date: 2026年12月11日
+  title: 微软区分新增 IIS 带外修复并要求整机重启
+  body: 微软利用指引区分 NemesIIS 与由 12 月 10 日 Windows 带外更新修复的 CVE-2026-105519。仍须安装适用 .NET Framework 更新；带外 Windows 累积包替代 12 月 8 日 Windows 包，不替代 .NET 修复。服务器更新路径不能仅重启 IIS 或回收应用池。
 checklist:
 - title: 盘点暴露的运行时及 HTTP.sys 服务
-  hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。
+  hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。 适用时还须安装 CVE-2026-105519 的独立 12 月 10 日带外修复，十九行 Windows／Visual Studio 对应见关联事件；此处 12 月 8 日阈值不能证明已防护该后续漏洞。
 - title: 同时安装适用的两套补丁并重启
   hint: 使用两份 Microsoft CVE 公告及下方完整十二月 CVRF KB／构建对应表。同时按 Windows 和已安装 Framework 分支选择 .NET Framework 更新，再安装 Windows HTTP.sys 更新；一套不能修复另一漏洞。遵循第三方应用更新要求，重启受影响系统。按适用厂商行核对已安装 KB 及实际运行时／操作系统构建，包括是否符合热补丁条件，不要使用一个通用版本阈值。对无修复的受影响停止支持系统应隔离或退役。
 - title: 等待补丁期间仅使用临时控制
@@ -36,7 +42,9 @@ checklist:
 - title: 先保留日志并调查，再依赖密钥轮换
   hint: NemesIIS 排查线索包括异常长 URL、/.../、反斜杠加两个点再加反斜杠的序列、(X(A))、编码 Unicode 引号 %E2%80%9C／%E2%80%9D 及 %E2%80%A8 等换行符；检查 IIS／HTTP.sys 日志和 EDR 中 w3wp.exe 的意外子进程、新文件及 Webshell。iis2bleed 应将 WEB~1.CON 等 8.3 名称的 404 与同一客户端后续 206 关联；畸形 multipart Content-Range 以 N-(N-2) 结束也是线索。这些是研究排查模式，不是经过验证的通用 IoC：单一命中不能证明失陷，未命中也不能排除。保留证据，可疑执行升级至事件响应。
 - title: 关闭泄露路径后再轮换密钥和其他机密
-  hint: 修补或关闭泄露路径后，调查并更换显式 ASP.NET machine key、连接串密码，以及 web.config／configSource 中或应用池身份可读取的其他机密。修补后被盗密钥仍可使用；未关闭泄露就轮换可能再次泄露新密钥。先备份并确认应用影响：旧 ViewState／表单认证票据会失效，旧密钥加密资料可能无法读取。单服务器可评估受支持的自动生成密钥；Web 场须在所有节点使用同一新密钥。遵循应用厂商流程并复查功能；仅轮换不会清除已有 Webshell。
+  hint: 修补或关闭泄露路径后，调查并更换显式 ASP.NET machine key、连接串密码，以及 web.config／configSource 中或应用池身份可读取的其他机密。修补后被盗密钥仍可使用；未关闭泄露就轮换可能再次泄露新密钥。先备份并确认应用影响：旧 ViewState／表单认证票据会失效，旧密钥加密资料可能无法读取。单服务器可评估受支持的自动生成密钥；Web 场须在所有节点使用同一新密钥。遵循应用厂商流程并复查功能；仅轮换不会清除已有 Webshell。 移除显式密钥不能证明注册表中既有自动生成密钥已被替换，应按微软支持的流程核实有效替换。
+- title: 仅在修补期间按运行时范围应用 .NET 配置防护
+  hint: 微软 12 月 11 日指引要求限制访问，并分别应用两个 CVE 的 WAF 规则。NemesIIS 的 .NET Framework4.x 应用中，测试关闭所有已启用的 Switch.System.IO.UseLegacyPathHandling：包括 runtime AppContextSwitchOverrides、appSettings 的 AppContext.SetSwitch:Switch.System.IO.UseLegacyPathHandling、HKLM\SOFTWARE\Microsoft\.NETFramework\AppContext 及启动代码 AppContext.SetSwitch。若 httpRuntime targetFramework 缺失或 ≤4.6.1，应使用已安装且支持的 ≥4.6.2 目标或显式 false 开关；compilation targetFramework 不足以关闭它，Server2016／2019 也不能使用 4.8.1。Framework2.0–3.5 无法关闭旧路径处理。所有适用应用（包括站点根）中，关闭已设为 true 的 compilation urlLinePragmas 及 Page／Control／Master LinePragmas，默认值原为 false。这些设置仅针对 NemesIIS，可能改变应用行为，不能替代修补及重启。保留 Defender 云保护／EDR 阻止模式，核查两个框架路径及 tempDirectory 覆盖并移除 ASP.NET 编译目录的杀毒排除。
 sources:
 - name: Searchlight 初次 NemesIIS 披露
   says: 12 月 8 日披露：启用 ASP.NET 的默认 IIS 无需自定义应用即可被利用，影响 Server 2012–2025，12 月 2 日联合报告并暂缓技术细节。
@@ -54,6 +62,10 @@ sources:
   says: 12 月 9 日公开公告交叉说明两项不同漏洞，转述后续 NemesIIS 利用，区分前提并要求修补、调查和修补后轮换。网页阅读工具失败后通过普通公开 HTTP 读取。
 - name: Microsoft 2026 年十二月 CVRF 产品／更新清单
   says: 仅阅读 CVRF，提供下方所有产品映射、标准／热补丁 KB 及修复构建；未执行利用或修改生产系统。
+- name: CISA 12 月 9 日 NemesIIS KEV 条目
+  says: NemesIIS 于 12 月 9 日收录，12 月 12 日到期，要求取证分诊；未确认 HTTP.sys 利用。
+- name: 微软 12 月 11 日利用及响应指引
+  says: 区分两个已遭利用 CVE、两类适用更新、整机重启及失陷后密钥／持久化处置。
 ---
 
 这是 Microsoft 十二月八日发布批次中的两项不同平台漏洞，本文按 CERT-EU 2026-024 公告合并记录。**NemesIIS** 是 IIS 与 .NET Framework 上 ASP.NET 的认证前代码执行链，可使用 Windows 已有 ASPX 文件，因此没有自定义 ASP.NET 应用并不能排除风险。仍需启用 ASP.NET，不代表每台 Windows 都暴露。**ASP.NET Core 和 .NET 5+ 不在该漏洞范围内。**
@@ -103,3 +115,5 @@ NemesIIS 的 Microsoft .NET Framework 更新覆盖受支持 Windows 10／11 及 
 | Windows 11 Version 26H1 for ARM64-based Systems; Windows 11 version 26H1 for x64-based Systems | KB5135564 | 10.0.28000.3779 |
 
 另一项 [Exchange OWA 零日漏洞](/zh/incidents/exchange-owa-zero-day/)仍需其独立缓解；这些平台更新不代表 CVE-2026-145693 已得到永久修复。
+
+**12 月 9–11 日复查：** CISA 于 12 月 9 日收录 CVE-2026-142748，联邦机构期限为 **12 月 12 日**，并要求取证分诊；这不确认独立 HTTP.sys 漏洞已遭利用。微软 12 月 11 日指引另区分 [CVE-2026-105519 及其 12 月 10 日 IIS 带外更新](/zh/incidents/iis-forms-auth-bypass/)。上方原始 12 月 8 日修复对其各自漏洞仍有效，但不能单独排除后续 IIS 风险。应安装适用 .NET Framework 更新及 Windows 带外累积包；后者包含 12 月 8 日 Windows 修复，不包含独立 .NET 包。应按整机重启指引处理，而非仅重启 IIS 或回收应用池，并在确认恢复前调查暴露机密及持久化。
