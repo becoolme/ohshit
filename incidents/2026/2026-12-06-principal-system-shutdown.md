@@ -2,12 +2,12 @@
 title: Principal Financial details partial recovery; personal-data impact remains under investigation
 level: 3
 date: '2026-12-06'
-updated: '2026-12-09'
+updated: '2026-12-12'
 tags:
 - Principal Financial
 - service disruption
 - security incident
-summary: Principal’s support page, updated Dec 8, says core trading operates and insurance claims are being processed, with possible claim delays; retirement transactions remain pending. It will contact individuals as personal-data impact is determined. The FAQ gives no full-restoration date; investigation and limited access continue.
+summary: 'Principal clarifies: selected back-end systems went offline Dec2, customer-facing systems Dec3. ACH pension/annuity processing is restored; physical checks remain delayed and retirement transactions are still being restored. Data impact is under investigation. Unexpected code requests remain suspect; customer-initiated support may send verification codes.'
 splash: Principal customers and business users dependent on its account, retirement, insurance and support systems.
 wipe: Check Principal’s own restoration notice and established support channels; verify service availability and preserve records of delayed requests.
 inTheWild: unknown
@@ -17,20 +17,26 @@ fixed: []
 timeline:
 - date: Dec 2, 2026
   title: Suspicious activity prompts a protective shutdown
-  body: Principal later says it detected suspicious activity late that day, began investigating and took all systems offline to protect customers. No timezone or exact detection time is supplied.
+  body: The Dec11 notice clarifies that selected back-end systems were taken offline during containment within minutes of detection. Earlier statements broadly described all systems offline; the later notice separates customer-facing shutdown on Dec3. No timezone or exact detection time is supplied.
+- date: Dec 3, 2026
+  title: Customer-facing systems taken offline
+  body: The later Dec11 vendor notice dates this precautionary decision to Dec3 as the investigation progressed; it is distinct from the initial Dec2 back-end containment.
 - date: Dec 6, 2026
   title: Company confirms the security incident and ongoing recovery
   body: Principal confirms the incident to BleepingComputer and updates its website notice. It says the activity is contained, monitoring continues and its investigation found no impact to customer data or accounts. Restoration and some customer delays continue; no completion time is given.
 - date: Dec 8, 2026
   title: Dated customer-support page details service limits and investigation
   body: The page is labelled last updated December 8 and was read December 9 after the homepage linked to it. It confirms core trading/asset management operating and claims processing with possible delays, while retirement-account transactions are still being restored. Individuals will be contacted as personal-information impact is determined. Its FAQ says no full-restoration date is confirmed; the label does not date each underlying recovery step.
+- date: Dec 11, 2026
+  title: Payment recovery, shutdown chronology and verification guidance clarified
+  body: The dated FAQ says custody ACH/wires, including benefit payments, continue under continuity procedures. Automated ACH is restored across annuity, defined-benefit and Pension Risk Transfer systems; physical pension/annuity checks remain delayed because printing/mailing is unavailable. Broad retirement transactions remain pending. The company may send a verification code when the customer initiates official support; it does not unexpectedly ask for codes/passwords.
 checklist:
 - title: Verify restoration through Principal’s own notice
-  hint: Independently open https://www.principal.com/service-update and read the dated customer updates and FAQ before relying on account or support access. The current notice reports core trading/asset management operating and insurance claims processing with possible delays, while it is still working to restore retirement-account transaction processing; a reachable homepage is not confirmation that every portal, app or downstream process has recovered. The FAQ has no confirmed full-restoration date; use the page for future updates.
+  hint: Independently open https://www.principal.com/service-update and read the dated customer updates and FAQ before relying on account or support access. The current notice reports core trading/asset management operating and insurance claims processing with possible delays, while it is still working to restore retirement-account transaction processing; a reachable homepage is not confirmation that every portal, app or downstream process has recovered. The FAQ has no confirmed full-restoration date; use the page for future updates. The Dec11 FAQ separates restored custody/benefit ACH and wires from delayed physical pension/annuity checks; ask support about your payment type and retain the reference. Do not infer all retirement transactions have resumed.
 - title: Raise urgent service needs through an established contact
-  hint: Use contact details from your existing account/plan documents or Principal’s independently opened website, rather than an unsolicited outage or recovery message. Preserve the date and reference of a delayed request and ask which service is available. Principal says it is working directly with customers on critical needs, but the public notice gives no universal alternate-processing procedure or guaranteed restoration deadline. It says it will never ask for passwords or verification codes by email, text or phone; do not share these when contacting support.
+  hint: 'Use contact details from your existing account/plan documents or Principal’s independently opened website, rather than an unsolicited outage or recovery message. Preserve the date and reference of a delayed request and ask which service is available. Principal says it is working directly with customers on critical needs, but the public notice gives no universal alternate-processing procedure or guaranteed restoration deadline. The Dec11 notice distinguishes unexpected requests from a support interaction you initiated: it may send a verification code to confirm identity after you contact Principal directly. Verify the official service-specific number independently and follow that authenticated support process; do not act on an unsolicited caller’s request for passwords or codes.'
 - title: Review your own records when access returns
-  hint: As defensive follow-up, compare account activity and delayed request status with your existing records, retain discrepancies and report them through official support. The earlier notice reported no customer-data or account impact found. The current notice says it will contact individuals as personal-information impact is determined; it is not a final no-impact clearance or confirmation of a specific data theft. Do not treat the firm’s total customer base as a victim count. The notice does not order an incident-wide password reset.
+  hint: As defensive follow-up, compare account activity and delayed request status with your existing records, retain discrepancies and report them through official support. The earlier notice reported no customer-data or account impact found. The current notice says it will contact individuals if personal-information impact is determined; it is not a final no-impact clearance or confirmation of a specific data theft. Do not treat the firm’s total customer base as a victim count. The notice does not order an incident-wide password reset.
 sources:
 - name: Principal original public service notice
   url: https://www.principal.com/
@@ -44,10 +50,18 @@ sources:
   url: https://www.principal.com/service-update
   primary: true
   says: Labelled last updated December 8; read December 9. Confirms suspicious activity and ongoing expert investigation, precise service limits, individual contact as personal-data impact is determined, anti-phishing guidance, and no confirmed full-restoration date. No technical cause or victim count is disclosed.
+- name: Principal December11 revised incident notice and FAQ
+  url: https://www.principal.com/service-update
+  primary: true
+  says: Corrects Dec2 selected back-end versus Dec3 customer-facing shutdown; custody continuity and ACH restoration with physical-check delays; conditional personal-data notices and customer-initiated verification-code distinction. No full restoration date.
 ---
 
-Principal Financial says suspicious activity detected late on December2 led it to investigate and proactively take all systems offline. Its earlier public notice reported containment, continued monitoring and no customer-data or account impact found. The **customer-support page labelled last updated December 8, read on December 9**, describes continuing investigation with external cybersecurity experts and says individuals will be contacted as personal-information impact is determined. This change does not establish a confirmed theft, particular affected fields or a victim count, but the earlier no-impact wording must not be presented as a current final finding.
+Principal Financial’s December11 notice clarifies that suspicious activity late on December2 led it to take selected back-end systems offline, followed by customer-facing systems on December3. Earlier statements broadly described all systems being taken offline; the later account separates those steps. Its earlier public notice reported containment, continued monitoring and no customer-data or account impact found. The **December8 version of the customer-support page, read on December9**, described continuing investigation with external cybersecurity experts and says individuals will be contacted as personal-information impact is determined. This change does not establish a confirmed theft, particular affected fields or a victim count, but the earlier no-impact wording must not be presented as a current final finding.
 
-BleepingComputer’s December6 report dates the public security confirmation and describes disruption to the website, customer portals, mobile app and call centers. Earlier outage messaging did not explain the security cause. The earlier homepage notice was undated; its replacement links to a customer-support page labelled last updated December 8. December6 remains the public disclosure date used here, not the December2 detection date. The new page provides the full FAQ and explicitly says no date for full restoration is confirmed; its update label does not date each underlying service-recovery step.
+BleepingComputer’s December6 report dates the public security confirmation and describes disruption to the website, customer portals, mobile app and call centers. Earlier outage messaging did not explain the security cause. The earlier homepage notice was undated; its replacement linked to a customer-support page then labelled last updated December8. December6 remains the public disclosure date used here, not the December2 detection date. The new page provides the full FAQ and explicitly says no date for full restoration is confirmed; its update label does not date each underlying service-recovery step.
 
 L3 reflects a security-related shutdown affecting a mainstream financial-service platform. The sources do not establish a specific exploited vulnerability, ransomware, stolen data or funds, a victim count, or an attack mechanism. The latest service notice says retirement savings remain invested and insurance coverage remains in place. Core trading and asset management operate, and insurance claims are being processed with possible delays; the company is still working to restore retirement-account transaction processing. Some service access remains limited, with direct help for critical customer needs. These company assurances are distinct from full recovery or a completed data-impact investigation. No final recovery deadline, technical postmortem or mandatory customer credential reset is announced.
+
+**December11 update:** The latest FAQ says Principal Custody Solutions continues ACH and wire transactions, including benefit payments, under business-continuity procedures. Automated ACH processing is restored across annuity, defined-benefit and Pension Risk Transfer systems; pension and annuity payments requiring physical checks remain delayed because printing and mailing are unavailable. This does not mean every retirement transaction has resumed. Personal-data involvement remains under investigation, with contact if impact is determined.
+
+The updated security advice is narrower than the earlier blanket wording: Principal will not contact customers unexpectedly to ask for passwords or verification codes. When a customer contacts Principal directly, it may send a verification code for identity confirmation. Independently select the correct official support number, and do not confuse that customer-initiated process with an unsolicited caller’s demands.
