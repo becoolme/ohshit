@@ -42,9 +42,15 @@ timeline:
 - date: Dec 9, 2026
   title: NemesIIS technical chain and exploitation report published
   body: Searchlight releases the full chain after a VulnCheck PoC and reports GreyNoise-recorded in-the-wild exploitation. CERT-EU issues advisory 2026-024 and recommends both patch families, compromise investigation and secret rotation. The cited material does not establish iis2bleed exploitation or a victim count.
+- date: Dec 9, 2026
+  title: CISA adds NemesIIS to KEV
+  body: CVE-2026-142748 is added with a December12 federal remediation deadline and required forensic triage. This does not establish exploitation of CVE-2026-145705 or a victim count.
+- date: Dec 11, 2026
+  title: Microsoft distinguishes the additional IIS OOB fix and full reboot
+  body: Microsoft’s exploitation guidance distinguishes NemesIIS from CVE-2026-105519, fixed by the December10 Windows OOB update. Install the applicable .NET Framework update as well; the cumulative OOB Windows package supersedes the December8 Windows package, not the .NET fix. Restarting IIS or recycling pools is insufficient for the server update path.
 checklist:
 - title: Inventory the exposed runtime and HTTP.sys services
-  hint: Check IIS Windows features for ASP.NET on .NET Framework, including Exchange and SharePoint hosts; a custom ASP.NET site is not required. Identify OS version/architecture and installed Framework branch, then match the vendor product rows below. For the HTTP.sys leak, check HTTP/2 and HTTP/3 at the origin, every site/application web.config and any configSource files, 8.3 names with dir /x, runAllManagedModulesForAllRequests and explicit machineKey settings. A CDN protocol test checks the CDN, not the origin. ASP.NET Core is outside NemesIIS and the machineKey route, but does not clear other HTTP.sys memory/crash exposure.
+  hint: Check IIS Windows features for ASP.NET on .NET Framework, including Exchange and SharePoint hosts; a custom ASP.NET site is not required. Identify OS version/architecture and installed Framework branch, then match the vendor product rows below. For the HTTP.sys leak, check HTTP/2 and HTTP/3 at the origin, every site/application web.config and any configSource files, 8.3 names with dir /x, runAllManagedModulesForAllRequests and explicit machineKey settings. A CDN protocol test checks the CDN, not the origin. ASP.NET Core is outside NemesIIS and the machineKey route, but does not clear other HTTP.sys memory/crash exposure. The separate December10 OOB fix for CVE-2026-105519 is also required where applicable; see the linked companion incident for its nineteen Windows/Visual Studio mappings. These December8 thresholds do not prove protection against that later flaw.
 - title: Install both applicable patch families and restart
   hint: Use the two Microsoft CVE advisories and the complete December CVRF KB/build mappings below. Install the .NET Framework update matching both Windows and the installed Framework line, plus the Windows HTTP.sys update; one does not fix the other. Follow third-party application update requirements and restart affected systems. Verify installed KBs and actual runtime/OS builds against the applicable Microsoft row, including eligibility for hotpatch alternatives. Do not use a single universal version threshold. Isolate or decommission affected unsupported systems with no listed fix.
 - title: Use temporary controls only while arranging patching
@@ -52,7 +58,9 @@ checklist:
 - title: Preserve logs and investigate before relying on key rotation
   hint: 'NemesIIS hunting leads include unusually long URL paths, /.../, backslash-dot-dot-backslash sequences, (X(A)), encoded Unicode quotes %E2%80%9C/%E2%80%9D and line separators such as %E2%80%A8; inspect IIS/HTTP.sys logs and EDR for unexpected children of w3wp.exe, new files and web shells. For iis2bleed, correlate WEB~1.CON or other 8.3-name 404s with subsequent 206 replies to the same client; a malformed multipart Content-Range ending N-(N-2) is another clue. These are research hunting patterns, not validated universal IoCs: a match alone does not prove compromise and absent matches do not clear a host. Preserve evidence and escalate suspicious execution to incident response.'
 - title: Close the leak, then rotate keys and other exposed secrets
-  hint: 'After patching or closing the leak, investigate and replace explicit ASP.NET machine keys, connection-string passwords and other secrets in web.config/configSource or readable by the application-pool identity. A stolen key remains usable after patching; rotating before closing the leak can expose the replacement. Back up and check application-specific consequences: old ViewState/forms-auth tickets stop validating and old-key encrypted data may become unreadable. Single-server deployments can consider supported auto-generated keys; web farms need the same new key on every node. Follow application-vendor procedures and recheck functionality; rotation alone does not remove an existing web shell.'
+  hint: 'After patching or closing the leak, investigate and replace explicit ASP.NET machine keys, connection-string passwords and other secrets in web.config/configSource or readable by the application-pool identity. A stolen key remains usable after patching; rotating before closing the leak can expose the replacement. Back up and check application-specific consequences: old ViewState/forms-auth tickets stop validating and old-key encrypted data may become unreadable. Single-server deployments can consider supported auto-generated keys; web farms need the same new key on every node. Follow application-vendor procedures and recheck functionality; rotation alone does not remove an existing web shell. Removing explicit keys does not prove existing registry-backed auto-generated keys were replaced; verify effective replacement using Microsoft-supported procedures.'
+- title: Apply the scoped .NET configuration controls only while patching
+  hint: 'Microsoft’s Dec11 guidance says to restrict access and apply the separate WAF rules for both CVEs. For NemesIIS on .NET Framework4.x, test disabling Switch.System.IO.UseLegacyPathHandling wherever enabled: runtime AppContextSwitchOverrides, appSettings AppContext.SetSwitch:Switch.System.IO.UseLegacyPathHandling, HKLM\SOFTWARE\Microsoft\.NETFramework\AppContext and startup AppContext.SetSwitch calls. If httpRuntime targetFramework is missing or ≤4.6.1, use an installed supported ≥4.6.2 target or an explicit false switch; compilation targetFramework alone does not disable it, and 4.8.1 is unavailable on Server2016/2019. Framework2.0–3.5 cannot disable legacy path handling. In all relevant apps, including site roots, turn off any compilation urlLinePragmas=true and Page/Control/Master LinePragmas=true. The default is false. These settings only address NemesIIS, can change app behavior and do not replace patch/reboot. Keep Defender cloud protection/EDR block mode and remove ASP.NET compilation-directory AV exclusions, checking both framework paths and tempDirectory overrides.'
 sources:
 - name: Searchlight initial NemesIIS disclosure
   url: https://www.slcyber.io/research/nemesiis
@@ -86,6 +94,15 @@ sources:
   url: https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec
   primary: true
   says: Read-only CVRF inventory supplies every affected product mapping, standard update/hotpatch KB and fixed build reproduced below. No exploit or production-system change was executed.
+- name: CISA KEV December9 NemesIIS entry
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  primary: true
+  says: NemesIIS added December9, due December12, triage required; no confirmation of HTTP.sys exploitation.
+- name: Microsoft December11 exploitation and response guidance
+  url: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
+  primary: true
+  says: Distinguishes the two exploited CVEs, both applicable update families, full server reboot and post-compromise key/persistence handling.
+updated: '2026-12-12'
 ---
 
 These are two distinct platform vulnerabilities in the December 8 Microsoft release, grouped under CERT-EU advisory 2026-024. **NemesIIS** is a pre-authentication code-execution chain in IIS and ASP.NET on .NET Framework. It can use ASPX files already present on Windows, so the absence of a custom ASP.NET application is not a safe boundary. ASP.NET must be enabled; this does not mean every Windows installation is exposed. **ASP.NET Core and .NET 5+ are outside that flaw.**
@@ -135,3 +152,5 @@ Install **both** applicable update families. The tables below reproduce all 13 .
 | Windows 11 Version 26H1 for ARM64-based Systems; Windows 11 version 26H1 for x64-based Systems | KB5135564 | 10.0.28000.3779 |
 
 The separate [Exchange OWA zero-day](/incidents/exchange-owa-zero-day/) still requires its own mitigation; these platform updates do not establish that CVE-2026-145693 is permanently fixed.
+
+**December9–11 follow-up:** CISA added CVE-2026-142748 on December9, with a **December12** federal remediation deadline and required forensic triage; this does not confirm exploitation of the separate HTTP.sys flaw. Microsoft’s December11 guidance also distinguishes [CVE-2026-105519 and its December10 IIS OOB update](/incidents/iis-forms-auth-bypass/). The original December8 fixes above remain relevant to their own flaws, but do not alone clear the later IIS issue. Install the applicable .NET Framework update and the cumulative Windows OOB update; the latter includes December8 Windows fixes, not the independent .NET package. Follow full-server reboot instructions, not only an IIS restart or application-pool recycle, and investigate exposed secrets and persistence before declaring recovery.
