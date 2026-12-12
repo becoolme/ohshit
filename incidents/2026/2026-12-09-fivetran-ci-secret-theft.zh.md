@@ -24,13 +24,13 @@ timeline:
   body: StepSecurity 对照窃密代码及加密输出大小，认为签名密钥和口令很可能在其中；未解密输出，也未找到 Fivetran 公开恢复声明。12 月 12 日核查时，该 issue 仍无维护者的实质回应。
 checklist:
 - title: 使用方：保留已审查版本及锁文件
-  hint: StepSecurity 建议在恢复得到核实前，将 terraform-provider-fivetran 保持在 v1.9.58 或更早版本，go-fivetran 保持在 v1.3.22 或更早版本；这是攻击前的参考版本，并非安全修复，也不保证所有旧版本均安全。12 月 12 日 GitHub 发布元数据仍将这两版列为最新。提交 .terraform.lock.hcl 并核对已审查哈希，避免未经审查的升级或攻击提交版本。仅有签名密钥不能发布仓库版本，还需发布权限。没有受影响代码执行的证据时，不要推断 Fivetran 客户资料被盗，或要求所有使用方轮换凭据。
+  hint: StepSecurity 建议在恢复得到核实前，将 terraform-provider-fivetran 保持在 v1.9.58 或更早版本，go-fivetran 保持在 v1.3.22 或更早版本；这是攻击前的参考版本，并非安全修复，也不保证所有旧版本均安全。12 月 12 日 GitHub 发布元数据仍将这两版列为最新。提交 .terraform.lock.hcl 并核对已审查哈希，避免未经审查的升级或攻击提交版本。仅有签名密钥不能发布仓库版本，还需发布权限。没有受影响代码执行的证据时，不要推断 Fivetran 客户资料被盗，或要求所有使用方轮换凭据。 StepSecurity 的 12 月 10 日快照发现 OpenTofu 仓库没有该 provider 的签名密钥；不要假定 tofu init 已验证其签名，应保留可信锁文件并核对发布来源。
 - title: 维护者：使机密失效并重建签名信任
-  hint: 调查三个有写权限的账户，撤销失陷会话及令牌。轮换 provider／SDK 的 staging FIVETRAN_APIKEY、FIVETRAN_APISECRET，SDK 的 FIVETRAN_TEST_CERTIFICATE 及关联凭据，以及已执行任务可触达的其他机密。将 GPG_PRIVATE_KEY 和 PASSPHRASE 视为已失陷：吊销／替换疑似泄露的 provider 密钥 BD40EF4531102765，登记新密钥，并发布版本／签名审计及迁移指引。公开证据未确认这些步骤已经完成；关闭分支或移除日志不能吊销已被带走的副本。
+  hint: 调查三个有写权限的账户，撤销失陷会话及令牌。轮换 provider／SDK 的 staging FIVETRAN_APIKEY、FIVETRAN_APISECRET，SDK 的 FIVETRAN_TEST_CERTIFICATE 及关联凭据，以及已执行任务可触达的其他机密。将 GPG_PRIVATE_KEY 和 PASSPHRASE 视为已失陷：吊销／替换疑似泄露的 provider 密钥 BD40EF4531102765，登记新密钥，并发布版本／签名审计及迁移指引。公开证据未确认这些步骤已经完成；关闭分支或移除日志不能吊销已被带走的副本。 受影响的 GITHUB_TOKEN 在对应任务结束时已过期，但这不能吊销其他长期机密。
 - title: 审查前阻止代码接触机密
-  hint: '携凭据测试须使用要求审批的 GitHub 受保护环境；发布签名环境仅限发布标签。显式设置 permissions: contents: read 和 checkout 的 persist-credentials: false，替换过时 checkout action，保护工作流修改及发布标签。只读令牌可阻止仓库推送，却不能阻止代码将机密打印进日志；单靠出站限制也会漏掉经 GitHub 外传的路径。重新启用工作流前检查可绕过规则的身份。'
+  hint: '携凭据测试须使用要求审批的 GitHub 受保护环境；发布签名环境仅限发布标签。显式设置 permissions: contents: read 和 checkout 的 persist-credentials: false，替换过时 checkout action，保护工作流修改及发布标签。只读令牌可阻止仓库推送，却不能阻止代码将机密打印进日志；单靠出站限制也会漏掉经 GitHub 外传的路径。重新启用工作流前检查可绕过规则的身份。 恢复 great_expectations_action 前，也应审查其已停用的评论触发预览工作流；报告未确立其更早的可疑 PR 属于本次攻击。'
 - title: 在留存审计记录中排查，不获取被盗输出
-  hint: '在有权访问的仓库历史、工作流更改及留存审计元数据中比对以下指标。匹配只是线索，不能证明使用方失陷。由仓库／安全负责人保全事件证据，删除暴露日志，并联系 GitHub Support 清除加密输出提交；不要获取或传播含机密的输出及任务日志。
+  hint: '在有权访问的仓库历史、工作流更改及留存审计元数据中比对以下指标。匹配只是线索，不能证明使用方失陷。由仓库／安全负责人保全事件证据，删除暴露日志，并联系 GitHub Support 清除加密输出提交及 SDK 攻击提交 33d5e0b697f1b4bc33dabd4b4fad7d19e776d357；不要获取或传播含机密的输出及任务日志。
 
     Accounts: buildkite-fivetran; VadimKh; fivetran-rohitsatya.
 
@@ -104,7 +104,7 @@ sources:
 
 三个有写权限的账户于 12 月 8—9 日向 **fivetran/terraform-provider-fivetran** 和 **fivetran/go-fivetran** 放入窃取凭据的代码。SafeDep 于 12 月 9 日披露，StepSecurity 次日独立重建。四份 Go 载荷在 CI 中执行，两次新增工作流尝试未获分配任务。核查的 GitHub PR 元数据显示，四个攻击 PR 均关闭且未合并。同仓库分支触发携密测试已经足够，默认分支的合并保护未能阻止执行。
 
-程序将 CI 环境数据加密，部分载荷另采集 checkout 凭据，再将结果写入 GitHub 提交或任务输出。源码与运行元数据支持确有 CI 机密被窃取，评为 L4；**不能据此确认已发布的 provider 或 SDK 被投毒、Fivetran 生产服务遭入侵，或客户数据被盗**。三个账户如何被访问仍未知；与另一起 HashiCorp 事件存在技术相似性，不能确立共同攻击者。
+程序将 CI 环境数据加密，部分载荷另采集 checkout 凭据，再将结果写入 GitHub 提交或任务输出。源码与运行元数据支持确有 CI 机密被窃取，评为 L4；**不能据此确认已发布的 provider 或 SDK 被投毒、Fivetran 生产服务遭入侵，或客户数据被盗**。若有人使用那两个非测试初始化程序所在的攻击版本，且设置 FIVETRAN_APIKEY，它们也会在 CI 外执行；关闭的 PR 不能证明这类下游执行实际发生。三个账户如何被访问仍未知；与另一起 HashiCorp 事件存在技术相似性，不能确立共同攻击者。
 
 其中一个分支明确向测试任务提供 provider 发布签名密钥及口令。SafeDep 称其被采集；StepSecurity 无法解密输出，根据匹配的采集代码及由加密大小推算的约 7.1 KB 额外明文，判断**很可能**包含它们。处置时应将该密钥视为已失陷，同时保留这一证据边界。疑似被盗密钥的有效签名不足以提供完整保证，但发布冒充版本还需控制发布路径。
 
