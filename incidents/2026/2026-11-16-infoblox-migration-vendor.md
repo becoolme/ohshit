@@ -43,7 +43,7 @@ sources:
 - name: Infoblox December 4 dependent notice filed with California AG
   url: https://oag.ca.gov/system/files/EXPERIAN_Job62411d02_INFOBLOX_L03_DBM-6284_SAS_1.pdf
   primary: true
-  says: Confirms dependent identity/contact data copied, October 28 earliest activity, November 6 investigation, November 10 scope finding, vendor connection removed, law-enforcement report about data access, identity protection through February 26, 2027 and support/credit-protection steps. No global victim total.
+  says: Confirms dependent identity/contact data copied, October 28 earliest activity, November 6 investigation, November 10 scope finding, vendor connection removed, law-enforcement report about data access, two-year identity protection with enrollment by February 26, 2027 and support/credit-protection steps. No global victim total.
 - name: Infoblox December 4 employee notice filed with Massachusetts AG
   url: https://www.mass.gov/doc/2026-2166-infoblox-inc-infoblox-federal-inc/download
   primary: true
