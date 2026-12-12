@@ -1,6 +1,6 @@
 ---
 title: Stolen Qubole-linked AWS credentials were used to enter customer accounts
-summary: Wiz and Sentra traced stolen Qubole-linked credentials into customer AWS roles. Avant’s December 7 filing confirms data theft, disabled keys, removed trusts and revoked sessions. It is notifying about 38,790 Iowa residents, not a global total, and offers two years of credit monitoring; individual enrollment is due within 90 days.
+summary: Wiz and Sentra traced stolen Qubole-linked credentials into customer AWS roles. Avant’s December 7 filing confirms data theft, disabled keys, removed trusts and revoked sessions. The filing lists about 38,790 Iowa residents, not a global total, and offers two years of credit monitoring; individual enrollment is due within 90 days.
 splash: AWS accounts with IAM roles trusting the Qubole-linked account, including unused integrations.
 wipe: Remove unused trusts, investigate CloudTrail and S3 logs, revoke affected role sessions and rotate reachable secrets.
 inTheWildNote: Wiz and Sentra observed unauthorized role assumption and access to customer AWS resources.
@@ -33,8 +33,8 @@ timeline:
 checklist:
 - title: Find and restrict Qubole integration roles
   hint: Search IAM trust policies for account 805246085872, including stale integrations. Remove unused roles or the vendor principal. For active roles, coordinate with the vendor to narrow the principal, approved source network and permissions, and rotate the External ID.
-- title: Hunt across accounts from October 1
-  hint: Check CloudTrail AssumeRole from 805246085872 outside AWS, AIDA3W7DIFLYOLTK63SFS, AIDAJYRRH5Y3A7AAJM2HW outside AWS, quiam-* sessions and TruffleHog validation. Wiz lists 15 indicator rows, including 57.129.54[.]120, 2001:41d0:70d[:]7800::, 45.83.220[.]211, 185.209.199[.]73 and 89.37.63[.]175. See its Indicators of Compromise tables for exact user agents and sso_agent.iso hashes. A match alone is not proof.
+- title: Hunt across observed and individually notified access windows
+  hint: 'Check CloudTrail AssumeRole from 805246085872 outside AWS, AIDA3W7DIFLYOLTK63SFS, AIDAJYRRH5Y3A7AAJM2HW outside AWS, quiam-* sessions and TruffleHog validation. Wiz lists 15 indicator rows, including 57.129.54[.]120, 2001:41d0:70d[:]7800::, 45.83.220[.]211, 185.209.199[.]73 and 89.37.63[.]175. See its Indicators of Compromise tables for exact user agents and sso_agent.iso hashes. A match alone is not proof. Wiz’s campaign guidance starts October 1. For Avant or another notified customer, also investigate its own reported window: Avant identifies April 8 as its earliest access. Preserve older retained logs and document retention gaps; missing historical logs do not establish no access. Do not extend Wiz’s attribution or October observations to the earlier customer-specific activity.'
 - title: Contain sessions and scope accessed data
   hint: Preserve CloudTrail, S3 data events or server access logs, and Entra ID/Okta sign-in logs. Trace the assumed sessions to Lambda, Secrets Manager, SSM and S3 reads. Revoke active role sessions, rotate all secrets the compromised role could read and investigate downstream use.
 - title: 'Avant recipients: verify individual scope and support'

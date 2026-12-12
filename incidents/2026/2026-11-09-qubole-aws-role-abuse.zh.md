@@ -26,8 +26,8 @@ timeline:
 checklist:
 - title: 找出并限制 Qubole 集成角色
   hint: 搜索信任账户 805246085872 的 IAM 策略，包括闲置集成。删除不用的角色或移除厂商主体。对仍在使用的角色，与厂商协调，限定主体、来源网络和权限，并轮换 External ID。
-- title: 从 10 月 1 日起排查所有账户
-  hint: 查找 CloudTrail 中来自 AWS 网络之外的 805246085872、AIDA3W7DIFLYOLTK63SFS、来自 AWS 网络之外的 AIDAJYRRH5Y3A7AAJM2HW 的 AssumeRole 事件，以及 quiam-* 会话和 TruffleHog 验证。Wiz 列出 15 条指标，包括 57.129.54[.]120、2001:41d0:70d[:]7800::、45.83.220[.]211、185.209.199[.]73、89.37.63[.]175。完整 User-Agent 和 sso_agent.iso 哈希见 Wiz 的指标表。单独命中不能证明失陷。
+- title: 排查已观察及客户个别通知的访问窗口
+  hint: 查找 CloudTrail 中来自 AWS 网络之外的 805246085872、AIDA3W7DIFLYOLTK63SFS、来自 AWS 网络之外的 AIDAJYRRH5Y3A7AAJM2HW 的 AssumeRole 事件，以及 quiam-* 会话和 TruffleHog 验证。Wiz 列出 15 条指标，包括 57.129.54[.]120、2001:41d0:70d[:]7800::、45.83.220[.]211、185.209.199[.]73、89.37.63[.]175。完整 User-Agent 和 sso_agent.iso 哈希见 Wiz 的指标表。单独命中不能证明失陷。 Wiz 活动指引从 10 月 1 日起查。Avant 或其他收到通知的客户还应排查自己的报告窗口：Avant 最早访问列为 4 月 8 日。保全尚有留存的旧日志，记录保留期限造成的缺口；没有历史日志不代表没有访问。不能把 Wiz 的归属或十月观察扩展到更早的客户个案。
 - title: 遏制会话并确定数据访问范围
   hint: 保留 CloudTrail、S3 数据事件或服务器访问日志及 Entra ID／Okta 登录日志。追踪角色会话对 Lambda、Secrets Manager、SSM 和 S3 的读取。吊销活动角色会话，轮换失陷角色可读的全部密钥，并调查下游使用。
 - title: Avant 收件人核实个人范围及支持
