@@ -33,6 +33,6 @@ sources:
   says: Anomalous activity on BYOK systems; possible access to encrypted provider keys; provider and precautionary agent-secret rotation; upstream invalidation request; hosted-only scope. No confirmed plaintext theft or key-abuse count.
 ---
 
-Letta’s December 9 notice describes **possible access to encrypted BYOK keys**, not established plaintext-key theft or confirmed misuse. The hosted-agent credential boundary and required issuer-side rotation support L3; the notice does not establish internet-wide impact. The suspected relationship to other infrastructure-provider attacks is Letta’s belief, not confirmed common attribution.
+Letta’s December 9 notice describes **possible access to encrypted BYOK keys**, not established plaintext-key theft or confirmed misuse. The notice crosses the hosted-agent credential boundary and requires issuer-side rotation; it does not establish internet-wide impact. The suspected relationship to other infrastructure-provider attacks is Letta’s belief, not confirmed common attribution.
 
 The stated scope is Letta Cloud. CLI or SDK users are excluded only if they are not using that hosted service. Rotate LLM-provider credentials and connections; broader agent-secret rotation is the company’s precaution. No final forensic report or software patch threshold is provided.
