@@ -20,13 +20,13 @@ checklist:
 - title: 核对并更新实际 Anti-Spam 引擎
   hint: 按所用引擎运行 antispamstatus ironport 或 antispamstatus multiscan。低于 3.13.3-118 时运行 antispamupdate ironport force 或 antispamupdate multiscan force，随后再次核对。自动更新会应用引擎修复，无需升级 AsyncOS 或重启。按需在 Security Services > Service Updates > Edit Update Settings 勾选 Automatic Updates，Submit 后 Commit Changes。
 - title: 检查全部成员并保全外部证据
-  hint: 对每个集群设备运行 grep "System Security" system_logs。出现 "Suspected compromise indicator was found" 应执行公告恢复步骤；"Security scan did not complete" 应联系 TAC；"No compromise indicator was found" 仍须更新。root 权限可隐藏证据，应交叉检查外部防火墙／网络日志的异常上传和下载。单一消息或流量命中不能独立证明失陷，本机无记录也不代表安全。
+  hint: 对每个集群设备运行 grep "System Security" system_logs。出现 "Suspected compromise indicator was found" 应执行公告恢复步骤；"Security scan did not complete" 应联系 TAC；"No compromise indicator was found" 仍须更新。Cisco 另列出 Snort 3 规则 301784。root 权限可隐藏证据，应交叉检查外部防火墙／网络日志的异常上传和下载。单一消息或流量命中不能独立证明失陷，本机无记录也不代表安全。
 - title: 分别处理疑似失陷的实体及虚拟设备
   hint: 实体设备应联系 Cisco TAC，按其受控远程支持指引处理。虚拟设备应在升级、重启或重载前保全取证资料，然后部署新 VM、更新引擎、重建配置、更新已安装凭据及密码学材料并监控。集群 SSH 私钥可能被复制：若一个成员失陷，应恢复整个集群的全部成员。无法恢复时联系 TAC。
 - title: 区分云端修补与失陷恢复
   hint: Cisco 称云端引擎已修复，客户无需自行应用该补丁。收到恶意活动通知的客户仍应在可行时更新凭据及密码学材料，限制设备访问，并通过 Cisco 支持完成恢复。引擎已修补不等于既有攻击者访问已移除。
 - title: 限制管理面并保留日志
-  hint: 按 Cisco 加固指引限制到可信主机及必要端口，将邮件与管理功能分置不同接口，过滤管理流量，关闭不必要的 HTTP／FTP，采用强认证和独立管理员账户，并将日志发送到外部服务器。这些措施不能替代引擎修复或失陷恢复。
+  hint: 按 Cisco 加固指引限制到可信主机及必要端口，将邮件与管理功能分置不同接口，过滤管理流量，关闭不必要的 HTTP／FTP，采用强认证和独立管理员账户，并将日志发送到外部服务器。一般加固还包括按支持指引升级 AsyncOS、使用受支持 TLS 证书及强收件人验证，并替换默认管理员凭据。这些措施不能替代引擎修复或失陷恢复。
 sources:
 - name: Cisco 原始公告及完整恢复指引
   says: 12 月 9 日 16:00 GMT 发布：受影响引擎、完整攻击链修复、命令、日志消息、实体／虚拟／云端响应、集群密钥风险、无临时解决方案及已确认利用。
@@ -34,7 +34,7 @@ sources:
   says: CVE-2026-131530 于 12 月 9 日收录，12 月 12 日到期，要求取证分诊；未提供受害者人数或勒索软件确认。
 ---
 
-Cisco 确认，Anti-Spam 引擎的未认证邮件头解析漏洞已遭利用。单项评分为 **6.5**，但组合缺陷可导致 root 命令执行，因此 Cisco 将完整攻击链评为 **Critical**。已确认利用支持评为 L4；尚未公布攻击者或受害者数量。这与早期 AsyncOS 事件属于不同公告。
+Cisco 确认，Anti-Spam 引擎的未认证邮件头解析漏洞已遭利用。单项评分为 **6.5**，但组合缺陷可导致 root 命令执行，因此 Cisco 将完整攻击链评为 **Critical**。攻击链涉及基础设施信任边界；尚未公布攻击者或受害者数量。这与早期 AsyncOS 事件属于不同公告。
 
 引擎低于 **3.13.3-118** 的实体及虚拟网关均受影响，与设备配置无关。应核对引擎，不能仅凭 AsyncOS 版本判断安全。厂商列明 Secure Email and Web Manager 及 Secure Web Appliance 不受影响。修复引擎可阻断完整攻击链，但无法撤销此前失陷。
 
