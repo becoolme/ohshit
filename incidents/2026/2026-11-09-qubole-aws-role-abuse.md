@@ -1,6 +1,6 @@
 ---
 title: Stolen Qubole-linked AWS credentials were used to enter customer accounts
-summary: Wiz and Sentra traced stolen Qubole-linked credentials into customer AWS roles. Avant’s December 7 filing confirms data theft, disabled keys, removed trusts and revoked sessions. The filing lists about 38,790 Iowa residents, not a global total, and offers two years of credit monitoring; individual enrollment is due within 90 days.
+summary: Qubole-linked credentials let attackers assume AWS roles, steal S3 data and harvest AWS/Entra ID/Okta secrets. Avant confirms containment and about 38,790 Iowa residents in its December 7 filing. It offers two years of monitoring, with enrollment within 90 days of each letter. The regional count is not a global victim total.
 splash: AWS accounts with IAM roles trusting the Qubole-linked account, including unused integrations.
 wipe: Remove unused trusts, investigate CloudTrail and S3 logs, revoke affected role sessions and rotate reachable secrets.
 inTheWildNote: Wiz and Sentra observed unauthorized role assumption and access to customer AWS resources.
