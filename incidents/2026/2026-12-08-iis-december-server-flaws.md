@@ -113,7 +113,7 @@ L4 reflects the later **NemesIIS exploitation report** from Searchlight citing G
 
 For NemesIIS, Microsoft lists .NET Framework updates on supported Windows 10/11 and Server 2016–2025; researchers also identify Server 2012/2012 R2, for which these advisories list no fix. For iis2bleed, the vendor rows cover Windows 10 1809/21H2/22H2, Windows 11 24H2/25H2/26H1/26H2 and Server 2019/2022/2025, including Core. Server 2016 and Windows 11 23H2 are not listed for that second flaw; unexamined versions are not independently cleared by the researchers.
 
-Install **both** applicable update families. The tables below reproduce all 13 .NET update mappings and all 13 Windows standard/hotpatch mappings from Microsoft's December CVRF. Product/architecture eligibility and application-specific instructions must still be checked in the linked advisories. These mixed runtime and OS build numbers cannot share a version checker. An OS build sufficient for HTTP.sys does not establish that the matching .NET update is installed.
+Install **both** applicable update families. The tables below reproduce all 12 current .NET update mappings and all 13 Windows standard/hotpatch mappings from Microsoft's December CVRF. Product/architecture eligibility and application-specific instructions must still be checked in the linked advisories. These mixed runtime and OS build numbers cannot share a version checker. An OS build sufficient for HTTP.sys does not establish that the matching .NET update is installed.
 
 ### CVE-2026-142748
 
@@ -126,7 +126,6 @@ Install **both** applicable update families. The tables below reproduce all 13 .
 | Microsoft .NET Framework 3.5 AND 4.8 on Windows 10 version 21H2; Microsoft .NET Framework 3.5 AND 4.8 on Windows 10 version 22H2 | KB5137288 | 2.0.50727.9192 AND 4.8.4813.0 |
 | Microsoft .NET Framework 3.5 AND 4.8 on Windows Server 2022 | KB5137287 | 2.0.50727.9192 AND 4.8.4813.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 10 version 21H2; Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 10 version 22H2 | KB5137285 | 2.0.50727.9192 AND 4.8.9366.0 |
-| Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 23H2 | KB5137286 | 2.0.50727.9192 AND 4.8.9366.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 24H2; Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 25H2; Microsoft .NET Framework 3.5 AND 4.8.1 on Windows Server 2025 | KB5137282 | 2.0.50727.9192 AND 4.8.9366.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 26H2 | KB5137299 | 2.0.50727.9192 AND 4.8.10011.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows Server 2022 | KB5137284 | 2.0.50727.9192 AND 4.8.9366.0 |
@@ -156,3 +155,5 @@ The separate [Exchange OWA zero-day](/incidents/exchange-owa-zero-day/) still re
 **December9–11 follow-up:** CISA added CVE-2026-142748 on December9, with a **December12** federal remediation deadline and required forensic triage; this does not confirm exploitation of the separate HTTP.sys flaw. Microsoft’s December11 guidance also distinguishes [CVE-2026-105519 and its December10 IIS OOB update](/incidents/iis-forms-auth-bypass/). The original December8 fixes above remain relevant to their own flaws, but do not alone clear the later IIS issue. Install the applicable .NET Framework update and the cumulative Windows OOB update; the latter includes December8 Windows fixes, not the independent .NET package. Follow full-server reboot instructions, not only an IIS restart or application-pool recycle, and investigate exposed secrets and persistence before declaring recovery.
 
 Microsoft also directly observed ARTEX, an agentic offensive framework, in many NemesIIS attacks. Its later use against CVE-2026-105519 is a forecast, not a confirmed framework attribution. The observed post-compromise activity includes application-secret searches and attempted private-key export; correlate compilation, child processes and request evidence rather than treating a framework marker alone as proof.
+
+Microsoft revised the NemesIIS update inventory on December9 to remove incorrectly listed rows. The current CVRF has twelve .NET mappings; the earlier Windows11 23H2 / KB5137286 row is removed here. That removal is not an independent finding that an unlisted configuration is safe; use the current advisory and lifecycle guidance for the actual host.

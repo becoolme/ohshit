@@ -76,7 +76,7 @@ Searchlight 转述 GreyNoise 已记录 **NemesIIS 在野利用**，且主流服�
 
 NemesIIS 的 Microsoft .NET Framework 更新覆盖受支持 Windows 10／11 及 Server 2016–2025；研究人员还确认 Server 2012／2012 R2 受影响，但这些公告未列修复。iis2bleed 的厂商行覆盖 Windows 10 1809／21H2／22H2、Windows 11 24H2／25H2／26H1／26H2 和 Server 2019／2022／2025，包括 Core。第二项未列 Server 2016 或 Windows 11 23H2；研究人员未独立排除未经检查版本。
 
-安装适用的**两套更新**。下表完整列出 Microsoft 十二月 CVRF 中 13 行 .NET 更新映射及 13 行 Windows 标准／热补丁映射。仍须在所引公告核实产品／架构适用条件及应用专属要求。运行时与操作系统构建编号不能共用一个版本检查器；HTTP.sys 所需操作系统构建已满足，不代表匹配的 .NET 更新也已安装。
+安装适用的**两套更新**。下表完整列出 Microsoft 十二月 CVRF 中 当前 12 行 .NET 更新映射及 13 行 Windows 标准／热补丁映射。仍须在所引公告核实产品／架构适用条件及应用专属要求。运行时与操作系统构建编号不能共用一个版本检查器；HTTP.sys 所需操作系统构建已满足，不代表匹配的 .NET 更新也已安装。
 
 ### CVE-2026-142748
 
@@ -89,7 +89,6 @@ NemesIIS 的 Microsoft .NET Framework 更新覆盖受支持 Windows 10／11 及 
 | Microsoft .NET Framework 3.5 AND 4.8 on Windows 10 version 21H2; Microsoft .NET Framework 3.5 AND 4.8 on Windows 10 version 22H2 | KB5137288 | 2.0.50727.9192 AND 4.8.4813.0 |
 | Microsoft .NET Framework 3.5 AND 4.8 on Windows Server 2022 | KB5137287 | 2.0.50727.9192 AND 4.8.4813.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 10 version 21H2; Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 10 version 22H2 | KB5137285 | 2.0.50727.9192 AND 4.8.9366.0 |
-| Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 23H2 | KB5137286 | 2.0.50727.9192 AND 4.8.9366.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 24H2; Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 25H2; Microsoft .NET Framework 3.5 AND 4.8.1 on Windows Server 2025 | KB5137282 | 2.0.50727.9192 AND 4.8.9366.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows 11 version 26H2 | KB5137299 | 2.0.50727.9192 AND 4.8.10011.0 |
 | Microsoft .NET Framework 3.5 AND 4.8.1 on Windows Server 2022 | KB5137284 | 2.0.50727.9192 AND 4.8.9366.0 |
@@ -119,3 +118,5 @@ NemesIIS 的 Microsoft .NET Framework 更新覆盖受支持 Windows 10／11 及 
 **12 月 9–11 日复查：** CISA 于 12 月 9 日收录 CVE-2026-142748，联邦机构期限为 **12 月 12 日**，并要求取证分诊；这不确认独立 HTTP.sys 漏洞已遭利用。微软 12 月 11 日指引另区分 [CVE-2026-105519 及其 12 月 10 日 IIS 带外更新](/zh/incidents/iis-forms-auth-bypass/)。上方原始 12 月 8 日修复对其各自漏洞仍有效，但不能单独排除后续 IIS 风险。应安装适用 .NET Framework 更新及 Windows 带外累积包；后者包含 12 月 8 日 Windows 修复，不包含独立 .NET 包。应按整机重启指引处理，而非仅重启 IIS 或回收应用池，并在确认恢复前调查暴露机密及持久化。
 
 微软还在许多 NemesIIS 攻击中直接观察到智能体攻击框架 ARTEX。其后用于 CVE-2026-105519 属于预测，不是已确认的框架归属。已观察到的入侵后活动包括搜索应用机密及尝试导出私钥；应关联编译、子进程与请求证据，不能仅凭框架标记认定失陷。
+
+微软于 12 月 9 日修订 NemesIIS 更新清单，移除错误列出的行。当前 CVRF 有十二行 .NET 对应，本文删除此前 Windows11 23H2／KB5137286 行。移除不代表独立确认未列出的配置安全，应按实际主机核对当前公告及生命周期指引。
