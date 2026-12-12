@@ -6,7 +6,7 @@ tags:
 - TeamCity
 - CI/CD
 - authentication bypass
-summary: CISA lists CVE-2026-136858 as exploited, with a December 13 federal deadline and forensic triage. Unauthenticated agent impersonation can expose builds and secrets. Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or verify the issue-specific patch plugin. TeamCity Cloud is corrected; a valid agent ID is still required.
+summary: CISA KEV adds CVE-2026-136858 with a December 13 catalog due date and forensic triage. Agent impersonation can expose builds and secrets. Upgrade to 2026.1.7, 2026.2.3 or 2026.3, or verify the issue-specific patch plugin. TeamCity Cloud is corrected; attackers need a valid agent ID. Apply BOD deadlines per asset.
 splash: Unpatched TeamCity On-Premises reachable over HTTP(S); attackers must guess a valid agent ID. TeamCity Cloud is already corrected.
 wipe: Upgrade or verify the security patch plugin; preserve logs, investigate non-empty token mismatches and rotate exposed build secrets.
 inTheWild: 'yes'
@@ -46,7 +46,7 @@ timeline:
   body: watchTowr describes the valid-agent-ID prerequisite and attack attempts. No named victim, affected-build count or confirmed downstream artifact compromise is supplied.
 - date: Dec 10, 2026
   title: CISA adds the flaw to its exploited-vulnerability catalog
-  body: KEV sets December 13 as the federal remediation deadline and marks forensic triage required. This adds authoritative exploitation evidence without naming victims, quantifying affected builds or confirming a malicious downstream release.
+  body: KEV records a December 13 due date and forensic triage. BOD 26-04 applies to covered Federal Civilian Executive Branch systems; agencies determine exposure and the applicable timeline per asset. The catalog adds exploitation evidence without identifying victims, affected-build totals or a malicious downstream release.
 checklist:
 - title: Update each server or verify the issue-specific patch
   hint: Upgrade to JetBrains releases 2026.1.7, 2026.2.3 or 2026.3. If unable to upgrade, use the official security patch plugin for TeamCity 2021.2 and later; it needs no server restart and fixes this CVE only. Older releases outside plugin coverage must upgrade. TeamCity Cloud customers need no action for this issue.
@@ -59,7 +59,7 @@ checklist:
 - title: Restrict agent paths while completing patching
   hint: Use a reverse proxy or other path-aware control to allow /app/agents and every subpath only from expected agent source IPs, including cloud-agent and NAT egress addresses. Limit the server to trusted networks, use VPN/access controls for outside users/agents, and put the server and agents on separate hosts. Network restrictions supplement the fix.
 - title: Apply the KEV deadline and triage to the actual asset
-  hint: For federal remediation planning, use the CISA entry’s December 13 deadline, forensic-triage requirement and linked BOD 26-04 implementation guidance. Evaluate each server’s internet exposure and preserve relevant agent/build evidence before changes that could destroy it. Other organizations can use KEV for risk-based prioritization; the federal date is not proof of your own compromise. Install or verify the vendor fix and investigate potential secret/artifact exposure using the earlier steps; no ransomware attribution or victim total is supplied.
+  hint: For covered Federal Civilian Executive Branch systems, read the KEV entry (December 13 catalog due date; forensicTriage Yes) with BOD 26-04 and its implementation guidance. The agency determines each asset’s public exposure and applicable remediation timeline; the catalog date is not a universal deadline for every deployment. Scope affected servers, preserve volatile and persistent agent/build evidence before destructive changes where possible, patch/stabilize, coordinate containment, analyze for access/persistence/exfiltration and document whether to escalate to incident response. The guidance’s suggested triage-stage hours are recommendations, not separately mandatory deadlines. Follow cloud-specific BOD provisions where applicable. Other organizations can use KEV for risk-based prioritization. The vendor fixes and secret/artifact response above still apply; no victim total or ransomware attribution is supplied.
 sources:
 - name: JetBrains original TeamCity advisory and complete response guidance
   url: https://blog.jetbrains.com/teamcity/2026/12/cve-2026-136858/
@@ -76,7 +76,15 @@ sources:
 - name: CISA KEV December 10 TeamCity entry
   url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
   primary: true
-  says: CVE-2026-136858 added December 10; federal due date December 13; forensicTriage Yes, ransomware use Unknown. References vendor fixes and BOD 26-04 guidance, not a victim count or a confirmed downstream release.
+  says: CVE-2026-136858 added December 10; catalog due date December 13; forensicTriage Yes, ransomware use Unknown. Requires vendor mitigation and applicable BOD 26-04 guidance, with each asset’s exposure evaluated; not a victim count or confirmed downstream release.
+- name: CISA BOD 26-04 scope and risk-based remediation
+  url: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk
+  primary: true
+  says: Applies to covered FCEB systems, with defined exclusions; risk-based remediation depends on asset exposure, exploitation, automation and impact.
+- name: CISA BOD 26-04 implementation and forensic-triage guidance
+  url: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk
+  primary: true
+  says: December 10 update; agency determines each asset’s exposure and applicable due date. Requires adequate forensic triage when applicable; stage-hour targets are recommended. Scope, preserve evidence, patch/stabilize, contain, analyze and decide escalation.
 updated: '2026-12-12'
 ---
 
@@ -86,4 +94,4 @@ JetBrains said it knew of no active exploitation at publication. watchTowr’s D
 
 Fixed vendor releases are 2026.1.7, 2026.2.3 and **2026.3** (the vendor’s two-component release name). The issue-specific, no-restart plugin covers 2021.2 and later but does not replace other security updates. All earlier unpatched releases remain exposed; automatic patch installation depends on version and configured mode. TeamCity Cloud is already corrected and JetBrains reports no evidence of Cloud exploitation. Log matches require investigation, and suspect builds’ secrets and artifacts need separate handling after patching.
 
-**December 10 follow-up:** CISA now lists CVE-2026-136858 in KEV, with a **December 13 federal remediation deadline** and required forensic triage. JetBrains’s no-known-exploitation statement remains its December 2 publication-time assessment; the later catalog adds exploitation evidence. The existing valid-agent-ID prerequisite, three vendor release names, patch-plugin coverage and conditional build-secret/artifact investigation still apply. No customer list or downstream-release compromise is established by the catalog entry.
+**December 10 follow-up:** CISA adds CVE-2026-136858 to KEV, recording a **December 13 catalog due date** and forensic triage. For covered Federal Civilian Executive Branch systems, BOD 26-04 makes the agency responsible for determining each asset’s exposure and applicable remediation timeline; the catalog date is not a universal deadline for every deployment. Preserve relevant evidence and complete appropriate triage alongside patching and containment. JetBrains’s no-known-exploitation statement remains its December 2 assessment, while KEV supplies later exploitation evidence. The valid-agent-ID prerequisite, three vendor release names, plugin coverage and conditional build-secret/artifact investigation still apply. No customer list or downstream-release compromise is established.
