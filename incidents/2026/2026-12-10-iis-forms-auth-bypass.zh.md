@@ -46,9 +46,9 @@ checklist:
 - title: 分别重启托管应用及修补自定义镜像
   hint: 内置 Azure App Service for Windows 的 OS 补丁由微软管理：逐个打开 Azure 门户应用 > Overview > Restart，确认后核验健康；受影响部署槽位也应处理，并安排短暂停机。Azure CLI 可用 az webapp restart，指定 --resource-group、--name，槽位另加 --slot。平台修补不会更新自定义 Windows 容器镜像内部组件，须应用镜像更新、重建、测试及重新部署。
 - title: 调查主机与请求遥测
-  hint: 保全 IIS／WAF／SIEM、EDR 及配置证据。微软提示检查 cookieless 路径标记 (X(、遍历 /..? 或 %2e%2e、WebResource.axd、意外访问受保护页面、错误及崩溃；并检查 w3wp.exe 子进程、vbc.exe 编译、App_Web_*.dll 加载及 Webshell，以排查相关 .NET 利用。Defender AV 包含 Exploit:Win32/IISMemLeak.BT；完整告警及查询见所引 Defender 原文。这些是行为排查线索，不是确定的活动指标集，单一命中不能证明失陷。
+  hint: 保全 IIS／WAF／SIEM、EDR 及配置证据。微软提示检查 cookieless 路径标记 (X(、遍历 /..? 或 %2e%2e、WebResource.axd、意外访问受保护页面、错误及崩溃；并检查 w3wp.exe 子进程、vbc.exe 编译、App_Web_*.dll 加载及 Webshell，以排查相关 .NET 利用。微软称该 IIS 请求路径利用可能不留下磁盘证据，因此请求日志尤为关键。Defender AV 列出 Exploit:Win32/IISMemLeak.BT 及 Exploit:Script/IISLeak.A；完整告警及查询见所引 Defender 原文。这些是行为排查线索，不是确定的活动指标集，单一命中不能证明失陷。
 - title: 替换暴露的 machineKey 并恢复失陷主机
-  hint: 疑似失陷时核查有效 system.web/machineKey，包括继承配置及其他暴露凭据。按微软支持的密钥生成／替换指引处理；固定密钥应生成新的验证及解密值，并在 Web 场一致部署。仅移除显式密钥不能证明注册表中的自动生成密钥已轮换。应规划认证／会话失效及受保护数据兼容与恢复。先修补关闭泄露途径，再替换暴露机密、调查并清除持久化；补丁或密钥轮换单独均不能移除攻击者访问。
+  hint: classic ASP.NET／.NET Framework 疑似遭利用时，应将其 machineKey 视为已暴露并替换。核查有效 system.web/machineKey，包括继承配置及其他暴露凭据。按微软支持的密钥生成／替换指引处理；固定密钥应生成新的验证及解密值，并在 Web 场一致部署。仅移除显式密钥不能证明注册表中的自动生成密钥已轮换。应规划认证／会话失效及受保护数据兼容与恢复。先修补关闭泄露途径，再替换暴露机密、调查并清除持久化；补丁或密钥轮换单独均不能移除攻击者访问。
 - title: 仅将新版 WAF 指引作为临时防护层
   hint: 启用托管规则 930100、930110，并按实际 Front Door、Application Gateway 或 Gateway for Containers 服务应用微软 CVE-2026-105519 自定义 RequestUri 规则，使用原文所述 UrlDecode、Lowercase 转换。采用链接中的对应服务配置，不要认为此前 NemesIIS 规则自动覆盖本漏洞。已知及未来变种可能绕过 WAF；包括 Front Door 后方在内的全部受影响服务器仍须更新及核验重启。
 sources:
