@@ -36,6 +36,9 @@ timeline:
 - date: Dec 11, 2026
   title: CEO reports restored disability payments and open contact centers
   body: The dated letter says insurance claims are being processed and paid, including some disability payments temporarily interrupted, and contact centers are open. It repeats custody/pension/annuity electronic-payment progress without announcing full restoration or an end to all payment delays.
+- date: Dec 11, 2026
+  title: SEC filing retains ongoing scope investigation
+  body: The company says it believes rapid response contained the activity and some systems are being restored. Based on current information, it does not expect a material effect on its financial condition or operating results; scope and impact remain under investigation, with appropriate notifications to follow.
 checklist:
 - title: Verify restoration through Principal’s own notice
   hint: Independently open https://www.principal.com/service-update and read the dated customer updates and FAQ before relying on account or support access. The current notice reports core trading/asset management operating and insurance claims processing with possible delays, while it is still working to restore retirement-account transaction processing; a reachable homepage is not confirmation that every portal, app or downstream process has recovered. The FAQ has no confirmed full-restoration date; use the page for future updates. The Dec11 FAQ separates restored custody/benefit ACH and wires from delayed physical pension/annuity checks; ask support about your payment type and retain the reference. Do not infer all retirement transactions have resumed. The December 11 CEO letter also reports insurance claims being paid, including some previously interrupted disability payments, and open contact centers. Verify your individual payment and retain any delayed-request reference.
@@ -70,6 +73,10 @@ sources:
   url: https://www.principal.com/letter-from-our-ceo
   primary: true
   says: Reports open contact centers and insurance claims being processed and paid, including some temporarily interrupted disability payments. Electronic-payment progress is separate from full restoration, and no compensation amount or completion date is supplied.
+- name: Principal December 11 Form 8-K, Item 8.01
+  url: https://www.sec.gov/Archives/edgar/data/1126328/0001104659-26-136587.txt
+  primary: true
+  says: Company assessment of containment, partial restoration and expected financial materiality; scope and impact investigation and appropriate notifications remain ongoing. This is not a finding that customer information was unaffected.
 ---
 
 Principal Financial’s December11 notice clarifies that suspicious activity late on December2 led it to take selected back-end systems offline, followed by customer-facing systems on December3. Earlier statements broadly described all systems being taken offline; the later account separates those steps. Its earlier public notice reported containment, continued monitoring and no customer-data or account impact found. The **December8 version of the customer-support page, read on December9**, described continuing investigation with external cybersecurity experts and says individuals will be contacted as personal-information impact is determined. This change does not establish a confirmed theft, particular affected fields or a victim count, but the earlier no-impact wording must not be presented as a current final finding.
@@ -85,3 +92,5 @@ The updated security advice is narrower than the earlier blanket wording: Princi
 **December 9 plan-access notice:** Principal’s formal retirement-plan notice dates the blackout to **December 3** and says investment direction/diversification, plan loans and distributions are temporarily unavailable. It explains that unforeseen circumstances prevented advance notice, gives the website and a plan-service contact, and supplies no confirmed blackout end date. Verify the effect with your employer or plan administrator. The December 11 FAQ’s restored pension/annuity ACH payments and remaining physical-check delays are separate service facts; the notice does not establish all plan transactions have resumed or every Principal product shares the same blackout.
 
 **December 11 CEO letter:** Deanna Strable reports that contact centers are open and insurance claims are being processed and paid, including some disability payments that had been temporarily interrupted. The letter repeats restored custody electronic payments and pension/annuity automated payment processing. These are specific service-recovery claims; they do not establish that every delayed payment has arrived, all retirement transactions are available or compensation has been completed. The FAQ still reports physical-check delays and no full-restoration date.
+
+**December 11 SEC filing:** Principal says it believes its response contained the activity and, on currently available information, does not expect a material impact on its financial condition or operating results. The filing keeps scope and impact under investigation and says appropriate parties and regulators will be notified. That company-level financial assessment does not resolve customer-data exposure, individual losses or remaining service interruptions.
