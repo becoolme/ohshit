@@ -31,13 +31,13 @@ checklist:
 - title: Check and update the actual Anti-Spam engine
   hint: Run antispamstatus ironport or antispamstatus multiscan for the engine in use. If below 3.13.3-118, run antispamupdate ironport force or antispamupdate multiscan force, then check again. Automatic updates apply the engine fix without an AsyncOS upgrade or restart. Enable Security Services > Service Updates > Edit Update Settings > Automatic Updates, Submit and Commit Changes if appropriate.
 - title: Inspect every member and preserve external evidence
-  hint: Run grep "System Security" system_logs on each cluster device. "Suspected compromise indicator was found" requires the advisory recovery steps; "Security scan did not complete" requires TAC; "No compromise indicator was found" still requires updating. Root access can hide evidence, so cross-check external firewall/network logs for unusual uploads/downloads. A message or traffic match alone is not conclusive proof; an empty local result is not an all-clear.
+  hint: Run grep "System Security" system_logs on each cluster device. "Suspected compromise indicator was found" requires the advisory recovery steps; "Security scan did not complete" requires TAC; "No compromise indicator was found" still requires updating. Cisco also lists Snort 3 rule 301784. Root access can hide evidence, so cross-check external firewall/network logs for unusual uploads/downloads. A message or traffic match alone is not conclusive proof; an empty local result is not an all-clear.
 - title: Recover suspected physical and virtual appliances differently
   hint: 'For physical appliances contact Cisco TAC and follow its controlled remote-access guidance. For virtual appliances preserve forensics before upgrading, rebooting or reloading; deploy a new VM, update the engine, rebuild configuration, renew installed credentials/cryptographic material and monitor. Cluster SSH private keys may have been copied: restore every member of a cluster with a compromised appliance. Contact TAC if restoration is not possible.'
 - title: Distinguish cloud patching from compromise recovery
   hint: Cisco says the cloud engine is already fixed and no customer action is needed to apply that patch. Customers contacted about detected malicious activity should still renew credentials and cryptographic material where possible, restrict appliance access and follow Cisco recovery support. A patched engine does not remove established attacker access.
 - title: Restrict management and retain logs
-  hint: 'Apply Cisco hardening guidance: limit access to trusted hosts/required ports, separate mail and management interfaces, filter management traffic, disable unnecessary HTTP/FTP, use strong authentication and individual administrator accounts, and send logs to an external server. These controls do not replace the engine fix or compromise recovery.'
+  hint: 'Apply Cisco hardening guidance: limit access to trusted hosts/required ports, separate mail and management interfaces, filter management traffic, disable unnecessary HTTP/FTP, use strong authentication and individual administrator accounts, and send logs to an external server. Follow supported AsyncOS upgrade guidance as general hardening, use supported TLS certificates and strong recipient validation, and replace default administrator credentials. These controls do not replace the engine fix or compromise recovery.'
 sources:
 - name: Cisco original advisory and full recovery instructions
   url: https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-esa-code-inj-8zUTerfW
@@ -49,7 +49,7 @@ sources:
   says: CVE-2026-131530 added December 9, due December 12, forensic triage required; no victim count or ransomware confirmation.
 ---
 
-Cisco confirms active exploitation of an unauthenticated email-header parsing flaw in the Anti-Spam engine. The individual score is **6.5**, but Cisco rates the complete chain **Critical** because combined weaknesses can lead to root command execution. Confirmed exploitation warrants L4; no actor or victim count is published. This is a separate advisory from earlier AsyncOS incidents.
+Cisco confirms active exploitation of an unauthenticated email-header parsing flaw in the Anti-Spam engine. The individual score is **6.5**, but Cisco rates the complete chain **Critical** because combined weaknesses can lead to root command execution. The chain targets an infrastructure trust boundary; no actor or victim count is published. This is a separate advisory from earlier AsyncOS incidents.
 
 Both physical and virtual gateways with an engine older than **3.13.3-118** are affected regardless of configuration. Inspect the engine rather than assuming an AsyncOS version proves protection. Secure Email and Web Manager and Secure Web Appliance are listed as unaffected. The fixed engine blocks the whole chain, but patching does not undo a prior compromise.
 
