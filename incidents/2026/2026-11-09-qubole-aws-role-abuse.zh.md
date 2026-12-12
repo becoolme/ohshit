@@ -1,6 +1,6 @@
 ---
 title: 攻击者用与 Qubole 关联的 AWS 凭据进入客户账户
-summary: Wiz 和 Sentra 追踪到失窃的 Qubole 关联凭据进入客户 AWS 角色。Avant 12 月 7 日监管披露确认资料被盗，并已停用密钥、移除信任及撤销会话；约 38,790 人仅为爱荷华州通知人数，不是全球总数。提供两年信用监测，须在个人信函日期起 90 天内登记。
+summary: Qubole 关联凭据被用于扮演 AWS 角色、窃取 S3 资料及 AWS／Entra ID／Okta 机密。Avant 12 月 7 日文件确认遏制措施及约 38,790 名爱荷华州居民受影响，非全球总数；提供两年监测，须在个人信函日期起 90 天内登记。
 splash: IAM 角色信任与 Qubole 关联账户的 AWS 客户账户，包括闲置集成。
 wipe: 移除闲置的信任，调查 CloudTrail 和 S3 日志，吊销受影响角色会话并轮换其可访问的密钥。
 inTheWildNote: Wiz 与 Sentra 观察到未经授权的角色扮演及 AWS 客户资源访问。
