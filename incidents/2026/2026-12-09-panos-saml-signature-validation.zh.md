@@ -37,7 +37,7 @@ checklist:
   - title: 无法立即修补时，替换每项启用服务的 SAML
     hint: 在 Device > Authentication Profile 创建并测试非 SAML 替代方案；替换 Network > GlobalProtect > Portals／Gateways > Authentication > Client Authentication、Device > Setup > Management > Authentication Settings、Panorama > Setup > Management、Device > User Identification > Captive Portal Settings，以及全部 Policies > Authentication 规则中的 SAML。保留可用管理路径，提交并核实预期配置；只改一个引用不能移除其他引用。
   - title: 将当前签名应用到实际受影响服务的入站流量
-    hint: 使用 Threat Prevention 时，启用 Applications and Threats 9183-10399 或更高内容版本中的 510056、510059、510060。将漏洞保护配置附加到覆盖实际 GlobalProtect 门户／网关接口区域的安全规则，提交并核实威胁日志；只保护 VPN 内部流量的规则不够。使用本次 ID，不要照搬所引指南中的旧 CVE-2024-3400 示例 ID。检查发往管理界面的 SAML（含数据平面 management profile）需要 SSL 解密，GlobalProtect 门户／网关／Clientless VPN 不需要。这些签名不能保护 Captive Portal，须升级或替换其 SAML 配置。
+    hint: 使用 Threat Prevention 时，启用 Applications and Threats 9183-10399 或更高内容版本中的 510056、510059、510060。将相关签名动作设为阻断（配置指南建议 reset-server）。将漏洞保护配置附加到覆盖实际 GlobalProtect 门户／网关接口区域的安全规则，提交并核实威胁日志；只保护 VPN 内部流量的规则不够。使用本次 ID，不要照搬所引指南中的旧 CVE-2024-3400 示例 ID。检查发往管理界面的 SAML（含数据平面 management profile）需要 SSL 解密，GlobalProtect 门户／网关／Clientless VPN 不需要。这些签名不能保护 Captive Portal，须升级或替换其 SAML 配置。
   - title: 核实可选 Shield 覆盖，并调查可疑活动
     hint: 本次公告建议 12.2.4+ 使用 PAN-OS Shield；按启用指南提交并进行所需重启，确认实际 GlobalProtect 控制流量受覆盖。Shield 默认关闭，没有 GlobalProtect 流量时仅开启开关不会产生保护。ATP Plus Frontier Virtual Patching 客户于 12 月 5 日获提前覆盖，并应在 ATP 签名可用时安装。为厂商支持保全相关认证、威胁及重启／维护记录；单独签名命中或缺失都不能证明或排除失陷。公告没有最终受害者总数或技术 IoC 集。
 sources:
