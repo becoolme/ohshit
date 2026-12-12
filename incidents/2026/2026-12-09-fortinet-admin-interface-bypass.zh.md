@@ -25,14 +25,14 @@ checklist:
   - title: 保全证据并检查全部五项公开指标
     hint: 在可用网络及事件记录中检索 166.88.100[.]226、13.193.195[.]208、96.126.191[.]254、107.149.105[.]246；用只读命令 diagnose system filesystem list tmp 检查 /tmp/a_auth_keys.bak。结合管理活动核实，单独命中不能证明失陷，未命中也不能排除。重建前保全日志、配置修订及隔离副本；从最早识别的指标日期起检查受管 FortiGate 事件日志，核对未授权访问或配置修改。
   - title: 安装对应修复版本
-    hint: 盘点 FortiManager、FortiAnalyzer 及两者 Cloud 版本。8.0.1–8.0.2 应安装 8.0.3 或后续受支持修复版，7.6.8 应安装 7.6.9 或更高版本。Fortinet 将这些产品的 7.4、7.2 列为不受影响。升级可关闭漏洞，但不能清除现存攻击者修改或使暴露秘密失效。
+    hint: 盘点 FortiManager、FortiAnalyzer 及两者 Cloud 版本。8.0.1–8.0.2 应安装 8.0.3 或后续受支持的 8.0 修复版，7.6.8 应安装 7.6.9 或后续受支持的 7.6 修复版。跨分支迁移须按厂商矩阵及受支持升级路径另行核实。Fortinet 将这些产品的 7.4、7.2 列为不受影响。升级可关闭漏洞，但不能清除现存攻击者修改或使暴露秘密失效。
   - title: 从可信基线重建失陷 FortiManager
     hint: Fortinet 首选全新 VM 或重新初始化硬件，再重新发现设备，或恢复识别入侵指标之前的备份；按需重建／同步 Device 与 Policy Package ADOM 数据。恢复当前配置或选定片段只是替代方案，须先人工核对准确性。配置备份不含 OS／系统文件，但仍可能含攻击者修改；信任受管设备配置前也须核实。用于比对的旧 VM 应无互联网且保持隔离，启用 offline_mode、禁用 fmupdate publicnetwork，并按所引同步流程处置。
   - title: 更换所有相关受管设备凭据
     hint: FortiManager 数据库可能已被复制，应紧急更换受管 FortiGate 及 FortiManager 的管理员／本地用户密码、证书私钥及密码、VPN PSK、TACACS／LDAP／AD／RADIUS／SNMP 秘密、OSPF／BGP 邻居密码、无线 SSID／Mesh 密钥、自动化 stitch 秘密、PPPoE／SMTP／HA 集群密码。所引凭据清单还区分 SNMP v2 community、v3 认证／隐私密码及 DDNS 密码。与依赖服务协调更换，只重置管理器登录密码不够。
 sources:
   - name: Fortinet 原始 FG-IR-26-290 公告
-    says: 12 月 9 日披露，CVSS 3.1 为 9.6；列出准确产品／版本、已确认 FortiManager 利用、全部指标、临时控制及完整恢复指引。受管设备失陷只是可能性，Fortinet 未观察或确认。
+    says: 12 月 9 日披露，CVSSv3 为 9.6；列出准确产品／版本、已确认 FortiManager 利用、全部指标、临时控制及完整恢复指引。受管设备失陷只是可能性，Fortinet 未观察或确认。
   - name: CISA KEV 目录
     says: 12 月 10 日收录 CVE-2026-147577，联邦机构期限为 12 月 13 日，要求取证分诊；勒索软件使用情况未知。
   - name: Fortinet 凭据维护清单

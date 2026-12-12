@@ -6,7 +6,7 @@ tags: [Fortinet, FortiManager, FortiAnalyzer, authentication bypass]
 summary: Fortinet confirms FortiManager exploitation of CVE-2026-147577. FortiManager/FortiAnalyzer and their Cloud variants are affected in 8.0.1–8.0.2 and 7.6.8; fixes are 8.0.3 and 7.6.9. Restrict administrative HTTP(S), investigate indicators and rebuild compromised managers; rotate credentials for managed devices.
 splash: FortiManager/FortiAnalyzer, including Cloud variants, on 8.0.1–8.0.2 or 7.6.8 with reachable administrative HTTP(S).
 wipe: Restrict admin access, preserve evidence, upgrade to 8.0.3/7.6.9, rebuild compromised FortiManager and replace managed-device secrets.
-inTheWild: yes
+inTheWild: 'yes'
 inTheWildNote: Fortinet confirms FortiManager exploitation; CISA added the flaw on December 10.
 cves:
   - id: CVE-2026-147577
@@ -35,7 +35,7 @@ checklist:
   - title: Preserve evidence and check all five published indicators
     hint: Search available network and event records for 166.88.100[.]226, 13.193.195[.]208, 96.126.191[.]254 and 107.149.105[.]246. Check /tmp/a_auth_keys.bak with the read-only command diagnose system filesystem list tmp. Correlate matches with administrative activity; a match alone is not proof of compromise, and no match does not clear a device. Preserve logs, configuration revisions and an isolated copy before rebuilding; review managed FortiGate event logs from the earliest identified indicator date for unauthorized access or configuration changes.
   - title: Apply the matching fixed release
-    hint: Inventory FortiManager, FortiAnalyzer and both Cloud variants. For 8.0.1–8.0.2 install 8.0.3 or a later supported fixed release; for 7.6.8 install 7.6.9 or later. Fortinet lists 7.4 and 7.2 as unaffected for these products. An upgrade closes the flaw but does not remove existing attacker changes or invalidate exposed secrets.
+    hint: Inventory FortiManager, FortiAnalyzer and both Cloud variants. For 8.0.1–8.0.2 install 8.0.3 or a later supported fixed 8.0 release; for 7.6.8 install 7.6.9 or a later supported fixed 7.6 release. Verify any move between trains against the vendor matrix and supported upgrade path. Fortinet lists 7.4 and 7.2 as unaffected for these products. An upgrade closes the flaw but does not remove existing attacker changes or invalidate exposed secrets.
   - title: Rebuild compromised FortiManager from a trusted baseline
     hint: Fortinet prefers a fresh VM or reinitialized hardware, followed by discovering devices again or restoring a backup from before the identified compromise indicators. Rebuild/resynchronize Device and Policy Package ADOM data as required. Restoring current configuration or selected sections is an alternative only after manually verifying their accuracy. Configuration backups exclude OS/system files but can still contain attacker changes. Verify managed-device configurations before trusting them. For comparison, keep the old VM isolated without Internet, with offline_mode enabled and fmupdate publicnetwork disabled; use the linked synchronization procedures.
   - title: Replace all relevant managed-device credentials
@@ -44,7 +44,7 @@ sources:
   - name: Fortinet original FG-IR-26-290 advisory
     url: https://www.fortiguard.com/psirt/FG-IR-26-290
     primary: true
-    says: December 9 disclosure, CVSS 3.1 score 9.6, exact product/version matrix, confirmed FortiManager exploitation, all indicators, temporary controls and full recovery guidance. Managed-device compromise is possible, not observed or confirmed by Fortinet.
+    says: December 9 disclosure, CVSSv3 score 9.6, exact product/version matrix, confirmed FortiManager exploitation, all indicators, temporary controls and full recovery guidance. Managed-device compromise is possible, not observed or confirmed by Fortinet.
   - name: CISA KEV catalog
     url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
     primary: true
