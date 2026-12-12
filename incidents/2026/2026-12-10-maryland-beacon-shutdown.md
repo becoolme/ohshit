@@ -1,0 +1,53 @@
+---
+title: Maryland shuts BEACON unemployment portal during cyber incident and declares emergency
+level: 3
+date: 2026-12-10
+tags: [Maryland, BEACON, service disruption]
+summary: Maryland has suspended new unemployment claims and weekly certifications during a BEACON cyber incident. A December 11 emergency order mobilizes state resources and National Guard support. Restoration has no announced date; data theft and the entry point remain undisclosed.
+splash: Maryland unemployment claimants, employers and third-party agents using BEACON.
+wipe: Follow the incident FAQ for filing alternatives and deadline changes; use official support and avoid benefits-related phishing.
+inTheWild: unknown
+inTheWildNote: State confirms a cyber incident; exploit details and any data theft remain undisclosed.
+timeline:
+  - date: Dec 10, 2026
+    title: Shutdown publicly reported
+    body: CBS published its report at 01:51 UTC, December 9 in Maryland. State officials confirmed the precautionary shutdown and investigation.
+  - date: Dec 11, 2026
+    title: Emergency declared; claims and certifications still paused
+    body: Executive Order 01.01.2026.23 mobilizes agencies and National Guard cybersecurity support. Labor's FAQ says there is no restoration estimate and alternative filing arrangements are still being developed.
+checklist:
+  - title: Check the incident FAQ before attempting a claim or certification
+    hint: Use labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml. New claims and weekly certifications cannot currently be processed. Labor is developing alternative and backdated filing options and says appeals and information-request deadlines will be extended; follow the specific instructions when published.
+  - title: Use the incident-specific support limits
+    hint: Claims Agent 667-207-6520, weekdays 8 a.m.–4 p.m.; employer/agent line 410-949-0033, weekdays 8 a.m.–4:30 p.m. The Baltimore kiosk at 100 S. Charles Street is open weekdays 8:30 a.m.–3:30 p.m. for general questions only. It cannot take new claims or help with claims/payments; employer account details are unavailable. Hours are local to Maryland.
+  - title: Preserve appeal appointments and verify unexpected benefits messages
+    hint: Previously scheduled appeal hearings continue, although final decisions and payments may be delayed. The governor urges residents to use official state websites and channels for benefits and watch for phishing. For urgent food, housing or utility assistance, use 211 Maryland or 211md.org.
+sources:
+  - name: Maryland Labor BEACON incident FAQ, updated December 11
+    url: https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml
+    primary: true
+    says: Confirms the shutdown, filing and certification restrictions, benefit-payment distinction, support limitations and planned deadline extensions; no restoration estimate.
+  - name: Governor's December 11 emergency announcement
+    url: https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc
+    primary: true
+    says: Announces the emergency response and calls the wider incidents AI-driven; publishes benefits support and anti-phishing guidance, without technical attribution evidence.
+  - name: Maryland Executive Order 01.01.2026.23
+    url: https://governor.maryland.gov/media/1165
+    primary: true
+    says: Signed December 11; assigns response coordination to emergency management, technical leadership to DoIT and calls the National Guard into state service for cybersecurity support.
+  - name: CBS Baltimore initial shutdown report
+    url: https://www.cbsnews.com/baltimore/news/maryland-unemployment-portal-taken-offline-in-response-to-cybersecurity-incident/
+    says: Publication metadata places this public report at December 10, 01:51 UTC, rather than the later emergency-order date.
+  - name: Governor's December 11 claimant briefing
+    url: https://www.youtube.com/watch?v=nt70OAO1mIU
+    primary: true
+    says: Says roughly 90% of current claimants completed requirements before shutdown and will receive that week's benefits; promises work on backdated claims and retroactive benefits for those unable to certify.
+---
+
+Maryland took **BEACON offline as a protective response**, pausing new unemployment claims and weekly certifications. This is L3 because a statewide public-benefits platform is disrupted; the public disclosures do not establish a mass data leak or a particular exploited vulnerability. The entry point, attacker, affected-data count and recovery date remain unannounced.
+
+On December 11, the governor signed an emergency order to expand response resources. It makes emergency management the coordinating agency, DoIT the technical lead and activates National Guard cybersecurity assistance. The governor describes the wider attacks as AI-driven. That is the state's characterization, not a published forensic account of how BEACON was targeted.
+
+The December 11 FAQ says **roughly 90% of current claimants had submitted the required material before shutdown** and would receive that week's benefits. This is not a percentage of records stolen or a promise that all payments are uninterrupted. Labor is developing alternative certification and new/backdated-claim arrangements; these are not yet announced as available. Existing appeal hearings continue, but decisions and payments may be delayed.
+
+Use the incident FAQ rather than assuming the normal site's online or telephone filing instructions still work. General support cannot currently substitute for filing a new claim, and the kiosk cannot process claims or payments. Track the official alternatives and deadline notices as the investigation continues.
