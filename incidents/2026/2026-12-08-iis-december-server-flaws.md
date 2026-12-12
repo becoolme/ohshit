@@ -50,7 +50,7 @@ timeline:
   body: Its December10 version2 corrects the campaign start and reports follow-on implants, secret theft and a second wave without the common test marker. This is its telemetry boundary, not the global start.
 - date: Dec 10, 2026
   title: Acronis expands recovery and persistence guidance
-  body: Version2 is based on telemetry through December10 10:00 UTC. It describes a password stealer, a signed-Zoom/DLL-side-loading implant reinstalled by a five-minute watchdog, cloud-identity theft and key recovery after restoring backups.
+  body: Version2 is based on telemetry through December10 10:00 UTC. It describes a password stealer, a signed-Zoom/DLL-side-loading implant reinstalled by a five-minute watchdog, requests for cloud-identity credentials and key recovery after restoring backups.
 - date: Dec 11, 2026
   title: Microsoft distinguishes the additional IIS OOB fix and full reboot
   body: Microsoft confirms active NemesIIS exploitation and directly observed ARTEX in many attacks; predicted ARTEX use against the separate IIS flaw is an assessment, not observed attribution. Its guidance distinguishes NemesIIS from CVE-2026-105519, fixed by the December10 Windows OOB update. Install the applicable .NET Framework update as well; the cumulative OOB Windows package supersedes the December8 Windows package, not the .NET fix. Restarting IIS or recycling pools is insufficient for the server update path.
