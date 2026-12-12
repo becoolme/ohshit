@@ -1,12 +1,12 @@
 ---
-title: HashiCorp 调查 CI 凭据暴露，限制新版本发布
+title: HashiCorp 确认 HCP Terraform 遭访问且仍暂停服务，已核验发布完整性
 tags:
 - HashiCorp
 - GitHub Actions
 - 供应链
 - 签名凭据
-summary: HashiCorp 称未发现 Signore1 签名密钥被盗证据，12 月 4–8 日发布签名记录中无未授权的成功签名，已核查 Vault 二进制未见完整性问题。其他凭据及版本核查仍在进行，新发布受限。研究人员报告 CI 凭据被盗；应继续检查日志、保留依赖锁、使用官方渠道并暂停自动升级。
-splash: 依赖受影响 CI 及发布基础设施的 HashiCorp 工具与 Terraform Provider 用户；尚未确认正式版本被投毒。
+summary: HashiCorp 确认 HCP Terraform 遭未授权访问，已通知少数受影响客户，截至 12 月 11 日仍暂停服务。公司核验了所列自托管版本、维护的 Provider 及 Vault 插件；这不代表托管客户资料已排除影响。调查继续，应保留日志检查、依赖锁及可信分发渠道。
+splash: HCP Terraform 客户及依赖 HashiCorp CI／发布基础设施的用户；托管服务影响与已验证自托管版本不同。
 wipe: 固定已验证且在 12 月 5 日前发布的软件及可信 Action 提交 SHA，暂停自动升级，等待可信的凭据轮换指引。
 inTheWildNote: Aikido 的原始研究报告载荷执行及 CI 凭据外传。
 cves: []
@@ -42,15 +42,23 @@ timeline:
 - date: 2026年12月9日
   title: 12 月 9 日修订扩大载荷清单及运行证据
   body: StepSecurity 将此前 30 个提交、26 个文件的重建扩大至 34 个提交中的 30 个文件，对照超过 100 次工作流运行。新增 t3／t5／p7128 哈希及 TOKEN_B64:，澄清 HCP 验收任务取消前已运行，并将五个分支删除归属于同一组织成员。12 月 9 日版本／Action 检查结论不变；946 个仓库扫描仍仅截至 12 月 8 日 14:30 UTC。未读取含机密的日志或产物。
+- date: 2026年12月9日 16:13 UTC
+  title: 披露 HCP Terraform 未授权访问并暂停服务
+  body: HashiCorp 指明 HCP Terraform，即原 Terraform Cloud／Terraform SaaS。公司称自管／本地产品不在该访问事件范围内，核验所列产品发布、维护的 Terraform Provider 及 Vault 插件；第三方／社区／合作伙伴 Provider 不使用其 CI／签名流程，属于范围之外，并非经此次复查独立确认安全。
+- date: 2026年12月11日 18:25 UTC
+  title: 已通知少数受影响客户，托管服务仍暂停
+  body: HashiCorp 称少数客户受影响并已直接通知。为恢复服务开展安全加固期间，HCP Terraform 仍暂停；未给出人数、资料字段清单、全面恢复时刻或最终调查。
 checklist:
 - title: 固定此前已验证的软件，暂停自动升级
   hint: HCSEC-2026-64 现建议，在调查及签名凭据轮换期间，使用依赖锁文件并暂时避免 Terraform、Provider 及其他 HashiCorp 软件自动升级。固定相关 Provider、Vault、Consul 和 Packer 的确切版本，保留并提交现有 .terraform.lock.hcl。暂停相关 Dependabot／Renovate 自动合并、terraform init -upgrade 及可变镜像标签。Aikido 提出的已验证且在 12 月 5 日前发布的软件界线仍是研究人员的预防措施，不是厂商修复版本边界，也不保证所有更早软件均安全。不要从新下载的产物重新生成可信校验值。
 - title: 核实发布来源并将 Action 固定到可信提交 SHA
-  hint: HashiCorp 建议通过 Terraform Registry 等官方 Provider 分发渠道获取软件。Aikido 指出，签名凭据可能泄露时，仅凭有效签名无法确认新版本完整性。核对匹配的标签、变更日志、公告及此前可信校验值，通过另一可信来源交叉检查开发者网站上的下载链接与安装命令。将 HashiCorp GitHub Action 固定到独立验证的完整提交 SHA，而非可变标签。StepSecurity 的 12 月 9 日复查未见相关 Action 标签变化，未给出复查时刻；机器人账户失陷不代表 Action 或正式版本已投毒。 厂商 12 月 8 日结论涵盖 Signore1 密钥、12 月 4–8 日签名记录及纳入核查的 Vault 二进制，并非所有版本、凭据或分发流程均已排除风险。在 HashiCorp 修改指引前，继续执行现有预防措施。
+  hint: HashiCorp 建议通过 Terraform Registry 等官方 Provider 分发渠道获取软件。Aikido 指出，签名凭据可能泄露时，仅凭有效签名无法确认新版本完整性。核对匹配的标签、变更日志、公告及此前可信校验值，通过另一可信来源交叉检查开发者网站上的下载链接与安装命令。将 HashiCorp GitHub Action 固定到独立验证的完整提交 SHA，而非可变标签。StepSecurity 的 12 月 9 日复查未见相关 Action 标签变化，未给出复查时刻；机器人账户失陷不代表 Action 或正式版本已投毒。 厂商 12 月 8 日结论涵盖 Signore1 密钥、12 月 4–8 日签名记录及纳入核查的 Vault 二进制，并非所有版本、凭据或分发流程均已排除风险。在 HashiCorp 修改指引前，继续执行现有预防措施。 12 月 9 日厂商另确认所列产品发布、HashiCorp 维护的 Terraform Provider 及 Vault 插件完整性；该发布核验与 HCP Terraform 客户影响调查不同，亦未宣布所有凭据轮换完成。
 - title: 调查真实指标命中，不收集泄露机密
   hint: HashiCorp 建议检查活动日志，包括全部五项厂商指标：154.192.25[.]245、32.197.127[.]15、84.75.40[.]249、euploading[.]com 及 app.lhr[.]life。将自己的相关源码、运行器及网络记录与这些指标及下方含 23 行文件哈希的研究人员清单对照；完整原始清单见所引 StepSecurity 和 Aikido 报告。部分哈希因末尾换行不同而变化。单一命中、IP 复用或合法机器人名称不能证明失陷，需核实仓库、分支、时刻及实际执行代码。不要下载本次攻击的公开日志或产物，其中可能含其他组织的凭据。如自己的环境实际执行了恶意载荷，应保存证据、隔离受影响运行器，并通过签发方撤销或轮换其暴露凭据，再重建可信运行器及使用方。
 - title: 限制 CI 机密及云身份的可达范围
   hint: 对自己的流水线检查机器人写权限、短期且限定范围的应用凭据、受保护分支环境，以及 OIDC 对 ref 或 job_workflow_ref 的信任限制。检查非默认分支的工作流、复合 Action、测试及预览构建；关闭 PR 或写入跳过 CI 的文字，不会停止所有已启动或外部构建。仅控制出站网络也挡不住编码日志及产物外传。外部预览基础设施也需落实防护：next.config.ts 载荷在 Vercel 构建服务器执行，不受 GitHub 运行器的出站控制覆盖。这些是研究人员提出的预防措施，不证明你的组织已受影响或 HashiCorp 已完成这些改动。
+- title: 通过厂商通知核实托管服务影响
+  hint: 使用 HCP Terraform 时，通过既有 HashiCorp 支持渠道核实直接客户通知，并在重启依赖自动化前查看原始公告。12 月 11 日更新称服务仍暂停，不能从发布完整性核验推断恢复。作为防御性规划，应清点依赖工作区及操作、保留失败运行证据，并取得有关受影响凭据／资料的个别指引，不能假定所有客户均受影响，或将敏感状态迁入未经核实的系统。
 sources:
 - name: Aikido 原始 HashiCorp CI 调查
   says: 12 月 7 日原始载荷及运行日志分析，报告 CI 外传、疑似发布／签名／分发机密、失败的云提权尝试、未见恶意正式发布，并给出版本固定建议及指标。
@@ -70,9 +78,11 @@ sources:
   says: '明确 HCP PR #1560 的两个单元测试成功执行 init()，另一个验收工作流被取消；早期 Vault／Consul 自托管探针未离开排队状态。仍未读取含机密日志／产物，与此前属于同一研究来源。'
 - name: StepSecurity 12 月 9 日扩大载荷及运行状态修订
   says: 34 个提交中的 30 个文件、超过 100 次运行、三组新增哈希及 TOKEN_B64:；HCP 验收任务在取消前运行，五个删除操作归属于同一组织成员。OIDC 令牌进入产物／日志输出，不证明云登录或机密送达。属于同一研究报告，未读取含机密的日志或产物。
+- name: HashiCorp 12 月 9 日及 11 日 HCP Terraform 更新
+  says: 12 月 9 日 16:13 UTC 托管环境未授权访问、暂停及扩大的所列发布完整性核验；12 月 11 日 18:25 UTC 少数受影响客户已直接通知，加固期间仍暂停。属于同一厂商公告，无人数、资料字段或各早期 CI 载荷的已证实因果连接。
 ---
 
-Aikido Security 于 12 月 7 日披露，两个 HashiCorp 机器账户 **hc-github-team-secure-vault-core** 和 **hashibot-web** 在 12 月 5 日被用于向十二个仓库推送窃密分支。直接目标是 **HashiCorp 自己的 CI**，不是每名客户的 Vault 或云账户。StepSecurity 独立重建了恶意源码和公开工作流元数据。研究人员报告载荷执行及凭据被盗，但不代表已发布的依赖遭投毒。
+Aikido Security 于 12 月 7 日披露，两个 HashiCorp 机器账户 **hc-github-team-secure-vault-core** 和 **hashibot-web** 在 12 月 5 日被用于向十二个仓库推送窃密分支。早期研究针对 **HashiCorp 自己的 CI**；厂商随后在同一公告确认托管环境影响，不能将每个 CI 载荷等同于每名客户的 Vault 或云账户被访问。StepSecurity 独立重建了恶意源码和公开工作流元数据。研究人员报告载荷执行及凭据被盗，但不代表已发布的依赖遭投毒。
 
 Aikido 报告 Vault、Packer、dev-portal，以及 Azure、AWS、Google Terraform Provider 的 CI 凭据被外传；HCP Provider 被描述为**高度疑似**，并非同等确认。资料**疑似**包括发布密钥、Signore 签名服务凭据、Artifactory 与 Terraform Registry 令牌、GitHub 及云凭据，以及开发者网站的 Vercel 令牌。这些可能支持后续签名、发布或更改安装指引，但研究人员在报告时未观察到此类正式发布或生产网站篡改。最初机器人凭据的窃取方式及轮换完成情况仍未确认。
 
@@ -157,3 +167,7 @@ hashicorp/packer | ci/awsex-17396 | e7a45062
 公开事件现将 **Consul、Enos、Packer、Google Provider 和 Vault 五个分支**在 **12 月 8 日 03:12–03:14 UTC** 的删除归属于同一 HashiCorp 组织成员。dev-portal 删除仍无法归属，API 404 也不能单独解释仓库状态。12 月 9 日版本及三十个 Action 仓库检查仍未见新发布或标签变化，未给出复查时刻。**946 个仓库扫描仍仅截至 12 月 8 日 14:30 UTC**；这些观察均不证明轮换完成。
 
 **HCP 运行状态澄清：** PR #1560 的两个单元测试执行了恶意 `init()`。修订还显示，独立的 TestAcc Platform 任务于 **12 月 5 日 14:39:42 至 14:45:31 UTC** 被取消前，对该包运行 `go test`，环境中含 HCP、AWS 和 Azure 凭据；初始化函数也高度可能在此执行。仅称工作流被取消，会遗漏这段暴露窗口。Aikido 对 HCP 外传的判断仍是**高度疑似**，并非新确认机密已送达。早期 Vault／Consul `probe-6518` 自托管任务在取得运行器前即被取消，未执行；后续托管变种及其他仓库另行报告的窃取应区分。
+
+**12 月 9／11 日厂商范围更新：** **12 月 9 日 16:13 UTC**，HashiCorp 确认 HCP Terraform 未授权访问并暂停服务；**12 月 11 日 18:25 UTC** 称**少数客户受影响且已直接通知**，为恢复开展安全加固期间仍暂停服务。未给出客户人数、资料字段或全面恢复时刻。公告未确立各早期 CI 载荷至托管客户影响的技术因果链。
+
+就该托管访问而言，自管／本地 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在影响范围内。公司核验了这些产品在 releases.hashicorp.com 及 IBM Passport Advantage 的发布，以及 Registry 上由 HashiCorp 维护的 Terraform Provider 和 releases.hashicorp.com 上的 Vault 插件，包括 AWS／Azure／GCP Provider。这扩大了此前仅涵盖所查 Vault 二进制的范围，但不能排除托管客户资料影响，也不确认所有凭据已轮换。第三方／社区／合作伙伴 Provider 不参与 HashiCorp 的 CI／签名流程，属于范围之外，并非此次核验已证明安全。厂商修改前，应将此前预防措施作为仍待后续指引的历史建议保留。
