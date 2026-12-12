@@ -1,0 +1,73 @@
+---
+title: Hylo confirms exchange-rate exploit burned 9.86 million hyUSD from its Earn Pool
+level: 4
+date: '2026-12-12'
+tags:
+- Hylo
+- Solana
+- DeFi
+- price manipulation
+summary: Hylo’s preliminary report confirms an exchange-rate exploit burned 9,863,670 hyUSD from the Earn Pool. Estimated attacker proceeds are $5.19M, not the whole pool loss. Hylo paused at 22:29 UTC on December 11 and offered a conditional 10% bounty. No verified patch, reopening, repayment or compensation completion is published in these notices.
+splash: Hylo Earn Pool absorbed rebalancing losses from manipulated hyloSOL pricing; other vaults have separate, preliminary scope claims.
+wipe: Verify the official pause and incident updates, preserve position/transaction records and await a verified fix and recovery plan.
+inTheWild: 'yes'
+inTheWildNote: Hylo confirms protocol exploitation; loss allocation and tracing remain preliminary.
+cves: []
+fixed: []
+timeline:
+- date: Dec 11, 22:16 UTC
+  title: Exchange-rate discrepancy exploited
+  body: Hylo says one wallet executed 11 flash-loan transactions in 12 seconds, using differing live and stored hyloSOL valuations. Losses were automatically charged to the Earn Pool.
+- date: Dec 11, 22:29 UTC
+  title: Emergency pause activated
+  body: The team dates its pause to 13 minutes after the attack began. This does not establish that every market or external token transfer stopped.
+- date: Dec 11, 22:55 UTC
+  title: Team gives a bounded destination-wallet snapshot
+  body: Its later report says the identified Ethereum wallet held approximately 4,169 ETH and 67,221 DAI at this time, including initial attack capital. That balance is not the net loss or proof of a human owner.
+- date: Dec 12, 2026
+  title: Preliminary report separates pool burn from attacker proceeds
+  body: Hylo reports 9,863,670 hyUSD burned; estimates $5.19M net attacker proceeds, $2.68M protocol fees retained by Hylo, $1.61M value accruing to hyloSOL holders and $380K fees/costs/price impact. It says cbBTC, HYPE, ZEC and ONyc collateral vaults were unaffected.
+- date: Dec 12, 2026
+  title: Conditional recovery bounty offered
+  body: Hylo offers a 10% bounty if 90% of stolen funds is returned within 48 hours; otherwise it intends to pursue legal action with law enforcement and linked exchanges. The offer is not confirmation of a return, full compensation or a restarted protocol.
+checklist:
+- title: Verify protocol status and the scope of your exposure
+  hint: Use Hylo’s established official account and your existing application bookmarks to check its emergency pause and subsequent incident notices. Compare Earn Pool/eHYUSD positions and hyloSOL exposure with your own records; the team says rebalancing losses were settled against the Earn Pool. Its preliminary cbBTC/HYPE/ZEC/ONyc vault statement is not a guarantee for every token, position or external trading venue. The cited notices provide no verified fixed program version, reopening time or universal withdrawal workaround.
+- title: Preserve records before seeking support or making a claim
+  hint: Retain your wallet’s public addresses, transaction signatures, deposit/withdrawal history, position balances and timestamps from before and after December 11 22:16 UTC. Compare them with official scope and any later eligibility/compensation process. Keep hyUSD units, token market value, pool losses, protocol fees and net attacker proceeds separate. Do not send seed phrases, private keys or a recovery payment to anyone claiming to accelerate compensation.
+- title: Use the team’s tracing indicators with their stated limits
+  hint: Hylo identifies Ethereum wallet 0x076e8513e62c7779f0d6a97b59e6ae10d418b4a3 and 36 bridge transactions from Solana to Ethereum. Its December 11 22:55 UTC snapshot is approximately 4,169 ETH plus 67,221 DAI, including initial capital; it is not a current balance or a loss total. Its bounty post links Solana communication transaction RmJ5AgSZvZArboS8oSzopDXuQF3QsaLDdL4hdJwJ2zx5kJDvc2a747N4NKNLWqNz1GiyPgMGfapdMBZwEfz4T2b, a recovery message rather than an exploit transaction. A matching address or transfer alone does not establish the human controller, attack cause, wallet compromise or confirmed total loss. Route relevant public transaction evidence through established project/security support; do not interact with the identified wallet to request recovery.
+- title: Track actual recovery and remediation separately from the offer
+  hint: Follow the original preliminary-report thread and bounty announcement for a verified technical fix, program-review results, reopening decision, handling of the $2.68M protocol fees and a funded repayment/compensation plan. The 48-hour/90%-return condition is the team’s offer, not evidence the actor agreed or paid. The displayed social-post time has no verified timezone, so do not calculate a universal UTC return deadline from it. Do not assume a pause or a promised bounty repairs the pricing logic or restores Earn Pool balances.
+sources:
+- name: Hylo preliminary incident report
+  url: https://x.com/hylo_so/status/2131576253475946896
+  says: December 12 public report explicitly dates the attack to December 11 22:16 UTC, with 11 flash-loan transactions in 12 seconds, pause at 22:29 UTC and approximately $875,000 initial cross-chain funding.
+  primary: true
+- name: Hylo original root-cause statement
+  url: https://x.com/hylo_so/status/2131576255602397295
+  says: Live stake-pool rate versus epoch-stored rate; about 13% manipulated discrepancy led to rebalancing losses charged to Earn Pool. This is the team’s preliminary finding, not an independently completed code audit.
+  primary: true
+- name: Hylo original financial-impact statement
+  url: https://x.com/hylo_so/status/2131576257728991546
+  says: 9,863,670 hyUSD burned, preliminary four-way economic split and four unaffected collateral vaults. Distinguishes attacker proceeds from pool burn.
+  primary: true
+- name: Hylo original tracing statement
+  url: https://x.com/hylo_so/status/2131576259733868987
+  says: 36 bridge transactions and the identified Ethereum address; December 11 22:55 UTC balance includes initial capital. No human identity or final recovery is established.
+  primary: true
+- name: Hylo original conditional bounty announcement
+  url: https://x.com/hylo_so/status/2131594786154881122
+  says: 10% bounty for a 90% return within 48 hours, with legal-action intent otherwise; links on-chain communication, not proof of repayment. Public HTML read after web-reader failures.
+  primary: true
+---
+
+Hylo’s December 12 preliminary disclosure confirms a **protocol exploit**, rather than an inference based solely on suspicious transfers. The team dates the attack to **December 11 at 22:16 UTC**, with eleven flash-loan transactions from one wallet in twelve seconds, and an emergency pause at **22:29 UTC**. The public-report date is distinct from the attack date.
+
+The team attributes the flaw to inconsistent hyloSOL valuation: some operations used its live stake-pool exchange rate and others an epoch-stored rate. It says the attacker manipulated the underlying rate to create roughly a 13% gap. The protocol treated the resulting shortfall as rebalancing losses and settled them against the Earn Pool. This is the team’s preliminary explanation; the cited notices do not publish a completed independent code review or a verified fixed program version.
+
+**9,863,670 hyUSD was burned from the Earn Pool.** Hylo’s estimated economic allocation is **$5.19M net attacker proceeds**, **$2.68M protocol fees retained by Hylo**, **$1.61M additional underlying value for hyloSOL holders**, and **$380K in fees, execution costs and price impact**. These preliminary, rounded dollar estimates are not interchangeable with the token-unit burn, the current market value of hyUSD or the destination wallet’s total holdings. The team says cbBTC, HYPE, ZEC and ONyc collateral vaults were unaffected; that is a bounded vault claim, not a guarantee for every user’s position.
+
+Hylo traces thirty-six bridge transactions and identifies an Ethereum destination subsequently linked to the funding wallet. Its **December 11 22:55 UTC** snapshot of roughly 4,169 ETH and 67,221 DAI includes initial capital. A transfer trail cannot establish the person controlling a wallet, and that snapshot does not establish current balances or final loss. The incident’s serious rating reflects confirmed exploitation and a material pool loss, without attributing an actor or claiming a platform-wide private-key breach.
+
+The team later offers a **10% bounty conditional on returning 90% within 48 hours**, and otherwise says it intends to work with law enforcement and exchanges. The offer does not establish repayment, an agreed settlement or funded compensation. The cited notices contain no confirmed reopening, patch, completed repayment or compensation outcome. Preserve records and monitor original remediation and recovery announcements through established channels.
