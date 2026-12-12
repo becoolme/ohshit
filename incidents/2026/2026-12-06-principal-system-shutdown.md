@@ -7,7 +7,7 @@ tags:
 - Principal Financial
 - service disruption
 - security incident
-summary: 'Principal clarifies Dec2 back-end and Dec3 customer-system shutdowns. ACH pension/annuity processing is restored; physical checks remain delayed and retirement transactions are still being restored. Data impact remains under investigation. Customer-initiated support may send codes; do not disclose passwords or codes by email, text or phone.'
+summary: Principal clarifies Dec2 back-end and Dec3 customer-system shutdowns. ACH pension/annuity processing is restored; physical checks remain delayed and retirement transactions are still being restored. Data impact remains under investigation. Customer-initiated support may send codes; do not disclose passwords or codes by email, text or phone.
 splash: Principal customers and business users dependent on its account, retirement, insurance and support systems.
 wipe: Check Principal’s own restoration notice and established support channels; verify service availability and preserve records of delayed requests.
 inTheWild: unknown
@@ -27,6 +27,9 @@ timeline:
 - date: Dec 8, 2026
   title: Dated customer-support page details service limits and investigation
   body: The page is labelled last updated December 8 and was read December 9 after the homepage linked to it. It confirms core trading/asset management operating and claims processing with possible delays, while retirement-account transactions are still being restored. Individuals will be contacted as personal-information impact is determined. Its FAQ says no full-restoration date is confirmed; the label does not date each underlying recovery step.
+- date: Dec 9, 2026
+  title: Formal plan notice describes temporarily unavailable retirement rights
+  body: 'The dated Principal notice describes a blackout beginning December 3: participants temporarily cannot direct or diversify investments, obtain plan loans or obtain plan distributions. It attributes missing advance notice to unforeseen circumstances and gives no end date. The December 11 FAQ separately reports selected ACH payment restoration while broader retirement transactions remain pending.'
 - date: Dec 11, 2026
   title: Payment recovery, shutdown chronology and verification guidance clarified
   body: The dated FAQ says custody ACH/wires, including benefit payments, continue under continuity procedures. Automated ACH is restored across annuity, defined-benefit and Pension Risk Transfer systems; physical pension/annuity checks remain delayed because printing/mailing is unavailable. Broad retirement transactions remain pending. The company may send a verification code when the customer initiates official support; it does not unexpectedly ask for codes/passwords.
@@ -37,6 +40,8 @@ checklist:
   hint: 'Use contact details from your existing account/plan documents or Principal’s independently opened website, rather than an unsolicited outage or recovery message. Preserve the date and reference of a delayed request and ask which service is available. Principal says it is working directly with customers on critical needs, but the public notice gives no universal alternate-processing procedure or guaranteed restoration deadline. The Dec11 notice distinguishes unexpected requests from a support interaction you initiated: it may send a verification code to confirm identity after you contact Principal directly. Verify the official service-specific number independently. The FAQ still says not to provide passwords or verification codes by email, text or phone, including when contacting support; receiving a code does not authorize disclosing it to a caller.'
 - title: Review your own records when access returns
   hint: As defensive follow-up, compare account activity and delayed request status with your existing records, retain discrepancies and report them through official support. The earlier notice reported no customer-data or account impact found. The current notice says it will contact individuals if personal-information impact is determined; it is not a final no-impact clearance or confirmation of a specific data theft. Do not treat the firm’s total customer base as a victim count. The notice does not order an incident-wide password reset.
+- title: Verify your employer plan’s blackout and the specific transaction
+  hint: Read Principal’s December 9 formal retirement-plan notice and check your own employer/plan administrator’s communications. It lists investment direction/diversification, plan loans and distributions as temporarily unavailable from December 3. Ask which rights and transactions apply to your particular plan and retain the request/reference; the notice provides no confirmed end date or universal workaround. It directs plan users to principal.com and 800-547-7754, which should be independently checked against existing plan documents. Keep these plan-access restrictions distinct from the later restored pension/annuity ACH flows and delayed physical checks. Do not infer every Principal product has the same restrictions or that planned transactions can be completed through an unsolicited alternative link.
 sources:
 - name: Principal original public service notice
   url: https://www.principal.com/
@@ -54,6 +59,10 @@ sources:
   url: https://www.principal.com/service-update
   primary: true
   says: Corrects Dec2 selected back-end versus Dec3 customer-facing shutdown; custody continuity and ACH restoration with physical-check delays; conditional personal-data notices and customer-initiated verification-code distinction. No full restoration date.
+- name: Principal December 9 formal employer retirement-plan blackout notice
+  url: https://brandassets.principal.com/asset/076fee32-01b0-4883-9310-000c5bfdc313/Sarbanes-Oxley-12-9-2026.pdf
+  primary: true
+  says: Vendor’s dated notice describes a December 3 blackout for investment direction/diversification, plan loans and distributions, unforeseen inability to give advance notice, website and plan-support number. No end date, technical attack cause or affected-customer count. Read via ordinary public PDF after web-reader failure.
 ---
 
 Principal Financial’s December11 notice clarifies that suspicious activity late on December2 led it to take selected back-end systems offline, followed by customer-facing systems on December3. Earlier statements broadly described all systems being taken offline; the later account separates those steps. Its earlier public notice reported containment, continued monitoring and no customer-data or account impact found. The **December8 version of the customer-support page, read on December9**, described continuing investigation with external cybersecurity experts and says individuals will be contacted as personal-information impact is determined. This change does not establish a confirmed theft, particular affected fields or a victim count, but the earlier no-impact wording must not be presented as a current final finding.
@@ -65,3 +74,5 @@ L3 reflects a security-related shutdown affecting a mainstream financial-service
 **December11 update:** The latest FAQ says Principal Custody Solutions continues ACH and wire transactions, including benefit payments, under business-continuity procedures. Automated ACH processing is restored across annuity, defined-benefit and Pension Risk Transfer systems; pension and annuity payments requiring physical checks remain delayed because printing and mailing are unavailable. This does not mean every retirement transaction has resumed. Personal-data involvement remains under investigation, with contact if impact is determined.
 
 The updated security advice is narrower than the earlier blanket wording: Principal will not contact customers unexpectedly to ask for passwords or verification codes. When a customer contacts Principal directly, it may send a verification code for identity confirmation. Independently select the correct official support number. The same FAQ still says not to provide passwords or verification codes by email, text or phone, including when contacting Principal. A code being sent does not authorize sharing it with a caller.
+
+**December 9 plan-access notice:** Principal’s formal retirement-plan notice dates the blackout to **December 3** and says investment direction/diversification, plan loans and distributions are temporarily unavailable. It explains that unforeseen circumstances prevented advance notice, gives the website and a plan-service contact, and supplies no confirmed blackout end date. Verify the effect with your employer or plan administrator. The December 11 FAQ’s restored pension/annuity ACH payments and remaining physical-check delays are separate service facts; the notice does not establish all plan transactions have resumed or every Principal product shares the same blackout.
