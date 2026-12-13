@@ -4,7 +4,7 @@ tags:
 - Principal Financial
 - 服务中断
 - 安全事件
-summary: Principal 澄清 12 月 2 日后端及 3 日客户系统停机。养老金／年金 ACH 已恢复，实体支票仍延迟。通过既有 GoAnywhere FTP 连接可提交工资缴款文件，但未宣布全面恢复。资料影响继续调查；回应验证码请求前应核实支持渠道。
+summary: Principal 12 月 12 日更新称，通过既有 GoAnywhere FTP 连接可提交工资缴款文件。养老金／年金 ACH 已恢复，实体支票仍延迟，无全面恢复日期。个人资料影响继续调查；回应验证码请求前应核实官方支持渠道。
 splash: 依赖 Principal 账户、退休金、保险及支持系统的客户和业务用户。
 wipe: 通过 Principal 自身恢复公告及既有支持渠道核实服务可用性，保留延迟请求记录。
 inTheWildNote: Principal 报告可疑活动；漏洞利用机制未披露。
