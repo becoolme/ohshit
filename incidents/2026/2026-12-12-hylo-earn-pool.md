@@ -30,6 +30,9 @@ timeline:
 - date: Dec 12, 2026
   title: Conditional recovery bounty offered
   body: Hylo offers a 10% bounty if 90% of stolen funds is returned within 48 hours; otherwise it intends to pursue legal action with law enforcement and linked exchanges. The offer is not confirmation of a return, full compensation or a restarted protocol.
+- date: Dec 12, 07:58–08:03 UTC
+  title: Two onward transfers move 1,428 ETH to another wallet
+  body: Bitquery and Solana Tracker report the movement from the wallet Hylo identified. Original Ethereum records confirm 1 ETH at 07:58:11 UTC and 1,427 ETH at 08:03:23 UTC to 0x22280a2c4e20d3c70b934dc37f38e5359cb2e138. This is onward movement, not a second loss or a return to affected users.
 checklist:
 - title: Verify protocol status and the scope of your exposure
   hint: Use Hylo’s established official account and your existing application bookmarks to check its emergency pause and subsequent incident notices. Compare Earn Pool/eHYUSD positions and hyloSOL exposure with your own records; the team says rebalancing losses were settled against the Earn Pool. Its preliminary cbBTC/HYPE/ZEC/ONyc vault statement is not a guarantee for every token, position or external trading venue. The cited notices provide no verified fixed program version, reopening time or universal withdrawal workaround.
@@ -39,6 +42,10 @@ checklist:
   hint: Hylo identifies Ethereum wallet 0x076e8513e62c7779f0d6a97b59e6ae10d418b4a3 and 36 bridge transactions from Solana to Ethereum. Its December 11 22:55 UTC snapshot is approximately 4,169 ETH plus 67,221 DAI, including initial capital; it is not a current balance or a loss total. Its bounty post links Solana communication transaction RmJ5AgSZvZArboS8oSzopDXuQF3QsaLDdL4hdJwJ2zx5kJDvc2a747N4NKNLWqNz1GiyPgMGfapdMBZwEfz4T2b, a recovery message rather than an exploit transaction. A matching address or transfer alone does not establish the human controller, attack cause, wallet compromise or confirmed total loss. Route relevant public transaction evidence through established project/security support; do not interact with the identified wallet to request recovery.
 - title: Track actual recovery and remediation separately from the offer
   hint: Follow the original preliminary-report thread and bounty announcement for a verified technical fix, program-review results, reopening decision, handling of the $2.68M protocol fees and a funded repayment/compensation plan. The 48-hour/90%-return condition is the team’s offer, not evidence the actor agreed or paid. The displayed social-post time has no verified timezone, so do not calculate a universal UTC return deadline from it. Do not assume a pause or a promised bounty repairs the pricing logic or restores Earn Pool balances.
+- title: Track the onward recipient using full addresses and dated records
+  hint: 'The new recipient is 0x22280a2c4e20d3c70b934dc37f38e5359cb2e138. Compare the December 12 1 ETH transaction 0x3a8764bc27e46ee1b09b79e07f39bc322cae541479250ccb65ac1407a82aa3a5 and 1,427 ETH transaction 0xb69f3799d12958112e9fdd3d70545ecde15a5fa542e7b5731e7a5b288a3d2891 with the original records. Preserve those references for the existing project/security support channel. Both researchers warn of lookalike-address poisoning: compare the entire address, not its prefix/suffix or unsolicited token label. Do not interact with a traced wallet, send a recovery payment or infer an owner, new loss, repayment or present balance from a transfer alone.'
+- title: Keep the expanded research inventories separate from confirmed scope
+  hint: Bitquery publishes a 13-row address/transaction record; Solana Tracker publishes 35 role-labeled address rows and a 37-successful-bridge-transfer table. Use their complete linked inventories rather than treating every listed project vault, bridge, service or upstream funder as an attacker. Solana Tracker also reports helper program 3vbBHRPS4mib1Y7DWCV5Y1mDxzSe47Vr7Cqu3snhU7Gc and SHA-256 9c1f5818c7df4d5e173660b389814ffa6e8bcd9629850fbe1b723eb199b0d2bb for its 2,656-byte binary, with error codes 0x10001–0x10003; this is researcher evidence, not an independently audited fix. No external C2 network indicators are supplied. An indicator or program-hash match is a correlation lead, not proof of identity or compromise. Hylo’s 36-count remains its preliminary statement; Solana Tracker’s extra Mayan transfer is a different inventory, not an official revised count.
 sources:
 - name: Hylo preliminary incident report
   url: https://x.com/hylo_so/status/2131576253475946896
@@ -60,6 +67,23 @@ sources:
   url: https://x.com/hylo_so/status/2131594786154881122
   says: 10% bounty for a 90% return within 48 hours, with legal-action intent otherwise; links on-chain communication, not proof of repayment. Public HTML read after web-reader failures.
   primary: true
+- name: Bitquery original Hylo on-chain investigation
+  url: https://www.bitquery.io/investigations/hylo-exploit-solana-stablecoin
+  primary: true
+  says: Research reports the December 12 onward movement and 36 Relay transfers; its historical price/vault/funding figures are not adopted as verified loss revisions.
+- name: Solana Tracker original Hylo investigation
+  url: https://www.solanatracker.io/blog/hylo-exploit
+  primary: true
+  says: Independent reconstruction dated December 12 with a 15:45 UTC snapshot, two onward ETH transfers, a 37-successful-transfer inventory (36 Relay plus one Mayan), helper-program hash and role-labeled address lists. Not a vendor revision or proof of human identity.
+- name: Ethereum record of the 1 ETH transfer
+  url: https://etherscan.io/tx/0x3a8764bc27e46ee1b09b79e07f39bc322cae541479250ccb65ac1407a82aa3a5
+  primary: true
+  says: Success, December 12 07:58:11 UTC, 1 ETH from the vendor-identified 0x076e…b4a3 to 0x2228…e138. Read original public HTML after web-reader failure. Confirms a transfer, not ownership, cause or loss.
+- name: Ethereum record of the 1,427 ETH transfer
+  url: https://etherscan.io/tx/0xb69f3799d12958112e9fdd3d70545ecde15a5fa542e7b5731e7a5b288a3d2891
+  primary: true
+  says: Success, December 12 08:03:23 UTC, 1,427 ETH between the same two addresses. Dollar labels and current balances are not used as incident-loss estimates.
+updated: '2026-12-13'
 ---
 
 Hylo’s December 12 preliminary disclosure confirms a **protocol exploit**, rather than an inference based solely on suspicious transfers. The team dates the attack to **December 11 at 22:16 UTC**, with eleven flash-loan transactions from one wallet in twelve seconds, and an emergency pause at **22:29 UTC**. The public-report date is distinct from the attack date.
@@ -71,3 +95,8 @@ The team attributes the flaw to inconsistent hyloSOL valuation: some operations 
 Hylo traces thirty-six bridge transactions and identifies an Ethereum destination subsequently linked to the funding wallet. Its **December 11 22:55 UTC** snapshot of roughly 4,169 ETH and 67,221 DAI includes initial capital. A transfer trail cannot establish the person controlling a wallet, and that snapshot does not establish current balances or final loss. The incident’s serious rating reflects confirmed exploitation and a material pool loss, without attributing an actor or claiming a platform-wide private-key breach.
 
 The team later offers a **10% bounty conditional on returning 90% within 48 hours**, and otherwise says it intends to work with law enforcement and exchanges. The offer does not establish repayment, an agreed settlement or funded compensation. The cited notices contain no confirmed reopening, patch, completed repayment or compensation outcome. Preserve records and monitor original remediation and recovery announcements through established channels.
+
+
+The original **December 11 22:55 UTC** balance is a historical snapshot. Bitquery and Solana Tracker subsequently report **1,428 ETH moving to 0x22280a2c4e20d3c70b934dc37f38e5359cb2e138 on December 12**. The two original Ethereum records confirm **1 ETH at 07:58:11 UTC** and **1,427 ETH at 08:03:23 UTC** from the wallet Hylo identified. These transfers extend the trail; they do not add another 1,428 ETH to the exploit loss, identify a person or establish repayment to users. Neither that old balance nor a later researcher snapshot should be presented as a live balance.
+
+The tracing inventories differ. Hylo initially states **36 bridge transactions**, and Bitquery describes 36 Relay transfers. Solana Tracker counts **37 successful transfers: 36 Relay and one Mayan**, separately excluding a refunded attempt. Retain these as attributed counts; the researcher inventory is not a vendor correction. Its service labels and upstream funding links do not establish that an exchange, bridge or linked wallet participated in the attack.
