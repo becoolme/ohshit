@@ -28,7 +28,7 @@ timeline:
   body: Hatena publishes its findings and contacts affected users. The December 8 feature-outage notice did not disclose the security cause; detailed individual findings remain subject to investigation.
 checklist:
 - title: Sign in again and verify your individual notice
-  hint: Open Hatena directly; the invalidated sessions no longer work. Password changes are not mandatory because passwords were not read; if needed, use https://accounts.hatena.ne.jp/password/reset. A logout alone does not prove exposure. Ask cs@hatena.ne.jp or the official support desk whether you are affected.
+  hint: Open Hatena directly; the invalidated sessions no longer work. Password changes are not mandatory because passwords were not read; if needed, use https://accounts.hatena.ne.jp/password/forget. A logout alone does not prove exposure. Ask cs@hatena.ne.jp or the official support desk whether you are affected.
 - title: Review changes and restore legitimate integrations carefully
   hint: Check article lists, profiles, external-service connections and email-notification settings. Report unfamiliar changes and ask support about posting API keys/email addresses invalidated December 8–9 and private Fotolife URLs revoked/reissued December 9. Preserve your notice and discrepancies; do not keep using invalidated secrets.
 - title: Verify messages through the published support channels
