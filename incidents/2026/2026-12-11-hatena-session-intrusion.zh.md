@@ -25,7 +25,7 @@ timeline:
   body: Hatena 发布调查结论并联系相关用户；12 月 8 日功能故障通知未说明安全原因。个别详细影响仍需继续调查。
 checklist:
 - title: 重新登录并核实个别通知
-  hint: 直接打开 Hatena；已失效会话不能继续使用。密码未被读取，不强制改密；如需重置，使用 https://accounts.hatena.ne.jp/password/reset。被登出本身不证明暴露，可通过 cs@hatena.ne.jp 或官方支持核实。
+  hint: 直接打开 Hatena；已失效会话不能继续使用。密码未被读取，不强制改密；如需重置，使用 https://accounts.hatena.ne.jp/password/forget。被登出本身不证明暴露，可通过 cs@hatena.ne.jp 或官方支持核实。
 - title: 检查改动并谨慎恢复合法集成
   hint: 核对文章列表、个人资料、外部服务连接及邮件通知设置。报告不明改动，并向支持询问 12 月 8—9 日失效的投稿 API 密钥／邮件地址，以及 9 日吊销重发的 Fotolife 私密 URL。保留通知及差异，不要继续使用已失效凭据。
 - title: 通过公布的支持渠道核实消息
