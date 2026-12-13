@@ -77,7 +77,7 @@ sources:
   primary: true
   says: Reports open contact centers and insurance claims being processed and paid, including some temporarily interrupted disability payments. Electronic-payment progress is separate from full restoration, and no compensation amount or completion date is supplied.
 - name: Principal December 11 Form 8-K, Item 8.01
-  url: https://www.sec.gov/Archives/edgar/data/1126328/0001104659-26-136587.txt
+  url: https://www.sec.gov/Archives/edgar/data/1126328/000110465926136587/tm2631756d2_8k.htm
   primary: true
   says: Company assessment of containment, partial restoration and expected financial materiality; scope and impact investigation and appropriate notifications remain ongoing. This is not a finding that customer information was unaffected.
 - name: Principal December 12 service update
