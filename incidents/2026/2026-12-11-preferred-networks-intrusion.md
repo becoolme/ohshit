@@ -7,7 +7,7 @@ summary: Preferred Networks confirms unauthorized system access and some informa
 splash: PFN customers and partners under individual review; users of its suspended localization and AI computing services.
 wipe: Verify your individual notice with PFN; confirm service availability and the specific data or credentials involved before taking action.
 inTheWild: 'yes'
-inTheWildNote: PFN confirms unauthorized access and information leakage; the exploited flaw is unknown.
+inTheWildNote: PFN confirms unauthorized access and some information leakage; the cause is undisclosed.
 cves: []
 fixed: []
 timeline:
