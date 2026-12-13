@@ -7,7 +7,7 @@ summary: Nishimatsuya confirms an app-system intrusion leaked up to about 2.14 m
 splash: Some current and former Nishimatsuya app and official online-store members whose records were held in the app system.
 wipe: Verify individual notices through Nishimatsuya; reject unexpected links and requests for passwords or card details, and track app recovery.
 inTheWild: 'yes'
-inTheWildNote: Nishimatsuya confirms unauthorized access and member information flowing outside its system.
+inTheWildNote: Nishimatsuya confirms unauthorized access and theft of member records.
 cves: []
 fixed: []
 timeline:
@@ -41,7 +41,7 @@ sources:
   - name: Nishimatsuya original two-page December 11 statement
     url: https://www.24028.jp/sys/wp-content/uploads/sites/5/20261211jouhouryusyutu.pdf
     primary: true
-    says: The company's full signed-date statement supplies the same facts and customer support route; it is the same evidentiary origin as the online-store notice.
+    says: The company's complete dated statement supplies the same facts and customer support route; it is the same evidentiary origin as the online-store notice.
 ---
 
 Nishimatsuya disclosed on December 11 that an outsider accessed its app system on **December 7–8** and member information leaked outside the system. The affected population is a subset of current and former members of the **Nishimatsuya app and official online store**. The company reports **up to about 2.14 million member records**, not a confirmed unique-person or child count. Confirmed theft on this scale supports L4.
