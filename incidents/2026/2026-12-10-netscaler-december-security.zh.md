@@ -11,7 +11,7 @@ wipe: 按发布线更新 ADC／Gateway 及 SVM 的十二月构建，单独将 Co
 inTheWildNote: CERT-EU 于 12 月 10 日称未见公开利用报告；本文未核实到真实攻击。
 cves:
 - name: SVM 身份验证绕过
-  description: 未认证访问 SVM 受限资源，需要能访问 SVM 管理 IP。
+  description: 未认证访问 SVM 受限资源，需要能访问 SVM 管理 IP；厂商 CVSS4 向量标为相邻网络攻击。
 - name: Gateway 及 AAA 内存溢出
   description: 可能导致 RCE／拒绝服务，需要 Gateway（SSL VPN、ICA Proxy、CVPN 或 RDP Proxy）或 AAA 虚拟服务器。
 - name: LB／CS 等流量溢出
@@ -55,7 +55,7 @@ timeline:
   body: 其公告覆盖 CTX697390 的 12 个漏洞，其中 4 个严重；称当时未见公开利用或尝试报告，建议优先升级互联网暴露设备，并避免管理接口暴露在互联网上。
 checklist:
 - title: 清点每台设备、SVM 及 Console 组件
-  hint: 记录型号、运行构建、发布线、FIPS／NDcPP 状态、全部 HA／集群节点、SVM 管理及 Console／Agent 部署，使用下方七项产品修复记录。升级 ADC／Gateway 不能证明 SVM 或 Console 已修复。CTX697402 涉及 Agent，但只给出 Console 修复构建；应通过 Citrix 支持取得适用 Agent 更新步骤，不要杜撰单独版本。
+  hint: 记录型号、运行构建、发布线、FIPS／NDcPP 状态、全部 HA／集群节点、SVM 管理及 Console／Agent 部署，使用修复构建表中的七项产品记录。升级 ADC／Gateway 不能证明 SVM 或 Console 已修复。CTX697402 涉及 Agent，但只给出 Console 修复构建；应通过 Citrix 支持取得适用 Agent 更新步骤，不要杜撰单独版本。
 - title: 安装对应修复构建并核实实际运行版本
   hint: 使用官方产品升级流程及自身维护／回退计划。ADC／Gateway 为 14.1-73.64 或 13.1-64.43，ADC 14.1-FIPS 为 14.1-73.64 FIPS，ADC 13.1-FIPS／NDcPP 为 13.1-37.296；SVM 为 14.1-73.64 或 13.1-64.43；Console 为 14.1-74.36。对应所列发布线的后续构建也可使用。重启后逐一核对受影响节点／组件，并测试 Gateway／AAA、负载均衡流量及 Console 管理。不要在 FIPS／NDcPP 部署安装普通镜像。
 - title: 核对功能前提，但不要排除默认部署
