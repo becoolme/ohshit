@@ -16,7 +16,7 @@ cves:
 - id: CVE-2026-141110
   score: 9.4
   name: SVM authentication bypass
-  description: Unauthenticated access to restricted SVM resources requires access to the SVM management IP.
+  description: Unauthenticated access to restricted SVM resources requires SVM management-IP access; the vendor CVSS4 vector specifies adjacent-network access.
 - id: CVE-2026-141111
   score: 9.3
   name: Gateway and AAA memory overflows
@@ -93,7 +93,7 @@ timeline:
   body: Its advisory covers CTX697390’s 12 flaws, including four critical ones, and reports no public exploitation or attempts at that time. It recommends prioritizing internet-facing appliances and keeping management interfaces off the internet.
 checklist:
 - title: Inventory every appliance, SVM and Console component
-  hint: Record model, running build, release train, FIPS/NDcPP status, all HA/cluster members, SVM management and Console/Agent deployments. Use the seven product-specific rows below. An ADC/Gateway upgrade does not demonstrate that SVM or Console was patched. CTX697402 discusses Agents but supplies only the Console fixed build; obtain applicable Agent update instructions through Citrix support rather than inventing a separate version.
+  hint: Record model, running build, release train, FIPS/NDcPP status, all HA/cluster members, SVM management and Console/Agent deployments. Use the seven product-specific rows in the fixed-build table. An ADC/Gateway upgrade does not demonstrate that SVM or Console was patched. CTX697402 discusses Agents but supplies only the Console fixed build; obtain applicable Agent update instructions through Citrix support rather than inventing a separate version.
 - title: Apply the correct fixed build and verify the running installation
   hint: 'Use the official product upgrade procedure and your maintenance/rollback plan. ADC/Gateway: 14.1-73.64 or 13.1-64.43; ADC 14.1-FIPS: 14.1-73.64 FIPS; ADC 13.1-FIPS/NDcPP: 13.1-37.296. SVM: 14.1-73.64 or 13.1-64.43. Console: 14.1-74.36. Later builds on the corresponding listed trains are acceptable. Verify each affected node/component after restart and test Gateway/AAA access, load-balanced traffic and Console management. Do not install an ordinary image on a FIPS/NDcPP deployment.'
 - title: Check feature prerequisites without excluding default deployments
