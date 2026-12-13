@@ -4,9 +4,9 @@ date: 2026-11-27
 updated: 2026-12-13
 level: 4
 tags: [pCloud, Password manager, Data breach]
-summary: A customer-published Pass notice describes access to encrypted vault copies and adds reused-Master-Password changes, critical-account rotation and 2FA re-enrollment. pCloud confirms containment, session sign-outs and customer notices, and says Drive/Encryption were unaffected. Plaintext theft and copy counts are unconfirmed.
+summary: pCloud says it contained Pass access within hours on Nov27, fixed the flaw, signed out sessions and emailed all Pass users after investigation; Drive/Encryption were unaffected. A customer-published notice adds encrypted-copy access, password precautions and 2FA re-enrollment. Plaintext theft and copy counts remain unconfirmed.
 splash: pCloud Pass users; a published notice copy describes email and encrypted-vault exposure. Counts and entry prerequisites remain unknown.
-wipe: Verify your Pass notice through official support; replace reused Master Passwords and critical-account secrets, and re-enroll existing Pass 2FA.
+wipe: Check devices, verify Pass notices via official support, reject phishing, replace reused Master Passwords/critical passwords and set up/reset Pass 2FA.
 inTheWild: yes
 inTheWildNote: pCloud’s own statement confirms an attack, email exposure and login attempts.
 timeline:
@@ -25,7 +25,7 @@ checklist:
   - title: Secure unexpected account access
     hint: pCloud’s general login guidance recommends changing the pCloud account password after an unfamiliar login. Open my.pcloud.com > account avatar > Settings > Security, re-enter the current password and follow the prompts to choose a strong, unique password. This general account step is separate from the later Pass notice copy; it recommends replacing a reused Pass Master Password and, as a precaution, important stored-account passwords such as email and banking. Use a trusted device and update legitimate consumers; this is not a claim every stored credential was stolen.
   - title: Enable two-factor authentication and retain recovery access
-    hint: In my.pcloud.com > Settings > Security, turn on Two-factor authentication, confirm your account password, then enter a phone number for SMS or scan the authenticator QR code. Enter the resulting security code and save recovery codes securely. If you only use a social login and have no account password, first set one through the official login form’s Forgot password process. The later notice copy separately recommends resetting existing Pass 2FA; verify the instruction with known official support, preserve recovery access, then turn Pass 2FA off and on with a fresh authenticator setup and save new backup codes. Test the new setup before removing your remaining recovery access. These steps do not establish a 2FA bypass.
+    hint: For general pCloud-account setup, in my.pcloud.com > Settings > Security turn on Two-factor authentication, confirm your account password, then enter a phone number for SMS or scan the authenticator QR code. Enter the resulting security code and save recovery codes securely. If you only use a social login and have no account password, first set one through the official login form’s Forgot password process. The later notice copy separately recommends resetting existing Pass 2FA; verify the instruction with known official support, preserve recovery access, then turn Pass 2FA off and on with a fresh authenticator setup and save new backup codes. Test the new setup before removing your remaining recovery access. These steps do not establish a 2FA bypass.
   - title: Reject follow-up phishing
     hint: pCloud says it will never request your Master Password or recovery words by email, phone or chat. Do not supply them in response to an alert or an unsolicited support message; open the official service independently to investigate.
 sources:
