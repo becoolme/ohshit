@@ -7,7 +7,7 @@ tags:
 - Principal Financial
 - service disruption
 - security incident
-summary: Principal clarifies Dec2 back-end and Dec3 customer-system shutdowns. ACH pension/annuity processing is restored; physical checks remain delayed. Payroll contributions are available through existing GoAnywhere FTP connections, without a full-recovery announcement. Data impact remains under investigation; verify support contacts before responding to code requests.
+summary: Principal’s Dec12 update makes payroll contributions available through existing GoAnywhere FTP connections. Pension/annuity ACH is restored; physical checks remain delayed, with no full-recovery date. Personal-data impact remains under investigation. Verify official support contacts before responding to code requests.
 splash: Principal customers and business users dependent on its account, retirement, insurance and support systems.
 wipe: Check Principal’s own restoration notice and established support channels; verify service availability and preserve records of delayed requests.
 inTheWild: unknown
