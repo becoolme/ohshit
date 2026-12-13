@@ -3,7 +3,7 @@ title: IIS 十二月漏洞可致未认证 RCE 及机密泄露；NemesIIS 已有�
 summary: NemesIIS 可导致 ASP.NET Framework 未认证 RCE；Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 遥测至少 3,395 台服务器受影响。独立的 iis2bleed 可泄露内存或使主机崩溃。须安装匹配 .NET／Windows 更新、整机重启、调查持久化，轮换密钥／机密、恢复云身份并吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
-inTheWildNote: 微软、CISA 及事件响应遥测确认 NemesIIS 利用；HTTP.sys 在野利用仍未确认。
+inTheWildNote: "NemesIIS 已确认；Health-ISAC 转述 HTTP.sys 会员利用报告，微软仍标记未利用。"
 cves:
 - name: NemesIIS ASP.NET 运行时编译代码注入
   description: 未认证请求可将代码注入 ASP.NET Framework 动态编译。研究人员在启用 ASP.NET 的默认 IIS 上展示 RCE，无需自定义 ASP.NET 网站。.NET Core 和 .NET 5+ 不受影响。
@@ -38,6 +38,9 @@ timeline:
 - date: 2026年12月11日
   title: 微软区分新增 IIS 带外修复并要求整机重启
   body: 微软确认 NemesIIS 已遭利用，并在许多攻击中直接观察到 ARTEX；预测该框架将用于独立 IIS 漏洞不等于已观察到归属。指引区分 NemesIIS 与由 12 月 10 日 Windows 带外更新修复的 CVE-2026-105519。仍须安装适用 .NET Framework 更新；带外 Windows 累积包替代 12 月 8 日 Windows 包，不替代 .NET 修复。服务器更新路径不能仅重启 IIS 或回收应用池。
+- date: 2026年12月11日
+  title: Health-ISAC 转述 iis2bleed 在野利用的会员报告
+  body: 公开告警称收到 CVE-2026-145705 利用报告，但未提供该个案的技术证据。当前微软元数据仍标记未遭利用，CISA KEV 未收录该编号；不能将会员报告写成两者已确认。
 - date: 2026年12月11日 22:31 UTC
   title: Huntress 报告扩大后的有限遥测范围及持续访问风险
   body: 最新更新称至少 3,374 台服务器、约 3,051 家组织及 1,591 家合作伙伴涉及，近三分之一出现初始利用以外的活动。这是 Huntress 观察，不是全球受害者总数，也不能与其他厂商数字相加。初稿将观察起点列为 9 日，后续回溯改称 8 日。
@@ -98,13 +101,15 @@ sources:
   says: 研究人员维护，含 19 个不同独立 SHA-256 及 45 个不同网络字段值；存在重复及噪声／截断条目，与博客同一来源，不是独立佐证。
 - name: Unit 42 NemesIIS 调查及 12 月 12 日 Sorry 更新
   says: 直接观察到 CVE-2026-142748 在 Exchange 上投递 Sorry 勒索软件，列出内存链与 13 行指标，并另报 Mallox 尝试被阻断；未观察到本次 Sorry 活动横向移动或外传。暴露扫描不代表实际受害者总数，产品／修复范围仍以 Microsoft 公告为准。
+- name: Health-ISAC 12 月 11 日告警的 AHA 公开副本
+  says: 转述会员报告 CVE-2026-145705 正遭利用；未公开个案技术证据，非 Microsoft／CISA 的利用确认。应与当前厂商元数据及 KEV 状态区分。
 ---
 
 这是 Microsoft 十二月八日发布批次中的两项不同平台漏洞，本文按 CERT-EU 2026-024 公告合并记录。**NemesIIS** 是 IIS 与 .NET Framework 上 ASP.NET 的认证前代码执行链，可使用 Windows 已有 ASPX 文件，因此没有自定义 ASP.NET 应用并不能排除风险。仍需启用 ASP.NET，不代表每台 Windows 都暴露。**ASP.NET Core 和 .NET 5+ 不在该漏洞范围内。**
 
 **iis2bleed** 是另一项 HTTP.sys 越界读取。HTTP/2 或 HTTP/3 范围处理可泄露服务进程缓存资料或使主机崩溃。已展示的 web.config 路径需要该文件有 8.3 短名，且站点没有将每个请求交由 ASP.NET 处理；要进一步得到已展示的 ViewState RCE，还需显式 machineKey。自动生成密钥不在 web.config 中。拦截短名路径不能修复其他文件泄露或崩溃；HTTP.sys 上 IIS 之外的服务也可能受影响。
 
-Searchlight 转述 GreyNoise 已记录 **NemesIIS 在野利用**，且主流服务器平台已有公开利用能力，因此评为 L4。Microsoft 在 12 月 8 日初始元数据中将两项均标为未遭利用。这一有日期的早期标记不能否定后续报告，也不能据此将 iis2bleed 认定为已遭在野利用；本文未确定全球受害者总数。Searchlight 的 UTC 时钟未另行注明日历日期，因此不推定具体攻击时刻。
+Searchlight 转述 GreyNoise 已记录 **NemesIIS 在野利用**，且主流服务器平台已有公开利用能力，因此评为 L4。Microsoft 在 12 月 8 日初始元数据中将两项均标为未遭利用。这一有日期的早期标记不能否定后续报告。当时的材料未确立 iis2bleed 利用或全球受害者总数；后续 Health-ISAC 会员报告另见下文。Searchlight 的 UTC 时钟未另行注明日历日期，因此不推定具体攻击时刻。
 
 NemesIIS 的 Microsoft .NET Framework 更新覆盖受支持 Windows 10／11 及 Server 2016–2025；研究人员还确认 Server 2012／2012 R2 受影响，但这些公告未列修复。iis2bleed 的厂商行覆盖 Windows 10 1809／21H2／22H2、Windows 11 24H2／25H2／26H1／26H2 和 Server 2019／2022／2025，包括 Core。第二项未列 Server 2016 或 Windows 11 23H2；研究人员未独立排除未经检查版本。
 
@@ -166,3 +171,5 @@ Huntress 后续更新报告，截至 **12 月 11 日 22:31 UTC，至少 3,374 �
 **Huntress 的独立后续观察：** 12 月 12 日 Update #8 称，有限数量的 Windows Server 2012 R2 主机遭勒索攻击；这些主机此前已隔离并向组织告警，后续重新上线后遭加密。其截至 **12 月 12 日 13:33 UTC** 的累计遥测为**至少 3,395 台服务器、约 3,066 家组织、1,584 家合作伙伴**。这是新的提供商快照，不与保留的 12 月 11 日数字相加，也不代表全球范围；未将此主机组与 Unit 42 的 Exchange 个案认定为同一受害者。
 
 Huntress 的分析区分 `task.xml`（任务定义）、`project.xml`（MSBuild 内联加载器）与 `payload.dat`。任务注册时即触发，以 SYSTEM 启动，之后删除自身及暂存文件；它是**一次性启动器，不是重启／登录后重跑的持久化任务**。分析指出创建此任务需要管理员权限，不能由此将每次 NemesIIS 初始利用的权限一概视为 SYSTEM。研究者观察到加密与数据库服务停止；其关于原始 HTTP User-Agent 可能携带主机／密钥资料的判断明确属于推测，不当作已确认数据外传。隔离告警不能替代实际下线、修补或迁移，未完成恢复前重新联网可能再次受害。
+
+**12 月 11 日报告：** AHA 公开分发的 Health-ISAC 原始告警称，收到会员关于 **CVE-2026-145705 正遭利用**的报告，但未提供可供独立核实的个案技术证据。当前 Microsoft 仍将其标记为未遭利用，KEV 也未收录此编号；应保留这一来源差异，不能把会员报告当作厂商／CISA 已确认。

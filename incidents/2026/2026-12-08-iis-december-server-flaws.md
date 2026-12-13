@@ -12,7 +12,7 @@ summary: NemesIIS enables unauthenticated ASP.NET Framework RCE; Unit 42 reports
 splash: IIS with ASP.NET Framework; HTTP.sys HTTP/2 or HTTP/3 services, with additional conditions for web.config theft and RCE.
 wipe: Install both matching .NET Framework and Windows updates; reboot, investigate compromise, then replace exposed keys and credentials.
 inTheWild: 'yes'
-inTheWildNote: NemesIIS confirmed by Microsoft, CISA and IR telemetry; HTTP.sys exploitation unconfirmed.
+inTheWildNote: "NemesIIS confirmed; Health-ISAC relays an HTTP.sys member report; MSRC still says no."
 cves:
 - id: CVE-2026-142748
   score: 9.8
@@ -54,6 +54,9 @@ timeline:
 - date: Dec 11, 2026
   title: Microsoft distinguishes the additional IIS OOB fix and full reboot
   body: Microsoft confirms active NemesIIS exploitation and directly observed ARTEX in many attacks; predicted ARTEX use against the separate IIS flaw is an assessment, not observed attribution. Its guidance distinguishes NemesIIS from CVE-2026-105519, fixed by the December10 Windows OOB update. Install the applicable .NET Framework update as well; the cumulative OOB Windows package supersedes the December8 Windows package, not the .NET fix. Restarting IIS or recycling pools is insufficient for the server update path.
+- date: Dec 11, 2026
+  title: Health-ISAC relays an iis2bleed exploitation report from a member
+  body: The public alert reports CVE-2026-145705 exploitation but supplies no case-specific technical evidence. Current Microsoft metadata still says not exploited and CISA KEV does not list this CVE; the member report is not confirmation by either.
 - date: Dec 11, 2026, 22:31 UTC
   title: Huntress reports a larger bounded impact and continuing persistence
   body: Latest update reports at least3,374 servers in about3,051 organizations under1,591 partners; nearly a third had activity beyond initial exploitation. These are Huntress observations, not a global victim total or an independently combined count. Its initial text dates observations to Dec9; the later update retrospectively says Dec8.
@@ -142,6 +145,10 @@ sources:
   url: https://unit42.paloaltonetworks.com/nemesiis-cve-2026-142748/
   primary: true
   says: Directly observes CVE-2026-142748 delivering Sorry ransomware on Exchange, the in-memory chain and 13 indicator rows; separately reports a blocked Mallox attempt. No lateral movement or exfiltration observed in that Sorry activity. Exposure scans are not victim totals; Microsoft remains authoritative for product/fix scope.
+- name: Health-ISAC December11 alert, public AHA copy
+  url: https://www.aha.org/system/files/media/file/2026/12/Actively-Exploited-Microsoft-IIS-and-HTTP-sys-Flaws-CVE-2026-105519-CVE-2026-145705.pdf
+  primary: true
+  says: Relays a member report of CVE-2026-145705 exploitation without public case-specific technical evidence; not Microsoft/CISA confirmation. Distinguish from current vendor metadata and KEV status.
 updated: '2026-12-13'
 ---
 
@@ -149,7 +156,7 @@ These are two distinct platform vulnerabilities in the December 8 Microsoft rele
 
 **iis2bleed** is a separate HTTP.sys over-read. HTTP/2 or HTTP/3 range processing can disclose cached serving-process data or crash the host. For the demonstrated web.config route, the file must have an 8.3 short name and the site must not send every request through ASP.NET. An explicit machineKey is additionally required to turn that leak into the demonstrated ViewState RCE. Auto-generated keys are not in web.config. Blocking the short-name route does not fix other file leaks or crashes; the issue can affect HTTP.sys services beyond IIS.
 
-L4 reflects the later **NemesIIS exploitation report** from Searchlight citing GreyNoise, together with public exploitability of a mainstream server platform. Microsoft's December 8 metadata initially says neither vulnerability was exploited. That dated vendor flag does not erase the later report, and no active exploitation of iis2bleed or global victim total is established here. The UTC clock in Searchlight's report lacks a separately stated calendar date, so no exact attack time is inferred.
+L4 reflects the later **NemesIIS exploitation report** from Searchlight citing GreyNoise, together with public exploitability of a mainstream server platform. Microsoft's December 8 metadata initially says neither vulnerability was exploited. That dated vendor flag does not erase the later report. At that stage no iis2bleed exploitation or global victim total was established; the later Health-ISAC member report is distinguished below. The UTC clock in Searchlight's report lacks a separately stated calendar date, so no exact attack time is inferred.
 
 For NemesIIS, Microsoft lists .NET Framework updates on supported Windows 10/11 and Server 2016–2025; researchers also identify Server 2012/2012 R2, for which these advisories list no fix. For iis2bleed, the vendor rows cover Windows 10 1809/21H2/22H2, Windows 11 24H2/25H2/26H1/26H2 and Server 2019/2022/2025, including Core. Server 2016 and Windows 11 23H2 are not listed for that second flaw; unexamined versions are not independently cleared by the researchers.
 
@@ -211,3 +218,5 @@ The researchers **did not observe lateral movement or data exfiltration in this 
 **Independent Huntress follow-up:** Its December12 Update #8 reports ransomware in a limited number of Windows Server2012 R2 incidents: hosts had been isolated and organizations warned, then were returned to service before ransomware was deployed. Its cumulative snapshot as of **December12 13:33UTC** is **at least3,395 servers in about3,066 organizations under1,584 partners**. This is a new provider snapshot, not a number to add to the retained December11 figures or a worldwide total; those hosts are not identified as the same victim as Unit42’s Exchange case.
 
 Huntress separates `task.xml` (task definition), `project.xml` (MSBuild inline loader) and `payload.dat`. Registration immediately triggers a SYSTEM launcher that subsequently deletes itself and staging files: it is **one-shot, not persistence that re-runs at reboot/logon**. Creating that task requires administrative rights, so it does not establish that every initial NemesIIS exploitation runs as SYSTEM. The researchers observed encryption and database-service stops; their suggestion that the raw HTTP User-Agent may carry host/key material remains explicitly an inference, not confirmed data exfiltration. An isolation alert does not replace actual removal from service, patching or migration; reconnecting before recovery is complete can expose the host again.
+
+**December11 report:** In its public alert distributed by the AHA, Health-ISAC says a member reported active exploitation of **CVE-2026-145705**. It gives no case-specific technical evidence for independent validation. Microsoft still marks the flaw unexploited and the current KEV feed does not include it; this is a reported observation, not vendor/CISA confirmation.
