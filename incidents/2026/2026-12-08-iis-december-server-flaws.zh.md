@@ -47,13 +47,16 @@ timeline:
 - date: 2026年12月12日
   title: 研究者报告 Sorry 勒索加密及修订后的遥测范围
   body: Unit 42 将其 Exchange 活动关联到 CVE-2026-142748；加载器与加密器驻留内存，通过 w3wp.exe 与 MSBuild.exe 执行。扩展名及勒索信与 Sorry 家族相符；Unit 42 未观察到本次活动横向移动或数据外传，不代表其他攻击均无此行为。另一次 Mallox 尝试被端点防护阻断。Huntress 另报告停止支持的 Server 2012 R2 主机重新上线后遭勒索攻击；截至 13:33 UTC，其遥测至少 3,395 台服务器、约 3,066 家组织、1,584 家合作伙伴涉及，非全球总计。
+- date: 2026年12月13日
+  title: 微软补充 Application Gateway 门户正则修正
+  body: 微软在 WAF 公告回复中修正第一个门户正则，正文示例尚待更新。应用该修正并保留其余规则结构，验证实际阻断；这一临时措施不能替代修补。
 checklist:
 - title: 盘点暴露的运行时及 HTTP.sys 服务
   hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。 适用时还须安装 CVE-2026-105519 的独立 12 月 10 日带外修复，十九行 Windows／Visual Studio 对应见关联事件；此处 12 月 8 日阈值不能证明已防护该后续漏洞。
 - title: 同时安装适用的两套补丁并重启
   hint: 使用两份 Microsoft CVE 公告及下方完整十二月 CVRF KB／构建对应表。同时按 Windows 和已安装 Framework 分支选择 .NET Framework 更新，再安装 Windows HTTP.sys 更新；一套不能修复另一漏洞。遵循第三方应用更新要求，重启受影响系统。按适用厂商行核对已安装 KB 及实际运行时／操作系统构建，包括是否符合热补丁条件，不要使用一个通用版本阈值。对无修复的受影响停止支持系统应隔离或退役。
 - title: 等待补丁期间仅使用临时控制
-  hint: 针对 NemesIIS，按 Azure Front Door 或 Application Gateway／Containers 及 CRS／DRS 版本，应用所引 Microsoft 自定义 WAF 规则；JSON 部署使用原始定义，门户使用 JSON 解码后的匹配值。验证阻断及源站覆盖；已知模式规则可能漏过变种。无需 ASP.NET Framework 时可移除该 IIS 组件。针对 iis2bleed，先记录当前注册表值，再将 HKLM\SYSTEM\CurrentControlSet\Services\HTTP\Parameters 下 DWORD EnableHttp2Tls、EnableHttp2Cleartext、EnableHttp3 均设为 0 并重启。这影响全机，强制 HTTP/1.1 并中断 gRPC；核实源站回退为 1.1。修补后仅恢复此前记录的设置并重启。只拦截 ~ 或移除 8.3 名称仅关闭短名路径，越界读取／崩溃仍存在。
+  hint: 针对 NemesIIS，按 Azure Front Door 或 Application Gateway／Containers 及 CRS／DRS 版本，应用所引 Microsoft 自定义 WAF 规则；JSON 部署使用原始定义，门户使用 JSON 解码后的匹配值。Application Gateway 门户录入时，按微软 12 月 13 日回复修正第一个正则：将 \342\200\234 替换为 \x{e2}\x{80}\x{9c}，保留其余内容和规则结构；正文示例仍有旧序列。验证阻断及源站覆盖；已知模式规则可能漏过变种。无需 ASP.NET Framework 时可移除该 IIS 组件。针对 iis2bleed，先记录当前注册表值，再将 HKLM\SYSTEM\CurrentControlSet\Services\HTTP\Parameters 下 DWORD EnableHttp2Tls、EnableHttp2Cleartext、EnableHttp3 均设为 0 并重启。这影响全机，强制 HTTP/1.1 并中断 gRPC；核实源站回退为 1.1。修补后仅恢复此前记录的设置并重启。只拦截 ~ 或移除 8.3 名称仅关闭短名路径，越界读取／崩溃仍存在。
 - title: 先保留日志并调查，再依赖密钥轮换
   hint: NemesIIS 排查线索包括异常长 URL、/.../、反斜杠加两个点再加反斜杠的序列、(X(A))、编码 Unicode 引号 %E2%80%9C／%E2%80%9D 及 %E2%80%A8 等换行符；检查 IIS／HTTP.sys 日志和 EDR 中 w3wp.exe 的意外子进程、新文件及 Webshell。iis2bleed 应将 WEB~1.CON 等 8.3 名称的 404 与同一客户端后续 206 关联；畸形 multipart Content-Range 以 N-(N-2) 结束也是线索。这些是研究排查模式，不是经过验证的通用 IoC：单一命中不能证明失陷，未命中也不能排除。保留证据，可疑执行升级至事件响应。
 - title: 关闭泄露路径后再轮换密钥和其他机密
@@ -84,7 +87,7 @@ sources:
 - name: Microsoft CVE-2026-145705 公告 API
   says: 重要 7.5 堆内存泄露，初始标记未利用。需要独立的 Windows 更新，不能用 .NET Framework 更新替代。
 - name: Microsoft Azure WAF 及升级指引
-  says: 12 月 8 日更新／重启指引，按 Azure 服务及 CRS／DRS 代际区分辅助自定义规则；WAF 不能替代修补。
+  says: 12 月 8 日更新／重启指引，按 Azure 服务及 CRS／DRS 代际区分辅助自定义规则；WAF 不能替代修补。微软 12 月 13 日回复在正文示例更新前修正第一个 Application Gateway 门户正则。
 - name: CERT-EU 公告 2026-024
   says: 12 月 9 日公开公告交叉说明两项不同漏洞，转述后续 NemesIIS 利用，区分前提并要求修补、调查和修补后轮换。网页阅读工具失败后通过普通公开 HTTP 读取。
 - name: Microsoft 2026 年十二月 CVRF 产品／更新清单
