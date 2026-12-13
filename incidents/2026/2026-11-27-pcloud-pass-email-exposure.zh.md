@@ -1,9 +1,9 @@
 ---
 title: pCloud Pass 通知副本补充加密密码库影响及恢复指引
 tags: [pCloud, 密码管理器, 数据泄露]
-summary: 客户公开的 Pass 通知副本描述加密密码库副本可被访问，补充更换复用主密码、预防性轮换重要账户密码及重新配置 2FA 的建议。pCloud 确认遏制、会话登出和客户通知，称 Drive／Encryption 未受影响；明文窃取及副本数量仍未确认。
+summary: pCloud 称 11 月 27 日数小时内遏制 Pass 访问、修复漏洞、登出会话，并在调查后通知所有 Pass 用户；Drive／Encryption 未受影响。客户公开的通知副本补充加密副本访问、密码预防措施及重新配置 2FA；明文窃取与副本数量未确认。
 splash: pCloud Pass 用户；公开通知副本描述邮箱及加密密码库影响，人数与入口前提仍未知。
-wipe: 通过官方支持核实 Pass 通知，更换复用的主密码及重要账户秘密，并重新配置已有 Pass 2FA。
+wipe: 检查设备，通过官方支持核实 Pass 通知，拒绝钓鱼，更换复用主密码／重要账户密码，并配置或重设 Pass 2FA。
 inTheWildNote: pCloud 原始声明确认攻击、邮箱地址暴露和登录尝试。
 timeline:
   - date: 2026年11月27日
@@ -21,7 +21,7 @@ checklist:
   - title: 处置异常账户访问
     hint: pCloud 的通用登录指南建议在出现陌生登录后修改 pCloud 账户密码。打开 my.pcloud.com > 账户头像 > Settings > Security，重新输入当前密码并按提示设置强且唯一的密码。此通用账户步骤与后续 Pass 通知副本有别：副本建议更换复用的 Pass 主密码，并预防性更换邮件、银行等重要账户密码。使用可信设备并更新合法使用方；这不代表所有已保存凭据均被盗。
   - title: 启用双重验证并保留恢复途径
-    hint: 在 my.pcloud.com > Settings > Security 启用 Two-factor authentication，确认账户密码，再输入短信接收号码或扫描验证器二维码，输入收到或生成的验证码并安全保存恢复码。如果只通过第三方账户登录、尚无账户密码，应先在官方登录页使用 Forgot password 流程设置密码。后续通知副本另建议重设已有 Pass 2FA：先通过已知官方支持核实并保留恢复途径，再关闭、重新启用 Pass 2FA，采用新的验证器配置并保存新备用码。确认新配置可用后再移除剩余恢复途径；这些步骤不能证明发生了 2FA 绕过。
+    hint: 通用 pCloud 账户配置是在 my.pcloud.com > Settings > Security 启用 Two-factor authentication，确认账户密码，再输入短信接收号码或扫描验证器二维码，输入收到或生成的验证码并安全保存恢复码。如果只通过第三方账户登录、尚无账户密码，应先在官方登录页使用 Forgot password 流程设置密码。后续通知副本另建议重设已有 Pass 2FA：先通过已知官方支持核实并保留恢复途径，再关闭、重新启用 Pass 2FA，采用新的验证器配置并保存新备用码。确认新配置可用后再移除剩余恢复途径；这些步骤不能证明发生了 2FA 绕过。
   - title: 拒绝后续钓鱼
     hint: pCloud 表示不会通过邮件、电话或聊天索要 Master Password 或恢复词。不要在回复通知或陌生客服消息时提供这些信息；自行打开官方服务核查。
 sources:
