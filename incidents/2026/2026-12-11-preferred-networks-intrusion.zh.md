@@ -4,7 +4,7 @@ tags: [Preferred Networks, AI, 云服务, 数据泄露]
 summary: Preferred Networks 确认系统遭未授权访问及部分信息外泄，AI 本地化平台及 Preferred Computing Platform 因紧急维护暂停。原因与范围仍在调查；Matlantis 称尚未发现其自身服务环境遭未授权访问。
 splash: 正在逐一核实影响的 PFN 客户及合作伙伴，以及使用其暂停的本地化与 AI 计算服务的用户。
 wipe: 向 PFN 核实个别通知，确认服务可用性及具体涉及的数据或凭据，再按实际影响采取措施。
-inTheWildNote: PFN 确认未授权访问及信息外泄；具体被利用漏洞未知。
+inTheWildNote: PFN 确认未授权访问及部分信息外泄；原因未公开。
 cves: []
 fixed: []
 timeline:
