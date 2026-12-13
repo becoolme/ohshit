@@ -39,6 +39,10 @@ sources:
   url: https://www.tokyodisneyresort.jp/attention/20261212/
   primary: true
   says: The three resort companies identify their eventos-backed service scope, shutdown from December 11, exclusions, ongoing investigation and published support route.
+- name: OLC group dated December 12 original report
+  url: https://www.olc.co.jp/ja/news/news_olc/20261212_1/main/0/link/20261212.pdf
+  primary: true
+  says: Dated report supports the same downstream scope, December 11 shutdown, exclusions and support instructions. Public PDF fetch timed out; the original was readable through the web reader.
 ---
 
 bravesoft confirms password-guessing access to one eventos administrator account, followed by viewing integration keys and using them to obtain registration data at **74 client organizations**. About **1.98 million personal-information records may have leaked**; that is a provisional record count, not a unique-person total. Confirmed unauthorized access and large potential data exposure support L4. No CVE, software patch version or technical IoCs are published.
