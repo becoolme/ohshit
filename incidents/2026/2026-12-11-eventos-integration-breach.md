@@ -23,9 +23,6 @@ timeline:
 - date: Dec 11, 2026
   title: Public disclosure and downstream service shutdowns
   body: bravesoft reports about 1.98 million potentially leaked records and normal service operation. Tokyo Disney Resort’s three companies stop their eventos-backed services from December 11 onward; this is not a shutdown of all resort services.
-- date: Dec 12, 2026
-  title: Tokyo Disney Resort publishes its affected-service list
-  body: The three companies report possible supplier-side leakage, no identified intrusion into their own systems and no identified secondary misuse. Exact fields and individual scope remain under investigation.
 checklist:
 - title: Confirm exposure with your event organizer
   hint: Use your established organizer contact or https://eventos.tokyo/inquiry/ (the resort notice gives replies 10:00–19:00, weekdays excluding holidays). Ask which registration fields and events apply. Reject unexpected email/SMS/call links and requests for personal information, even if they contain real booking details.
