@@ -1,6 +1,6 @@
 ---
 title: IIS 十二月漏洞可致未认证 RCE 及机密泄露；NemesIIS 已有利用报告
-summary: NemesIIS 可导致 ASP.NET Framework 未认证 RCE；Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 遥测至少 3,374 台服务器受影响。独立的 iis2bleed 可泄露内存或使主机崩溃。须安装匹配 .NET／Windows 更新、整机重启、调查持久化，轮换密钥／机密、恢复云身份并吊销会话。
+summary: NemesIIS 可导致 ASP.NET Framework 未认证 RCE；Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 遥测至少 3,395 台服务器受影响。独立的 iis2bleed 可泄露内存或使主机崩溃。须安装匹配 .NET／Windows 更新、整机重启、调查持久化，轮换密钥／机密、恢复云身份并吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
 inTheWildNote: 微软、CISA 及事件响应遥测确认 NemesIIS 利用；HTTP.sys 在野利用仍未确认。
@@ -42,8 +42,8 @@ timeline:
   title: Huntress 报告扩大后的有限遥测范围及持续访问风险
   body: 最新更新称至少 3,374 台服务器、约 3,051 家组织及 1,591 家合作伙伴涉及，近三分之一出现初始利用以外的活动。这是 Huntress 观察，不是全球受害者总数，也不能与其他厂商数字相加。初稿将观察起点列为 9 日，后续回溯改称 8 日。
 - date: 2026年12月12日
-  title: Unit 42 观察到 Exchange 遭 Sorry 勒索加密
-  body: 研究者将本次活动关联到 CVE-2026-142748；加载器与加密器驻留内存，通过 w3wp.exe 与 MSBuild.exe 执行。扩展名及勒索信与 Sorry 家族相符；未观察到本次活动横向移动或数据外传，不代表其他攻击均无此行为。另一次 Mallox 尝试被端点防护阻断。
+  title: 研究者报告 Sorry 勒索加密及修订后的遥测范围
+  body: Unit 42 将其 Exchange 活动关联到 CVE-2026-142748；加载器与加密器驻留内存，通过 w3wp.exe 与 MSBuild.exe 执行。扩展名及勒索信与 Sorry 家族相符；Unit 42 未观察到本次活动横向移动或数据外传，不代表其他攻击均无此行为。另一次 Mallox 尝试被端点防护阻断。Huntress 另报告停止支持的 Server 2012 R2 主机重新上线后遭勒索攻击；截至 13:33 UTC，其遥测至少 3,395 台服务器、约 3,066 家组织、1,584 家合作伙伴涉及，非全球总计。
 checklist:
 - title: 盘点暴露的运行时及 HTTP.sys 服务
   hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。 适用时还须安装 CVE-2026-105519 的独立 12 月 10 日带外修复，十九行 Windows／Visual Studio 对应见关联事件；此处 12 月 8 日阈值不能证明已防护该后续漏洞。
@@ -67,6 +67,8 @@ checklist:
   hint: 所引 Huntress CSV 有 45 个不同网络字段值、20 行 SHA-256（19 个不同哈希）；博客另提供请求／命令模式及后续持久化语境。全部非网络指标应对照两份完整原文。网络字段值：c05.45-39-198-18.sslip[.]io；kaquanhao.oss-cn-hongkong.aliyuncs[.]com；td-pool-01.f1push-eino.workers[.]dev；watchtowr[.]com；129.226.91[.]205；149.104.111[.]71；194.36.178[.]241；38.102.85[.]181；45.39.198[.]18；45.86.68[.]64；104.243.43[.]115:443；129.226.91[.]205:8081；132.243.175[.]158:8008；134.255.225[.]217:8082；149.56.17[.]168:8384；180.71.194[.]241:4999；180.71.194[.]241:5999；193.239.166[.]54:81；38.242.137[.]130:7000；59.96.60[.]100:6767；ftp://194.36.178[.]241/upsupx3.txt；hxxp://132.243.175[.]158:8008/FinalNimAgent.exe；hxxp://134.255.225[.]217:8082/get/IQUdpHFmpA/tesst.json；hxxp://134.255.225[.]217:8082/get/uicaNWXeUJ/netsrv.exe；hxxp://149.104.111[.]71/nw.exe；hxxp://149.104.111[.]71/x；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc.ps1；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/EfsRuntime.cs.gz?v=904f2ba6d5a4d7d1；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ps1；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc-result.json；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.err；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ok；hxxp://180.71.194[.]241:4999/s；hxxp://180.71.194[.]241:5999/s；hxxp://193.239.166[.]54:81/ip；hxxp://193.239.166[.]54:81/report；hxxp://193.239.166[.]54:81/report.php；hxxp://193.239.166[.]54:81/upsupx3.txt；hxxp://38.242.137[.]130:7000/get/J4I2BWp1pD/netsrv.exe；hxxp://45.39.198[.]18/install.ps1；hxxp://59.96.60[.]100:6767/f；hxxps://kaquanhao.oss-cn-hongkong.aliyuncs[.]com/svchost.exe；hxxps://pub-9156483da38d45109355f96a7ae12cc1.r2[.]dev/agent-windows.exe；hxxps://pub-9156483da38d45109355f96a7ae12cc1.r2[.]dev/agent-windows-stable；hxxps://un.info[.]np/users/app_protected_files/af8edbbd-f352-4266-b02d-8c58c5c2206b/profile/20261294730111.aspx。博客另列 MoneroOcean 矿池。这是来源清单，不是全部封禁列表，其中包含合法／共享域及普通工具，包括 watchtowr[.]com；需结合上下文和进程祖先，单一命中不能证明失陷。CSV 有截断的通用路径字段，一处 URL 关联哈希另带多余末尾 A；该产物应使用有效的独立 SHA-256 行及博客，不要采用畸形关联值。不要下载所列载荷或所谓被盗资料。
 - title: 对照 Sorry 指标并关联内存执行链
   hint: "保全内存、IIS／EDR 和进程证据，关联 w3wp.exe 启动 MSBuild.exe、X-ATOUXL 请求头、短暂项目文件、SQL Server／MySQL 服务停止与加密；不要仅凭磁盘上没有勒索程序排除。Unit 42 列出 13 行指标，网络项及完整关联清单为：168.144.137[.]247; 198.211.104[.]54; hxxp://198.211.104[.]54/data[.]js; X-ATOUXL; single_any; FileEncryptor20; C:\\ProgramData\\DeviceHealth_<10 hex characters>\\project.xml; C:\\Windows\\SystemTemp\\nemesis_url\\main_<PID>.txt; C:\\Windows\\Temp\\H_<6 hex characters>\\*.txt; \\Microsoft\\Windows\\DeviceHealth\\D<ID>; README.md SHA-256 c172cb49d6d903249d222772f912abe5b8f0334d402eb0a7f8011ad4c949a7fe; qTox 7584478F2ACF7AA64AFFAA5A6D486B83706F1602B2C2617A60287B1FB12E9A284B369A2AD0F4; .sorry (.tmpab/.tmpac temporary files)。路径中的字符数、PID 和 ID 是模式，不是固定文件名。单一命中不能证明失陷，未命中也不能排除；不要获取载荷。先按前述隔离、修补、密钥／会话处置及可信恢复流程响应，不能把 Mallox 被阻断当作所有勒索链均被阻断。"
+- title: 核查 Huntress 的一次性任务与 Sorry 恢复风险
+  hint: "关联 DeviceHealth 任务注册后立即触发、MSBuild.exe 以 SYSTEM 运行项目、csc.exe 读取临时命令文件、cvtres.exe 和 schtasks.exe /Delete；创建该高权限任务本身要求管理员权限。新增痕迹包括 C:\\ProgramData\\DeviceHealth_<ID>\\ 下 payload.dat、project.xml、task.xml，C:\\ProgramData\\DeviceHealth_marker_<id>.txt、C:\\Windows\\TEMP 下随机目录的命令文件、FileEncryptor20.dll（WindowsUpgrade.Upgrade）、Global\\WinSingle 互斥体及残留 C:\\test\\ 路径。排查发往 198.211.104[.]54 的原始 HTTP GET /favicon.ico、Host: google[.]com 和 Chrome- 开头的 User-Agent；google[.]com 是伪造 Host 值，不是据此确定的恶意目的地。端口未恢复，User-Agent 携带主机／密钥资料仅是研究者推测。结合前项完整 Sorry 指标及原文，不获取 payload.dat；任务和暂存文件可被自行删除。此任务是一次性启动器，不会在重启／登录后重跑，不能与前述其他植入物的循环看门狗混同。保持未修补／停止支持系统隔离，按可信重建或迁移、完整补丁及密钥／会话恢复流程完成后再联网；单一命中不能证明失陷，未命中也不能排除。 原文示例为任务 D4fa56c1087 及 C:\\ProgramData\\DeviceHealth_4fa56c1087\\project.xml。"
 sources:
 - name: Searchlight 初次 NemesIIS 披露
   says: 12 月 8 日披露：启用 ASP.NET 的默认 IIS 无需自定义应用即可被利用，影响 Server 2012–2025，12 月 2 日联合报告并暂缓技术细节。
@@ -91,7 +93,7 @@ sources:
 - name: Acronis TRU NemesIIS 活动报告第二版
   says: 12 月 10 日第二版，遥测截至 10:00 UTC；更正最早观察时间，列出密码窃取、自动重装植入、完整网络／哈希／主机指标，以及云身份／会话恢复；不代表所有主机均遭每种载荷。
 - name: Huntress NemesIIS 原始调查及完整更新历史
-  says: 更新历史包括 12 月 11 日 22:31 UTC 有限遥测 3,374 台、持久化及再入侵，带验证边界的源码／审计指引，以及密钥查找。早期未见窃取的有限观察不能覆盖后续活动，这些数字并非全球总计。
+  says: 更新历史保留 12 月 11 日 22:31 UTC 的 3,374 台快照，另于 12 月 12 日 13:33 UTC 报告 3,395 台、约 3,066 家组织及 1,584 家合作伙伴；新增 Server 2012 R2 上线后遭 Sorry 加密、一次性启动任务／加载器与带推测边界的通信分析，并保留持久化、源码／审计及密钥查找指引。早期未见窃取的有限观察不能覆盖后续活动，这些数字并非全球总计。
 - name: Huntress 维护的公开指标 CSV
   says: 研究人员维护，含 19 个不同独立 SHA-256 及 45 个不同网络字段值；存在重复及噪声／截断条目，与博客同一来源，不是独立佐证。
 - name: Unit 42 NemesIIS 调查及 12 月 12 日 Sorry 更新
@@ -160,3 +162,7 @@ Huntress 后续更新报告，截至 **12 月 11 日 22:31 UTC，至少 3,374 �
 **12 月 12 日勒索软件观察：** Unit 42 报告，一台存在 NemesIIS 漏洞的 Exchange 服务器遭利用并部署勒索软件，`.sorry` 扩展名和 `README.md` 勒索信与 Sorry 家族相符。攻击以请求头 `X-ATOUXL` 提供的地址加载 .NET 程序集，随后通过 `MSBuild.exe` 内联任务在内存中运行 `FileEncryptor20`；落地暂存文件很快被删除。其观察到的 Exchange 应用池使用 LocalSystem，攻击阶段在 Microsoft 签名进程中以 SYSTEM 运行；这不把所有 IIS 应用池身份一概视为 SYSTEM。数据库服务停止及 Exchange／IIS 目录加密可使邮件 Web 服务离线。
 
 研究者在本次 Sorry 活动中**未观察到横向移动或数据外传**，不能据此排除其他攻击中的窃取或宣称整个环境恢复。另一次 Mallox 勒索尝试被端点防护阻断，与上述 Sorry 加密成功应分开。Unit 42 未将这些入侵后活动统一归属某个攻击者，也未给出全球受害者／损失总量；互联网暴露实例不是已失陷人数。本文保留原有 Microsoft 产品和补丁对应，不采用该报告中较宽或相互不一致的平台概述替代厂商清单。
+
+**Huntress 的独立后续观察：** 12 月 12 日 Update #8 称，有限数量的 Windows Server 2012 R2 主机遭勒索攻击；这些主机此前已隔离并向组织告警，后续重新上线后遭加密。其截至 **12 月 12 日 13:33 UTC** 的累计遥测为**至少 3,395 台服务器、约 3,066 家组织、1,584 家合作伙伴**。这是新的提供商快照，不与保留的 12 月 11 日数字相加，也不代表全球范围；未将此主机组与 Unit 42 的 Exchange 个案认定为同一受害者。
+
+Huntress 的分析区分 `task.xml`（任务定义）、`project.xml`（MSBuild 内联加载器）与 `payload.dat`。任务注册时即触发，以 SYSTEM 启动，之后删除自身及暂存文件；它是**一次性启动器，不是重启／登录后重跑的持久化任务**。分析指出创建此任务需要管理员权限，不能由此将每次 NemesIIS 初始利用的权限一概视为 SYSTEM。研究者观察到加密与数据库服务停止；其关于原始 HTTP User-Agent 可能携带主机／密钥资料的判断明确属于推测，不当作已确认数据外传。隔离告警不能替代实际下线、修补或迁移，未完成恢复前重新联网可能再次受害。
