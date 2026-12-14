@@ -41,7 +41,7 @@ timeline:
   body: PostHog confirms the key theft and contact-data viewing, distinguishes potential exposures, and says affected users were contacted before disclosure. The advisory marks known attack routes fixed; no customer software version threshold is supplied.
 checklist:
 - title: Verify your individual notice and affected credentials
-  hint: Use your established PostHog channel or security@posthog.com; managed accounts can use their known PostHog Slack channel. Notices identify the provider and last four key characters. Match them to your own inventory and affected users; 760 notification recipients and 2,365 owners/admins are not unique affected-organization totals. PostHog says its incident emails come only from security@posthog.com and it will never ask you to send a key or password.
+  hint: Use your established PostHog channel or security@posthog.com; managed accounts can use their known PostHog Slack channel. The 760 project-key notices identify the provider and last four key characters; other notices have account-specific instructions. Match any key identifiers to your own inventory and affected users; 760 notification recipients and 2,365 owners/admins are not unique affected-organization totals. PostHog says its incident emails come only from security@posthog.com and it will never ask you to send a key or password.
 - title: Replace secrets in the services that issued them
   hint: 'Follow your notice. Replace AI provider keys saved in AI Observability settings: PostHog treats these encrypted keys as exposed and cannot revoke them for you. Also replace any secret sent in a prompt, event, trace, setup wizard, SQL query or notified plain destination field such as a webhook header. Use the issuing provider’s trusted controls to revoke the old key, create its replacement and update legitimate consumers. Verify old access is invalid; as a defensive check, review relevant provider usage/billing for unfamiliar activity. A key can belong to one of your users; coordinate with its owner.'
 - title: Review PostHog access and restore integrations through trusted flows
@@ -52,7 +52,7 @@ sources:
 - name: PostHog December 11 complete incident report
   url: https://posthog.com/blog/posthog-attack-dec-2026
   primary: true
-  says: Original UTC attack/response timeline, 329-key provider breakdown, 321 customer contact records, under 0.5% organization impact, confirmed versus potential exposures, notification populations and full customer actions.
+  says: Original UTC attack/response timeline, 329-key provider breakdown, 321 customers’ contact data, under 0.5% organization impact, confirmed versus potential exposures, notification populations and full customer actions.
 - name: PostHog PSA-2026-00003 security advisory
   url: https://posthog.com/handbook/company/security-advisories
   primary: true
