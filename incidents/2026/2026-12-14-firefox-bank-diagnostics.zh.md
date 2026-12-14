@@ -28,7 +28,7 @@ checklist:
 - title: 隔离浏览器并保全扩展清单
   hint: 如怀疑正在失陷，应断开受影响设备的网络。停止在受影响配置中办理银行业务或登录其他服务。向响应团队保全可用的 Firefox 配置 extensions.json、about:support 中的 ID、安装版本、相关代理／DNS 日志及交易记录，不执行样本。比对以下全部 20 个公开 ID，包括另行封禁的同族扩展；安装显示名可能不同。取证后在 about:addons 移除已识别扩展，不要重新启用封禁副本或放开银行站点限制。以下 ID 已去活化；比对清单或应用确切 ID 策略时，将 [.] 替换为字面点号，不要访问对应域名。ID：`verificacao-chavej@chavejverificacao[.]com`, `chavej-verificacao-completa@chavejverificacao[.]com`, `diagnostico-usuario@chavejverificacao[.]com`, `diagnostico-usuarios@websessiondiagnostic[.]com`, `cliente-usuario@chavejverificacao[.]com`, `empresas@diagnosticoweb[.]com`, `cliente@chronvera[.]com`, `chronverasedan@unosedan[.]com`, `corsasedan@corsasedan[.]com`, `cliente@bb[.]com[.]br`, `auditoria@bb[.]com[.]br`, `portal@bb[.]com[.]br`, `gestor@bb[.]com[.]br`, `parte@bb[.]com[.]br`, `juridica@bb[.]com[.]br`, `aporte@bb[.]com[.]br`, `grupo@bb[.]com[.]br`, `seg@bb[.]com[.]br`, `portalcliente@bb[.]com[.]br`, `diagnostico-usuario@websessiondiagnostic[.]com`。
 - title: 在干净设备撤销会话并更换暴露秘密
-  hint: 通过已知银行渠道更改 Banco do Brasil 的 chave J 登录密码及账户密码。要求银行终止会话、检查转账；如在意外覆盖弹窗中输入授权码，重新登记授权设备。对于全站采集变种，其他访问过的服务也应视为暴露：撤销会话／令牌，并更换安装期间输入的密码或秘密。移除扩展或仅改密码不能使已复制会话失效。联系已知客户经理，不使用冒充者的联系方式。
+  hint: 通过已知银行渠道更改 Banco do Brasil 的 chave J 登录密码及账户密码。要求银行终止会话、检查转账；如在意外覆盖弹窗中输入授权码，重新登记授权设备。对于全站采集变种，其他访问过的服务也应视为暴露：撤销会话／令牌，并更换该扩展处于已安装状态期间输入的密码或秘密。移除扩展或仅改密码不能使已复制会话失效。联系已知客户经理，不使用冒充者的联系方式。
 - title: 在受管银行业务设备封禁扩展 ID
   hint: 在 Firefox ExtensionSettings 中对每个确切 ID 设置 installation_mode 为 blocked，或使用已批准扩展白名单。Mozilla 文档说明，按 ID 封禁也会移除已安装副本。核实企业策略已生效及剩余扩展清单。扩展 ID 的 bb.com.br 后缀属于冒充线索，不代表银行认可；不要封禁银行的合法网站。尚无这些恶意扩展的修正版本。
 - title: 检索全部公开网络指标
