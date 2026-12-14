@@ -50,6 +50,9 @@ timeline:
 - date: 2026年12月13日
   title: 微软补充 Application Gateway 门户正则修正
   body: 微软在 WAF 公告回复中修正第一个门户正则，正文示例尚待更新。应用该修正并保留其余规则结构，验证实际阻断；这一临时措施不能替代修补。
+- date: 2026年12月13日
+  title: Unit 42 在蜜罐观察到重复加密及利用隐藏
+  body: 未修补 Exchange 蜜罐上新增四组活动，包括再次部署 Sorry、隐藏管理员访问、伪装且持久化的矿工，以及一次失败的矿工尝试。部分攻击者未修补就抑制利用响应，探测失败不代表处置完成。新的 Sorry 抓包确认进度信标包含主机名和用户名，不是已量化的客户数据窃取。
 - date: 2026年12月14日 06:17 UTC
   title: Etherscan 披露部分服务器遭利用
   body: 原始状态事件同时提及 NemesIIS 和 IIS2Bleed，确认服务器遭利用，并称已启动修补、密钥／凭据轮换及基础设施加固。范围和潜在影响仍在调查；未提供逐个 CVE 的利用轨迹，也未证实用户数据被窃、钱包失陷或资金损失。
@@ -78,6 +81,8 @@ checklist:
   hint: "保全内存、IIS／EDR 和进程证据，关联 w3wp.exe 启动 MSBuild.exe、X-ATOUXL 请求头、短暂项目文件、SQL Server／MySQL 服务停止与加密；不要仅凭磁盘上没有勒索程序排除。Unit 42 列出 13 行指标，网络项及完整关联清单为：168.144.137[.]247; 198.211.104[.]54; hxxp://198.211.104[.]54/data[.]js; X-ATOUXL; single_any; FileEncryptor20; C:\\ProgramData\\DeviceHealth_<10 hex characters>\\project.xml; C:\\Windows\\SystemTemp\\nemesis_url\\main_<PID>.txt; C:\\Windows\\Temp\\H_<6 hex characters>\\*.txt; \\Microsoft\\Windows\\DeviceHealth\\D<ID>; README.md SHA-256 c172cb49d6d903249d222772f912abe5b8f0334d402eb0a7f8011ad4c949a7fe; qTox 7584478F2ACF7AA64AFFAA5A6D486B83706F1602B2C2617A60287B1FB12E9A284B369A2AD0F4; .sorry (.tmpab/.tmpac temporary files)。路径中的字符数、PID 和 ID 是模式，不是固定文件名。单一命中不能证明失陷，未命中也不能排除；不要获取载荷。先按前述隔离、修补、密钥／会话处置及可信恢复流程响应，不能把 Mallox 被阻断当作所有勒索链均被阻断。"
 - title: 核查 Huntress 的一次性任务与 Sorry 恢复风险
   hint: "关联 DeviceHealth 任务注册后立即触发、MSBuild.exe 以 SYSTEM 运行项目、csc.exe 读取临时命令文件、cvtres.exe 和 schtasks.exe /Delete；创建该高权限任务本身要求管理员权限。新增痕迹包括 C:\\ProgramData\\DeviceHealth_<ID>\\ 下 payload.dat、project.xml、task.xml，C:\\ProgramData\\DeviceHealth_marker_<id>.txt、C:\\Windows\\TEMP 下随机目录的命令文件、FileEncryptor20.dll（WindowsUpgrade.Upgrade）、Global\\WinSingle 互斥体及残留 C:\\test\\ 路径。排查发往 198.211.104[.]54 的原始 HTTP GET /favicon.ico、Host: google[.]com 和 Chrome- 开头的 User-Agent；google[.]com 是伪造 Host 值，不是据此确定的恶意目的地。端口未恢复，User-Agent 携带主机／密钥资料仅是研究者推测。结合前项完整 Sorry 指标及原文，不获取 payload.dat；任务和暂存文件可被自行删除。此任务是一次性启动器，不会在重启／登录后重跑，不能与前述其他植入物的循环看门狗混同。保持未修补／停止支持系统隔离，按可信重建或迁移、完整补丁及密钥／会话恢复流程完成后再联网；单一命中不能证明失陷，未命中也不能排除。 原文示例为任务 D4fa56c1087 及 C:\\ProgramData\\DeviceHealth_4fa56c1087\\project.xml。"
+- title: 调查隐藏访问及 ASP.NET 缓存持久化
+  hint: Unit 42 的 12 月 12—13 日蜜罐后续新增 nms／nmsadm、EfsPotato 注入 dllhost.exe、启用 RDP／WinRM，以及将 WinSxS 中 default.aspx 改名为 defauIt.aspx（大写 I）的自删除任务；结合日志及内存排查。针对 YK／PHOENIX 矿工，检查 Temporary ASP.NET Files 和 preStartInitList.web 中在应用池启动时加载的 DLL，关联 ASPNET_Cache\iisexpress_worker.exe、改名的 XMRig 6.27.0 以及 80／443／3000 等端口的私有 TLS 中继。该缓存持久化不需要服务、任务或 Run 键。除 X-ATOUXL 外，Sorry 载荷地址请求头还有 X-BEEWOS、X-XPRKPD、X-JBWHIR，不应依赖固定头名。发往此前所列载荷主机的 /favicon.ico 进度请求在 User-Agent 中携带状态／主机／用户。Chrome-2.exe 矿工／蠕虫下载尝试在此个案失败，不是已确认蠕虫执行。HTTP 404 或空 HTTP 200 可能来自攻击者锁定，而非修补；没有告警或某个指标不代表安全，单一命中也不能定案。保留证据，完成上述修补／重启／密钥及会话恢复步骤，重新联网前验证可信恢复。
 - title: 通过核实过的渠道跟进 Etherscan 事件
   hint: 自行打开 status.etherscan.io 及其安全事件详情页，跟进实质更新。Etherscan 称绝不会索取私钥、助记词或钱包恢复短语；核实官方网站和消息，对主动发来的链接或请求保持谨慎。服务器披露未证实用户钱包或链上资产失陷，也不意味着应转移资产或提供钱包机密。
 sources:
@@ -104,7 +109,7 @@ sources:
 - name: Acronis TRU NemesIIS 活动报告第二版
   says: 12 月 10 日第二版，遥测截至 10:00 UTC；更正最早观察时间，列出密码窃取、自动重装植入、完整网络／哈希／主机指标，以及云身份／会话恢复；不代表所有主机均遭每种载荷。
 - name: Huntress NemesIIS 原始调查及完整更新历史
-  says: 更新历史保留 12 月 11 日 22:31 UTC 的 3,374 台快照，另于 12 月 12 日 13:33 UTC 报告 3,395 台、约 3,066 家组织及 1,584 家合作伙伴；新增 Server 2012 R2 上线后遭 Sorry 加密、一次性启动任务／加载器与带推测边界的通信分析，并保留持久化、源码／审计及密钥查找指引。早期未见窃取的有限观察不能覆盖后续活动，这些数字并非全球总计。
+  says: 更新历史保留 12 月 11 日 22:31 UTC 的 3,374 台快照，另于 12 月 12 日 13:33 UTC 报告 3,395 台、约 3,066 家组织及 1,584 家合作伙伴；新增 Server 2012 R2 上线后遭 Sorry 加密、一次性启动任务／加载器与带推测边界的通信分析，并保留持久化、源码／审计及密钥查找指引。早期未见窃取的有限观察不能覆盖后续活动，这些数字并非全球总计。 12 月 12—13 日蜜罐后续新增重复加密、进度信标、隐藏管理员访问、ASP.NET 缓存矿工持久化及失败投递；先前未见外传仅限当时活动。
 - name: Huntress 维护的公开指标 CSV
   says: 研究人员维护，含 19 个不同独立 SHA-256 及 45 个不同网络字段值；存在重复及噪声／截断条目，与博客同一来源，不是独立佐证。
 - name: Unit 42 NemesIIS 调查及 12 月 12 日 Sorry 更新
@@ -190,3 +195,8 @@ Huntress 的分析区分 `task.xml`（任务定义）、`project.xml`（MSBuild 
 **12 月 14 日具名受害者披露：** Etherscan 在 **06:17 UTC** 发布的原始状态事件称，在排查 NemesIIS 和 IIS2Bleed 背景下审查基础设施，发现部分服务器遭利用。团队已启动修补、安全密钥及凭据轮换和基础设施加固；范围及潜在影响仍在调查。声明未提供服务器数量、逐个 CVE 的利用轨迹、已确认用户数据窃取、钱包失陷或资金损失总量。因此，这增加了具名受害者，但不能证明每台受影响服务器都分别遭两个漏洞利用。它与先前 Health-ISAC 会员报告分开，也不将提供商遥测转换为全球总数。
 
 Etherscan 要求用户核实官方网站和联系渠道，警惕冒充与钓鱼，绝不会索取私钥、助记词或钱包恢复短语。区块浏览器运行正常不代表安全调查结束；披露并未要求用户转移资产、签署恢复交易或提供钱包机密。
+
+
+**12 月 12—13 日蜜罐后续：** Unit 42 在未修补的 Exchange 蜜罐观察到另外四组活动：再次 Sorry 加密、隐藏管理员访问、伪装且持久化的矿工，以及一次失败的矿工尝试。nms 攻击者改名 WinSxS 页面，令后续利用返回 HTTP 404；YK／PHOENIX 组件则在缺少秘密请求头时返回空 HTTP 200，以隐藏利用响应。这都不等于修补。PHOENIX 借 ASP.NET 编译缓存，在应用池启动时加载 DLL，不需要服务、计划任务或 Run 键。利用路径重新开放后曾再次遭加密，不能凭探测失败认定恢复完成。
+
+新的 Sorry 网络抓包识别出会变化的载荷地址请求头，以及包含状态、主机名和用户名的进度信标。这进一步限定了先前 12 月 12 日未观察到外传的结论，但不能据此认定存在未披露的客户数据集损失。研究者未找到可用于解密的密码学弱点。Chrome-2.exe 矿工／蠕虫下载尝试及另一失败矿工组均未在该蜜罐成功执行载荷。这些是有限范围观察，不代表已确认互联网范围蠕虫，也未将所有组归为同一攻击者。
