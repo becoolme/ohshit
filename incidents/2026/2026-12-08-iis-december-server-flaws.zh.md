@@ -3,7 +3,7 @@ title: IIS 十二月漏洞可致未认证 RCE 及机密泄露；NemesIIS 已有�
 summary: NemesIIS 可导致 ASP.NET Framework 未认证 RCE；Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 遥测至少 3,395 台服务器受影响。独立的 iis2bleed 可泄露内存或使主机崩溃。须安装匹配 .NET／Windows 更新、整机重启、调查持久化，轮换密钥／机密、恢复云身份并吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
-inTheWildNote: "NemesIIS 已确认；Health-ISAC 转述 HTTP.sys 会员利用报告，微软仍标记未利用。"
+inTheWildNote: NemesIIS 已确认；Health-ISAC 转述 HTTP.sys 会员利用报告，微软仍标记未利用。
 cves:
 - name: NemesIIS ASP.NET 运行时编译代码注入
   description: 未认证请求可将代码注入 ASP.NET Framework 动态编译。研究人员在启用 ASP.NET 的默认 IIS 上展示 RCE，无需自定义 ASP.NET 网站。.NET Core 和 .NET 5+ 不受影响。
@@ -53,6 +53,9 @@ timeline:
 - date: 2026年12月13日
   title: Unit 42 在蜜罐观察到重复加密及利用隐藏
   body: 未修补 Exchange 蜜罐上新增四组活动，包括再次部署 Sorry、创建隐藏管理员、伪装且持久化的矿工，以及一次失败的矿工尝试。部分攻击者未修补就抑制利用响应，探测失败不代表处置完成。新的 Sorry 抓包确认进度信标包含主机名和用户名，不是已量化的客户数据窃取。
+- date: 2026年12月13日
+  title: Unit 42 图示补充纯文本清单之外的排查信息
+  body: 12 月 12–13 日集群图给出来源地址、FTP 暂存、挖矿中继及仅检查执行的扫描者，并显示矿工改名为 csc_worker.exe。另一命令图展示被阻止的 certutil 下载及 Base64 分块重建尝试。扫描执行检查和投递失败应与植入物成功运行区分。
 - date: 2026年12月14日 06:17 UTC
   title: Etherscan 披露部分服务器遭利用
   body: 原始状态事件同时提及 NemesIIS 和 IIS2Bleed，确认服务器遭利用，并称已启动修补、密钥／凭据轮换及基础设施加固。范围和潜在影响仍在调查；未提供逐个 CVE 的利用轨迹，也未证实用户数据被窃、钱包失陷或资金损失。
@@ -78,13 +81,15 @@ checklist:
 - title: 对照 Huntress 指标，不将所有列出的服务当作恶意
   hint: 所引 Huntress CSV 有 45 个不同网络字段值、20 行 SHA-256（19 个不同哈希）；博客另提供请求／命令模式及后续持久化语境。全部非网络指标应对照两份完整原文。网络字段值：c05.45-39-198-18.sslip[.]io；kaquanhao.oss-cn-hongkong.aliyuncs[.]com；td-pool-01.f1push-eino.workers[.]dev；watchtowr[.]com；129.226.91[.]205；149.104.111[.]71；194.36.178[.]241；38.102.85[.]181；45.39.198[.]18；45.86.68[.]64；104.243.43[.]115:443；129.226.91[.]205:8081；132.243.175[.]158:8008；134.255.225[.]217:8082；149.56.17[.]168:8384；180.71.194[.]241:4999；180.71.194[.]241:5999；193.239.166[.]54:81；38.242.137[.]130:7000；59.96.60[.]100:6767；ftp://194.36.178[.]241/upsupx3.txt；hxxp://132.243.175[.]158:8008/FinalNimAgent.exe；hxxp://134.255.225[.]217:8082/get/IQUdpHFmpA/tesst.json；hxxp://134.255.225[.]217:8082/get/uicaNWXeUJ/netsrv.exe；hxxp://149.104.111[.]71/nw.exe；hxxp://149.104.111[.]71/x；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc.ps1；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/EfsRuntime.cs.gz?v=904f2ba6d5a4d7d1；hxxp://149.56.17[.]168:8384/t/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ps1；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/Administrator_svc-result.json；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.err；hxxp://149.56.17[.]168:8384/u/9bafd61523102b2ea0501f3a7b56f53a547aecbee3e5d180aaa85c265ae9aef5/recovery-stage.ok；hxxp://180.71.194[.]241:4999/s；hxxp://180.71.194[.]241:5999/s；hxxp://193.239.166[.]54:81/ip；hxxp://193.239.166[.]54:81/report；hxxp://193.239.166[.]54:81/report.php；hxxp://193.239.166[.]54:81/upsupx3.txt；hxxp://38.242.137[.]130:7000/get/J4I2BWp1pD/netsrv.exe；hxxp://45.39.198[.]18/install.ps1；hxxp://59.96.60[.]100:6767/f；hxxps://kaquanhao.oss-cn-hongkong.aliyuncs[.]com/svchost.exe；hxxps://pub-9156483da38d45109355f96a7ae12cc1.r2[.]dev/agent-windows.exe；hxxps://pub-9156483da38d45109355f96a7ae12cc1.r2[.]dev/agent-windows-stable；hxxps://un.info[.]np/users/app_protected_files/af8edbbd-f352-4266-b02d-8c58c5c2206b/profile/20261294730111.aspx。博客另列 MoneroOcean 矿池。这是来源清单，不是全部封禁列表，其中包含合法／共享域及普通工具，包括 watchtowr[.]com；需结合上下文和进程祖先，单一命中不能证明失陷。CSV 有截断的通用路径字段，一处 URL 关联哈希另带多余末尾 A；该产物应使用有效的独立 SHA-256 行及博客，不要采用畸形关联值。不要下载所列载荷或所谓被盗资料。
 - title: 对照 Sorry 指标并关联内存执行链
-  hint: "保全内存、IIS／EDR 和进程证据，关联 w3wp.exe 启动 MSBuild.exe、X-ATOUXL 请求头、短暂项目文件、SQL Server／MySQL 服务停止与加密；不要仅凭磁盘上没有勒索程序排除。Unit 42 列出 13 行指标，网络项及完整关联清单为：168.144.137[.]247; 198.211.104[.]54; hxxp://198.211.104[.]54/data[.]js; X-ATOUXL; single_any; FileEncryptor20; C:\\ProgramData\\DeviceHealth_<10 hex characters>\\project.xml; C:\\Windows\\SystemTemp\\nemesis_url\\main_<PID>.txt; C:\\Windows\\Temp\\H_<6 hex characters>\\*.txt; \\Microsoft\\Windows\\DeviceHealth\\D<ID>; README.md SHA-256 c172cb49d6d903249d222772f912abe5b8f0334d402eb0a7f8011ad4c949a7fe; qTox 7584478F2ACF7AA64AFFAA5A6D486B83706F1602B2C2617A60287B1FB12E9A284B369A2AD0F4; .sorry (.tmpab/.tmpac temporary files)。路径中的字符数、PID 和 ID 是模式，不是固定文件名。单一命中不能证明失陷，未命中也不能排除；不要获取载荷。先按前述隔离、修补、密钥／会话处置及可信恢复流程响应，不能把 Mallox 被阻断当作所有勒索链均被阻断。"
+  hint: 保全内存、IIS／EDR 和进程证据，关联 w3wp.exe 启动 MSBuild.exe、X-ATOUXL 请求头、短暂项目文件、SQL Server／MySQL 服务停止与加密；不要仅凭磁盘上没有勒索程序排除。Unit 42 列出 13 行指标，网络项及完整关联清单为：168.144.137[.]247; 198.211.104[.]54; hxxp://198.211.104[.]54/data[.]js; X-ATOUXL; single_any; FileEncryptor20; C:\ProgramData\DeviceHealth_<10 hex characters>\project.xml; C:\Windows\SystemTemp\nemesis_url\main_<PID>.txt; C:\Windows\Temp\H_<6 hex characters>\*.txt; \Microsoft\Windows\DeviceHealth\D<ID>; README.md SHA-256 c172cb49d6d903249d222772f912abe5b8f0334d402eb0a7f8011ad4c949a7fe; qTox 7584478F2ACF7AA64AFFAA5A6D486B83706F1602B2C2617A60287B1FB12E9A284B369A2AD0F4; .sorry (.tmpab/.tmpac temporary files)。路径中的字符数、PID 和 ID 是模式，不是固定文件名。单一命中不能证明失陷，未命中也不能排除；不要获取载荷。先按前述隔离、修补、密钥／会话处置及可信恢复流程响应，不能把 Mallox 被阻断当作所有勒索链均被阻断。
 - title: 核查 Huntress 的一次性任务与 Sorry 恢复风险
-  hint: "关联 DeviceHealth 任务注册后立即触发、MSBuild.exe 以 SYSTEM 运行项目、csc.exe 读取临时命令文件、cvtres.exe 和 schtasks.exe /Delete；创建该高权限任务本身要求管理员权限。新增痕迹包括 C:\\ProgramData\\DeviceHealth_<ID>\\ 下 payload.dat、project.xml、task.xml，C:\\ProgramData\\DeviceHealth_marker_<id>.txt、C:\\Windows\\TEMP 下随机目录的命令文件、FileEncryptor20.dll（WindowsUpgrade.Upgrade）、Global\\WinSingle 互斥体及残留 C:\\test\\ 路径。排查发往 198.211.104[.]54 的原始 HTTP GET /favicon.ico、Host: google[.]com 和 Chrome- 开头的 User-Agent；google[.]com 是伪造 Host 值，不是据此确定的恶意目的地。端口未恢复，User-Agent 携带主机／密钥资料仅是研究者推测。结合前项完整 Sorry 指标及原文，不获取 payload.dat；任务和暂存文件可被自行删除。此任务是一次性启动器，不会在重启／登录后重跑，不能与前述其他植入物的循环看门狗混同。保持未修补／停止支持系统隔离，按可信重建或迁移、完整补丁及密钥／会话恢复流程完成后再联网；单一命中不能证明失陷，未命中也不能排除。 原文示例为任务 D4fa56c1087 及 C:\\ProgramData\\DeviceHealth_4fa56c1087\\project.xml。"
+  hint: '关联 DeviceHealth 任务注册后立即触发、MSBuild.exe 以 SYSTEM 运行项目、csc.exe 读取临时命令文件、cvtres.exe 和 schtasks.exe /Delete；创建该高权限任务本身要求管理员权限。新增痕迹包括 C:\ProgramData\DeviceHealth_<ID>\ 下 payload.dat、project.xml、task.xml，C:\ProgramData\DeviceHealth_marker_<id>.txt、C:\Windows\TEMP 下随机目录的命令文件、FileEncryptor20.dll（WindowsUpgrade.Upgrade）、Global\WinSingle 互斥体及残留 C:\test\ 路径。排查发往 198.211.104[.]54 的原始 HTTP GET /favicon.ico、Host: google[.]com 和 Chrome- 开头的 User-Agent；google[.]com 是伪造 Host 值，不是据此确定的恶意目的地。端口未恢复，User-Agent 携带主机／密钥资料仅是研究者推测。结合前项完整 Sorry 指标及原文，不获取 payload.dat；任务和暂存文件可被自行删除。此任务是一次性启动器，不会在重启／登录后重跑，不能与前述其他植入物的循环看门狗混同。保持未修补／停止支持系统隔离，按可信重建或迁移、完整补丁及密钥／会话恢复流程完成后再联网；单一命中不能证明失陷，未命中也不能排除。 原文示例为任务 D4fa56c1087 及 C:\ProgramData\DeviceHealth_4fa56c1087\project.xml。'
 - title: 调查隐藏访问及 ASP.NET 缓存持久化
   hint: Unit 42 的 12 月 12—13 日蜜罐后续新增 nms／nmsadm、EfsPotato 注入 dllhost.exe、启用 RDP／WinRM，以及将 WinSxS 中 default.aspx 改名为 defauIt.aspx（大写 I）的自删除任务；结合日志及内存排查。针对 YK／PHOENIX 矿工，检查 Temporary ASP.NET Files 和 preStartInitList.web 中在应用池启动时加载的 DLL，关联 ASPNET_Cache\iisexpress_worker.exe、改名的 XMRig 6.27.0 以及 80／443／3000 等端口的私有 TLS 中继。该缓存持久化不需要服务、任务或 Run 键。除 X-ATOUXL 外，Sorry 载荷地址请求头还有 X-BEEWOS、X-XPRKPD、X-JBWHIR，不应依赖固定头名。发往此前所列载荷主机的 /favicon.ico 进度请求在 User-Agent 中携带状态／主机／用户。Chrome-2.exe 矿工／蠕虫下载尝试在此个案失败，不是已确认蠕虫执行。HTTP 404 或空 HTTP 200 可能来自攻击者锁定，而非修补；没有告警或某个指标不代表安全，单一命中也不能定案。保留证据，完成上述修补／重启／密钥及会话恢复步骤，重新联网前验证可信恢复。
 - title: 通过核实过的渠道跟进 Etherscan 事件
   hint: 自行打开 status.etherscan.io 及其安全事件详情页，跟进实质更新。Etherscan 称绝不会索取私钥、助记词或钱包恢复短语；核实官方网站和消息，对主动发来的链接或请求保持谨慎。服务器披露未证实用户钱包或链上资产失陷，也不意味着应转移资产或提供钱包机密。
+- title: 回溯排查时纳入原始图示指标
+  hint: Unit 42 图 2 共列出 13 个不同地址／网段：隐藏管理员来源 112.25.169[.]110；Sorry 来源 198.211.104[.]54 和 168.144.137[.]247；伪装矿工来源 104.28.248[.]88；投递失败来源 89.40.145[.]75 和 135.148.169[.]50；匿名 FTP 二阶段主机 45.12.53[.]205，路径 /gps[.]enc；载荷／C2 为 198.211.104[.]54:80/data[.]js；挖矿中继为 47.84.15[.]227:80、210.91.119[.]144:80、149.28.144[.]228:443；仅检查执行的扫描者为 194.5.82[.]0/24、132.243.219[.]70、91.121.223[.]40。这些是有日期的观察，不是对地址归属始终恶意的判断。同图补充 iisexpress_worker.exe 之后的 csc_worker.exe。分块投递图另给出 hxxp://45.248.9[.]172:8518/image/tools/cve[.]exe、C:\Windows\Temp\svc.exe 和 %TEMP%\cve.exe_0.b64／cve.exe_1.b64。certutil 直接下载被阻止，重建属于尝试，不能称为后门已确认执行。结合日志、进程和网络上下文核对，保全证据，不要下载载荷。命中本身不证明失陷，未命中也不能排除；保留此前全部指标及补丁／重启／密钥／会话／重建指引。
 sources:
 - name: Searchlight 初次 NemesIIS 披露
   says: 12 月 8 日披露：启用 ASP.NET 的默认 IIS 无需自定义应用即可被利用，影响 Server 2012–2025，12 月 2 日联合报告并暂缓技术细节。
@@ -120,6 +125,10 @@ sources:
   says: 发布于 12 月 14 日 06:17 UTC；在同时提及两个漏洞的背景下披露服务器遭利用，已启动处置，影响范围调查仍在继续，并提供用户反钓鱼建议。未提供逐个 CVE 的利用轨迹、用户数据或钱包损失总量。
 - name: Etherscan 原始公开披露帖
   says: 同一厂商声明及状态详情链接，不是独立证据来源。帖子所示编辑时间未附时区，不用作事件时间。
+- name: Unit 42 四集群原始图 2
+  says: 直接阅读原图：13 个不同来源／暂存／中继／扫描地址或网段、准确端口／路径、nmsadm／缓存持久化及矿工替换。仅检查执行的扫描流量和投递失败分别标注；不是受害者数量，也不代表地址始终恶意。
+- name: Unit 42 分块投递原始命令图
+  says: 给出 certutil 下载地址、svc.exe 路径及 Base64 分块文件名；配图说明／正文称直接下载被阻止并尝试重建，不是后门成功执行。
 ---
 
 这是 Microsoft 十二月八日发布批次中的两项不同平台漏洞，本文按 CERT-EU 2026-024 公告合并记录。**NemesIIS** 是 IIS 与 .NET Framework 上 ASP.NET 的认证前代码执行链，可使用 Windows 已有 ASPX 文件，因此没有自定义 ASP.NET 应用并不能排除风险。仍需启用 ASP.NET，不代表每台 Windows 都暴露。**ASP.NET Core 和 .NET 5+ 不在该漏洞范围内。**
@@ -200,3 +209,5 @@ Etherscan 要求用户核实官方网站和联系渠道，警惕冒充与钓鱼�
 **12 月 12—13 日蜜罐后续：** Unit 42 在未修补的 Exchange 蜜罐观察到另外四组活动：再次 Sorry 加密、创建隐藏管理员、伪装且持久化的矿工，以及一次失败的矿工尝试。nms 攻击者改名 WinSxS 页面，令后续利用返回 HTTP 404；YK／PHOENIX 组件则在缺少秘密请求头时返回空 HTTP 200，以隐藏利用响应。这都不等于修补。该个案中 RDP 和 WinRM 无法从互联网访问，因此隐藏的 nmsadm 账户未被使用。PHOENIX 借 ASP.NET 编译缓存，在应用池启动时加载 DLL，不需要服务、计划任务或 Run 键。利用路径重新开放后曾再次遭加密，不能凭探测失败认定恢复完成。
 
 新的 Sorry 网络抓包识别出会变化的载荷地址请求头，以及包含状态、主机名和用户名的进度信标。这进一步限定了先前 12 月 12 日未观察到外传的结论，但不能据此认定存在未披露的客户数据集损失。研究者未找到可用于解密的密码学弱点。Chrome-2.exe 矿工／蠕虫下载尝试及另一失败矿工组均未在该蜜罐成功执行载荷。这些是有限范围观察，不代表已确认互联网范围蠕虫，也未将所有组归为同一攻击者。
+
+**原始图示排查补正：** 纯文本清单遗漏了 Unit 42 图示中的网络及文件指标。图 2 区分成功集群、投递失败及仅检查执行的扫描者；现已在清单补入其 13 个不同地址／网段和各自角色，以及另一张下载被阻止图中的地址及文件名。同图还显示后续矿工替换名 csc_worker.exe。这些是对既有有日期观察的补充，不是新增受害者数量，不证明每个扫描者都安装了恶意软件，也不表示所列基础设施当前仍由攻击者控制。此前补丁、隔离、密钥／会话恢复及可信重建要求继续适用。
