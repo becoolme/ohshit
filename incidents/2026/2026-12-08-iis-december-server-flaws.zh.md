@@ -50,6 +50,9 @@ timeline:
 - date: 2026年12月13日
   title: 微软补充 Application Gateway 门户正则修正
   body: 微软在 WAF 公告回复中修正第一个门户正则，正文示例尚待更新。应用该修正并保留其余规则结构，验证实际阻断；这一临时措施不能替代修补。
+- date: 2026年12月14日 06:17 UTC
+  title: Etherscan 披露部分服务器遭利用
+  body: 原始状态事件同时提及 NemesIIS 和 IIS2Bleed，确认服务器遭利用，并称已启动修补、密钥／凭据轮换及基础设施加固。范围和潜在影响仍在调查；未提供逐个 CVE 的利用轨迹，也未证实用户数据被窃、钱包失陷或资金损失。
 checklist:
 - title: 盘点暴露的运行时及 HTTP.sys 服务
   hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。 适用时还须安装 CVE-2026-105519 的独立 12 月 10 日带外修复，十九行 Windows／Visual Studio 对应见关联事件；此处 12 月 8 日阈值不能证明已防护该后续漏洞。
@@ -75,6 +78,8 @@ checklist:
   hint: "保全内存、IIS／EDR 和进程证据，关联 w3wp.exe 启动 MSBuild.exe、X-ATOUXL 请求头、短暂项目文件、SQL Server／MySQL 服务停止与加密；不要仅凭磁盘上没有勒索程序排除。Unit 42 列出 13 行指标，网络项及完整关联清单为：168.144.137[.]247; 198.211.104[.]54; hxxp://198.211.104[.]54/data[.]js; X-ATOUXL; single_any; FileEncryptor20; C:\\ProgramData\\DeviceHealth_<10 hex characters>\\project.xml; C:\\Windows\\SystemTemp\\nemesis_url\\main_<PID>.txt; C:\\Windows\\Temp\\H_<6 hex characters>\\*.txt; \\Microsoft\\Windows\\DeviceHealth\\D<ID>; README.md SHA-256 c172cb49d6d903249d222772f912abe5b8f0334d402eb0a7f8011ad4c949a7fe; qTox 7584478F2ACF7AA64AFFAA5A6D486B83706F1602B2C2617A60287B1FB12E9A284B369A2AD0F4; .sorry (.tmpab/.tmpac temporary files)。路径中的字符数、PID 和 ID 是模式，不是固定文件名。单一命中不能证明失陷，未命中也不能排除；不要获取载荷。先按前述隔离、修补、密钥／会话处置及可信恢复流程响应，不能把 Mallox 被阻断当作所有勒索链均被阻断。"
 - title: 核查 Huntress 的一次性任务与 Sorry 恢复风险
   hint: "关联 DeviceHealth 任务注册后立即触发、MSBuild.exe 以 SYSTEM 运行项目、csc.exe 读取临时命令文件、cvtres.exe 和 schtasks.exe /Delete；创建该高权限任务本身要求管理员权限。新增痕迹包括 C:\\ProgramData\\DeviceHealth_<ID>\\ 下 payload.dat、project.xml、task.xml，C:\\ProgramData\\DeviceHealth_marker_<id>.txt、C:\\Windows\\TEMP 下随机目录的命令文件、FileEncryptor20.dll（WindowsUpgrade.Upgrade）、Global\\WinSingle 互斥体及残留 C:\\test\\ 路径。排查发往 198.211.104[.]54 的原始 HTTP GET /favicon.ico、Host: google[.]com 和 Chrome- 开头的 User-Agent；google[.]com 是伪造 Host 值，不是据此确定的恶意目的地。端口未恢复，User-Agent 携带主机／密钥资料仅是研究者推测。结合前项完整 Sorry 指标及原文，不获取 payload.dat；任务和暂存文件可被自行删除。此任务是一次性启动器，不会在重启／登录后重跑，不能与前述其他植入物的循环看门狗混同。保持未修补／停止支持系统隔离，按可信重建或迁移、完整补丁及密钥／会话恢复流程完成后再联网；单一命中不能证明失陷，未命中也不能排除。 原文示例为任务 D4fa56c1087 及 C:\\ProgramData\\DeviceHealth_4fa56c1087\\project.xml。"
+- title: 通过核实过的渠道跟进 Etherscan 事件
+  hint: 自行打开 status.etherscan.io 及其安全事件详情页，跟进实质更新。Etherscan 称绝不会索取私钥、助记词或钱包恢复短语；核实官方网站和消息，对主动发来的链接或请求保持谨慎。服务器披露未证实用户钱包或链上资产失陷，也不意味着应转移资产或提供钱包机密。
 sources:
 - name: Searchlight 初次 NemesIIS 披露
   says: 12 月 8 日披露：启用 ASP.NET 的默认 IIS 无需自定义应用即可被利用，影响 Server 2012–2025，12 月 2 日联合报告并暂缓技术细节。
@@ -106,6 +111,10 @@ sources:
   says: 直接观察到 CVE-2026-142748 在 Exchange 上投递 Sorry 勒索软件，列出内存链与 13 行指标，并另报 Mallox 尝试被阻断；未观察到本次 Sorry 活动横向移动或外传。暴露扫描不代表实际受害者总数，产品／修复范围仍以 Microsoft 公告为准。
 - name: Health-ISAC 12 月 11 日告警的 AHA 公开副本
   says: 转述会员报告 CVE-2026-145705 正遭利用；未公开个案技术证据，非 Microsoft／CISA 的利用确认。应与当前厂商元数据及 KEV 状态区分。
+- name: Etherscan 原始安全事件详情
+  says: 发布于 12 月 14 日 06:17 UTC；在同时提及两个漏洞的背景下披露服务器遭利用，已启动处置，影响范围调查仍在继续，并提供用户反钓鱼建议。未提供逐个 CVE 的利用轨迹、用户数据或钱包损失总量。
+- name: Etherscan 原始公开披露帖
+  says: 同一厂商声明及状态详情链接，不是独立证据来源。帖子所示编辑时间未附时区，不用作事件时间。
 ---
 
 这是 Microsoft 十二月八日发布批次中的两项不同平台漏洞，本文按 CERT-EU 2026-024 公告合并记录。**NemesIIS** 是 IIS 与 .NET Framework 上 ASP.NET 的认证前代码执行链，可使用 Windows 已有 ASPX 文件，因此没有自定义 ASP.NET 应用并不能排除风险。仍需启用 ASP.NET，不代表每台 Windows 都暴露。**ASP.NET Core 和 .NET 5+ 不在该漏洞范围内。**
@@ -176,3 +185,8 @@ Huntress 后续更新报告，截至 **12 月 11 日 22:31 UTC，至少 3,374 �
 Huntress 的分析区分 `task.xml`（任务定义）、`project.xml`（MSBuild 内联加载器）与 `payload.dat`。任务注册时即触发，以 SYSTEM 启动，之后删除自身及暂存文件；它是**一次性启动器，不是重启／登录后重跑的持久化任务**。分析指出创建此任务需要管理员权限，不能由此将每次 NemesIIS 初始利用的权限一概视为 SYSTEM。研究者观察到加密与数据库服务停止；其关于原始 HTTP User-Agent 可能携带主机／密钥资料的判断明确属于推测，不当作已确认数据外传。隔离告警不能替代实际下线、修补或迁移，未完成恢复前重新联网可能再次受害。
 
 **12 月 11 日报告：** AHA 公开分发的 Health-ISAC 原始告警称，收到会员关于 **CVE-2026-145705 正遭利用**的报告，但未提供可供独立核实的个案技术证据。当前 Microsoft 仍将其标记为未遭利用，KEV 也未收录此编号；应保留这一来源差异，不能把会员报告当作厂商／CISA 已确认。
+
+
+**12 月 14 日具名受害者披露：** Etherscan 在 **06:17 UTC** 发布的原始状态事件称，在排查 NemesIIS 和 IIS2Bleed 背景下审查基础设施，发现部分服务器遭利用。团队已启动修补、安全密钥及凭据轮换和基础设施加固；范围及潜在影响仍在调查。声明未提供服务器数量、逐个 CVE 的利用轨迹、已确认用户数据窃取、钱包失陷或资金损失总量。因此，这增加了具名受害者，但不能证明每台受影响服务器都分别遭两个漏洞利用。它与先前 Health-ISAC 会员报告分开，也不将提供商遥测转换为全球总数。
+
+Etherscan 要求用户核实官方网站和联系渠道，警惕冒充与钓鱼，绝不会索取私钥、助记词或钱包恢复短语。区块浏览器运行正常不代表安全调查结束；披露并未要求用户转移资产、签署恢复交易或提供钱包机密。
