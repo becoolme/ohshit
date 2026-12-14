@@ -7,9 +7,9 @@ tags:
 - Solana
 - DeFi
 - price manipulation
-summary: Hylo’s preliminary report confirms an exchange-rate exploit burned 9,863,670 hyUSD from the Earn Pool. Estimated attacker proceeds are $5.19M, not the whole pool loss. Hylo paused at 22:29 UTC on December 11 and offered a conditional 10% bounty. No verified patch, reopening, repayment or compensation completion is published in these notices.
-splash: Hylo Earn Pool absorbed rebalancing losses from manipulated hyloSOL pricing; other vaults have separate, preliminary scope claims.
-wipe: Verify the official pause and incident updates, preserve position/transaction records and await a verified fix and recovery plan.
+summary: 'Hylo confines direct losses to Earn Pool: 9,863,670 hyUSD burned, with estimated attacker proceeds of $5.19M. It plans sequential xBTC/xHYPE/xZEC/xONYC reopening; xSOL awaits engineering/security checks and eHYUSD a holder plan. Its conditional 10% bounty is not repayment; no completed reopening or compensation is confirmed.'
+splash: Earn Pool/eHYUSD bears the direct exploit loss; Hylo says xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD remain fully collateralized.
+wipe: Preserve records; verify actual reopening market by market. xSOL and eHYUSD remain paused pending separate security and holder decisions.
 inTheWild: 'yes'
 inTheWildNote: Hylo confirms protocol exploitation; loss allocation and tracing remain preliminary.
 cves: []
@@ -33,9 +33,18 @@ timeline:
 - date: Dec 12, 07:58–08:03 UTC
   title: Two onward transfers move 1,428 ETH to another wallet
   body: Bitquery and Solana Tracker report the movement from the wallet Hylo identified. Original Ethereum records confirm 1 ETH at 07:58:11 UTC and 1,427 ETH at 08:03:23 UTC to 0x22280a2c4e20d3c70b934dc37f38e5359cb2e138. This is onward movement, not a second loss or a return to affected users.
+- date: Dec 12, 13:15–14:01 UTC
+  title: Team reports conversion and a yield-vault deposit
+  body: Hylo says 1,428 ETH was converted to 2.08M USDS at 13:15 UTC and a deposit into Sky’s sUSDS vault was initiated at 14:01 UTC. Its 2,741 ETH/67,221 DAI original-wallet balance is a publication-time snapshot, not recovered funds or a current balance.
+- date: Dec 12, 2026
+  title: Team bounds direct losses to Earn Pool
+  body: Hylo confines direct exploit losses to eHYUSD and says xSOL, xBTC, xHYPE, xZEC, xONYC and hyUSD remain fully collateralized. This does not establish reopened markets or completed holder compensation.
+- date: Dec 13, 2026
+  title: Four markets planned for sequential reopening; two remain paused
+  body: After an internal audit and partner/auditor consultations, Hylo plans xBTC/xHYPE/xZEC/xONYC reopening one at a time, attributing their exclusion from the exploited LST discrepancy to collateral-specific Pyth feeds. xSOL awaits engineering/security checks; eHYUSD awaits approval of a holder plan. No completed restart or exact schedule is supplied.
 checklist:
 - title: Verify protocol status and the scope of your exposure
-  hint: Use Hylo’s established official account and your existing application bookmarks to check its emergency pause and subsequent incident notices. Compare Earn Pool/eHYUSD positions and hyloSOL exposure with your own records; the team says rebalancing losses were settled against the Earn Pool. Its preliminary cbBTC/HYPE/ZEC/ONyc vault statement is not a guarantee for every token, position or external trading venue. The cited notices provide no verified fixed program version, reopening time or universal withdrawal workaround.
+  hint: Use Hylo’s established official account and existing application bookmarks; compare Earn Pool/eHYUSD positions with your own records. Hylo confines direct losses to Earn Pool and says xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD remain fully collateralized. Its December13 plan is sequential xBTC/xHYPE/xZEC/xONYC reopening, not a completed restart. Confirm each market’s actual activation before transacting. xSOL awaits engineering/security checks; eHYUSD awaits an approved holder plan. No exact schedule, fixed program version or universal withdrawal workaround is supplied; collateralization is not permission to bypass a pause.
 - title: Preserve records before seeking support or making a claim
   hint: Retain your wallet’s public addresses, transaction signatures, deposit/withdrawal history, position balances and timestamps from before and after December 11 22:16 UTC. Compare them with official scope and any later eligibility/compensation process. Keep hyUSD units, token market value, pool losses, protocol fees and net attacker proceeds separate. Do not send seed phrases, private keys or a recovery payment to anyone claiming to accelerate compensation.
 - title: Use the team’s tracing indicators with their stated limits
@@ -83,20 +92,37 @@ sources:
   url: https://etherscan.io/tx/0xb69f3799d12958112e9fdd3d70545ecde15a5fa542e7b5731e7a5b288a3d2891
   primary: true
   says: Success, December 12 08:03:23 UTC, 1,427 ETH between the same two addresses. Dollar labels and current balances are not used as incident-loss estimates.
-updated: '2026-12-13'
+- name: Hylo December 12 investigation update
+  url: https://x.com/hylo_so/status/2131783639587340650
+  primary: true
+  says: Confirms onward wallet, timed ETH-to-USDS conversion, initiated sUSDS deposit, bounded original-wallet snapshot and ongoing tracing/fix work; public HTML read after web-reader failure.
+- name: Hylo December 12 direct-loss scope statement
+  url: https://x.com/hylo_so/status/2131825879240335670
+  primary: true
+  says: Direct losses confined to eHYUSD; six named markets/tokens fully collateralized in the team’s assessment. No completed reopening or compensation.
+- name: Hylo December 13 market-status statement
+  url: https://x.com/hylo_so/status/2132185322440315248
+  primary: true
+  says: Plans four sequential reopenings after internal audit and partner/auditor consultations; Pyth/LST distinction, xSOL security hold and eHYUSD holder-plan hold. No exact schedule; displayed time has no stated timezone.
+updated: '2026-12-14'
 ---
 
 Hylo’s December 12 preliminary disclosure confirms a **protocol exploit**, rather than an inference based solely on suspicious transfers. The team dates the attack to **December 11 at 22:16 UTC**, with eleven flash-loan transactions from one wallet in twelve seconds, and an emergency pause at **22:29 UTC**. The public-report date is distinct from the attack date.
 
-The team attributes the flaw to inconsistent hyloSOL valuation: some operations used its live stake-pool exchange rate and others an epoch-stored rate. It says the attacker manipulated the underlying rate to create roughly a 13% gap. The protocol treated the resulting shortfall as rebalancing losses and settled them against the Earn Pool. This is the team’s preliminary explanation; the cited notices do not publish a completed independent code review or a verified fixed program version.
+The team attributes the flaw to inconsistent hyloSOL valuation: some operations used its live stake-pool exchange rate and others an epoch-stored rate. It says the attacker manipulated the underlying rate to create roughly a 13% gap. The protocol treated the resulting shortfall as rebalancing losses and settled them against the Earn Pool. This is the team’s preliminary explanation; the notices do not publish a completed independent code-review report or a verified fixed program version. The later market notice reports an internal audit and consultations with its auditor, not publication of an independent audit report.
 
 **9,863,670 hyUSD was burned from the Earn Pool.** Hylo’s estimated economic allocation is **$5.19M net attacker proceeds**, **$2.68M protocol fees retained by Hylo**, **$1.61M additional underlying value for hyloSOL holders**, and **$380K in fees, execution costs and price impact**. These preliminary, rounded dollar estimates are not interchangeable with the token-unit burn, the current market value of hyUSD or the destination wallet’s total holdings. The team says cbBTC, HYPE, ZEC and ONyc collateral vaults were unaffected; that is a bounded vault claim, not a guarantee for every user’s position.
 
 Hylo traces thirty-six bridge transactions and identifies an Ethereum destination subsequently linked to the funding wallet. Its **December 11 22:55 UTC** snapshot of roughly 4,169 ETH and 67,221 DAI includes initial capital. A transfer trail cannot establish the person controlling a wallet, and that snapshot does not establish current balances or final loss. The incident’s serious rating reflects confirmed exploitation and a material pool loss, without attributing an actor or claiming a platform-wide private-key breach.
 
-The team later offers a **10% bounty conditional on returning 90% within 48 hours**, and otherwise says it intends to work with law enforcement and exchanges. The offer does not establish repayment, an agreed settlement or funded compensation. The cited notices contain no confirmed reopening, patch, completed repayment or compensation outcome. Preserve records and monitor original remediation and recovery announcements through established channels.
+The team later offers a **10% bounty conditional on returning 90% within 48 hours**, and otherwise says it intends to work with law enforcement and exchanges. The offer does not establish repayment, an agreed settlement or funded compensation. The December13 notice plans a partial reopening, without confirming completed activation, a published fixed program version, repayment or compensation. Preserve records and monitor original remediation and recovery announcements through established channels.
 
 
 The original **December 11 22:55 UTC** balance is a historical snapshot. Bitquery and Solana Tracker subsequently report **1,428 ETH moving to 0x22280a2c4e20d3c70b934dc37f38e5359cb2e138 on December 12**. The two original Ethereum records confirm **1 ETH at 07:58:11 UTC** and **1,427 ETH at 08:03:23 UTC** from the wallet Hylo identified. These transfers extend the trail; they do not add another 1,428 ETH to the exploit loss, identify a person or establish repayment to users. Neither that old balance nor a later researcher snapshot should be presented as a live balance.
 
 The tracing inventories differ. Hylo initially states **36 bridge transactions**, and Bitquery describes 36 Relay transfers. Solana Tracker counts **37 successful transfers: 36 Relay and one Mayan**, separately excluding a refunded attempt. Retain these as attributed counts; the researcher inventory is not a vendor correction. Its service labels and upstream funding links do not establish that an exchange, bridge or linked wallet participated in the attack.
+
+
+**December12–13 team updates:** Hylo now confines direct losses to Earn Pool/eHYUSD and says xSOL, xBTC, xHYPE, xZEC, xONYC and hyUSD remain fully collateralized. It reports converting the onward 1,428 ETH into 2.08M USDS at December12 13:15 UTC and initiating an sUSDS deposit at 14:01 UTC. Neither is repayment. Its 2,741 ETH/67,221 DAI original-wallet balance is a dated publication snapshot.
+
+After an internal audit and partner/auditor consultations, Hylo plans to reopen xBTC, xHYPE, xZEC and xONYC sequentially. The team says their collateral-specific Pyth feeds avoid the exploited LST discrepancy. **xSOL remains paused for engineering/security checks; eHYUSD remains paused until a holder plan is approved.** This is a plan, without confirmed activation or an exact schedule; full collateralization is separate from availability and compensation.
