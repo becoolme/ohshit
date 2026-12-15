@@ -1,17 +1,17 @@
 ---
-title: Researcher reports NFT drains through old NiftyConnect marketplace approvals
-level: 3
+title: "NiftyConnect approval exploit: first theft confirmed, later transfer scope and intent differ"
+level: 4
 date: 2026-12-14
 tags:
   - NiftyConnect
   - NFT
   - Ethereum
   - approvals
-summary: "Quit reports NFT drains through old NiftyConnect approvals. Anceta traces 372 NFTs from 78 owner addresses: 29 in a first wave and 343 in a second whose theft-versus-rescue status is unresolved. Revoke the old Ethereum spender for each affected collection; disconnecting is insufficient. This is not a confirmed total of stolen NFT value."
+summary: Chainalysis confirms 29 NFTs stolen through old NiftyConnect approvals. Anceta traces 372 transfers by its earlier cutoff; OnchainBeat later reports at least 595 from 119 wallets, unverified. Some later transfers may be rescue. Revoke the old Ethereum spender per collection; disconnecting is insufficient.
 splash: Ethereum NFT holders with remaining collection or token approvals to the old NiftyConnect exchange contract.
 wipe: Check Ethereum NFT approvals and revoke the old NiftyConnect spender for every affected collection; verify the confirmed result.
-inTheWild: disputed
-inTheWildNote: Quit reports drains; tracing corroborates transfers but leaves the second wave unresolved.
+inTheWild: yes
+inTheWildNote: Chainalysis confirms the first 29-NFT theft; later transfers are not all proven malicious.
 cves: []
 fixed: []
 timeline:
@@ -21,6 +21,12 @@ timeline:
   - date: Dec 14, 2026
     title: Independent tracing separates two transfer waves
     body: "Anceta counts 372 NFTs from 78 owner addresses across 43 transactions: 29 from six addresses, then 343 from 74 with two addresses overlapping. Four first-wave sales yielded about 8.76 ETH. The second wave may be theft or rescue; neither its value nor the actor’s identity is established. Read through 16:22 UTC, not a current total."
+  - date: Dec 14, 2026
+    title: Chainalysis confirms the first theft and reports another actor
+    body: Chainalysis confirms 29 NFTs stolen and four sold for about $12.9K, with Railgun funding and proceeds flow. It also reports 434 NFTs/74 victims using a similar method, without naming that contract or address; that count cannot simply be added to the NiftyConnect transfer sets.
+  - date: Dec 15, 2026
+    title: Later report expands transfer scope at a later cutoff
+    body: OnchainBeat updates its own event-log count to at least 595 NFTs from 119 wallets, adding 223 NFTs from five more addresses between 18:00 and 23:50 UTC on December 14. Its cutoff is December 15, 03:32 UTC. This later count is unverified independently and does not establish that every transfer was theft.
 checklist:
   - title: Revoke the identified spender across your affected NFT collections
     hint: On Ethereum, inspect approvals to 0xad7ce050e176fdf23520330f0e7f342276b3c891. Independently open Revoke.cash or Etherscan’s Token Approvals page, enter your public wallet address and check ERC-721 and ERC-1155 permissions, including Show all approvals on Etherscan. Search the full spender address; for collection-wide permission, revoke with setApprovalForAll(spender, false) on each affected NFT collection, not on the exchange contract. Review the transaction and network in your wallet, pay the network gas fee and verify confirmation and the resulting permission. Never supply a seed phrase or private key.
@@ -61,17 +67,29 @@ sources:
     says: CSV lists 43 transfer transactions, four sales and three funding/proceeds transfers with explicit UTC; transfer sums 29 + 343. Does not disclose victim addresses, prove named actors, or value the 343 NFTs.
     url: https://anceta.com/research/niftyconnect-exploit-372-nfts-traced/data.csv
     primary: true
+  - name: Chainalysis original NFT-theft investigation statement
+    says: December 14 primary confirmation of 29 NFT theft/four sales about $12.9K and Railgun trail. Another reported actor took 434 NFTs from 74 victims using a similar method; no address/contract supplied for that independently unverified figure. Does not establish all 372/595 transfers as malicious.
+    url: https://x.com/chainalysis/status/2132525802398900440
+    primary: true
+  - name: OnchainBeat later event-log analysis and correction
+    says: Updated December 15, 03:45 UTC; reports at least 595 NFTs/119 wallets through named NiftyConnect contract, seven taking addresses, adding 223 evening transfers; cutoff 03:32 UTC. Original reported event-log analysis, independently unverified. Corrects earlier direct-call-only count and distinguishes unidentified Chainalysis 434 figure.
+    url: https://onchainbeat.com/news/2026/12/old-niftyconnect-contract-flaw-drains-at-least-29-nfts/
+    primary: false
 updated: 2026-12-15
 ---
 
-On December 14, security auditor **Quit** warned that someone was draining NFTs from holders who retained approvals to an old **NiftyConnect** marketplace contract on Ethereum. The report describes the attacker submitting a zero-price order with the attacker as both buyer and seller and embedded instructions that transfer a victim’s NFT. Quit attributes this to the exchange failing to check that the NFT owner is the seller who signed the order. This is the auditor’s analysis; the independent tracing below adds transfer counts, without establishing a vendor-confirmed final forensic conclusion or a total stolen value.
+On December 14, security auditor **Quit** warned that someone was draining NFTs from holders who retained approvals to an old **NiftyConnect** marketplace contract on Ethereum. The report describes the attacker submitting a zero-price order with the attacker as both buyer and seller and embedded instructions that transfer a victim’s NFT. Quit attributes this to the exchange failing to check that the NFT owner is the seller who signed the order. Chainalysis independently confirms the first 29-NFT theft; the later tracing below adds source-specific transfer counts, without establishing a vendor-final forensic conclusion or total stolen value.
 
 The actionable prerequisite is an existing NFT permission to **`0xad7ce050e176fdf23520330f0e7f342276b3c891`**, not merely having visited a marketplace. A permission granted years ago can remain active. Revocation must remove that spender’s authority in each affected NFT collection, including any token-specific permissions. Disconnecting a wallet from the website does not do that, and hardware storage of the signing key does not cancel permissions already recorded on-chain.
 
-This entry remains L3 for the publicly described contract flaw, actionable mitigation and researcher-reported abuse corroborated by independent tracing. Attribution remains qualified: no vendor or incident-response-firm confirmation is established, and the second transfer wave may have been a rescue. No CVE, installable fixed version, complete affected-wallet list or total stolen value is established here. Reports concerning other NFT marketplaces require their own contract and evidence checks; the NiftyConnect spender must not be applied to them by analogy.
+This entry is raised from L3 to L4 because Chainalysis’s original investigation confirms real theft in the first wave. That does not settle every later transfer: the 343-NFT wave may have been a rescue, and no individual attacker identity is established. No CVE, installable fixed version, complete affected-wallet list or total stolen value is established here. Reports concerning other NFT marketplaces require their own contract and evidence checks; the NiftyConnect spender must not be applied to them by analogy.
 
 Revoke through a trusted approval interface, confirm the resulting permission on Ethereum and preserve evidence of unexpected transfers. Revocation prevents further use of the removed permission; it does not reverse completed transfers. No recovery service or replacement contract is endorsed by this warning.
 
 Anceta’s original December 14 study and data reconstruct **372 NFTs transferred from 78 distinct owner addresses** in 43 transactions. The first wallet moved 29 NFTs from 6 addresses between 03:39 and 04:19 UTC; four sales returned approximately **8.76 ETH**. That is observed sale proceeds, not the value of all 372 NFTs, a confirmed recovery or a final loss total. The second wallet moved **343 NFTs from 74 addresses**, two shared with the first group, between 15:49 and 16:09 UTC. Anceta could not determine whether the second wave was theft or a rescue, and did not value it. Neither wallet is tied to a named person.
 
 The report read transfers through **December 14, 16:22 UTC** and found the second group unsold and unmoved at that cutoff. It reports 286 historical approving wallets, 49 still holding exposed NFTs at 16:18 UTC, and no revocations in the 88 minutes after the warning. These are historical research observations, not current balances or a claim that only 49 wallets can be exposed. It separately describes 129 NFTs moved through another unnamed marketplace and explicitly excludes them from 372; that does not identify Kreatorhood or justify applying NiftyConnect’s spender to another contract.
+
+Chainalysis’s **December 14 original statement** confirms the first **29 NFTs stolen**, four sold for about **$12.9K**, and a Railgun funding/proceeds trail. The dollar figure describes those sales, not all transferred NFTs. It separately reports another actor moving **434 NFTs from 74 victims** using a similar method, without identifying the contract or address for that count; that second figure remains independently unverified here. Do not add 434 to 372 or 595, or equate it with the 343-NFT wave.
+
+**OnchainBeat’s December 15 update** reports **at least 595 NFTs from 119 wallets**, including the earlier 372 plus 223 evening transfers by five more addresses. Its **December 15, 03:32 UTC cutoff** is later than Anceta’s. The report corrects an earlier count that considered direct calls but missed intermediary calls; its larger total remains **independently unverified** here. It reports no public intent statement from the seven addresses and does not resolve whether every later movement was theft or rescue. The earlier Anceta reconstruction is retained as a historical subset, not a current final loss total.
