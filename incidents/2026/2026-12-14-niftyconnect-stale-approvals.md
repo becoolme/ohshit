@@ -54,11 +54,11 @@ sources:
     primary: true
     says: Indexing limitations for older collections, hardware-wallet approval exposure, no recovery of stolen assets and separate seed-compromise precautions.
   - name: Anceta original NiftyConnect tracing study
-    says: December 14 source-backed reconstruction of 372 NFTs/78 owner addresses, two waves with overlap, four sales/~8.76 ETH, 43 transfer transactions and 102 permissions; second-wave theft/rescue unresolved. Cutoff 16:22 UTC; 49 still-exposed wallets at16:18 is a historical observation, not current scope.
+    says: December 14 source-backed reconstruction of 372 NFTs/78 owner addresses, two waves with overlap, four sales/~8.76 ETH, 43 transfer transactions and 102 permissions; second-wave theft/rescue unresolved. Cutoff 16:22 UTC; 49 still-exposed wallets at 16:18 is a historical observation, not current scope.
     url: https://anceta.com/research/niftyconnect-exploit-372-nfts-traced
     primary: true
   - name: Anceta complete transaction and permission-age data
-    says: CSV lists43 transfer transactions, four sales and three funding/proceeds transfers with explicitUTC; transfer sums29 + 343. Does not disclose victim addresses, prove named actors, or value the343 NFTs.
+    says: CSV lists 43 transfer transactions, four sales and three funding/proceeds transfers with explicit UTC; transfer sums 29 + 343. Does not disclose victim addresses, prove named actors, or value the 343 NFTs.
     url: https://anceta.com/research/niftyconnect-exploit-372-nfts-traced/data.csv
     primary: true
 updated: 2026-12-15
@@ -72,6 +72,6 @@ This entry remains L3 for the publicly described contract flaw, actionable mitig
 
 Revoke through a trusted approval interface, confirm the resulting permission on Ethereum and preserve evidence of unexpected transfers. Revocation prevents further use of the removed permission; it does not reverse completed transfers. No recovery service or replacement contract is endorsed by this warning.
 
-Anceta’s original December 14 study and data reconstruct **372 NFTs transferred from 78 distinct owner addresses** in 43 transactions. The first wallet moved 29 NFTs from 6 addresses between 03:39 and 04:19 UTC; four sales returned approximately**8.76 ETH**. That is observed sale proceeds, not the value of all 372 NFTs, a confirmed recovery or a final loss total. The second wallet moved**343 NFTs from 74 addresses**, two shared with the first group, between 15:49 and 16:09 UTC. Anceta could not determine whether the second wave was theft or a rescue, and did not value it. Neither wallet is tied to a named person.
+Anceta’s original December 14 study and data reconstruct **372 NFTs transferred from 78 distinct owner addresses** in 43 transactions. The first wallet moved 29 NFTs from 6 addresses between 03:39 and 04:19 UTC; four sales returned approximately **8.76 ETH**. That is observed sale proceeds, not the value of all 372 NFTs, a confirmed recovery or a final loss total. The second wallet moved **343 NFTs from 74 addresses**, two shared with the first group, between 15:49 and 16:09 UTC. Anceta could not determine whether the second wave was theft or a rescue, and did not value it. Neither wallet is tied to a named person.
 
-The report read transfers through**December 14, 16:22 UTC** and found the second group unsold and unmoved at that cutoff. It reports 286 historical approving wallets, 49 still holding exposed NFTs at 16:18 UTC, and no revocations in the 88 minutes after the warning. These are historical research observations, not current balances or a claim that only 49 wallets can be exposed. It separately describes 129 NFTs moved through another unnamed marketplace and explicitly excludes them from 372; that does not identify Kreatorhood or justify applying NiftyConnect’s spender to another contract.
+The report read transfers through **December 14, 16:22 UTC** and found the second group unsold and unmoved at that cutoff. It reports 286 historical approving wallets, 49 still holding exposed NFTs at 16:18 UTC, and no revocations in the 88 minutes after the warning. These are historical research observations, not current balances or a claim that only 49 wallets can be exposed. It separately describes 129 NFTs moved through another unnamed marketplace and explicitly excludes them from 372; that does not identify Kreatorhood or justify applying NiftyConnect’s spender to another contract.
