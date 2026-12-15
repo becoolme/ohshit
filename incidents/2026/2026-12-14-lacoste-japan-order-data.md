@@ -1,5 +1,5 @@
 ---
-title: Lacoste Japan confirms 26,701 customers’ historical order data leaked, including eight security codes
+title: Lacoste Japan confirms 26,701 customers’ historical order data leaked, including eight orders with security codes
 level: 4
 date: 2026-12-14
 tags:
@@ -39,7 +39,7 @@ sources:
   - name: Kobe Shimbun December 14 contemporary disclosure report
     url: https://www.kobe-np.co.jp/news/zenkoku/compact/202612/0021136734.shtml
     primary: false
-    says: Dated December14, reports that Lacoste published the breach on its website. Used for disclosure day; scope and response follow the complete company original.
+    says: Dated December 14, reports that Lacoste published the breach on its website. Used for disclosure day; scope and response follow the complete company original.
 ---
 
 Lacoste Japan confirms that some historical online-store customer information was **viewed and acquired by an unauthorized third party**. It confirmed the incident on **December 8** and says it immediately blocked communications from the access source and stopped affected functions. The notice does not establish the complete intrusion window, technical entry method, exploited component or a software patch version. The **December 14** publication day is supported by contemporary reporting; the current company page has no displayed publication date. Confirmed customer-data theft at this scale supports L4.

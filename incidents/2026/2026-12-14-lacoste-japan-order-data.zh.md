@@ -1,5 +1,5 @@
 ---
-title: Lacoste Japan 确认 26,701 名历史买家资料流出，8 笔订单涉及安全码
+title: Lacoste Japan 确认 26,701 名历史买家资料流出，8 笔订单含安全码
 tags:
   - Lacoste
   - 数据泄露
