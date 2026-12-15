@@ -14,7 +14,7 @@ fixed: []
 timeline:
 - date: 12月15日 09:26–09:37 UTC
   title: 出现探测及短暂网络外传钩子
-  body: Socket 重建一次探测及随后两个将环境／kubeconfig 发往 IP 端点的钩子；两钩子均被回退。探测提交无法从当前 main 到达，普通历史审查会漏掉。
+  body: Socket 重建一次探测及随后两个将环境／kubeconfig 发往 IP 端点的钩子；两钩子均被回退。分析时探测提交无法从 main 到达，普通历史审查会漏掉。
 - date: 12月15日 10:11–10:13 UTC
   title: 植入公开日志收集钩子及脱敏绕过
   body: '三个钩子收集名称类似凭据的环境变量，并在有权限时读取 kubeconfig 及 Kubernetes Secrets。脱敏器放行 EXFILB64:: 行，后续提交恢复可执行位。Socket 确认公开运行 49515784779 中存在编码输出。'

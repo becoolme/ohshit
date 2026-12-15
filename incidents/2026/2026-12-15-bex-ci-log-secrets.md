@@ -18,7 +18,7 @@ fixed: []
 timeline:
 - date: Dec 15, 09:26–09:37 UTC
   title: Probe and short-lived network-exfiltration hooks appear
-  body: Socket reconstructs a probe followed by two hooks sending environment/kubeconfig data to an IP endpoint; both hooks are reverted. The probe is unreachable from current main, so ordinary history review misses it.
+  body: Socket reconstructs a probe followed by two hooks sending environment/kubeconfig data to an IP endpoint; both hooks are reverted. At analysis time the probe is unreachable from main, so ordinary history review misses it.
 - date: Dec 15, 10:11–10:13 UTC
   title: Public-log harvesting hooks and redactor bypass are installed
   body: 'Three hooks collect credential-shaped environment variables and, where authorized, kubeconfig and Kubernetes Secrets. A redactor change passes EXFILB64:: lines; a follow-up restores an executable bit. Socket confirms encoded output in public run 49515784779.'
