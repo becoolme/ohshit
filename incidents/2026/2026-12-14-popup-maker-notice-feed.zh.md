@@ -31,7 +31,7 @@ checklist:
   - title: 通过外部渠道检查管理员及插件
     hint: 使用托管工具，或运行 wp --skip-plugins --skip-themes user list --role=administrator；不确定时检查数据库或请响应人员协助。所报告后门会在普通 wp-admin 中隐藏管理员和插件。运行完整 Wordfence High Sensitivity 扫描，并检查管理员活动、安装记录及服务器日志；扫描干净也不能完全排除。
   - title: 检查全部已公开指标
-    hint: 网络：wpopupmakerr[.]com/c-assets/loader.js、wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php；报告的失败登录 IP：161.97.157.182、120.24.47.192。通知／脚本标记：491648、FZ_N10、pum-cache-repair-js。检查 transient pum_plugin_notices（无外部缓存时为 wp_options 中的 _transient_pum_plugin_notices）；键名本身正常。路径／文件：wp-content/plugins/wp-uploads-manager、xjox-*.php、wp-content/uploads/fz[0-9a-z]{6}.php。Cron：xjox_hb；选项模式：xjox_[0-9a-f]{6}_cfg。加载器 SHA-256：b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589。以上为 Wordfence 报告的全部指标；匹配本身不证明失陷。缓存通知只能证明送达，不能证明执行或安装成功。攻击者可选择其他载荷，未发现这些痕迹也不能排除。
+    hint: 网络：wpopupmakerr[.]com/c-assets/loader.js、wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php；报告的失败登录 IP：161.97.157.182、120.24.47.192。通知／脚本标记：491648、FZ_N10、pum-cache-repair-js。检查 transient pum_plugin_notices（无外部缓存时为 wp_options 中的 _transient_pum_plugin_notices）；键名本身正常。路径／文件：wp-content/plugins/wp-uploads-manager、xjox-*.php、wp-content/uploads/fz[0-9a-z]{6}.php。Cron：xjox_hb；选项模式：xjox_[0-9a-f]{6}_cfg。加载器 SHA-256：b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589。报告共列 13 项指标／模式及缓存位置；匹配本身不证明失陷。缓存通知只能证明送达，不能证明执行或安装成功。攻击者可选择其他载荷，未发现这些痕迹也不能排除。
   - title: 怀疑失陷时清理持久化并使访问失效
     hint: 发现恶意持久化或无法解释的管理员／插件上传时升级响应。保全证据，移除恶意账户及文件，轮换 WordPress 和托管凭据，撤销活跃会话，并重新生成 WordPress 认证密钥及 salts。更新或停用只能阻断该投递路径，不能移除已有后门。
 sources:

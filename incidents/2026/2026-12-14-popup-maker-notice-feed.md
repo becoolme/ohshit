@@ -37,7 +37,7 @@ checklist:
   - title: Inspect administrators and plugins through an external route
     hint: Use hosting controls or wp --skip-plugins --skip-themes user list --role=administrator; inspect the database or engage a responder if uncertain. The reported backdoor hides administrators and plugins in normal wp-admin views. Run a full Wordfence High Sensitivity scan and review administrator activity, installations and server logs; a clean scan is not definitive.
   - title: Hunt the complete published indicators
-    hint: "Network: wpopupmakerr[.]com/c-assets/loader.js; wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php; reported failed-login IPs 161.97.157.182 and 120.24.47.192. Notice/script markers: 491648, FZ_N10, pum-cache-repair-js. Inspect transient pum_plugin_notices (wp_options key _transient_pum_plugin_notices without external cache); the key name alone is benign. Paths/files: wp-content/plugins/wp-uploads-manager, xjox-*.php, wp-content/uploads/fz[0-9a-z]{6}.php. Cron: xjox_hb; option pattern: xjox_[0-9a-f]{6}_cfg. Loader SHA-256: b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589. These are all indicators in Wordfence’s report; match alone does not prove compromise. Cached notice proves delivery, not execution or successful installation. Absence of these artifacts cannot rule out an attacker-selected alternative payload."
+    hint: "Network: wpopupmakerr[.]com/c-assets/loader.js; wpopupmakerr[.]com/07ca0686dde1/wp-cron-health.php; reported failed-login IPs 161.97.157.182 and 120.24.47.192. Notice/script markers: 491648, FZ_N10, pum-cache-repair-js. Inspect transient pum_plugin_notices (wp_options key _transient_pum_plugin_notices without external cache); the key name alone is benign. Paths/files: wp-content/plugins/wp-uploads-manager, xjox-*.php, wp-content/uploads/fz[0-9a-z]{6}.php. Cron: xjox_hb; option pattern: xjox_[0-9a-f]{6}_cfg. Loader SHA-256: b587b7d74b3d09e07f50fa413abdd6d16a73b3724bfac60cebc3cb80bc8f5589. The report lists 13 indicator entries/patterns plus the cache location; match alone does not prove compromise. Cached notice proves delivery, not execution or successful installation. Absence of these artifacts cannot rule out an attacker-selected alternative payload."
   - title: Remove persistence and invalidate access after suspected compromise
     hint: Escalate malicious persistence or unexplained administrator/plugin uploads. Preserve evidence, remove malicious users and files, rotate WordPress and hosting credentials, revoke active sessions and regenerate WordPress authentication keys and salts. Updating or deactivating blocks this delivery path but does not remove an existing backdoor.
 sources:
@@ -48,11 +48,11 @@ sources:
   - name: Wordfence public RSS with complete original article
     url: https://www.wordfence.com/blog/feed/
     primary: true
-    says: Same publisher and evidentiary origin, not independent corroboration. Full embedded article and publication time December14 04:38:25 UTC were read.
+    says: Same publisher and evidentiary origin, not independent corroboration. Full embedded article and publication time December 14 04:38:25 UTC were read.
   - name: WordPress.org publisher plugin record
     url: https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=popup-maker
     primary: true
-    says: Current Core version1.25.0; requires WordPress6.7/PHP7.4. This release predates the December campaign; no December patch-release date inferred.
+    says: Current Core version 1.25.0; requires WordPress 6.7/PHP 7.4. This release predates the December campaign; no December patch-release date inferred.
 ---
 
 A compromised **vendor-controlled notification feed** delivered global notice **491648** to older Popup Maker installations. Its custom wp_kses allowlist preserves the campaign’s script in **Core 1.17.1–1.24.0**. A logged-in user with **manage_options** must open a wp-admin page displaying it. Further plugin installation also depends on plugin-management capabilities and the update configuration. The plugin’s **600,000-plus installations are not a confirmed victim count**.
