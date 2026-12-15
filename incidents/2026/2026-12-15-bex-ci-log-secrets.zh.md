@@ -1,7 +1,7 @@
 ---
 title: Bex CI 植入物通过公开构建日志泄露云及 Kubernetes 凭据
 summary: Socket 新确认 beancount-io 窃密任务已完成，并发现组织范围 App 滥用及痕迹删除。应审计组织全部仓库、停止植入物、撤销推送／App 凭据并轮换暴露的签名及发布秘密；尚未确认已发布构建被投毒。
-splash: 运行过受影响脚本且可读取凭据的 bex-co/bex 工作流及部署，以及被失陷 bex-co[bot] App 针对的组织仓库；beancount-io 发布环境中的窃密任务已完成。
+splash: 持有凭据的 Bex 任务，以及失陷 GitHub App 可访问的组织仓库，包括 beancount-io。
 wipe: 停止受影响定时任务，移除收集钩子和脱敏绕过，保全证据，再按依赖顺序撤销／重签凭据。
 tags:
 - Bex

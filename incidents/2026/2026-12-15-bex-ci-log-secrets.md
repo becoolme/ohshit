@@ -9,7 +9,7 @@ tags:
 - Kubernetes
 ecosystems: []
 summary: Socket now confirms completed credential-harvesting jobs in beancount-io and organization-wide App abuse with deleted traces. Audit all organization repositories, stop implants, revoke push/App credentials and rotate exposed signing and publishing secrets; released-build tampering is not confirmed.
-splash: bex-co/bex workflows or deployments running affected scripts with credentials, and organization repositories targeted through the compromised bex-co[bot] App; beancount-io publishing environments had completed harvesting jobs.
+splash: Credential-bearing Bex jobs and organization repositories reachable by the compromised GitHub App, including beancount-io.
 wipe: Stop affected scheduled jobs, remove hooks and redactor bypass, preserve evidence, then revoke/reissue secrets in dependency order.
 inTheWild: 'yes'
 inTheWildNote: Socket confirms encoded credential output in public Actions logs.
