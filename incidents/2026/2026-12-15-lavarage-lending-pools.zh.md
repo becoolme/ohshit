@@ -4,7 +4,7 @@ tags:
   - Lavarage
   - Solana
   - DeFi
-summary: Lavarage SOL／USDC 池借贷部分被清空，暂停期间卖出及还款仍开放。项目公布攻击者地址，称未平仓头寸未受影响，并提出 12 月 17 日 02:00 UTC 前返还 90%、保留 10% 的条件。SIRN／SEAL 911 协助调查；损失总额、冻结、追回及承诺赔偿均未确认完成。
+summary: Lavarage SOL／USDC 池借贷部分被清空，暂停期间卖出及还款仍开放。项目公布攻击者地址，称未平仓头寸未受影响，并提出 12 月 17 日 02:00 UTC 前返还 90%、保留 10% 的条件。SIRN／SEAL 911 协助调查；尚无损失总额；未确认冻结、追回或承诺赔偿已完成。
 splash: 在 Solana 上，通过 Lavarage SOL、USDC 池借贷部分承担敞口的质押者。
 wipe: 停止增加敞口，核对池及债务记录；只通过官方账号获取操作指引与赔偿更新。
 inTheWildNote: Lavarage 确认发生利用，借贷资产被清空。
