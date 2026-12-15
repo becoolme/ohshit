@@ -10,7 +10,7 @@ tags:
 - GitHub Actions
 ecosystems:
 - python
-summary: Zotero MCP’s maintainer retracts an earlier clean-image claim: GHCR images carried malicious files until December 15 cleanup. PyPI 0.18.1 and Git/GHCR 0.18.2 remain affected; no PyPI 0.18.2. Stop MCP startup, investigate without its CLI, replace affected images/caches and verify 0.18.0. Real-user payload execution and theft remain unconfirmed.
+summary: "Zotero MCP’s maintainer retracts an earlier clean-image claim: GHCR images carried malicious files until December 15 cleanup. PyPI 0.18.1 and Git/GHCR 0.18.2 remain affected; no PyPI 0.18.2. Stop MCP startup, investigate without its CLI, replace affected images/caches and verify 0.18.0. Real-user payload execution and theft remain unconfirmed."
 splash: 'Community zotero-mcp-server: malicious release plus CLI use and canonical config on macOS/Windows; Linux images also contain malware.'
 wipe: Disable MCP startup; preserve and investigate evidence, rotate exposed credentials from a clean device, then reinstall verified 0.18.0.
 inTheWild: 'yes'

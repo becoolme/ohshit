@@ -5,7 +5,7 @@ tags:
 - PyPI
 - 供应链
 - GitHub Actions
-summary: Zotero MCP 维护者撤回早先“镜像干净”的说法：GHCR 镜像含恶意文件，直至 12 月 15 日清理。PyPI 0.18.1 与 Git/GHCR 0.18.2 受影响，不存在 PyPI 0.18.2。应停用 MCP 自启动、不运行其 CLI 排查，更换受影响镜像／缓存并核验 0.18.0；真实用户原生载荷执行及盗损仍未证实。
+summary: "Zotero MCP 维护者撤回早先“镜像干净”的说法：GHCR 镜像含恶意文件，直至 12 月 15 日清理。PyPI 0.18.1 与 Git/GHCR 0.18.2 受影响，不存在 PyPI 0.18.2。应停用 MCP 自启动、不运行其 CLI 排查，更换受影响镜像／缓存并核验 0.18.0；真实用户原生载荷执行及盗损仍未证实。"
 splash: 社区 zotero-mcp-server：macOS/Windows 上需恶意版本、运行 CLI 且存在标准配置；Linux 镜像也含恶意文件。
 wipe: 停用 MCP 自启动，保全并调查证据，在干净设备上轮换可能暴露的凭据，再安装核验后的 0.18.0。
 inTheWildNote: 维护者确认未经授权的发布；真实用户执行原生载荷尚未证实。
