@@ -10,7 +10,7 @@ ecosystems:
   - solana
 summary: Lavarage confirms the lending portions of its SOL and USDC staking pools were drained on December 14. The protocol is paused; selling and repayment remain open. The team is investigating with SIRN and promises to make affected stakers whole, without publishing a loss total or completed compensation.
 splash: Stakers exposed to the lending portions of Lavarage’s SOL and USDC pools on Solana.
-wipe: Stop adding exposure; check pool and debt records. Use only the official account for permitted operations and compensation updates.
+wipe: Stop adding exposure; check pool and debt records. Follow the official account for operational instructions and compensation updates.
 inTheWild: yes
 inTheWildNote: Lavarage confirms exploitation and drained lending assets.
 cves: []
@@ -37,7 +37,7 @@ sources:
   - name: Lavarage original exploit disclosure
     url: https://x.com/Lavaragexyz/status/2132709558993002959
     primary: true
-    says: Original December 15 post dates the exploit to December 14,21:12UTC, limits drained assets to lending portions of SOL/USDC staking pools, announces pause with selling/repayment open, SIRN investigation and promise to make stakers whole. No numerical loss, cause or completed compensation.
+    says: Original December 15 post dates the exploit to December 14, 21:12 UTC, limits drained assets to lending portions of SOL/USDC staking pools, announces pause with selling/repayment open, SIRN investigation and promise to make stakers whole. No numerical loss, cause or completed compensation.
 ---
 
 Lavarage confirms that the **lending portions of its SOL and USDC staking pools** on Solana were exploited and drained at **21:12 UTC on December 14**. The original public statement is dated **December 15**. It identifies the affected pool functions, but supplies no loss amount, victim count, attack transaction, vulnerable version or final technical cause.
