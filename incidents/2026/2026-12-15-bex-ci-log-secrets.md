@@ -9,7 +9,7 @@ tags:
 - Kubernetes
 ecosystems: []
 summary: Socket now confirms completed credential-harvesting jobs in beancount-io and organization-wide App abuse with deleted traces. Audit all organization repositories, stop implants, revoke push/App credentials and rotate exposed signing and publishing secrets; released-build tampering is not confirmed.
-splash: Credential-bearing Bex jobs and organization repositories reachable by the compromised GitHub App, including beancount-io.
+splash: Bex GitHub Actions with HCLOUD_TOKEN, KUBECONFIG or AGE_BACKUP_PRIVATE_KEY; organization repositories reachable by bex-co[bot].
 wipe: Stop affected scheduled jobs, remove hooks and redactor bypass, preserve evidence, then revoke/reissue secrets in dependency order.
 inTheWild: 'yes'
 inTheWildNote: Socket confirms encoded credential output in public Actions logs.
@@ -60,7 +60,7 @@ Seven analyzed commits span **09:26:14–10:13:28 UTC**. Early hooks POST compre
 
 Execution is conditional on **GitHub Actions and available credentials**: HCLOUD_TOKEN for the sourced SSH library, KUBECONFIG for cluster diagnostics, or AGE_BACKUP_PRIVATE_KEY for OpenBao restore. Two hourly workflows source the shared library, so manual action is unnecessary. Cluster-capable hooks read kubeconfig and Secrets in **bex-system, bex-capi and secrets**, specifically requesting **bex-system/bex-agent-platform-model**; Socket did not retrieve that object and cannot confirm its contents. Treat credentials reachable by the executed workflows as disclosed, without inventing a count of victims or accessed downstream systems.
 
-Socket says the later hooks remained in main at analysis commit **1e5110fa**; this is an analysis-time observation, not an assertion of current repository state. It assesses maintainer-account compromise as likely based on authenticated push activity and interleaving with ordinary work, but does not allege the account holder performed the operation. Suggested AI orchestration is unproven. One probe commit is unreachable, and the report cannot distinguish rewritten main from a short-lived deleted branch without audit logs.
+Socket says the later hooks remained in main at analysis commit **1e5110fa**; this is an analysis-time observation, not an assertion of current repository state. It assesses maintainer-account compromise as likely based on authenticated push activity and interleaving with ordinary work, but does not allege the account holder performed the operation. Suggested AI orchestration is unproven. One probe commit is unreachable. Socket’s initial report could not distinguish rewritten main from a deleted side branch; StepSecurity’s later reconstruction below resolves this.
 
 Stop automated collection and remove the hooks **before replacing secrets**, then rotate in dependency order and audit downstream use. Deleting public logs cannot recall disclosed keys. The malicious restore script returns success without doing the restore, so a green backup drill is not proof of recoverability. The hunting step includes the sole network endpoint and points to the complete indicator and credential lists; paths, markers and metadata require contextual investigation.
 
