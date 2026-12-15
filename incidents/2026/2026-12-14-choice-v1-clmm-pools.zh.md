@@ -1,7 +1,7 @@
 ---
 title: Choice 确认 15 个旧 CLMM 池遭利用，要求所有 v1 CLMM 池用户撤出流动性
 tags: [Choice Exchange, Injective, DeFi, CLMM]
-summary: Choice 确认 Injective 上 15 个 v1 集中流动性池遭利用，约 36,800 美元被盗。所有 v1 CLMM 池共用该缺陷，应撤出剩余流动性并停止注资；不要向池子补币以解决提现失败。团队称 v2 使用不同合约，且未发现 v1 标准池涉及本次事件的迹象。
+summary: Choice 确认 Injective 上 15 个 v1 集中流动性池遭利用，约 36,800 美元被盗。所有 v1 CLMM 池共用该缺陷，应撤出剩余流动性并停止注资；不要向池子补币以解决提现失败。团队称 v2 没有此缺陷，且未发现 v1 标准池涉及本次事件的迹象。
 splash: 在 Injective 上任何 Choice v1 CLMM 池中提供流动性的用户，包括尚未被转空的池子。
 wipe: 撤出所有 v1 CLMM 池并停止存入；提现失败时通过官方支持求助，不要向池子追加代币。
 inTheWildNote: Choice 确认 Injective 上 15 个 v1 CLMM 池遭实际利用。

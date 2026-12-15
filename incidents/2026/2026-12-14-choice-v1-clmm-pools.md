@@ -3,7 +3,7 @@ title: Choice confirms exploit of 15 old CLMM pools and urges withdrawal from al
 level: 4
 date: '2026-12-14'
 tags: [Choice Exchange, Injective, DeFi, CLMM]
-summary: Choice confirms an exploit drained 15 v1 concentrated-liquidity pools on Injective, taking about $36,800. All v1 CLMM pools share the bug. Withdraw remaining liquidity and stop adding funds; do not send tokens to fix a failed withdrawal. Choice says v2 uses different contracts and has no sign of involvement in v1 standard pools.
+summary: Choice confirms an exploit drained 15 v1 concentrated-liquidity pools on Injective, taking about $36,800. All v1 CLMM pools share the bug. Withdraw remaining liquidity and stop adding funds; do not send tokens to fix a failed withdrawal. Choice says v2 lacks this bug and reports no sign of involvement in v1 standard pools.
 splash: Liquidity providers in any Choice v1 CLMM pool on Injective, including pools not yet drained.
 wipe: Withdraw from every v1 CLMM pool; stop deposits. If withdrawal fails, use official support without sending more tokens to the pool.
 inTheWild: 'yes'
