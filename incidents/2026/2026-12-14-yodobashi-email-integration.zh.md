@@ -7,7 +7,7 @@ tags:
 summary: Yodobashi 确认外部服务连接系统遭未授权访问，10,432,119 条客户邮箱地址流出。公司排除姓名、住址、电话、密码及卡资料泄露。受影响系统已停止，12 月 14 日起个别通知；应警惕冒充邮件。
 splash: 邮箱地址保存在 Yodobashi 受影响外部服务集成系统中的客户。
 wipe: 独立核实通知，拒绝意外链接和附件；Yodobashi 不会通过邮件索取密码、PIN 或卡号。
-inTheWildNote: Yodobashi 确认发生未授权访问，客户邮箱地址流出至外部。
+inTheWildNote: Yodobashi 确认发生未授权访问及客户邮箱地址外泄。
 cves: []
 fixed: []
 timeline:
