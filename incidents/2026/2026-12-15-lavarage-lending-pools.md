@@ -8,7 +8,7 @@ tags:
   - DeFi
 ecosystems:
   - solana
-summary: Lavarage now names attacker addresses, says open positions were unaffected and offers a 10% bounty for 90% return by December 17, 02:00 UTC; freezes, recovery and compensation remain unconfirmed. Lavarage confirms the lending portions of its SOL and USDC staking pools were drained on December 14. The protocol is paused; selling and repayment remain open. The team is investigating with SIRN and promises to make affected stakers whole, without publishing a loss total or completed compensation.
+summary: Lavarage’s SOL/USDC lending pools were drained; selling and repayment remain open during the pause. The project names attacker addresses, says open positions were unaffected and offers 10% for 90% return by December 17, 02:00 UTC. SIRN/SEAL 911 assist; loss total, freezes, recovery and promised compensation remain unconfirmed.
 splash: Stakers exposed to the lending portions of Lavarage’s SOL and USDC pools on Solana.
 wipe: Stop adding exposure; check pool and debt records. Follow the official account for operational instructions and compensation updates.
 inTheWild: yes
