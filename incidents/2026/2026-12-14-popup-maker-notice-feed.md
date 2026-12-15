@@ -49,6 +49,10 @@ sources:
     url: https://www.wordfence.com/blog/feed/
     primary: true
     says: Same publisher and evidentiary origin, not independent corroboration. Full embedded article and publication time December14 04:38:25 UTC were read.
+  - name: WordPress.org publisher plugin record
+    url: https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=popup-maker
+    primary: true
+    says: Current Core version1.25.0; requires WordPress6.7/PHP7.4. This release predates the December campaign; no December patch-release date inferred.
 ---
 
 A compromised **vendor-controlled notification feed** delivered global notice **491648** to older Popup Maker installations. Its custom wp_kses allowlist preserves the campaign’s script in **Core 1.17.1–1.24.0**. A logged-in user with **manage_options** must open a wp-admin page displaying it. Further plugin installation also depends on plugin-management capabilities and the update configuration. The plugin’s **600,000-plus installations are not a confirmed victim count**.
