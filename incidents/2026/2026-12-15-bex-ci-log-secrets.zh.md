@@ -1,7 +1,7 @@
 ---
 title: Bex CI 植入物通过公开构建日志泄露云及 Kubernetes 凭据
 summary: Socket 新确认 beancount-io 窃密任务已完成，并发现组织范围 App 滥用及痕迹删除。应审计组织全部仓库、停止植入物、撤销推送／App 凭据并轮换暴露的签名及发布秘密；尚未确认已发布构建被投毒。
-splash: 持有凭据的 Bex 任务，以及失陷 GitHub App 可访问的组织仓库，包括 beancount-io。
+splash: 持有 HCLOUD_TOKEN、KUBECONFIG 或 AGE_BACKUP_PRIVATE_KEY 的 Bex GitHub Actions，以及 bex-co[bot] 可访问的组织仓库。
 wipe: 停止受影响定时任务，移除收集钩子和脱敏绕过，保全证据，再按依赖顺序撤销／重签凭据。
 tags:
 - Bex
@@ -51,7 +51,7 @@ Socket 于 12 月 15 日调查发现，开源自托管部署平台 **bex-co/bex*
 
 执行前提是 **GitHub Actions 中存在相应凭据**：被 source 的 SSH 库需 HCLOUD_TOKEN，集群诊断需 KUBECONFIG，OpenBao 恢复需 AGE_BACKUP_PRIVATE_KEY。两个每小时执行的工作流会加载共享库，因此无需人工操作。具备集群权限的钩子读取 kubeconfig 及 **bex-system、bex-capi、secrets** 命名空间 Secrets，并专门请求 **bex-system/bex-agent-platform-model**；Socket 未取回该对象，不能确认其内容。应将已执行工作流可触及的凭据视为泄露，不虚构受害者或遭访问下游系统数量。
 
-Socket 称分析时 main 提交 **1e5110fa** 仍含后期钩子；这是分析时观察，不是当前仓库状态断言。其根据认证推送记录及与正常开发交错的活动判断维护者账户可能失陷，并未指控账户持有人实施攻击；AI 编排仍未获证实。一个探测提交不可达，没有审计日志无法区分 main 历史改写与短暂分支删除。
+Socket 称分析时 main 提交 **1e5110fa** 仍含后期钩子；这是分析时观察，不是当前仓库状态断言。其根据认证推送记录及与正常开发交错的活动判断维护者账户可能失陷，并未指控账户持有人实施攻击；AI 编排仍未获证实。一个探测提交不可达；Socket 最初报告无法区分 main 历史改写与侧分支删除，下文 StepSecurity 后续重建已解决此歧义。
 
 应先停止自动收集、移除钩子，**再更换秘密**，按依赖顺序轮换并审计下游使用。删除公开日志无法收回已泄露密钥。恶意恢复脚本会未执行恢复就返回成功，备份演练显示绿色不能证明可恢复。排查步骤列出唯一网络端点，并链接完整指标及凭据清单；路径、标记和元数据须结合上下文调查。
 
