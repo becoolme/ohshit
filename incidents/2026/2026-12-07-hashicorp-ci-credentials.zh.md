@@ -1,13 +1,13 @@
 ---
-title: HashiCorp 确认 HCP Terraform 遭访问且仍暂停服务，已核验发布完整性
+title: HashiCorp 恢复 HCP Terraform；自动应用已关闭，延长审计日志保留至 12 月 28 日
 tags:
 - HashiCorp
 - GitHub Actions
 - 供应链
 - 签名凭据
-summary: HashiCorp 确认 HCP Terraform 遭未授权访问，已通知少数受影响客户，截至 12 月 11 日仍暂停服务。公司核验了所列自托管版本、维护的 Provider 及 Vault 插件；这不代表托管客户资料已排除影响。调查继续，应保留日志检查、依赖锁及可信分发渠道。
+summary: HashiCorp 于 12 月 15 日恢复 HCP Terraform，但关闭自动应用。Standard／Premium 客户可在 12 月 28 日前导出追溯至 11 月 26 日的审计日志。厂商报告已轮换托管环境凭据，并扩大版本完整性核验；受影响客户资料范围仍未公布。
 splash: HCP Terraform 客户及依赖 HashiCorp CI／发布基础设施的用户；托管服务影响与已验证自托管版本不同。
-wipe: 固定已验证且在 12 月 5 日前发布的软件及可信 Action 提交 SHA，暂停自动升级，等待可信的凭据轮换指引。
+wipe: 重新启用自动应用前检查工作区；12 月 28 日前导出延长保留的审计日志，并保留依赖锁和可信分发渠道。
 inTheWildNote: Aikido 的原始研究报告载荷执行及 CI 凭据外传。
 cves: []
 fixed: []
@@ -48,17 +48,25 @@ timeline:
 - date: 2026年12月11日 18:25 UTC
   title: 已通知少数受影响客户，托管服务仍暂停
   body: HashiCorp 称少数客户受影响并已直接通知。为恢复服务开展安全加固期间，HCP Terraform 仍暂停；未给出人数、资料字段清单、全面恢复时刻或最终调查。
+- date: 2026年12月14日 19:31 UTC
+  title: 厂商准备受控恢复服务
+  body: HashiCorp 预计当晚恢复，并称由客户决定重新启用操作；这是预期，不证明已在预测时刻恢复。
+- date: 2026年12月15日 05:33 UTC
+  title: 服务恢复，自动应用关闭并延长审计日志保留
+  body: HashiCorp 确认 HCP Terraform 全面恢复，所有运行／工作区的自动应用均关闭，由客户决定何时重启。Standard／Premium 审计日志可追溯至 11 月 26 日，延长保留在 12 月 28 日结束后恢复正常 14 天。厂商报告已轮换托管凭据／密钥、重建基础设施、移除组织全部机器人，并扩大签名／发布核验。
 checklist:
 - title: 固定此前已验证的软件，暂停自动升级
   hint: HCSEC-2026-64 现建议，在调查及签名凭据轮换期间，使用依赖锁文件并暂时避免 Terraform、Provider 及其他 HashiCorp 软件自动升级。固定相关 Provider、Vault、Consul 和 Packer 的确切版本，保留并提交现有 .terraform.lock.hcl。暂停相关 Dependabot／Renovate 自动合并、terraform init -upgrade 及可变镜像标签。Aikido 提出的已验证且在 12 月 5 日前发布的软件界线仍是研究人员的预防措施，不是厂商修复版本边界，也不保证所有更早软件均安全。不要从新下载的产物重新生成可信校验值。
 - title: 核实发布来源并将 Action 固定到可信提交 SHA
-  hint: HashiCorp 建议通过 Terraform Registry 等官方 Provider 分发渠道获取软件。Aikido 指出，签名凭据可能泄露时，仅凭有效签名无法确认新版本完整性。核对匹配的标签、变更日志、公告及此前可信校验值，通过另一可信来源交叉检查开发者网站上的下载链接与安装命令。将 HashiCorp GitHub Action 固定到独立验证的完整提交 SHA，而非可变标签。StepSecurity 的 12 月 9 日复查未见相关 Action 标签变化，未给出复查时刻；机器人账户失陷不代表 Action 或正式版本已投毒。 厂商 12 月 8 日结论涵盖 Signore1 密钥、12 月 4–8 日签名记录及纳入核查的 Vault 二进制，并非所有版本、凭据或分发流程均已排除风险。在 HashiCorp 修改指引前，继续执行现有预防措施。 12 月 9 日厂商另确认所列产品发布、HashiCorp 维护的 Terraform Provider 及 Vault 插件完整性；该发布核验与 HCP Terraform 客户影响调查不同，亦未宣布所有凭据轮换完成。
+  hint: HashiCorp 建议通过 Terraform Registry 等官方 Provider 分发渠道获取软件。Aikido 指出，签名凭据可能泄露时，仅凭有效签名无法确认新版本完整性。核对匹配的标签、变更日志、公告及此前可信校验值，通过另一可信来源交叉检查开发者网站上的下载链接与安装命令。将 HashiCorp GitHub Action 固定到独立验证的完整提交 SHA，而非可变标签。StepSecurity 的 12 月 9 日复查未见相关 Action 标签变化，未给出复查时刻；机器人账户失陷不代表 Action 或正式版本已投毒。 厂商 12 月 8 日结论涵盖 Signore1 密钥、12 月 4–8 日签名记录及纳入核查的 Vault 二进制，并非所有版本、凭据或分发流程均已排除风险。在 HashiCorp 修改指引前，继续执行现有预防措施。 12 月 9 日厂商另确认所列产品发布、HashiCorp 维护的 Terraform Provider 及 Vault 插件完整性；该发布核验与 HCP Terraform 客户影响调查不同，亦未宣布所有凭据轮换完成。 12 月 15 日更新补充并取代此前范围限制：签名密钥暴露调查未发现失陷／外传证据，签名记录核查现覆盖 12 月 4–12 日，并已检查所列 HashiCorp 发布及十六个官方分发渠道。厂商还报告已轮换 HCP Terraform 内全部云访问、内部服务间、源码管理凭据及加密密钥；这不证明此前所有暴露的 CI 或客户自有下游秘密均已轮换。
 - title: 调查真实指标命中，不收集泄露机密
   hint: HashiCorp 建议检查活动日志，包括全部五项厂商指标：154.192.25[.]245、32.197.127[.]15、84.75.40[.]249、euploading[.]com 及 app.lhr[.]life。将自己的相关源码、运行器及网络记录与这些指标及下方含 23 行文件哈希的研究人员清单对照；完整原始清单见所引 StepSecurity 和 Aikido 报告。部分哈希因末尾换行不同而变化。单一命中、IP 复用或合法机器人名称不能证明失陷，需核实仓库、分支、时刻及实际执行代码。不要下载本次攻击的公开日志或产物，其中可能含其他组织的凭据。如自己的环境实际执行了恶意载荷，应保存证据、隔离受影响运行器，并通过签发方撤销或轮换其暴露凭据，再重建可信运行器及使用方。
 - title: 限制 CI 机密及云身份的可达范围
   hint: 对自己的流水线检查机器人写权限、短期且限定范围的应用凭据、受保护分支环境，以及 OIDC 对 ref 或 job_workflow_ref 的信任限制。检查非默认分支的工作流、复合 Action、测试及预览构建；关闭 PR 或写入跳过 CI 的文字，不会停止所有已启动或外部构建。仅控制出站网络也挡不住编码日志及产物外传。外部预览基础设施也需落实防护：next.config.ts 载荷在 Vercel 构建服务器执行，不受 GitHub 运行器的出站控制覆盖。这些是研究人员提出的预防措施，不证明你的组织已受影响或 HashiCorp 已完成这些改动。
-- title: 通过厂商通知核实托管服务影响
-  hint: 使用 HCP Terraform 时，通过既有 HashiCorp 支持渠道核实直接客户通知，并在重启依赖自动化前查看原始公告。12 月 11 日更新称服务仍暂停，不能从发布完整性核验推断恢复。作为防御性规划，应清点依赖工作区及操作、保留失败运行证据，并取得有关受影响凭据／资料的个别指引，不能假定所有客户均受影响，或将敏感状态迁入未经核实的系统。
+- title: 核查托管工作区后再选择恢复自动应用
+  hint: 通过既有 HCP Terraform 登录入口，与负责人检查依赖工作区、排队／失败运行及计划变更，再决定是否重新启用 auto-apply／auto approve。HashiCorp 称恢复时所有运行和工作区均关闭了此功能，不能假设旧自动化已恢复。通过 IBM Support 核实直接影响通知，并取得客户特定凭据／数据指引；已通知的是少数客户，不是所有客户。保留依赖锁、可信渠道及软件升级预防措施：公告未明确撤回此前暂时避免软件自动升级的建议。该建议与新允许由客户控制恢复基础设施操作是两回事。
+- title: 在 12 月 28 日前导出临时延长的审计日志
+  hint: HCP Terraform Standard／Premium 管理员可按 https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails 导出追溯至 11 月 26 日（含当日）的记录。GET /organization/audit-trail 需要组织令牌或审计日志令牌，不能使用用户／团队令牌；使用 since 筛选并逐页导出。在 12 月 28 日延长保留结束、恢复正常 14 天前，将导出内容安全保存供事件复查。不要公开令牌、状态或日志。其他套餐及 Terraform Enterprise 未获此延长保留承诺，应向既有 IBM Support 核实范围。
 sources:
 - name: Aikido 原始 HashiCorp CI 调查
   says: 12 月 7 日原始载荷及运行日志分析，报告 CI 外传、疑似发布／签名／分发机密、失败的云提权尝试、未见恶意正式发布，并给出版本固定建议及指标。
@@ -80,6 +88,10 @@ sources:
   says: 34 个提交中的 30 个文件、超过 100 次运行、三组新增哈希及 TOKEN_B64:；HCP 验收任务在取消前运行，五个删除操作归属于同一组织成员。OIDC 令牌进入产物／日志输出，不证明云登录或机密送达。属于同一研究报告，未读取含机密的日志或产物。
 - name: HashiCorp 12 月 9 日及 11 日 HCP Terraform 更新
   says: 12 月 9 日 16:13 UTC 托管环境未授权访问、暂停及扩大的所列发布完整性核验；12 月 11 日 18:25 UTC 少数受影响客户已直接通知，加固期间仍暂停。属于同一厂商公告，无人数、资料字段或各早期 CI 载荷的已证实因果连接。
+- name: HashiCorp 12 月 14／15 日恢复及扩大完整性核验
+  says: 12 月 15 日 05:33 UTC 恢复服务，自动应用关闭；Standard／Premium 日志可追溯 11 月 26 日，延长至 12 月 28 日；HCP 范围内轮换／重建／移除机器人，12 月 4–12 日签名检查及所列软件、十六个官方渠道已核验。未公开客户资料范围，也未明确取消此前软件自动升级预防措施。
+- name: HCP Terraform 审计日志 API 文档
+  says: Standard／Premium 审计事件、organization/audit-trail 接口、组织／审计令牌要求、UTC since 筛选及分页；通用 14 天保留在本次事件中由厂商临时延长。
 ---
 
 Aikido Security 于 12 月 7 日披露，两个 HashiCorp 机器账户 **hc-github-team-secure-vault-core** 和 **hashibot-web** 在 12 月 5 日被用于向十二个仓库推送窃密分支。早期研究针对 **HashiCorp 自己的 CI**；厂商随后在同一公告确认托管环境影响，不能将每个 CI 载荷等同于每名客户的 Vault 或云账户被访问。StepSecurity 独立重建了恶意源码和公开工作流元数据。研究人员报告载荷执行及凭据被盗，但不代表已发布的依赖遭投毒。
@@ -171,3 +183,12 @@ hashicorp/packer | ci/awsex-17396 | e7a45062
 **12 月 9／11 日厂商范围更新：** **12 月 9 日 16:13 UTC**，HashiCorp 确认 HCP Terraform 未授权访问并暂停服务；**12 月 11 日 18:25 UTC** 称**少数客户受影响且已直接通知**，为恢复开展安全加固期间仍暂停服务。未给出客户人数、资料字段或全面恢复时刻。公告未确立各早期 CI 载荷至托管客户影响的技术因果链。
 
 就该托管访问而言，自管／本地 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在影响范围内。公司核验了这些产品在 releases.hashicorp.com 及 IBM Passport Advantage 的发布，以及 Registry 上由 HashiCorp 维护的 Terraform Provider 和 releases.hashicorp.com 上的 Vault 插件，包括 AWS／Azure／GCP Provider。这扩大了此前仅涵盖所查 Vault 二进制的范围，但不能排除托管客户资料影响，也不确认所有凭据已轮换。第三方／社区／合作伙伴 Provider 不参与 HashiCorp 的 CI／签名流程，属于范围之外，并非此次核验已证明安全。厂商修改前，应将此前预防措施作为仍待后续指引的历史建议保留。
+
+
+**12 月 15 日恢复及客户操作：** HashiCorp 在 **05:33 UTC** 确认 HCP Terraform 全面恢复，但全部运行／工作区的 **auto-apply 已关闭**；客户须登录后决定何时重新启用。恢复前应检查待执行变更及依赖工作区。这取代上文 12 月 11 日仍暂停的状态，但不能确立最终客户资料范围，或每个早期 CI 载荷的因果链。
+
+**12 月 28 日前导出延长保留的审计历史。** Standard／Premium 客户可通过 Audit trails API 取得 **11 月 26 日起（含当日）**的记录。临时延长于 12 月 28 日结束，之后恢复正常 **14 天保留**。API 需组织或审计日志令牌，并逐页导出；应安全保全记录。服务恢复不能代替客户特定调查。
+
+厂商报告已轮换 **HCP Terraform 内**全部云访问、内部服务间、源码管理凭据和内部加密密钥，调整网络／服务策略，重建托管及部署基础设施，并移除 GitHub 组织全部机器人。这些是厂商报告已完成的措施，不证明每个历史 CI 秘密或客户自有凭据均已轮换。最终客户数、受影响字段及赔偿结果未公布。
+
+已完成的签名密钥暴露调查未发现失陷／外传证据；签名记录检查现覆盖 **12 月 4–12 日**，未见未授权成功签名。完整性核验现包括 HashiCorp 发布的 **Vault、Terraform、Packer、Boundary、Consul、Nomad、Vagrant、Terraform Provider、Vault 凭据引擎／插件、容器镜像及分发包**，涵盖所列十六个官方渠道。第三方／社区／合作伙伴 Provider 仍在核验范围外。这些结果取代此前较窄检查，但未撤回研究人员的 CI 凭据外传证据。公告 **未明确撤回**此前软件自动升级预防措施；由客户选择恢复 auto-apply 是不同操作。
