@@ -11,7 +11,7 @@ summary: Yodobashi confirms 10,432,119 customer email addresses leaked through a
 splash: Customers whose email addresses were held in Yodobashi’s affected external-service integration system.
 wipe: Verify notices independently; avoid unexpected links and attachments. Yodobashi never requests passwords, PINs or card numbers by email.
 inTheWild: yes
-inTheWildNote: Yodobashi confirms unauthorized access and external disclosure of customer email addresses.
+inTheWildNote: Yodobashi confirms unauthorized access and leaked customer email addresses.
 cves: []
 fixed: []
 timeline:
