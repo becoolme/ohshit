@@ -6,7 +6,7 @@ tags:
   - DeFi
 summary: Lavarage 确认 SOL、USDC 质押池的借贷部分于 12 月 14 日被清空。协议已暂停，卖出及还款仍开放。团队正与 SIRN 调查，并承诺全额补偿受影响质押者；尚未公布损失总额或已完成赔付。
 splash: 在 Solana 上，通过 Lavarage SOL、USDC 池借贷部分承担敞口的质押者。
-wipe: 停止增加敞口，核对池及债务记录；只通过官方账号获取可用操作与赔偿更新。
+wipe: 停止增加敞口，核对池及债务记录；只通过官方账号获取操作指引与赔偿更新。
 inTheWildNote: Lavarage 确认发生利用，借贷资产被清空。
 cves: []
 fixed: []
