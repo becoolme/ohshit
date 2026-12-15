@@ -2,7 +2,7 @@
 title: Maryland shuts BEACON unemployment portal during cyber incident and declares emergency
 level: 3
 date: 2026-12-10
-updated: '2026-12-13'
+updated: '2026-12-15'
 tags: [Maryland, BEACON, service disruption]
 summary: BEACON remains offline, blocking new claims and weekly certifications. Maryland’s December 12 FAQ says roughly 90% of current claimants received first-week benefits. The December 11 emergency order mobilizes state/National Guard support. Alternatives remain in development; restoration date, entry point and any data theft remain undisclosed.
 splash: Maryland unemployment claimants, employers and third-party agents using BEACON.
@@ -19,18 +19,21 @@ timeline:
   - date: Dec 12, 2026
     title: FAQ confirms first-week payments, without restoring filing
     body: Labor now says roughly 90% of current claimants submitted requirements before shutdown and received first-week benefit checks. BEACON remains offline; new claims and weekly certifications remain unavailable, alternatives/backdated filing are still being developed, and no restoration estimate is supplied.
+  - date: Dec 15, 2026
+    title: Updated FAQ lists an earlier claimant support opening
+    body: The FAQ now lists 667-207-6520 as available weekdays 7:30 a.m.–4 p.m., Maryland local time, rather than the December 11 announcement’s 8 a.m. opening. This is general support only; new claims and weekly certifications remain unavailable, alternatives are still being developed and no restoration estimate is given.
 checklist:
   - title: Check the incident FAQ before attempting a claim or certification
     hint: Use labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml. New claims and weekly certifications cannot currently be processed. Labor is developing alternative and backdated filing options and says appeals and information-request deadlines will be extended; follow the specific instructions when published.
   - title: Use the incident-specific support limits
-    hint: Claims Agent 667-207-6520, weekdays 8 a.m.–4 p.m.; employer/agent line 410-949-0033, weekdays 8 a.m.–4:30 p.m. The Baltimore kiosk at 100 S. Charles Street is open weekdays 8:30 a.m.–3:30 p.m. for general questions only. It cannot take new claims or help with claims/payments; employer account details are unavailable. Hours are local to Maryland.
+    hint: Claims Agent 667-207-6520, weekdays 7:30 a.m.–4 p.m.; employer/agent line 410-949-0033, weekdays 8 a.m.–4:30 p.m. The Baltimore kiosk at 100 S. Charles Street is open weekdays 8:30 a.m.–3:30 p.m. for general questions only. It cannot take new claims or help with claims/payments; employer account details are unavailable. Hours are local to Maryland.
   - title: Preserve appeal appointments and verify unexpected benefits messages
     hint: Previously scheduled appeal hearings continue, although final decisions and payments may be delayed. The governor urges residents to use official state websites and channels for benefits and watch for phishing. For urgent food, housing or utility assistance, use 211 Maryland or 211md.org.
 sources:
-  - name: Maryland Labor BEACON incident FAQ, updated December 12
+  - name: Maryland Labor BEACON incident FAQ, updated December 15
     url: https://labor.maryland.gov/unemployment-insurance/beacon-cybersecurity-faqs.shtml
     primary: true
-    says: December 12 update confirms roughly 90% of current claimants received first-week benefit checks after filing before shutdown; new claims/certifications remain unavailable, alternatives/backdated filing remain in development, and support/deadline limits and no restoration estimate continue.
+    says: December 15 FAQ lists claimant support from 7:30 a.m. rather than the older 8 a.m. opening. It retains roughly 90% first-week payment delivery, unavailable new claims/certifications, pending alternatives/backdated filing, support/deadline limits and no restoration estimate.
   - name: Governor's December 11 emergency announcement
     url: https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc
     primary: true
@@ -57,3 +60,5 @@ The December 11 FAQ says **roughly 90% of current claimants had submitted the re
 Use the incident FAQ rather than assuming the normal site's online or telephone filing instructions still work. General support cannot currently substitute for filing a new claim, and the kiosk cannot process claims or payments. Track the official alternatives and deadline notices as the investigation continues.
 
 The **December 12 FAQ** changes the payment statement from an expectation to a reported outcome: roughly **90% of current claimants received benefit checks for the first week of the outage**, having submitted requirements before shutdown. This does not establish that every claimant was paid, later weeks are covered or BEACON has recovered. New claims and weekly certifications remain unavailable, and alternative/backdated filing arrangements are still being developed. Keep checking the incident FAQ rather than treating payment delivery as restored portal access.
+
+The **December 15 FAQ** now lists claimant telephone support from **7:30 a.m. to 4 p.m. on weekdays, Maryland local time**, compared with the December 11 governor’s announcement’s 8 a.m. opening. This updates when people can ask general questions; it does not restore telephone filing, weekly certifications or kiosk claim/payment processing. The earlier payment figures describe the first week only, and the FAQ still gives no restoration date.
