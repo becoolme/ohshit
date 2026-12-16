@@ -31,9 +31,9 @@ timeline:
     body: Redis created separate APT and RPM keys and re-signed the currently available APT metadata and RPM packages. It says its official client libraries were unaffected.
 checklist:
   - title: Replace the retired Redis package signing key
-    hint: Before the next install or update from packages.redis.io, use the Debian/Ubuntu APT or Rocky Linux/AlmaLinux RPM instructions linked in the Redis incident notice. Remove the old Redis key from active trust, configure the new key for the appropriate package format and test that repository or package verification succeeds. Update CI build environments and mirrors that still trust the old key. Keep APT signature verification enabled.
+    hint: Before the next install or update from packages.redis.io, use the Debian/Ubuntu APT or Rocky Linux/AlmaLinux RPM instructions linked in the Redis incident notice. Remove the old Redis key from active trust, configure the new key for the appropriate package format and test that repository or package verification succeeds. Update CI build environments and mirrors that still trust the old key. Verify the replacement fingerprint for your format. APT is 7D18B3118601AE8E7164060C1DAFBC586C45B649 and RPM is 5DAA5A7FCE7450B903D32E3729433865E9392AB4. The retired shared key fingerprint is 54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C. Preserve keys for other repositories and keep package signature verification enabled.
   - title: Inventory recent Redis deployments and verify provenance
-    hint: Record installed versions, installation dates, image digests, package checksums and Terraform provider lockfile hashes. Flag artifacts installed or rebuilt on or after December 14. Preserve suspect artifacts and logs. Pause unverified automatic upgrades, including Terraform provider v2.21.0 pending the vendor’s review. Ask Redis Support about planned upgrades with your current and target versions and artifact type. Assess unrelated security fixes through your normal change process.
+    hint: Record installed versions, installation dates, image digests, package checksums and Terraform provider lockfile hashes. Flag artifacts installed or rebuilt on or after December 14. Compare against pre-incident trusted hashes, release tags and verified source revisions. Preserve suspect artifacts and logs. Pin approved artifacts by digest or checksum and pause unverified automatic upgrades, including Terraform provider v2.21.0 pending the vendor’s review. Ask Redis Support about planned upgrades with your current and target versions and artifact type. Assess unrelated security fixes through your normal change process.
   - title: Check whether Redis Cloud backups were affected
     hint: Verify any notice in your established Redis account or contact Redis Support with your subscription and database IDs. If affected, assess what the retrieved backups contained. Revoke and replace any stored secrets and use your incident response and notification process for exposed data.
   - title: Maintainers should review CI and publishing credentials
@@ -51,6 +51,14 @@ sources:
     url: https://redis.io/blog/security-incident-redis-development-systems-122026/
     primary: true
     says: Confirms internal CI credential exposure, backup retrieval, containment, release review and the two replacement signing keys. Links official APT and RPM migration instructions.
+  - name: Redis APT package signing guidance
+    url: https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/apt/
+    primary: true
+    says: Lists old and replacement fingerprints and Debian/Ubuntu key migration guidance.
+  - name: Redis RPM package signing guidance
+    url: https://redis.io/docs/latest/operate/oss_and_stack/install/install-stack/rpm/
+    primary: true
+    says: Lists old and replacement fingerprints and Rocky Linux/AlmaLinux key migration guidance.
 ---
 Redis traces the incident to December 13 access to its software test-results service and use of a compromised access key to read stored credentials. The next day an attacker used compromised GitHub tokens to modify public and internal repositories. Redis confirms that malicious workflows in internal repositories exposed credentials in job output or files. StepSecurity found a surviving public RediSearch workflow record, which does not establish which public-repository secrets were retrieved. Redis reviewed records for deleted runs and rotated at-risk credentials. It reports replacing the release GitHub App keys for Redis JSON, Redis Time Series and Redis Bloom and reviewing additional cloud, AI service and crates.io credentials.
 
