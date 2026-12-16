@@ -20,7 +20,7 @@ timeline:
   body: The researchers observe a byte-for-byte match with their clean December 7 copy. Certain CDN edge locations continue to serve the compromised copy.
 - date: Dec 16, 2026, 01:48 UTC
   title: Sampled CDN requests start returning only the clean file
-  body: Earlier checks had still found the malicious copy on some edges. Report URI says attacker infrastructure stopped serving the Lowe’s-specific payload by 10:29 UTC.
+  body: Some sampled edges still returned the malicious file at 01:25 UTC. Report URI says attacker infrastructure stopped serving the Lowe’s-specific payload by 10:29 UTC.
 - date: Dec 16, 2026
   title: Report URI publishes its findings
   body: The report establishes observed live behavior with test data. It does not identify affected shoppers or confirmed financial losses.
@@ -38,6 +38,6 @@ sources:
   says: Documents modified first-party CDN content, live checkout testing, disclosure to Lowe’s and Akamai, observations of restored and cached files, and defensive indicators.
 ---
 
-Report URI says a JavaScript file on Lowe’s own CDN was altered on December 15 to load a payment-card skimmer. Its checkout test showed that the malicious script could send the test card information. The skimmer also targeted billing, shipping and contact fields. The researchers did not determine how the first-party file was modified or how broadly the attacker could reach other systems. L4 reflects active malicious checkout code verified on a live retailer site.
+Report URI says a JavaScript file on Lowe’s own CDN was altered on December 15 to load a payment-card skimmer. Its checkout test showed that the malicious script could send the test card information. The targeted fields include card number, expiry and security code, plus name, address, phone number and email. The researchers did not determine how the first-party file was modified or how broadly the attacker could reach other systems. L4 reflects active malicious checkout code verified on a live retailer site.
 
 The file’s reported modification timestamp was 09:53:27 UTC and Report URI observed a clean copy again at 19:29:34 UTC on December 15. That is an approximate observation window. Some CDN edges still returned the compromised file into December 16, and cached browser copies could persist longer. The researchers no longer received the Lowe’s-specific payload from the attacker infrastructure by 10:29 UTC on December 16. These observations do not establish a confirmed number of victims or financial losses.
