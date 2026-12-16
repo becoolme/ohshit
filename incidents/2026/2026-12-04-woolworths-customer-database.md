@@ -1,14 +1,14 @@
 ---
-title: Woolworths investigates further cyber activity and shuts online shopping in Australia and New Zealand
+title: Woolworths begins staged recovery after cyber incidents while online shopping remains offline
 level: 4
 date: '2026-12-04'
 tags:
 - Woolworths
 - Everyday Rewards
 - data breach
-summary: Woolworths confirms customer-data access; about 14M stored records is not a victim total. Suspected activity in more systems prompted Australian/NZ online-shopping and Rewards shutdowns; Dec 8–9 orders will be refunded. Stores stay open; Christmas redemption is in-store only. The alleged sample remains unverified; passwords/payment details are excluded.
+summary: Woolworths confirms Australian customer-data access, with affected headcount still under assessment. Staged recovery has begun. Most cancelled-order refunds have been processed, and in-store Rewards and eligible gift card use have resumed. Online shopping remains offline in Australia and New Zealand.
 splash: Australian database members/customers; online shopping and Rewards users in Australia and New Zealand also face service disruption.
-wipe: Use official updates and support for order refunds; shop in-store if needed and reject unsolicited refund or reactivation links.
+wipe: Check the official FAQ for refunds, in-store Rewards and gift card use. Verify unexpected messages independently.
 inTheWildNote: Woolworths confirms unauthorized access to its customer database.
 timeline:
 - date: Dec 4, 2026
@@ -19,14 +19,27 @@ timeline:
   body: Woolworths says Bank for Christmas dollars can be redeemed, but app/site balance management and several Rewards services remain unavailable. It is prioritising investigation of a purported customer-data sample online, which has not been verified, during an active NSW Police Cybercrime Squad investigation.
 - date: Dec 8, 2026
   title: Further suspected activity prompts Australian and New Zealand service shutdowns
-  body: Woolworths reports potential unauthorised activity across additional systems and precautionary isolation. Online shopping and Everyday Rewards services are temporarily shut for Woolworths Supermarkets in Australia/New Zealand, BIG W and Milkrun. Stores remain open. Orders for today or tomorrow cannot be picked or packed and customers will be refunded. The current Q&A limits Bank for Christmas redemption and balance checks to in-store checkout. No new data-loss scope, confirmed refund completion or restoration time is announced.
+  body: Woolworths reports potential unauthorised activity across additional systems and precautionary isolation. Online shopping and Everyday Rewards services are temporarily shut for Woolworths Supermarkets in Australia/New Zealand, BIG W and Milkrun. Stores remain open. Orders for today or tomorrow cannot be picked or packed and customers will be refunded. The December 8 Q&A limits Bank for Christmas redemption and balance checks to in-store checkout. The announcement gives no revised data scope or restoration time.
+- date: Dec 10, 2026
+  title: Endeavour Group reports a downstream systems impact
+  body: Some Endeavour systems are affected by the Woolworths incident. BWS, Dan Murphy’s and hotel operations continue trading. Endeavour reports no material financial impact as of this filing.
+- date: Dec 14, 2026
+  title: Woolworths reports staged restoration and continuing sales disruption
+  body: In-store Rewards dollars are usable again. Online commerce remains closed and restoration has begun without a deadline for full service. Woolworths estimates the impact on Group sales from December 8 through 13 at about A$180 million, including about A$140 million in Australian Food.
+- date: Dec 15, 2026
+  title: Inghams withdraws annual earnings guidance after supply disruption
+  body: Disrupted Woolworths orders and distribution affect Inghams mainly in Australia. Inghams estimates a A$10–20 million reduction in EBIT after AASB 16 for the half-year ending December 26.
 checklist:
 - title: Verify the notification and your individual scope independently
-  hint: Open the current Woolworths Group incident notice and full Q&A through the corporate site. Emails began on December 4 evening; further individual updates are promised. About 14 million is the database record count, not a confirmed affected-person or stolen-record total. For questions use the published Customer Support number 1300 101 234. The purported online sample is not verified and does not establish a new victim total.
+  hint: Open the current Woolworths Group incident notice and full Q&A through the corporate site. Emails began on December 4 evening; further individual updates are promised. About 14 million is the database record count, not a confirmed affected-person or stolen-record total. Use the current FAQ’s support numbers, 1300 906 598 in Australia or 0800 40 40 40 in New Zealand. The original incident notice listed 1300 101 234. The purported online sample is not verified and does not establish a new victim total.
 - title: Reject unexpected requests even if they know your Rewards number
   hint: Accessed fields include first and last names, birth dates, addresses, emails, phone numbers and Everyday Rewards card numbers. The company warns about unusual messages and says Woolworths and Everyday Rewards will not ask you to share a password or follow links to provide data. Independently verify any request through an existing official channel.
-- title: Check order refunds and use current in-store service guidance
-  hint: 'The December 8 Q&A replaces earlier online-shopping guidance: online shopping and Everyday Rewards services are temporarily shut for Woolworths Supermarkets in Australia/New Zealand, BIG W and Milkrun. Stores remain open. Orders for December 8 or 9 cannot be picked/packed; refunds are promised, without confirmed completion. Verify your order through known corporate support (1300 101 234) and official local channels; do not enter payment details through unexpected refund links. Bank for Christmas dollars can be spent and balances checked at in-store checkout; app/site balance management and relocking remain unavailable. Decline redemption at checkout to save the balance. In-store card scanning and earning/redeeming points continue according to the Q&A. Wallet, Activity and Offers remain unavailable. Physical gift cards work; digital cards cannot be accessed/redeemed via the Rewards app but can be used from their original issue-confirmation email.'
+- title: Check cancelled orders and Delivery Unlimited
+  hint: Woolworths says most refunds for cancelled online orders from December 8 onward have been processed. For a missing refund, call 1300 906 598. For an order paid with a gift card, Woolworths is still returning the funds. No action is required now. For information call 1800 000 610. Annual Delivery Unlimited subscriptions were extended one month and the last monthly payment was refunded, with credit due to the original payment method. Keep receipts and verify any message asking for refund details independently. Home delivery and Direct to Boot remain offline.
+- title: Redeem available Rewards dollars and gift cards in store
+  hint: In Australia, scan your Everyday Rewards card at Woolworths, Woolworths Metro, BIG W or BWS checkout and choose the Rewards amount, including Bank for Christmas dollars. The current balance excludes points earned December 8 at 15:00 to December 12 at 06:00 AEDT until systems recover. Previously boosted offers still apply in store before expiry if you meet the terms. New boosts and online redemption are unavailable. Eligible Insurance, Mobile and Extra 10% discounts are available in store. Woolworths Group gift cards can be purchased in store and eligible cards redeemed in store. Cards bought via the Rewards app or site remain unavailable. Qantas redemptions are paused and conversion will resume after restoration, according to Woolworths.
+- title: Use phone support for insurance and check Mobile network status
+  hint: Everyday Mobile remains connected with calls, SMS and regular data renewed while its site and app are offline. Check Telstra’s outage page for network faults. The insurance site is offline. Use the product-specific numbers in Woolworths’ FAQ for policy changes or claims. New Car, Home, Landlord and Australian Pet policies are available by phone. New Travel and New Zealand Pet policies are unavailable. Existing customers can still use the FAQ’s travel help, emergency, roadside and New Zealand Pet contacts.
 - title: Track the completed investigation without expanding the exclusions
   hint: The company excludes credit-card/bank details, passwords, transaction histories, government-issued documents such as licences/passports, New Zealand and business customers from the previously disclosed database exposure. New Zealand customers now face service disruption; this does not establish a new data breach there. It gives no entry mechanism, CVE, public attack IoCs, final individual victim total or completed remediation. Follow official updates and independently confirm unexpected requests; never share usernames, passwords or one-time codes. Use strong unique passwords, enable two-factor authentication where offered and keep software updated as general precautions, not as evidence that passwords were stolen. Report suspected scams to Australia’s Scamwatch.
 sources:
@@ -42,18 +55,44 @@ sources:
   url: https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html
   primary: true
   says: Reports potential unauthorised activity in additional systems, precautionary isolation, Australian/New Zealand online-shopping and Rewards shutdowns, stores remaining open, promised refunds for December 8–9 orders and in-store-only Christmas redemption. Earlier database exclusions and unverified-sample status remain; no new victim total or restoration deadline.
+- name: Woolworths Group December 4 ASX disclosure
+  url: https://www.woolworthsgroup.com.au/content/dam/wwg/investors/asx-announcements/2026/3163316.pdf
+  primary: true
+  says: Dates the original database disclosure and confirms record size, affected fields, exclusions and regulator notifications.
+- name: Woolworths Group December 8 ASX disclosure
+  url: https://announcements.asx.com.au/asxpdf/20261208/pdf/077ly3k78h6261.pdf
+  primary: true
+  says: Confirms precautionary isolation, online shopping and Rewards shutdowns, and continued in-store trading.
+- name: Endeavour Group December 10 ASX filing
+  url: https://announcements.asx.com.au/asxpdf/20261210/pdf/077phyf9nbjsc8.pdf
+  primary: true
+  says: Reports downstream systems impact, continuing trade and no material financial impact as of the filing.
+- name: Woolworths Group December 14 ASX update
+  url: https://announcements.asx.com.au/asxpdf/20261214/pdf/077t1md67r9rgq.pdf
+  primary: true
+  says: Reports staged recovery, in-store Rewards use, distribution disruption and sales impacts through December 13.
+- name: Inghams December 15 ASX filing
+  url: https://announcements.asx.com.au/asxpdf/20261215/pdf/077vcyp89z1rc9.pdf
+  primary: true
+  says: Withdraws FY27 earnings guidance and estimates the half-year EBIT impact of supply disruptions.
+- name: Woolworths Group current customer FAQ
+  url: https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident-update.html
+  primary: true
+  says: Undated FAQ covering refund progress, Delivery Unlimited, in-store Rewards and gift cards, Mobile and insurance support, and ongoing online disruption.
 inTheWild: 'yes'
 cves: []
 fixed: []
-updated: '2026-12-08'
+updated: '2026-12-16'
 ---
 
 Woolworths Group disclosed unauthorized access to its customer database on December 4. The accessed fields include first and last names, dates of birth, addresses, email addresses, phone numbers and Everyday Rewards card numbers. The company confirms access to customer records while still assessing how many members and customers were impacted.
 
 The database contains approximately 14 million Australian member and customer records. That is a database-size figure, not a verified unique-victim or exfiltrated-record total. The initial notice did not date discovery; the December 7 update says access was identified on Friday morning, December 4, and incident emails began that evening. The attacker, intrusion start, access vulnerability and CVE remain undisclosed. The company says passwords, credit-card information and bank details are unaffected; its full Q&A also excludes government-issued documents such as licences and passports. The preserved December 4 CEO message also excludes transaction histories and business customers; New Zealand customers are excluded from that disclosed database exposure; this is separate from the December 8 service disruption there.
 
-The company says the database is contained and will remain offline until investigations conclude. It has restricted Everyday Rewards app and website access as a precaution to protect data and points balances. It does not report confirmed points theft. The December 7 guidance allowed online shopping and restored Bank for Christmas spending. **The December 8 Q&A supersedes that operational guidance:** potential unauthorised activity across additional systems led to precautionary isolation and temporary shutdowns of online shopping and Everyday Rewards services for Woolworths Supermarkets in Australia and New Zealand, BIG W and Milkrun. Physical stores remain open. Orders for December 8 or 9 cannot be picked or packed; customers will be refunded, without a published completion time. Bank for Christmas redemption and balance checks are now limited to in-store checkout. Relocking and Rewards app/site balance management remain unavailable; Wallet, Activity, Offers and gift-card limitations remain as described in the checklist.
+Woolworths initially said the database was contained and would stay offline while it investigated. To protect data and points balances, it restricted the Everyday Rewards app and website. No points theft was confirmed. The December 7 guidance allowed online shopping and Bank for Christmas spending. On December 8, Woolworths reported potential unauthorised activity across more systems and isolated them as a precaution. The December 8 notice described the resulting online shopping and Rewards shutdowns in Australia and New Zealand, including BIG W and MILKRUN. Stores stayed open and the company promised refunds for unfulfilled orders.
 
-The company calls this a further cyber security incident and is investigating potential unauthorised activity. It has not confirmed a new exfiltration, a revised victim total, a common entry mechanism or a restoration deadline. Do not extend the original New Zealand data-exposure exclusion to these service outages.
+Endeavour Group reported on December 10 that some of its systems were affected. BWS, Dan Murphy’s and its hotels continued trading, with no material financial impact reported at that point. Woolworths reported on December 14 that phased recovery had begun and in-store Rewards dollars were usable again. Its stores and distribution centres remained open despite stock and distribution disruptions in both countries. Woolworths estimated the Group sales impact from December 8 through 13 at about A$180 million, including A$140 million in Australian Food. Inghams withdrew its FY27 earnings guidance on December 15 and estimated that supply disruption would reduce its EBIT after AASB 16 by A$10–20 million in the half-year ending December 26. Those are separate measures of business impact.
+
+The current Woolworths FAQ gives no publication date for its latest service details. It reports that most cancelled-order refunds have been processed, gift-card refunds are still under way and some in-store Rewards, discounts and gift card services have resumed. Websites and apps for Woolworths Australia and New Zealand, BIG W, MILKRUN and Everyday Rewards are still offline, including home delivery and Direct to Boot. Woolworths gives no date for full restoration and has not confirmed a second data disclosure or revised affected-person total. New Zealand’s service disruption is distinct from the original Australian database exposure.
 
 Woolworths is investigating with cybersecurity specialists and has notified ACSC and OAIC. Customer emails began December 4 evening, with further direct information promised to impacted customers. December 7 also brings an active NSW Police Cybercrime Squad investigation and a purported online customer-data sample that the company explicitly says is unverified. Neither final individual scope nor full restoration is announced. Verify messages independently and do not submit data through unexpected links.
