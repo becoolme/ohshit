@@ -1,17 +1,17 @@
 ---
-title: VMware patches 23 platform flaws, including ESX network RCE and a distinct vCenter bypass
-level: 3
+title: vCenter bypass CVE-2026-123903 is exploited; VMware November batch fixes cover 23 flaws
+level: 4
 date: '2026-11-24'
 tags:
 - VMware
 - ESX
 - vCenter
 - RCE
-summary: VMSA-2026-0011 fixes 23 flaws across VMware products, including network-access ESX code execution and a new vCenter authentication bypass. Guest, backup-repository and administrator prerequisites differ. ESX 9.0 still awaits fixes for two privileged flaws; no exploitation is established by these sources.
+summary: CISA confirms exploitation of the vCenter Directory Service bypass CVE-2026-123903. Prioritize reachable vCenter appliances and forensic triage. The 23-flaw batch also fixes ESX network RCE; ESX 9.0 still awaits fixes for two separate privileged flaws.
 splash: Unpatched VMware management services, hosts and guests; Avi issues require authenticated or administrative access.
 wipe: Apply the product-specific matrix; update guest Tools separately and track the two ESX 9.0 pending fixes.
-inTheWild: unknown
-inTheWildNote: No exploitation established for this batch; the earlier vCenter CVE is distinct.
+inTheWild: 'yes'
+inTheWildNote: CISA confirms exploitation of CVE-2026-123903 only; other batch CVEs are not cleared.
 cves:
 - id: CVE-2026-123903
   score: 9.8
@@ -152,7 +152,12 @@ timeline:
 - date: Nov 24, 2026
   title: Broadcom publishes VMSA-2026-0011
   body: New 23-CVE advisory and supplemental FAQ describe separate component fixes and deployment prerequisites.
+- date: Dec 15, 2026
+  title: CISA lists the vCenter Directory Service bypass in KEV
+  body: CVE-2026-123903 is confirmed exploited. CISA sets a December 18 federal deadline and requires forensic triage; ransomware use is unknown. The listing does not cover the other 22 CVEs.
 checklist:
+- title: Prioritize reachable vCenter appliances and investigate directory changes
+  hint: Use Broadcom’s vCenter matrix below. Restrict unnecessary access to management services while arranging patching; Broadcom lists no workaround for this CVE. Preserve SSO and directory audit evidence and look for unexpected privileged accounts, group changes or sensitive directory access. Treat suspicious findings as an incident and validate recovery before restoring access. For covered U.S. federal agencies, track the December 18 KEV deadline and required forensic triage under BOD 26-04, assess each asset’s exposure and discontinue use if mitigation is unavailable. The KEV entry does not supply case-specific indicators or victim counts.
 - title: Inventory components and patch through their supported paths
   hint: Check vCenter and each host’s Summary tab; PowerCLI exposes DefaultVIServer.Version/Build and Get-VMHost | Select-Object Name,Version,Build. Apply the table above, include vSAN Witness appliances and their hosting ESX, and use KB 463501 for listed Telco releases (vCenter 8.0 U3m; ESX 80U3m on TCP 5.0.x/5.1.x). Contact Support for unlisted or extended-support versions and integrated-system vendors for qualified updates. ESX 9.0 CVE-2026-123914/123915 remain pending, despite the FAQ’s broad cumulative-fix wording.
 - title: Plan host restarts and refresh each VMX process
@@ -178,9 +183,14 @@ sources:
   url: https://knowledge.broadcom.com/external/article/463501
   primary: true
   says: Telco vCenter 8.0 U3m coverage, ESX 80U3m for TCP 5.0.x/5.1.x, Support guidance for unlisted versions.
+- name: CISA KEV catalog, December 15 entry for CVE-2026-123903
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  primary: true
+  says: Confirms exploitation of the vmdir authentication bypass, describes possible privileged directory actions and lists December 18 federal remediation and forensic triage. Ransomware use is unknown.
+updated: '2026-12-16'
 ---
 
-Broadcom’s November 24 VMSA-2026-0011 is a new 23-vulnerability batch. The vCenter bypass CVE-2026-123903 is distinct from the exploited [CVE-2026-123890 incident](/incidents/vcenter-directory-session-bypass/). L3 reflects critical flaws in widely deployed platforms; the reviewed sources do not establish active exploitation, victim counts or a public exploit for this batch. Do not transfer the earlier incident’s exploitation status to these CVEs.
+Broadcom’s November 24 VMSA-2026-0011 is a new 23-vulnerability batch. The vCenter bypass CVE-2026-123903 is distinct from the exploited [CVE-2026-123890 incident](/incidents/vcenter-directory-session-bypass/). At initial disclosure, the reviewed sources did not establish active exploitation for the batch. The later CISA finding below concerns CVE-2026-123903 independently of the earlier vCenter incident.
 
 The most urgent paths need network access to ESX’s I/O filter service or vCenter’s Directory Service. They do not require a guest foothold or Enhanced Linked Mode. Other paths have different prerequisites: backup-repository access, a compromised vpxd account, guest administrator or VMX privileges, ESX root access, or authenticated/administrative Avi access. XHCI code execution stays inside ESX’s VMX sandbox; Workstation/Fusion may expose the host. This is not evidence of a demonstrated exploit chain combining the flaws.
 
@@ -189,3 +199,5 @@ Use the advisory’s response matrices over simplified FAQ summaries. ESX 9.0 st
 Avi 32.1.4 fixes all eight Avi CVEs. Its 31.2.3, 30.2.7 and 123926-specific hotfixes cover only the listed subsets. The FAQ extends 32.1.2-2p3 to 31.x for CVE-2026-123926, while the matrix explicitly lists 32.1.1–32.1.2; 31.x operators should confirm their upgrade path with Support instead of treating the hotfix as universal. Earlier 30.x and 22.x are unaffected by that one CVE, not by the entire batch.
 
 There is no batch-wide workaround. Despite the FAQ’s general wording, the advisory links KB 463535 for the two ESXi 8.x I/O filter RCEs; its full firewall procedure is reproduced in the checklist. Patching vCenter alone leaves ESX, desktop hypervisors and in-guest Tools outstanding. Already-patched vCenter 8.0 U3m need not be reinstalled, but vCenter 9.1 requires 9.1.2. VCF 5.x requires asynchronous component patching even if SDDC Manager is already 5.2.5.
+
+**December 15 update:** CISA’s KEV listing raises this entry to L4 for confirmed exploitation of CVE-2026-123903. An unauthenticated attacker needs network reachability to the affected Directory Service. The possible effects include unauthorized privileged directory operations and access to sensitive SSO information. The KEV listing gives no actual victim total or proof of exploitation for the other CVEs, and the public vendor patch matrix remains the upgrade reference.

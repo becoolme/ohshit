@@ -1,9 +1,9 @@
 ---
-title: VMware 修复 23 个平台漏洞，包括 ESX 网络 RCE 及另一处 vCenter 绕过
-summary: VMSA-2026-0011 覆盖 VMware 多个产品的 23 个漏洞，包括网络可达 ESX 即可利用的代码执行，以及新的 vCenter 认证绕过。其他漏洞分别需要客户机、备份仓库或管理员权限。ESX 9.0 的两个已有权限漏洞仍待补丁；所读来源未确认本批漏洞遭利用。
+title: vCenter 绕过漏洞 CVE-2026-123903 已遭利用；VMware 十一月批次覆盖 23 个漏洞
+summary: CISA 确认 vCenter Directory Service 绕过漏洞 CVE-2026-123903 已遭利用。优先修补网络可达的 vCenter 并开展取证初查。本批 23 个漏洞也包括 ESX 网络 RCE；ESX 9.0 另有两个需已有权限的漏洞待修复。
 splash: 未修补的 VMware 管理服务、宿主机及客户机；Avi 漏洞需要已认证或管理员访问。
 wipe: 按各产品修复矩阵更新，单独升级客户机 Tools，并跟踪 ESX 9.0 仍待修复的两个漏洞。
-inTheWildNote: 未确认本批漏洞遭在野利用；此前 vCenter CVE 是另一处漏洞。
+inTheWildNote: CISA 确认 CVE-2026-123903 遭利用，不能据此判断本批其他漏洞的利用状态。
 cves:
 - name: vCenter 认证绕过
   description: 网络可达 vCenter 即可通过 Directory Service 获得未授权访问，无需 Enhanced Linked Mode。
@@ -70,7 +70,12 @@ timeline:
 - date: 2026年11月24日
   title: Broadcom 发布 VMSA-2026-0011
   body: 新的 23 CVE 公告及补充 FAQ 说明各组件修复版本及部署前提。
+- date: 2026年12月15日
+  title: CISA 将 vCenter Directory Service 绕过列入 KEV
+  body: 已确认 CVE-2026-123903 遭利用。CISA 列出的美国联邦处置期限为 12 月 18 日，并要求取证初查；是否用于勒索活动未知。该条目不涵盖其他 22 个 CVE。
 checklist:
+- title: 优先修补网络可达的 vCenter，并调查目录变更
+  hint: 按下方 Broadcom vCenter 矩阵更新。在安排修补时限制不必要的管理服务访问；Broadcom 未列针对该漏洞的变通措施。保全 SSO 与目录审计证据，检查异常特权账户、组变更或敏感目录访问。发现可疑活动时启动事件响应，重新开放访问前验证恢复。适用的美国联邦机构须遵循 BOD 26-04，跟踪 12 月 18 日期限及取证初查要求、评估每项资产的暴露情况；无法缓解时停止使用。KEV 未公布个案指标或受害数量。
 - title: 清点组件并按受支持路径修补
   hint: 查看 vCenter 及每台宿主机的 Summary 页面；PowerCLI 可查询 DefaultVIServer.Version／Build，以及 Get-VMHost | Select-Object Name,Version,Build。按上表更新，纳入 vSAN Witness 虚拟设备及其宿主 ESX。所列 Telco 版本按 KB 463501 处理：vCenter 为 8.0 U3m；TCP 5.0.x／5.1.x 的 ESX 为 80U3m。未列版本、延长支持版本联系 Support，集成系统联系对应厂商取得认证更新。FAQ 虽笼统描述累积修复，但 ESX 9.0 的 CVE-2026-123914／123915 仍待补丁。
 - title: 安排宿主机重启并更新每个 VMX 进程
@@ -84,9 +89,11 @@ sources:
 - says: 区分此前绕过漏洞，说明客户机／VMX 前提、Avi 局部修复、Tools 单独更新及操作要求；以正式公告为准。
 - says: 针对两个网络 RCE 漏洞，提供 ESXi 8.x IOFilterVP TCP 9080 临时防火墙完整流程。
 - says: Telco vCenter 8.0 U3m 适用范围、TCP 5.0.x／5.1.x 的 ESX 80U3m，以及未列版本的 Support 指引。
+- name: CISA KEV 目录 12 月 15 日 CVE-2026-123903 条目
+  says: 确认 vmdir 认证绕过已遭利用，说明可能的特权目录操作，列出 12 月 18 日美国联邦处置期限及取证初查要求。是否用于勒索活动未知。
 ---
 
-Broadcom 在 11 月 24 日发布的 VMSA-2026-0011 是包含 23 个漏洞的新批次。vCenter 绕过 CVE-2026-123903 与此前已遭利用的 [CVE-2026-123890 事件](/zh/incidents/vcenter-directory-session-bypass/) 不同。L3 基于广泛部署平台中的严重漏洞；所读来源未确认本批漏洞遭在野利用、受害数量或公开利用程序。不能将此前事件的利用状态套到这些 CVE 上。
+Broadcom 在 11 月 24 日发布的 VMSA-2026-0011 是包含 23 个漏洞的新批次。vCenter 绕过 CVE-2026-123903 与此前已遭利用的 [CVE-2026-123890 事件](/zh/incidents/vcenter-directory-session-bypass/) 不同。首次披露时，所读来源未确认本批漏洞遭利用。下述 CISA 后续结论仅针对 CVE-2026-123903，与此前 vCenter 事件分开。
 
 最紧急的路径需要网络访问 ESX 的 I/O 过滤服务或 vCenter 的 Directory Service，不需要先进入客户机，也不需要 Enhanced Linked Mode。其他路径各有前提：备份仓库访问、已控制的 vpxd 账户、客户机管理员或 VMX 权限、ESX root 权限，或 Avi 已认证／管理员访问。XHCI 代码执行在 ESX 中受 VMX 沙箱限制，Workstation／Fusion 则可能影响宿主机。这不代表已有组合这些漏洞的利用链演示。
 
@@ -95,3 +102,5 @@ Broadcom 在 11 月 24 日发布的 VMSA-2026-0011 是包含 23 个漏洞的新�
 Avi 32.1.4 修复全部八个 Avi CVE。31.2.3、30.2.7 及仅针对 123926 的热补丁只覆盖所列子集。FAQ 将 CVE-2026-123926 的 32.1.2-2p3 扩展至 31.x，但矩阵明确列出的范围是 32.1.1–32.1.2；31.x 运维人员应向 Support 核实升级路径，不能将热补丁视为通用修复。30.x 与 22.x 不受这一个 CVE 影响，不代表不受整批漏洞影响。
 
 没有覆盖整批漏洞的临时措施。尽管 FAQ 的措辞较笼统，正式公告仍为 ESXi 8.x 的两个 I/O 过滤 RCE 链接到 KB 463535；清单列出了完整防火墙流程。只修补 vCenter 会遗漏 ESX、桌面虚拟化产品及客户机内的 Tools。已更新至 vCenter 8.0 U3m 的实例无需重装，但 vCenter 9.1 需要 9.1.2。即使 SDDC Manager 已为 5.2.5，VCF 5.x 仍须异步修补各组件。
+
+**12 月 15 日更新：** CISA 的 KEV 条目确认 CVE-2026-123903 已遭利用，故将本事件升为 L4。未认证攻击者须能够通过网络访问受影响的 Directory Service，可能进行未授权的特权目录操作并读取敏感 SSO 信息。KEV 未公布实际受害总数，也未确认本批其他 CVE 遭利用；升级仍以厂商公开补丁矩阵为准。
