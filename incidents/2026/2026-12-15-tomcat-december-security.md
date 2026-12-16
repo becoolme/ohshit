@@ -113,6 +113,14 @@ sources:
     url: https://jvn.jp/vu/JVNVU92029921/
     primary: true
     says: Links the 17 December 15 notices and all three vendor security pages.
+  - name: Apache currently supported Tomcat versions
+    url: https://tomcat.apache.org/whichversion.html
+    primary: true
+    says: Confirms the supported branch list and the current stable version for each.
+  - name: CISA Known Exploited Vulnerabilities catalog
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    primary: true
+    says: The December 15 snapshot had no entry for the CVEs in this batch.
 ---
 
 Apache’s December 15 disclosures span Tomcat’s cluster communications, connectors, authentication controls and resource handling. The same three releases also fix CVE-2026-133325, which Apache first disclosed on November 19. The 17 December disclosures and that earlier critical vulnerability bring the total to 18 fixes across this batch.
