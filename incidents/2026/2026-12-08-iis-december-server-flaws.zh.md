@@ -1,6 +1,6 @@
 ---
-title: IIS 十二月漏洞可致未认证 RCE 及机密泄露；NemesIIS 已有利用报告
-summary: NemesIIS 可导致 ASP.NET Framework 未认证 RCE；Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 遥测至少 3,395 台服务器受影响。独立的 iis2bleed 可泄露内存或使主机崩溃。须安装匹配 .NET／Windows 更新、整机重启、调查持久化，轮换密钥／机密、恢复云身份并吊销会话。
+title: 荷兰 NCSC 报告 NemesIIS 蠕虫活动；独立 HTTP.sys 内存泄露仍须单独修补
+summary: 荷兰 NCSC 报告 NemesIIS 蠕虫活动；Huntress 先前统计至少 3,395 台服务器受影响，并非蠕虫数量。Unit 42 报告 Exchange 遭 Sorry 勒索加密；独立的 iis2bleed 可泄露内存或使主机崩溃。须修补重启、调查持久化、轮换暴露凭据并吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
 inTheWildNote: NemesIIS 已确认；Health-ISAC 转述 HTTP.sys 会员利用报告，微软仍标记未利用。
@@ -62,7 +62,12 @@ timeline:
 - date: 2026年12月14日 06:17 UTC
   title: Etherscan 披露部分服务器遭利用
   body: 原始状态事件同时提及 NemesIIS 和 IIS2Bleed，确认服务器遭利用，并称已启动修补、密钥／凭据轮换及基础设施加固。范围和潜在影响仍在调查；未提供逐个 CVE 的利用轨迹，也未证实用户数据被窃、钱包失陷或资金损失。
+- date: 2026年12月15日
+  title: 荷兰 NCSC 报告 NemesIIS 蠕虫活动
+  body: 该机构报告 CVE-2026-142748 遭大规模利用，且有蠕虫从失陷系统发起攻击。未公布蠕虫受害数量，不能据此确认 CVE-2026-145705 遭利用。
 checklist:
+- title: 恢复上线前排查曾暴露的 IIS 主机
+  hint: 按荷兰 NCSC 的决策树及所链接的排查指南处理。记录完成必要重启前的互联网暴露情况，包括源站直连。保全可用内存及至少从 12 月 8 日起的日志，关联 IIS、WAF、代理、终端、防火墙与目录证据，排查异常配置或应用池变更、持久化、异常出站流量和密钥存储访问。单项指标命中须进一步核实，未见日志异常也不能排除仅在内存中的活动。隔离可疑主机并排查连接系统，重新接入前按既有步骤修补、整机重启、更换凭据并验证可信恢复。
 - title: 盘点暴露的运行时及 HTTP.sys 服务
   hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。 适用时还须安装 CVE-2026-105519 的独立 12 月 10 日带外修复，十九行 Windows／Visual Studio 对应见关联事件；此处 12 月 8 日阈值不能证明已防护该后续漏洞。
 - title: 同时安装适用的两套补丁并重启
@@ -142,6 +147,8 @@ sources:
   says: 12 月 12 日报告：攻击者记录声称 56 国 532 台加载器主机、23 家组织更深层入侵且入口混合；内存路由、身份窃取及 10 条公开 SHA-256。部分判断仅依据文件名而非集合内容，AI 主要用于侦察。
 - name: 微软支持的 krbtgt 林恢复流程
   says: 适用于可写 DC，不含 RODC；默认票据周期下两次密码重设间隔 10 小时，若配置改变则需超过其最大周期。仅用于已界定的域凭据失窃恢复，不是通用 IIS 处置。
+- name: 荷兰 NCSC 12 月 15 日 NemesIIS 更新及所链接的响应指南
+  says: 确认蠕虫活动和 NemesIIS 大规模利用，提供隔离、修补与重启、证据保全和凭据恢复指引，未量化蠕虫入侵数量。
 ---
 
 这是 Microsoft 十二月八日发布批次中的两项不同平台漏洞，本文按 CERT-EU 2026-024 公告合并记录。**NemesIIS** 是 IIS 与 .NET Framework 上 ASP.NET 的认证前代码执行链，可使用 Windows 已有 ASPX 文件，因此没有自定义 ASP.NET 应用并不能排除风险。仍需启用 ASP.NET，不代表每台 Windows 都暴露。**ASP.NET Core 和 .NET 5+ 不在该漏洞范围内。**
@@ -227,3 +234,5 @@ Etherscan 要求用户核实官方网站和联系渠道，警惕冒充与钓鱼�
 
 
 **SOCRadar 的两份独立攻击者记录分析：**首份报告的 12 月 12 日更新记录 78 家组织的 92 台主机上有 150 个 shell，96 家组织有代码执行，其中 38 台主机达到 SYSTEM。全球报告声称 56 国 532 台主机存在内存加载器，另有 23 家组织遭更深层入侵，且入口混合。这些是未经独立核实的攻击者端记录，不是已独立确认的受害总量，也不能与 Huntress 遥测相加。部分资料收集判断仅依据文件名，而非研究者实际查看的内容。两份报告称基础设施、工具和受害者不同，未在这两次行动发现勒索软件，但不能因此撤回另有证据支持的 Sorry 活动。全球行动安装了 ARTEX，主要用于侦察，人工入侵在任务目录之外进行；中文笔记不能确立国籍。清除前先保全内存，检查全部后端节点，除补丁外还须恢复被盗的域／云身份。公开表共 23 条哈希，完整 IP 订阅源和精确利用模式需要权限。
+
+**12 月 15 日后续：** 荷兰 NCSC 识别到 NemesIIS Autohunt 从已失陷主机发起攻击。这是独立于 Unit 42 蜜罐中蠕虫下载未遂的证据。预警确认存在传播活动，但未量化传播范围；Huntress 原有总数涵盖更广的 NemesIIS 活动。已确认利用仍支持 L4，不能把该总数归于 Autohunt。核对原 .NET Framework 修复与之后适用的 Windows IIS 更新，再确认整机已重启；独立的 HTTP.sys 评估及补丁要求仍须分别处理。
