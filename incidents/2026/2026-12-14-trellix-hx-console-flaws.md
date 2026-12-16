@@ -1,13 +1,20 @@
 ---
-title: Trellix discloses three critical vulnerabilities in HX Console
-level: 3
+title: Trellix confirms exploitation of an HX appliance flaw and publishes emergency hotfix guidance
+level: 4
 date: '2026-12-14'
-tags: [Trellix, endpoint security, management console]
-summary: Trellix lists HX Console 10.0.5 and earlier as affected by three critical CVEs involving unauthenticated command execution and authentication bypass. Restrict console access and obtain the applicable fix through Trellix support.
-splash: Trellix HX Console 10.0.5 and earlier with a management interface reachable by an untrusted client.
-wipe: Restrict console reachability, obtain the applicable fix from Trellix support and verify appliance integrity.
-inTheWild: unknown
-inTheWildNote: The cited public records do not establish exploitation of these three CVEs.
+tags:
+- Trellix
+- endpoint security
+- management console
+summary: Trellix confirmed exploitation of an internet-facing HX appliance flaw and recommends Hotfix 25 for
+  5.3.x and 10.0.x. The vendor’s public incident account and its HX Console CVE records list different identifiers.
+  The exploited CVE is not established.
+splash: HX appliances with a reachable agent-facing web service, especially internet-facing controllers. Trellix
+  recommends patching every configuration.
+wipe: Verify Hotfix 25, request Trellix indicators, and follow vendor recovery guidance for appliances with
+  suspected compromise.
+inTheWild: 'yes'
+inTheWildNote: Trellix confirms HX appliance exploitation. The exact exploited CVE is unclear.
 cves:
 - id: CVE-2026-13403
   score: 10
@@ -22,38 +29,73 @@ cves:
   name: Authorization bypass and unrestricted file upload
   description: An unauthenticated remote client may be able to bypass authorization checks and upload files.
 timeline:
+- date: Dec 5, 2026
+  title: Trellix confirms exploitation in customer environments
+  body: The company reports a small number of customer reports and does not give an exact victim count.
+- date: Dec 7, 2026
+  title: Trellix releases a manual hotfix
+  body: Hotfix 22 was issued before the later automatic rollout. Trellix says it also patched its own HX infrastructure.
+- date: Dec 12, 2026
+  title: Trellix rolls out Hotfix 25
+  body: The company automatically deployed the update to online appliances and told HX customers. It says the
+    update removes the HX Host Remediation Module.
 - date: Dec 14, 2026
-  title: Trellix publishes three HX Console vulnerability records
-  body: All three CVE records list HX Console 10.0.5 and earlier as affected.
+  title: Trellix publishes its appliance incident account and HX Console records
+  body: Trellix distributed Security Content packages 999.108 and 999.208. Its public incident page and the
+    Console CVE records list different identifiers.
 - date: Dec 15, 2026
-  title: Ireland’s NCSC issues a patch advisory
-  body: The advisory urges prioritized testing and installation of the applicable vendor updates and points to Trellix’s customer support bulletin.
+  title: Trellix updates its notice and Ireland NCSC advises patching
+  body: The vendor gives verification and recovery steps. NCSC lists the three public HX Console CVEs and directs
+    organizations to Trellix’s support bulletin.
 checklist:
-- title: Identify exposed HX Console installations
-  hint: Inventory the console version and whether it can be reached from public, user or partner networks. Use your firewall and management network inventory to restrict access to authorized administrators while arranging an update.
-- title: Obtain and verify the vendor update
-  hint: Use Trellix support bulletin 000015975 with the appliance version and configuration to obtain the correct update and instructions. The bulletin requires a Trellix account. Test the available update and verify the installed build and management functions afterward.
-- title: Investigate suspected unauthorized console activity
-  hint: Preserve administrative access, service and update logs. Ask incident responders or Trellix support to investigate unusual console access, commands or changes to security content. Handle exposed credentials and affected hosts through your usual incident response process.
+- title: Check Hotfix 25 and security content on every appliance
+  hint: Run show images hotfix and confirm 5.3.x HF2 or 10.0.x HF3 for the documented appliance incident. Check
+    content 999.108 or 999.208 for the applicable channel, or a newer approved package. Apply the vendor update
+    if automatic rollout did not reach your device. Hotfix 25 removes the HX Host Remediation Module and does
+    not require reboot for installation. Use support bulletin 000015975 or Trellix support to verify the fixes
+    applicable to the separate Console CVE records.
+- title: Check for compromise and recover with Trellix support
+  hint: Request the vendor’s indicators and check procedure. Preserve evidence and use the supported check
+    or offline disk images because checks on a compromised appliance may be unreliable. Follow Trellix’s reboot
+    and verification guidance. If compromise is suspected, rebuild from a clean image, rotate keys and re-enroll
+    agents as Trellix directs.
+- title: Reduce unauthorized reachability
+  hint: Review agent-service exposure on internet-facing appliances and VIPs with your Trellix contact. Restrict
+    WebUI, SSH and management port 3000 to trusted networks, and use the vendor’s segmentation and proxy guidance
+    for services that agents need to reach.
 sources:
+- name: Trellix HX appliance incident advisory
+  url: https://www.trellix.com/trust/information-security/security-advisory/
+  primary: true
+  says: Confirms exploitation, lists Hotfix 25 and content updates, and supplies defensive and recovery steps.
+    Its CVE list conflicts with the public Console records.
 - name: Trellix CNA record for CVE-2026-13403
   url: https://www.cve.org/CVERecord?id=CVE-2026-13403
   primary: true
-  says: Records the December 14 publication, impacted HX Console versions and command execution risk.
+  says: Lists command execution and affected Console versions.
 - name: Trellix CNA record for CVE-2026-107101
   url: https://www.cve.org/CVERecord?id=CVE-2026-107101
   primary: true
-  says: Records the authentication bypass, affected versions and protected-information risk.
+  says: Lists authentication bypass and affected Console versions.
 - name: Trellix CNA record for CVE-2026-107105
   url: https://www.cve.org/CVERecord?id=CVE-2026-107105
   primary: true
-  says: Records the authorization bypass, affected versions and file upload risk.
+  says: Lists authorization bypass with file upload and affected Console versions.
 - name: Ireland NCSC HX Console advisory
   url: https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf
   primary: true
-  says: Prioritizes installing tested official updates for all three CVEs and documents that the support bulletin requires sign-in.
+  says: Lists the three Console CVEs and links the sign-in-gated Trellix bulletin.
+fixed:
+- product: HX 5.3.x
+  version: 5.3.x HF2
+  status: Hotfix 25, vendor appliance incident guidance
+- product: HX 10.0.x
+  version: 10.0.x HF3
+  status: Hotfix 25, vendor appliance incident guidance
 ---
 
-Trellix’s CVE records give CVSS 4.0 scores of 10.0 for CVE-2026-13403 and 9.2 each for CVE-2026-107101 and CVE-2026-107105. The affected component is the HX management console. The reported risks depend on network access to a vulnerable console, and the three records list HX Console 10.0.5 and earlier. The public records do not identify confirmed exploitation or a victim count.
+Trellix says it confirmed exploitation of an HX appliance zero-day on December 5 after receiving reports from a small number of customers. Its December 14 public advisory says unauthenticated access to the agent-facing web service was required and recommends patching every configuration. The vendor has not published an exact victim count. L4 reflects exploitation confirmed by Trellix.
 
-Ireland’s NCSC directs customers to [Trellix support bulletin 000015975](https://support.trellix.com/s/article/000015975) for the relevant update. The bulletin requires sign-in, and the public notices reviewed here do not specify the first fixed build or hotfix. L3 reflects exposure of the endpoint management console while exploitation remains unconfirmed in the cited records.
+The advisory names CVE-2026-13404 alongside CVE-2026-107101 and CVE-2026-107105. The public record for CVE-2026-13404 describes a different product. Trellix’s HX Console vulnerability filings and Ireland NCSC instead list CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105. Their CVSS 4.0 scores are 10.0, 9.2 and 9.2. The public reports do not establish which identifier corresponds to the exploited flaw.
+
+The table shows the emergency appliance hotfixes Trellix specifies in its public incident advisory. Confirm separate HX Console fixes and appliance-specific instructions through [Trellix support bulletin 000015975](https://support.trellix.com/s/article/000015975), which requires sign-in.
