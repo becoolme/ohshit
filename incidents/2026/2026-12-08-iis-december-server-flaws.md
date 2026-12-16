@@ -1,5 +1,5 @@
 ---
-title: NCSC-NL reports NemesIIS worm activity; separate HTTP.sys memory leak still needs its own fix
+title: NemesIIS worm activity spreads and CISA adds the separate iis2bleed flaw to KEV
 level: 4
 date: '2026-12-08'
 tags:
@@ -8,11 +8,11 @@ tags:
 - HTTP.sys
 - RCE
 - secret exposure
-summary: NCSC-NL reports a NemesIIS worm. The flaw enables unauthenticated ASP.NET Framework RCE. Unit 42 reports Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers overall. Separate iis2bleed leaks memory or crashes hosts. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
+summary: NCSC-NL reports a NemesIIS worm. The flaw enables unauthenticated ASP.NET Framework RCE. Unit 42 reports Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers overall. CISA adds separate HTTP.sys leak iis2bleed to KEV. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
 splash: IIS with ASP.NET Framework; HTTP.sys HTTP/2 or HTTP/3 services, with additional conditions for web.config theft and RCE.
 wipe: Install both matching .NET Framework and Windows updates; reboot, investigate compromise, then replace exposed keys and credentials.
 inTheWild: 'yes'
-inTheWildNote: NemesIIS confirmed; Health-ISAC relays an HTTP.sys member report; MSRC still says no.
+inTheWildNote: CISA lists both CVEs in KEV. MSRC still labels iis2bleed unexploited.
 cves:
 - id: CVE-2026-142748
   score: 9.8
@@ -56,7 +56,7 @@ timeline:
   body: Microsoft confirms active NemesIIS exploitation and directly observed ARTEX in many attacks; predicted ARTEX use against the separate IIS flaw is an assessment, not observed attribution. Its guidance distinguishes NemesIIS from CVE-2026-105519, fixed by the December10 Windows OOB update. Install the applicable .NET Framework update as well; the cumulative OOB Windows package supersedes the December8 Windows package, not the .NET fix. Restarting IIS or recycling pools is insufficient for the server update path.
 - date: Dec 11, 2026
   title: Health-ISAC relays an iis2bleed exploitation report from a member
-  body: The public alert reports CVE-2026-145705 exploitation but supplies no case-specific technical evidence. Current Microsoft metadata still says not exploited and CISA KEV does not list this CVE; the member report is not confirmation by either.
+  body: The public alert reports CVE-2026-145705 exploitation but supplies no case-specific technical evidence. At the time, Microsoft marked the flaw unexploited and it had yet to appear in KEV.
 - date: Dec 11, 2026, 22:31 UTC
   title: Huntress reports a larger bounded impact and continuing persistence
   body: Latest update reports at least3,374 servers in about3,051 organizations under1,591 partners; nearly a third had activity beyond initial exploitation. These are Huntress observations, not a global victim total or an independently combined count. Its initial text dates observations to Dec9; the later update retrospectively says Dec8.
@@ -87,13 +87,19 @@ timeline:
 - date: Dec 15, 2026
   title: Luxembourg confirms a government intrusion tied to NemesIIS
   body: Luxembourg says an internet-facing social security inspectorate server was compromised on December 9 and additional systems were reached. Responders isolated affected systems, investigated and took steps to reinstall affected servers.
+- date: Dec 16, 2026, 12:17 UTC
+  title: Etherscan reports server remediation and a December 9–11 access window
+  body: Etherscan says the affected web servers have been secured with patches, credential and key rotation, hardening and expanded monitoring. It reports no further sign of attacker activity as of December 14. The file review remains open.
+- date: Dec 16, 2026
+  title: CISA adds CVE-2026-145705 to KEV
+  body: The iis2bleed entry has a December 19 federal remediation deadline, a forensic triage flag of No and unknown ransomware use. Microsoft’s advisory API still lists Exploited as No.
 checklist:
 - title: Investigate exposed IIS hosts before returning them to service
   hint: Follow NCSC-NL’s decision tree and linked hunting guide. Identify systems exposed before the patches took effect, including direct-origin access, and treat exposed unpatched hosts as suspected compromises. Preserve available memory and logs from at least December 8; correlate IIS, WAF, proxy, endpoint, firewall and directory evidence. Check for unexpected configuration or application-pool changes, persistence, anomalous outbound traffic and access to key stores. An indicator match needs corroboration, and clean logs alone do not rule out memory-only activity. Isolate suspected hosts, investigate connected systems, and follow the existing patch, full restart, credential replacement and trusted recovery steps before reconnecting.
 - title: Inventory the exposed runtime and HTTP.sys services
   hint: Check IIS Windows features for ASP.NET on .NET Framework, including Exchange and SharePoint hosts; a custom ASP.NET site is not required. Identify OS version/architecture and installed Framework branch, then match the vendor product rows below. For the HTTP.sys leak, check HTTP/2 and HTTP/3 at the origin, every site/application web.config and any configSource files, 8.3 names with dir /x, runAllManagedModulesForAllRequests and explicit machineKey settings. A CDN protocol test checks the CDN, not the origin. ASP.NET Core is outside NemesIIS and the machineKey route, but does not clear other HTTP.sys memory/crash exposure. The separate December10 OOB fix for CVE-2026-105519 is also required where applicable; see the linked companion incident for its nineteen Windows/Visual Studio mappings. These December8 thresholds do not prove protection against that later flaw.
 - title: Install both applicable patch families and restart
-  hint: Use the two Microsoft CVE advisories and the complete December CVRF KB/build mappings below. Install the .NET Framework update matching both Windows and the installed Framework line, plus the Windows HTTP.sys update; one does not fix the other. Follow third-party application update requirements and restart affected systems. Verify installed KBs and actual runtime/OS builds against the applicable Microsoft row, including eligibility for hotpatch alternatives. Do not use a single universal version threshold. Isolate or decommission affected unsupported systems with no listed fix.
+  hint: Use the two Microsoft CVE advisories and the complete December CVRF KB/build mappings below. Install the .NET Framework update matching both Windows and the installed Framework line, plus the Windows HTTP.sys update; one does not fix the other. Follow third-party application update requirements and restart affected systems. Verify installed KBs and actual runtime/OS builds against the applicable Microsoft row, including eligibility for hotpatch alternatives. Do not use a single universal version threshold. Isolate or decommission affected unsupported systems with no listed fix. The CISA deadline for CVE-2026-145705 is December 19 for covered U.S. federal civilian agencies. Investigate possible compromise regardless of the KEV triage flag.
 - title: Use temporary controls only while arranging patching
   hint: For NemesIIS, use the linked Microsoft Azure WAF custom rule matching Front Door or Application Gateway/Containers and its CRS/DRS version; use the original JSON for deployment and JSON-decoded match values in the portal. For Application Gateway portal entry, Microsoft's December13 comment corrects the first regex; replace \342\200\234 with \x{e2}\x{80}\x{9c}, retaining the rest and the rule structure. The main example still has the old sequence. Confirm blocking and origin coverage; known-pattern rules can miss variants. If ASP.NET Framework is unnecessary, remove that IIS component. For iis2bleed, record current registry values, then set DWORD EnableHttp2Tls, EnableHttp2Cleartext and EnableHttp3 to 0 under HKLM\SYSTEM\CurrentControlSet\Services\HTTP\Parameters and reboot. This is host-wide, forces HTTP/1.1 and breaks gRPC; verify origin fallback to 1.1. Restore only recorded settings after patching and reboot. Blocking ~ or stripping 8.3 names alone only closes the short-name route and leaves over-read/crash paths.
 - title: Preserve logs and investigate before relying on key rotation
@@ -146,7 +152,7 @@ sources:
 - name: Microsoft CVE-2026-145705 advisory API
   url: https://api.msrc.microsoft.com/sug/v2.0/en-US/vulnerability/CVE-2026-145705
   primary: true
-  says: Important 7.5 heap disclosure, initially not exploited. This CVE requires its own Windows update, separate from the .NET Framework update.
+  says: Important 7.5 heap disclosure. The API still shows Exploited No with a December 8 revision date after the December 16 KEV addition. This CVE requires its own Windows update.
 - name: Microsoft Azure WAF and upgrade guidance
   url: https://techcommunity.microsoft.com/blog/azurenetworksecurityblog/addressing-cve-2026-142748-upgrade-guidance-and-azure-waf-mitigations/4580359
   primary: true
@@ -159,10 +165,10 @@ sources:
   url: https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec
   primary: true
   says: Read-only CVRF inventory supplies every affected product mapping, standard update/hotpatch KB and fixed build reproduced below. No exploit or production-system change was executed.
-- name: CISA KEV December9 NemesIIS entry
+- name: CISA KEV for NemesIIS and iis2bleed
   url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
   primary: true
-  says: NemesIIS added December9, due December12, triage required; no confirmation of HTTP.sys exploitation.
+  says: NemesIIS added December 9, due December 12, forensic triage Yes. iis2bleed added December 16, due December 19, forensic triage No, ransomware use Unknown.
 - name: Microsoft December11 exploitation and response guidance
   url: https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/
   primary: true
@@ -186,11 +192,11 @@ sources:
 - name: Health-ISAC December11 alert, public AHA copy
   url: https://www.aha.org/system/files/media/file/2026/12/Actively-Exploited-Microsoft-IIS-and-HTTP-sys-Flaws-CVE-2026-105519-CVE-2026-145705.pdf
   primary: true
-  says: Relays a member report of CVE-2026-145705 exploitation without public case-specific technical evidence; not Microsoft/CISA confirmation. Distinguish from current vendor metadata and KEV status.
+  says: Relays a member report of CVE-2026-145705 exploitation without public case-specific technical evidence. The December 11 report predates CISA’s December 16 listing.
 - name: Etherscan original security incident detail
   url: https://status.etherscan.io/incidents/q6ybsk24b2rw
   primary: true
-  says: Posted December14 06:17UTC; server exploitation disclosed in the context of both named vulnerabilities, remediation initiated, scope/impact investigation ongoing and user anti-phishing guidance. Does not provide per-CVE traces, user-data or wallet-loss totals.
+  says: Posted December14 06:17UTC; server exploitation disclosed in the context of both named vulnerabilities, remediation initiated, scope/impact investigation ongoing and user anti-phishing guidance. Does not provide per-CVE traces, user-data or wallet-loss totals. The December 16 12:17 UTC update adds the access window and completed server remediation, with file review still open.
 - name: Etherscan original public disclosure post
   url: https://x.com/etherscan/status/2132367269229711599
   primary: true
@@ -301,7 +307,7 @@ The researchers **did not observe lateral movement or data exfiltration in this 
 
 Huntress separates `task.xml` (task definition), `project.xml` (MSBuild inline loader) and `payload.dat`. Registration immediately triggers a SYSTEM launcher that subsequently deletes itself and staging files: it is **one-shot, not persistence that re-runs at reboot/logon**. Creating that task requires administrative rights, so it does not establish that every initial NemesIIS exploitation runs as SYSTEM. The researchers observed encryption and database-service stops; their suggestion that the raw HTTP User-Agent may carry host/key material remains explicitly an inference, not confirmed data exfiltration. An isolation alert does not replace actual removal from service, patching or migration; reconnecting before recovery is complete can expose the host again.
 
-**December11 report:** In its public alert distributed by the AHA, Health-ISAC says a member reported active exploitation of **CVE-2026-145705**. It gives no case-specific technical evidence for independent validation. Microsoft still marks the flaw unexploited and the current KEV feed does not include it; this is a reported observation, not vendor/CISA confirmation.
+**December11 report:** In its public alert distributed by the AHA, Health-ISAC says a member reported active exploitation of **CVE-2026-145705**. It gives no case-specific technical evidence for independent validation. Microsoft still marked the flaw unexploited and KEV had yet to list it at the time.
 
 
 **December14 named-victim disclosure:** Etherscan’s original status incident, posted at **06:17 UTC**, says its infrastructure review found exploitation on some servers in the context of NemesIIS and IIS2Bleed. Patching, security-key and credential rotation, and infrastructure hardening have been initiated; the scope and potential impact remain under investigation. The statement supplies no server count, per-CVE exploit trace, confirmed user-data theft, wallet compromise or financial-loss total. It therefore adds a named victim without proving that each flaw was independently exploited on every affected server. This is separate from the earlier Health-ISAC member report and does not turn provider telemetry into a worldwide total.
@@ -323,3 +329,7 @@ New Sorry network capture identifies changing payload-URL headers and progress b
 **Trend Micro partner portal:** On December 15, Trend Micro reported that one IIS server leaked some customers’ names, company names, email addresses, usernames and portal login passwords during a NemesIIS attack. The company took defensive measures and identified more than 50,000 group assets potentially exposed to the published attack method. That is a potential asset count. The company did not disclose the number of affected customers. It began contacting customers individually, reset all affected passwords and reported no unauthorised logins using the leaked details at the time of the notice. Its breach notice says the leak did not affect its products, services or contracts. Its separate December 15 technical advisory says TrendAI’s SaaS customer protection infrastructure had not been impacted and assessment of customer-facing product and service servers continued.
 
 Luxembourg’s government confirmed on December 15 that NemesIIS was used on December 9 against an internet-facing server run by its General Inspectorate of Social Security. The announcement says additional administration systems and a technical server on the state network were accessed. GOVCERT and state IT responders isolated affected systems, investigated and undertook reinstallation measures. The government did not give a final data-impact assessment. This independently confirms a government intrusion and does not establish the scope of other reported campaigns.
+
+**December 16 update:** Etherscan dates unauthorized access to December 9–11. It says it secured the affected web servers by applying Microsoft patches, rotating credentials and keys, hardening configurations and expanding monitoring. It reports no further sign of attacker activity as of December 14. Its review of involved files continues. Etherscan describes its explorer as read-only and says it does not hold user funds, private keys or seed phrases.
+
+CISA added **CVE-2026-145705** to KEV the same day, confirming in-the-wild exploitation. The U.S. federal civilian agency remediation deadline is **December 19**, the forensic triage flag is No and ransomware use is Unknown. Microsoft’s advisory API still shows Exploited No with a December 8 revision date. The listing does not attribute a particular incident to this flaw or remove the need to investigate systems exposed before patching.
