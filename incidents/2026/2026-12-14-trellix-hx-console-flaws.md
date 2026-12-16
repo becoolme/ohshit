@@ -56,9 +56,10 @@ checklist:
     applicable to the separate Console CVE records.
 - title: Check for compromise and recover with Trellix support
   hint: Request the vendor’s indicators and check procedure. Preserve evidence and use the supported check
-    or offline disk images because checks on a compromised appliance may be unreliable. Follow Trellix’s reboot
-    and verification guidance. If compromise is suspected, rebuild from a clean image, rotate keys and re-enroll
-    agents as Trellix directs.
+    or offline disk images because checks on a compromised appliance may be unreliable. Trellix requires a
+    reboot before treating the compromise check as clean. Preserve evidence first and follow its verification
+    guidance. If compromise is suspected, rebuild from a clean image, rotate keys and re-enroll agents as Trellix
+    directs.
 - title: Reduce unauthorized reachability
   hint: Review agent-service exposure on internet-facing appliances and VIPs with your Trellix contact. Restrict
     WebUI, SSH and management port 3000 to trusted networks, and use the vendor’s segmentation and proxy guidance
@@ -100,6 +101,6 @@ fixed:
 
 Trellix says it confirmed exploitation of an HX appliance zero-day on December 5 after receiving reports from a small number of customers. Its December 14 public advisory says unauthenticated access to the agent-facing web service was required and recommends patching every configuration. The vendor has not published an exact victim count. L4 reflects exploitation confirmed by Trellix.
 
-The advisory names CVE-2026-13404 alongside CVE-2026-107101 and CVE-2026-107105. The public record for CVE-2026-13404 describes a different product. Trellix’s HX Console vulnerability filings and Ireland NCSC instead list CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105. Their CVSS 4.0 scores are 10.0, 9.2 and 9.2. The public reports do not establish which identifier corresponds to the exploited flaw.
+The advisory names CVE-2026-13404 alongside CVE-2026-107101 and CVE-2026-107105. The public record for CVE-2026-13404 describes a different product. Trellix’s HX Console vulnerability filings and Ireland NCSC instead list CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105. The three records list HX Console 10.0.5 and earlier as affected. Their CVSS 4.0 scores are 10.0, 9.2 and 9.2. The public reports do not establish which identifier corresponds to the exploited flaw.
 
 The table shows the emergency appliance hotfixes Trellix specifies in its public incident advisory. Confirm separate HX Console fixes and appliance-specific instructions through [Trellix support bulletin 000015975](https://support.trellix.com/s/article/000015975), which requires sign-in.
