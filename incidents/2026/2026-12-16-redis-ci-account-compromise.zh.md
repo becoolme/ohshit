@@ -26,9 +26,9 @@ timeline:
     body: Redis 生成了独立的 APT 和 RPM 密钥，为当前提供的 APT 元数据和 RPM 软件包重新签名。官方客户端库未受影响。
 checklist:
   - title: 替换已停用的 Redis 软件包签名密钥
-    hint: 从 packages.redis.io 再次安装或更新前，按 Redis 事件公告链接的 Debian／Ubuntu APT 或 Rocky Linux／AlmaLinux RPM 指引操作。从有效信任配置中移除旧 Redis 密钥，按包格式配置新密钥，并测试仓库或软件包验签是否成功。更新仍信任旧密钥的 CI 构建环境及镜像站。保持 APT 验签开启。
+    hint: 从 packages.redis.io 再次安装或更新前，按 Redis 事件公告链接的 Debian／Ubuntu APT 或 Rocky Linux／AlmaLinux RPM 指引操作。从有效信任配置中移除旧 Redis 密钥，按包格式配置新密钥，并测试仓库或软件包验签是否成功。更新仍信任旧密钥的 CI 构建环境及镜像站。按格式核对新密钥指纹：APT 为 7D18B3118601AE8E7164060C1DAFBC586C45B649，RPM 为 5DAA5A7FCE7450B903D32E3729433865E9392AB4。旧版共享公钥指纹为 54318FA4052D1E61A6B6F7BB5F4349D6BF53AA0C。保留其他软件源的密钥，保持软件包验签开启。
   - title: 盘点近期 Redis 部署并核验来源
-    hint: 记录已安装版本、安装日期、镜像摘要、软件包校验和及 Terraform 提供程序锁文件的哈希，标记自 12 月 14 日起安装或重新构建的产物。保全可疑产物及日志。暂停未经核验的自动升级，包括仍待厂商核验的 Terraform 提供程序 v2.21.0。向 Redis 支持咨询计划中的升级时，提供当前版本、目标版本及产物类型。通过常规变更流程评估其他安全修复。
+    hint: 记录已安装版本、安装日期、镜像摘要、软件包校验和及 Terraform 提供程序锁文件的哈希，标记自 12 月 14 日起安装或重新构建的产物。对照事件前可信的哈希、发布标签及已验证的源码修订，保全可疑产物及日志。按摘要或校验和锁定获准产物，暂停未经核验的自动升级，包括仍待厂商核验的 Terraform 提供程序 v2.21.0。向 Redis 支持咨询计划中的升级时，提供当前版本、目标版本及产物类型。通过常规变更流程评估其他安全修复。
   - title: 核查 Redis Cloud 备份是否受影响
     hint: 通过既有 Redis 账户核实通知，或向 Redis 支持提供订阅及数据库 ID。若受影响，应评估被取走备份的内容，吊销并替换其中保存的机密，并按事件响应及通知流程处理暴露的数据。
   - title: 维护者审计 CI 和发布凭据
@@ -40,6 +40,10 @@ sources:
     says: 找到一条仍保留的 Redis 工作流运行记录，并核查分发渠道及发布产物。
   - name: Redis 事件公告及软件包签名更新
     says: 确认内部 CI 凭据暴露、备份被取走、遏制措施、发布核查及两把替换密钥，并链接官方 APT 和 RPM 迁移指引。
+  - name: Redis APT 软件包签名指引
+    says: 列出新旧指纹及 Debian／Ubuntu 密钥迁移指引。
+  - name: Redis RPM 软件包签名指引
+    says: 列出新旧指纹及 Rocky Linux／AlmaLinux 密钥迁移指引。
 ---
 Redis 将事件追溯到 12 月 13 日测试结果管理服务遭访问，以及攻击者使用失陷访问密钥读取已存储凭据。次日，攻击者使用失陷的 GitHub 令牌修改公开和内部仓库。Redis 确认内部仓库的恶意工作流在任务输出或文件中暴露了凭据。StepSecurity 找到一条仍保留的公开 RediSearch 工作流运行记录，但该记录无法确定哪些公开仓库凭据被取走。Redis 核查了被删除运行的记录，并轮换有风险的凭据。公司称已替换 Redis JSON、Redis Time Series 和 Redis Bloom 的发布 GitHub App 密钥，并在核查其他云服务、AI 服务及 crates.io 凭据。
 
