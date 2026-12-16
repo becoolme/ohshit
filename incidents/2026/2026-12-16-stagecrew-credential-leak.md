@@ -34,6 +34,6 @@ sources:
     primary: true
     says: Confirms leakage of some credentials, the service suspension and an access attempt targeting a subscriber’s separate system. Customer information exposure remains possible.
 ---
-ITOCHU Techno-Solutions (CTC) says an unauthorized party accessed its StageCrew cloud service on December 12. CTC confirmed the leak of some credentials held by the service and reported an attempt from the same IP to access a subscriber’s separate system. The notice does not establish that the attempt succeeded or that leaked credentials were used there. Confirmed unauthorized access and credential leakage warrant L4.
+ITOCHU Techno-Solutions (CTC) says an unauthorized party accessed its StageCrew cloud service on December 12. CTC confirmed the leak of some credentials held by the service. Its timeline describes unauthorized access from the same IP against a subscriber’s separate system. Its customer-impact section calls it an access attempt. The notice does not establish the outcome or confirm use of leaked credentials there. Confirmed unauthorized access and credential leakage warrant L4.
 
 CTC is determining which data types and customer systems were affected. Its review includes current subscribers and organizations that previously used or trialed the service. It says StageCrew is segregated from its other service environments and internal systems, where it had identified no impact at disclosure. The incident notice gives no public IP indicator, affected customer count, credential types, CVE, fixed release or confirmed restart date.
