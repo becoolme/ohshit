@@ -8,7 +8,7 @@ summary: Researchers found unauthorized CI changes in nine Redis-related reposit
 splash: Redis maintainers and consumers of Redis-related packages, images, modules and Terraform providers should verify recent release artifacts.
 wipe: Review recent Redis artifact changes and pin verified digests or checksums. Maintainers should investigate and rotate potentially exposed CI credentials.
 inTheWild: "yes"
-inTheWildNote: Researchers documented unauthorized repository changes; downstream compromise is unconfirmed.
+inTheWildNote: Unauthorized CI changes observed; downstream compromise unconfirmed.
 timeline:
   - date: Dec 14, 2026
     title: Compromised accounts target Redis repositories
@@ -20,9 +20,9 @@ checklist:
   - title: Inventory deployments and verify recent upgrades
     hint: Record installed versions, installation dates, image digests, package checksums and Terraform provider lockfile hashes. Flag Redis-related artifacts installed or rebuilt since December 14. Review release notes and verified source revisions and compare artifacts against known-good hashes from before the incident. Preserve suspect artifacts and deployment logs.
   - title: Pause unverified upgrades
-    hint: Pause automated Redis-related upgrades while verifying provenance, using approved images pinned by digest and approved packages pinned by checksum or served from an internal mirror. Review upstream security fixes separately and use your normal change process to approve verified updates. Watch Redis support and release channels for confirmed key rotation or revised guidance.
+    hint: Pause automated Redis-related upgrades while verifying provenance, using approved images pinned by digest and approved packages pinned by checksum or served from an internal mirror. Review upstream security fixes separately and use your normal change process to approve verified updates. For packages.redis.io, verify any signing-key change through an official Redis channel before trusting a new key.
   - title: Maintainers should preserve CI evidence and rotate at-risk credentials
-    hint: Preserve repository audit logs and workflow-specific run history. Compare write access and workflow-environment controls with the affected repositories listed in StepSecurity’s report, audit registry and cloud access, and rotate potentially exposed publishing, signing and automation credentials. Validate artifacts and tags before resuming publication.
+    hint: Preserve repository audit logs and workflow-specific run history. Compare write access and workflow-environment controls with the affected repositories listed in StepSecurity’s report, audit registry and cloud access, and revoke and replace potentially exposed publishing, signing and automation credentials. Validate artifacts and tags before resuming publication.
 sources:
   - name: Aikido original investigation
     url: https://www.aikido.dev/blog/redis-github-accounts-compromised
@@ -38,4 +38,4 @@ Two compromised Redis engineers’ GitHub accounts were used in unauthorized rep
 
 Aikido could not confirm a workflow run from the history it examined. StepSecurity subsequently found a surviving run record in RediSearch’s workflow-specific history. That record does not establish whether jobs completed successfully or which credentials were retrieved. StepSecurity identified package signing and artifact publication credentials among those potentially exposed. The public investigations did not establish credential rotation or downstream compromise.
 
-Redis Cloud Terraform provider **v2.21.0** was published during the incident. Aikido traced its source to a merge before the observed unauthorized activity and found no malicious changes in that release. StepSecurity found no tampering in the examined release channels. The confirmed CI compromise and access to distribution infrastructure justify L4. The researchers identify no fixed version for this account and CI incident.
+Redis Cloud Terraform provider **v2.21.0** was published during the incident. Aikido traced its source to a merge before the observed unauthorized activity and found no malicious changes in that release. StepSecurity found no tampering in the examined release channels. The confirmed CI compromise and potential exposure of distribution credentials justify L4. The researchers identify no fixed version for this account and CI incident.
