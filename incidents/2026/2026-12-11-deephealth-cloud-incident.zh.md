@@ -22,7 +22,7 @@ timeline:
     body: 托管 eRAD PACS 被列为运行，九项具名服务仍中断。服务页区分事件范围、管理职责和两项独立 Microsoft 补丁通知，未给最终云资料影响结论或通用恢复期限。
   - date: 2026年12月16日
     title: AI Doc Processing 列为中断
-    body: 厂商产品表现列十项中断，托管 eRAD PACS 仍运行。表中未给出 AI Doc Processing 中断起始时间或具体原因。
+    body: 厂商产品状态表目前列有十项中断，托管 eRAD PACS 仍运行。表中未给出 AI Doc Processing 中断起始时间或具体原因。
 checklist:
   - title: 确认通知对应哪个环境和事件
     hint: 向既有 DeepHealth／eRAD 服务负责人或合同支持渠道核实受影响部署、服务及事件月份，并与系统清单比对。文件区分十二月云环境、十一月本地部署数据交换集成服务器，以及十月一家客户的旧版 eRAD 软件；不要把某次事件的排除项或响应套用到全部部署。
