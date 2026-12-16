@@ -1,33 +1,50 @@
 ---
-title: Redis 工程师 GitHub 账户失陷，九个仓库的 CI 遭未经授权修改
-tags: [Redis, GitHub Actions, 供应链]
-summary: 研究人员发现 12 月 14 日有九个 Redis 相关仓库的 CI 遭未经授权修改。StepSecurity 找到一条仍保留的工作流运行记录，但公开证据未确定哪些凭据被取走。两份调查均未发现被篡改的发布产物。
-splash: Redis 维护者及使用相关软件包、镜像、模块和 Terraform 提供程序的团队应核验近期发布产物。
-wipe: 核查近期 Redis 产物变更并锁定已核验的摘要或校验和。维护者应调查并轮换可能暴露的 CI 凭据。
-inTheWildNote: 研究人员证实仓库遭未经授权修改，下游是否失陷尚未确认。
+title: Redis 确认 CI 凭据泄露、部分云备份被取走并轮换软件包签名密钥
+tags: [Redis, GitHub Actions, 供应链, 云服务]
+summary: Redis 确认内部 CI 任务泄露凭据，攻击者从通过第三方服务购买的 26 个入门级 Redis Cloud 数据库取走 8.4 MB 备份。Redis 已替换 APT 和 RPM 签名密钥，在已检查记录中未确认软件包或镜像被篡改。
+splash: Redis 软件包、镜像、模块和 Terraform 用户应核验近期产物。Redis 已通知受影响的数据库所有者。
+wipe: 按 Redis 指引替换软件包签名密钥，核验近期产物，并通过 Redis 支持核查备份可能暴露的情况。
+inTheWildNote: Redis 确认 CI 凭据泄露，且部分 Redis Cloud 备份被取走。
 timeline:
+  - date: 2026年12月13日
+    title: 攻击者访问 Redis 开发服务
+    body: Redis 称攻击者进入测试结果管理服务，随后用失陷的访问密钥读取已存储凭据。
   - date: 2026年12月14日
-    title: 失陷账户针对 Redis 仓库活动
-    body: 研究人员观察到九个仓库的工作流被改动，并在 Redis Cloud Terraform 提供程序仓库观察到分支活动，但未发现同类工作流改动。
+    title: 失陷令牌被用于仓库活动
+    body: 研究人员在九个公开仓库观察到恶意工作流修改，并在 Redis Cloud Terraform 提供程序仓库观察到临时分支。Redis 确认工作流在内部仓库运行，并称当天已吊销失陷的 GitHub 令牌。
+  - date: 2026年12月15日
+    title: Redis 确认已在事件清单所列仓库停用 CI
+    body: Redis 称已在 208 个仓库停用 GitHub Actions。这一数字反映遏制范围。
   - date: 2026年12月16日
     title: 研究人员披露 CI 事件
-    body: Aikido 称已通知 Redis。StepSecurity 找到一条仍保留的工作流运行记录，未发现已检查的发布产物受到篡改。
+    body: Aikido 称已通知 Redis。StepSecurity 找到一条仍保留的工作流运行记录，未发现已检查的发布产物被篡改。
+  - date: 2026年12月16日 16:14 UTC
+    title: Redis 确认内部凭据和客户备份暴露
+    body: Redis 确认攻击者从通过第三方服务购买的 26 个入门级 Redis Cloud 数据库取走 8.4 MB 备份数据，并称已通知受影响的数据库所有者。
+  - date: 2026年12月16日 18:00 UTC
+    title: Redis 确认替换软件包签名密钥
+    body: Redis 生成了独立的 APT 和 RPM 密钥，为当前提供的 APT 元数据和 RPM 软件包重新签名。官方客户端库未受影响。
 checklist:
-  - title: 盘点部署并核验近期升级
-    hint: 记录安装版本、安装日期、镜像摘要、软件包校验和及 Terraform 提供程序锁文件的哈希。标记自 12 月 14 日起安装或重新构建的 Redis 相关产物。核对发布说明及已验证的源代码修订，与事件前可信的产物哈希比较。保留可疑产物及部署日志。
-  - title: 暂停未经核验的升级
-    hint: 核验来源期间暂停相关自动升级，使用按摘要锁定的获准镜像，以及按校验和锁定或由内部镜像提供的获准软件包。单独评估上游安全修复，通过常规变更流程批准已核验的更新。如 packages.redis.io 的签名密钥有变更，先通过 Redis 官方渠道核实，再信任新密钥。
-  - title: 维护者保全 CI 证据并轮换可能暴露的凭据
-    hint: 保全仓库审计日志与各工作流的运行历史。依据 StepSecurity 报告列出的受影响仓库核查写入权限和工作流环境控制，审计软件仓库与云访问，撤销并替换可能暴露的发布、签名及自动化凭据。恢复发布前核验产物与标签。
+  - title: 替换已停用的 Redis 软件包签名密钥
+    hint: 从 packages.redis.io 再次安装或更新前，按 Redis 事件公告链接的 Debian／Ubuntu APT 或 Rocky Linux／AlmaLinux RPM 指引操作。从有效信任配置中移除旧 Redis 密钥，按包格式配置新密钥，并测试仓库或软件包验签是否成功。更新仍信任旧密钥的 CI 构建环境及镜像站。保持 APT 验签开启。
+  - title: 盘点近期 Redis 部署并核验来源
+    hint: 记录已安装版本、安装日期、镜像摘要、软件包校验和及 Terraform 提供程序锁文件的哈希，标记自 12 月 14 日起安装或重新构建的产物。保全可疑产物及日志。暂停未经核验的自动升级，包括仍待厂商核验的 Terraform 提供程序 v2.21.0。向 Redis 支持咨询计划中的升级时，提供当前版本、目标版本及产物类型。通过常规变更流程评估其他安全修复。
+  - title: 核查 Redis Cloud 备份是否受影响
+    hint: 通过既有 Redis 账户核实通知，或向 Redis 支持提供订阅及数据库 ID。若受影响，应评估被取走备份的内容，吊销并替换其中保存的机密，并按事件响应及通知流程处理暴露的数据。
+  - title: 维护者审计 CI 和发布凭据
+    hint: 保全仓库及 CI 运行历史。核查 StepSecurity 列出的受影响仓库，审计云、软件仓库及发布访问。吊销并替换已确认或有理由怀疑暴露的凭据。恢复发布前核验产物和标签。
 sources:
   - name: Aikido 原始调查
-    says: 记录未经授权的仓库活动、潜在暴露及发布比对，并称已通知 Redis。
+    says: 记录未经授权的仓库活动、潜在暴露及发布比对，并链接厂商回应。
   - name: StepSecurity 独立 CI 与发布核查
     says: 找到一条仍保留的 Redis 工作流运行记录，并核查分发渠道及发布产物。
+  - name: Redis 事件公告及软件包签名更新
+    says: 确认内部 CI 凭据暴露、备份被取走、遏制措施、发布核查及两把替换密钥，并链接官方 APT 和 RPM 迁移指引。
 ---
+Redis 将事件追溯到 12 月 13 日测试结果管理服务遭访问，以及攻击者使用失陷访问密钥读取已存储凭据。次日，攻击者使用失陷的 GitHub 令牌修改公开和内部仓库。Redis 确认内部仓库的恶意工作流在任务输出或文件中暴露了凭据。StepSecurity 找到一条仍保留的公开 RediSearch 工作流运行记录，但该记录无法确定哪些公开仓库凭据被取走。Redis 核查了被删除运行的记录，并轮换有风险的凭据。公司称已替换 Redis JSON、Redis Time Series 和 Redis Bloom 的发布 GitHub App 密钥，并在核查其他云服务、AI 服务及 crates.io 凭据。
 
-12 月 14 日，两个失陷的 Redis 工程师 GitHub 账户被用于未经授权的仓库活动。一个账户向包括 RediSearch、RedisJSON、RedisTimeSeries 相关仓库在内的九个仓库推送了意图暴露 CI 凭据的工作流。另一个账户在 Redis Cloud Terraform 提供程序仓库短暂创建了分支，研究人员未观察到该仓库被推送恶意工作流。已知活动需要具有仓库写入权限的 GitHub 账户，公开证据涉及构建和发布系统。
+Redis 称攻击者从**通过第三方服务购买的 26 个入门级 Redis Cloud 数据库**取走 **8.4 MB** 备份。公司禁用了存储访问密钥，并通知了数据库所有者。公告称未涉及其他 Redis Cloud 层级，也未公开备份包含哪些客户数据字段。
 
-Aikido 从其检查的历史中无法确认工作流运行。StepSecurity 随后在 RediSearch 的单个工作流历史中找到一条仍保留的运行记录。该记录无法证实任务是否成功完成，也无法确定哪些凭据被取走。StepSecurity 将软件包签名和产物发布凭据列为可能暴露。公开调查尚未证实凭据已轮换或下游失陷。
+Redis 在所查的 12 月 14 日软件分发审计记录中发现读取活动，未发现攻击者写入或删除。在截至 12 月 15 日 04:55 UTC 的 Docker Hub 核查中，Redis 未确认攻击者活动。Aikido 和 StepSecurity 未在所查产物中发现恶意改动。Redis 已核实恶意工作流未推送到 Redis Cloud Terraform 提供程序仓库，但仍在比对 **v2.21.0** 的源码和构建记录。本事件没有通用的修复版本。
 
-Redis Cloud Terraform 提供程序 **v2.21.0** 在事件期间发布。Aikido 将其源码追溯到已观察到的未授权活动之前的一次合并，未发现该版本包含恶意改动。StepSecurity 未在已检查的发布渠道中发现篡改。已证实的 CI 失陷及分发凭据可能暴露，支持评为 L4。研究人员未给出此次账户和 CI 事件的修复版本。
+12 月 16 日 18:00 UTC，Redis 表示已将原有签名密钥替换为独立的 APT 和 RPM 密钥，并为现有仓库元数据和 RPM 软件包重新签名。公司也说明了将签名生成迁移到 AWS KMS 的做法，使私钥远离 GitHub Actions。使用 packages.redis.io 的用户应在再次安装或更新前遵循厂商的替换指引。已确认的 CI 凭据暴露及客户备份被取走支持评为 L4。
