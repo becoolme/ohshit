@@ -33,7 +33,7 @@ checklist:
 - title: Check which functions are still suspended
   hint: Consult Osaka Gas’s current list at https://www.osakagas.co.jp/importance/1828613_2120.html. It includes My Osaka Gas, Sumai LINK, the Sumapiko settings screen, some Daigas Online Store functions, online service-start and stop requests or changes, direct-debit and card-payment applications, some forms, new Daigas ID registration, and out-of-home controls and monitoring for supported appliances. In-home operation remains available. The business list includes Hello OG! and its portal, Echo Line+, ekul, Sky Remote and Eneflex Premium. Check official notices before relying on a message claiming restoration.
 - title: Use published phone support to check usage and charges
-  hint: The December 8 company notice lists 0120-0-94817 for gas and electricity usage and charges, Monday–Saturday 09:00–19:00 and Sundays/public holidays 09:00–17:00. Other questions about the incident go to 0120-181-537. Check the current service page for the contact listed for your account and use the utility’s official channels before changing account or payment instructions.
+  hint: The December 8 company notice lists 0120-0-94817 for gas and electricity usage and charges, Monday–Saturday 09:00–19:00 and Sundays/public holidays 09:00–17:00. The My Osaka Gas service page lists a separate usage and charges number, 0120-5-94817, with the same hours. Use the number on the official page for your service. Send other incident questions to 0120-181-537.
 sources:
 - name: Osaka Gas original December 4 incident notice
   url: https://www.osakagas.co.jp/company/press/pr2026/1828579_60967.html
