@@ -4,7 +4,7 @@ tags:
 - Woolworths
 - Everyday Rewards
 - 数据泄露
-summary: Woolworths 确认澳大利亚客户数据遭访问，实际受影响人数仍在核实。公司已开始分阶段恢复，已处理大多数取消订单的退款，门店已恢复 Rewards 余额及部分礼品卡服务。澳大利亚和新西兰的线上购物仍暂停。
+summary: Woolworths 确认澳大利亚客户数据遭访问。约 1,400 万是所存记录数，密码及支付资料被排除。大多数取消订单的退款已处理。分阶段恢复期间，门店 Rewards 余额及礼品卡服务陆续恢复，澳大利亚和新西兰线上购物仍暂停。
 splash: 受影响数据库中的澳大利亚会员及客户；澳大利亚和新西兰线上购物及 Rewards 用户还面临服务中断。
 wipe: 通过官方问答查询退款、Rewards 余额及礼品卡的门店使用方式，独立核实意外消息。
 inTheWildNote: Woolworths 确认客户数据库遭未授权访问。
@@ -35,9 +35,9 @@ checklist:
 - title: 查询取消订单的退款及 Delivery Unlimited 订阅
   hint: Woolworths 称 12 月 8 日起取消的线上订单，大多数退款已处理。尚未收到退款可拨 1300 906 598。以礼品卡支付的订单仍在退款，客户目前无需操作，查询请拨 1800 000 610。Woolworths 将 Delivery Unlimited 年费会员的订阅延长了一个月，月费会员最近一期费用已退款，将退回原支付方式。保留凭证，独立核实任何索要退款资料的消息。送货上门和 Direct to Boot 仍暂停。
 - title: 在门店使用可用的 Rewards 余额和礼品卡
-  hint: 在澳大利亚 Woolworths、Woolworths Metro、BIG W 或 BWS 结账时刷 Everyday Rewards 卡，选择使用金额，可用 Bank for Christmas 余额。12 月 8 日 15:00 至 12 月 12 日 06:00 AEDT 赚取的积分在系统恢复前暂未计入可用余额。已激活优惠在到期前符合条款时仍可到店使用。目前无法激活新优惠或在线兑换。早期问答建议，在应用余额管理功能不可用期间，如要保留 Bank for Christmas 余额，可以在结账时拒绝兑换。符合资格的 Insurance、Mobile 和 Extra 九折优惠已可在门店使用。Woolworths Group 礼品卡可在门店购买，符合条件的卡可在门店使用。通过 Rewards 应用或网站购买的卡仍不可用。早期问答也曾建议在可访问时使用数字卡的原始发行邮件。使用前请先查当前问答。公司称 Qantas 兑换暂缓，恢复后再转换积分。
+  hint: 可刷实体 Rewards 卡，已登录应用的用户可从首页出示数字卡。在澳大利亚 Woolworths、Woolworths Metro、BIG W 或 BWS 结账时刷卡，选择使用金额，可用 Bank for Christmas 余额。12 月 8 日 15:00 至 12 月 12 日 06:00 AEDT 赚取的积分在系统恢复前暂未计入可用余额。已激活优惠在到期前符合条款时仍可到店使用。目前无法激活新优惠或在线兑换。早期问答建议，在应用余额管理功能不可用期间，如要保留 Bank for Christmas 余额，可以在结账时拒绝兑换。符合资格的 Insurance、Mobile 和 Extra 九折优惠已可在门店使用。Woolworths Group 礼品卡可在门店购买。可在门店兑换的卡包括 Woolworths Supermarkets、Everyday WISH、Simply Groceries、Essentials、BIG W、Dan Murphy’s 和 BWS。通过 Rewards 应用或网站购买的卡仍不可用。早期问答也曾建议在可访问时使用数字卡的原始发行邮件。使用前请先查当前问答。公司称 Qantas 兑换暂缓，恢复后再转换积分。
 - title: 通过电话办理保险，查询 Mobile 网络状态
-  hint: Everyday Mobile 网站及应用暂停期间，用户仍可通话、发短信，常规流量套餐会续期。网络故障可查询 Telstra 停机页面。保险网站仍离线，变更保单或索赔请在 Woolworths 问答的 Everyday Insurance 一节查询各险种电话。汽车、住宅、房东和澳大利亚宠物险可电话投保，旅游险和新西兰宠物险暂停售新保单。现有客户仍可使用问答所列的旅游险协助、紧急援助、道路救援和新西兰宠物险联系方式。
+  hint: Everyday Mobile 网站及应用暂停期间，用户仍可不限量通话及发短信，常规流量套餐会续期。网络故障可查询 Telstra 停机页面。保险网站仍离线，变更保单或索赔请在 Woolworths 问答的 Everyday Insurance 一节查询各险种电话。汽车、住宅、房东和澳大利亚宠物险可电话投保，旅游险和新西兰宠物险暂停售新保单。现有客户仍可使用问答所列的旅游险协助、紧急援助、道路救援和新西兰宠物险联系方式。
 - title: 跟踪最终调查，不扩大排除项
   hint: 公司排除信用卡／银行资料、密码、交易历史、驾照及护照等政府证件，以及此前披露的数据库暴露中的新西兰和企业客户。新西兰客户现受服务中断影响，这不代表当地发生新的资料泄露。未公布入口、CVE、公开攻击指标、最终个人受影响总数或最终修复完成。跟踪官方更新并独立核实意外请求；不分享用户名、密码或一次性验证码。使用强且不复用的密码，在可用时启用双因素认证并及时更新软件，属于一般防护，不代表密码被盗。疑似诈骗可向澳大利亚 Scamwatch 举报。
 sources:
