@@ -75,7 +75,7 @@ timeline:
   body: 已确认 CVE-2026-123903 遭利用。CISA 列出的美国联邦处置期限为 12 月 18 日，并要求取证初查；是否用于勒索活动未知。该条目不涵盖其他 22 个 CVE。
 checklist:
 - title: 优先修补网络可达的 vCenter，并调查目录变更
-  hint: 按下方 Broadcom vCenter 矩阵更新。在安排修补时限制不必要的管理服务访问；Broadcom 未列针对该漏洞的变通措施。保全 SSO 与目录审计证据，检查异常特权账户、组变更或敏感目录访问。发现可疑活动时启动事件响应，重新开放访问前验证恢复。适用的美国联邦机构须遵循 BOD 26-04，跟踪 12 月 18 日期限及取证初查要求、评估每项资产的暴露情况；无法缓解时停止使用。KEV 未公布个案指标或受害数量。
+  hint: 按上方 Broadcom vCenter 版本修补。在安排修补时限制不必要的管理服务访问；Broadcom 未列针对该漏洞的变通措施。保全 SSO 与目录审计证据，检查异常特权账户、组变更或敏感目录访问。发现可疑活动时启动事件响应，重新开放访问前验证恢复。适用的美国联邦机构须遵循 BOD 26-04，跟踪 12 月 18 日期限及取证初查要求、评估每项资产的暴露情况；无法缓解时停止使用。KEV 未公布个案指标或受害数量。
 - title: 清点组件并按受支持路径修补
   hint: 查看 vCenter 及每台宿主机的 Summary 页面；PowerCLI 可查询 DefaultVIServer.Version／Build，以及 Get-VMHost | Select-Object Name,Version,Build。按上表更新，纳入 vSAN Witness 虚拟设备及其宿主 ESX。所列 Telco 版本按 KB 463501 处理：vCenter 为 8.0 U3m；TCP 5.0.x／5.1.x 的 ESX 为 80U3m。未列版本、延长支持版本联系 Support，集成系统联系对应厂商取得认证更新。FAQ 虽笼统描述累积修复，但 ESX 9.0 的 CVE-2026-123914／123915 仍待补丁。
 - title: 安排宿主机重启并更新每个 VMX 进程
