@@ -1,6 +1,6 @@
 ---
-title: NemesIIS 出现蠕虫传播，CISA 将独立的 iis2bleed 漏洞纳入 KEV
-summary: 荷兰 NCSC 报告 NemesIIS 蠕虫活动；该漏洞可导致 ASP.NET Framework 未认证 RCE。Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 统计更广泛的事件至少影响 3,395 台服务器。CISA 已将独立的 HTTP.sys 内存泄露漏洞 iis2bleed 纳入 KEV。须修补重启、排查持久化、轮换机密、恢复云身份及吊销会话。
+title: 荷兰 NCSC 报告 NemesIIS 蠕虫活动，CISA 将 iis2bleed 纳入 KEV
+summary: 荷兰 NCSC 报告 NemesIIS 蠕虫活动；该漏洞可导致 ASP.NET Framework 未认证 RCE。Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 统计更广泛的事件至少影响 3,395 台服务器。CISA 将独立的 iis2bleed 纳入 KEV，该漏洞可泄露 HTTP.sys 内存或导致崩溃。须修补重启、排查持久化、轮换机密、恢复云身份及吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
 inTheWildNote: CISA 已将两项漏洞纳入 KEV。微软仍将 iis2bleed 标记为未利用。
@@ -263,4 +263,4 @@ Etherscan 要求用户核实官方网站和联系渠道，警惕冒充与钓鱼�
 
 **12 月 16 日更新：** Etherscan 将未授权访问时段确定为 12 月 9 日至 11 日。团队称已为受影响网页服务器安装微软补丁、轮换凭据及密钥、加固配置并扩展监控，截至 12 月 14 日未见攻击者继续活动。所涉文件仍在审查。Etherscan 说明其为只读浏览器，不持有用户资金、私钥或助记词。
 
-CISA 同日将 **CVE-2026-145705** 纳入 KEV，确认该漏洞遭在野利用。美国联邦文职机构整改期限为 **12 月 19 日**，取证分诊标记为否，勒索使用情况未知。微软公告 API 仍标记未遭利用，最新修订日期仍为 12 月 8 日。CISA 的收录未将个案归因于该漏洞，也不表示可跳过对修补前暴露系统的调查。
+CISA 同日将 **CVE-2026-145705** 纳入 KEV，确认该漏洞遭在野利用。美国联邦文职机构整改期限为 **12 月 19 日**，取证分诊标记为否，勒索使用情况未知。微软公告 API 仍标记未遭利用，最新修订日期仍为 12 月 8 日。两方对利用状态的结论不同。KEV 条目未改变微软公布的受影响产品或补丁对应关系，也未指认具体受害者。仍需调查修补前暴露的系统。
