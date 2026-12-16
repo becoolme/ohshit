@@ -6,7 +6,7 @@ tags:
 - 管理控制台
 summary: Trellix 确认面向互联网的 HX 设备漏洞遭利用，建议在 5.3.x 和 10.0.x 应用 Hotfix 25。厂商公开事件通报与 HX Console CVE 记录的编号不一致，遭利用漏洞对应的
   CVE 尚未确定。
-splash: 可访问面向代理的网页服务的 HX 设备，尤其是面向互联网的控制器。Trellix 建议修补所有配置。
+splash: 代理网页服务可达的 HX 设备，尤其是面向互联网的控制器。所有配置均应修补。
 wipe: 核验 Hotfix 25，向 Trellix 索取指标，并按厂商指引处置疑似失陷设备。
 inTheWildNote: Trellix 确认 HX 设备漏洞遭利用，确切对应的 CVE 尚不明确。
 cves:
@@ -51,6 +51,8 @@ sources:
   says: 列出授权绕过、文件上传风险及受影响控制台版本。
 - name: 爱尔兰 NCSC HX Console 公告
   says: 列出三个控制台 CVE 并链接需登录的 Trellix 支持公告。
+- name: CVE-2026-13404 公开 CNA 记录
+  says: Trellix 事件公告所列此编号在公开记录中对应另一产品。
 fixed:
 - product: HX 5.3.x
   status: Hotfix 25，厂商设备事件指引
