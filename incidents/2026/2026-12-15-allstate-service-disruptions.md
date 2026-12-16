@@ -7,7 +7,7 @@ summary: Allstate says it took applications offline and restricted access after 
 splash: Allstate customers and agents who relied on interrupted customer service, sales or agent systems.
 wipe: Use your established Allstate or agent contact for time-sensitive claims and billing. Keep records of service-related fees or coverage issues.
 inTheWild: unknown
-inTheWildNote: Allstate reports suspicious activity and containment measures. Entry details remain unknown.
+inTheWildNote: Allstate reports suspicious activity and containment. Entry details remain unknown.
 timeline:
 - date: Nov 18, 2026
   title: Allstate starts identifying suspicious activity
