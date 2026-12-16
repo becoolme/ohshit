@@ -60,7 +60,7 @@ cves:
     description: Inconsistent handling of account identifiers could bypass the realm's lockout protection.
   - id: CVE-2026-94232
     name: Strict SNI validation
-    description: An incomplete earlier fix could allow name validation to be bypassed when strict SNI is configured.
+    description: The incomplete fix for CVE-2026-65637 could allow name validation to be bypassed when strict SNI is configured.
   - id: CVE-2026-133325
     name: TLS 1.3 PSK cluster peer validation
     description: Disclosed in November, this flaw could allow an unauthenticated peer to join a cluster using TLS 1.3 with pre-shared keys.
@@ -118,5 +118,30 @@ sources:
 Apache’s December 15 disclosures span Tomcat’s cluster communications, connectors, authentication controls and resource handling. The same three releases also fix CVE-2026-133325, which Apache first disclosed on November 19. The 17 December disclosures and that earlier critical vulnerability bring the total to 18 fixes across this batch.
 
 Both cluster findings depend on the deployment. CVE-2026-140028 concerns TLS encryption together with multicast membership. CVE-2026-133325 concerns TLS 1.3 with pre-shared keys and a reachable cluster interface. For both flaws Apache lists versions 9.0.124, 10.1.62, and 11.0.28 through 11.0.29. Several other findings apply to broader ranges. WebDAV findings matter where the servlet is in use, AJP findings require an enabled connector, and HTTP/2 findings depend on the affected protocol or feature being enabled. Use the branch security pages for each CVE's exact range.
+
+### Affected versions by advisory
+
+The ranges below are inclusive and use Apache’s milestone notation.
+
+| CVE | Tomcat 9.0 | Tomcat 10.1 | Tomcat 11.0 |
+| --- | --- | --- | --- |
+| CVE-2026-140028 | `9.0.124` | `10.1.62` | `11.0.28–11.0.29` |
+| CVE-2026-138046 | `9.0.97–9.0.124` | `10.1.32–10.1.62` | `11.0.1–11.0.29` |
+| CVE-2026-137918 | `9.0.0.M14–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-137599 | `9.0.0.M1–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-137115 | `9.0.0.M22–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-136989 | `9.0.92–9.0.124` | `10.1.27–10.1.62` | `11.0.0-M23–11.0.29` |
+| CVE-2026-136824 | `9.0.0.M1–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-136767 | `9.0.89–9.0.124` | `10.1.24–10.1.62` | `11.0.0-M20–11.0.29` |
+| CVE-2026-136450 | `9.0.0.M1–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-135902 | `9.0.0.M1–9.0.124` | `10.1.0-M5–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-135329 | `9.0.0.M1–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-135281 | `9.0.0.M1–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-135103 | `9.0.20–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-133868 | `9.0.95–9.0.124` | `10.1.30–10.1.62` | `11.0.0-M26–11.0.29` |
+| CVE-2026-133325 | `9.0.124` | `10.1.62` | `11.0.28–11.0.29` |
+| CVE-2026-132614 | `9.0.0.M1–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-118580 | `9.0.0.M1–9.0.124` | `10.1.0-M1–10.1.62` | `11.0.0-M1–11.0.29` |
+| CVE-2026-94232 | `9.0.121–9.0.124` | `10.1.58–10.1.62` | `11.0.25–11.0.29` |
 
 The 9.0 and 11.0 patches shipped December 8 and the 10.1 patch December 9. Apache published the 17 new advisories on December 15. The L3 rating reflects a mainstream server and the range of affected features. Apache's published material and the December 15 KEV snapshot do not establish exploitation in the wild.
