@@ -81,7 +81,12 @@ timeline:
 - date: Dec 15, 2026
   title: NCSC-NL reports NemesIIS worm activity
   body: The agency reports large-scale exploitation of CVE-2026-142748 and a worm launching attacks from compromised systems. It gives no worm victim count. This does not confirm exploitation of CVE-2026-145705.
+- date: Dec 15, 2026
+  title: Trend Micro confirms partner portal credential exposure
+  body: Trend Micro says a NemesIIS attack exposed some customers’ information from one IIS server. It reset every affected portal password and had identified no unauthorised logins using the leaked information as of its notice.
 checklist:
+- title: Change Trend Micro partner portal passwords reused elsewhere
+  hint: Trend Micro reset the affected portal passwords. If you reused that password elsewhere, change it on each service. Watch for emails impersonating Trend Micro. Reach the Japan Partner Portal from a known bookmark, select the partner program and portal category, then the general partner program subcategory to contact support.
 - title: Investigate exposed IIS hosts before returning them to service
   hint: Follow NCSC-NL’s decision tree and linked hunting guide. Identify systems exposed before the patches took effect, including direct-origin access, and treat exposed unpatched hosts as suspected compromises. Preserve available memory and logs from at least December 8; correlate IIS, WAF, proxy, endpoint, firewall and directory evidence. Check for unexpected configuration or application-pool changes, persistence, anomalous outbound traffic and access to key stores. An indicator match needs corroboration, and clean logs alone do not rule out memory-only activity. Isolate suspected hosts, investigate connected systems, and follow the existing patch, full restart, credential replacement and trusted recovery steps before reconnecting.
 - title: Inventory the exposed runtime and HTTP.sys services
@@ -211,6 +216,14 @@ sources:
   url: https://www.ncsc.nl/en/alerts/update-active-exploitation-of-a-vulnerability-in-microsoft-net-framework-nemesiis
   primary: true
   says: Confirms worm activity and large-scale NemesIIS exploitation, with isolation, patch and restart, evidence preservation and credential recovery guidance; does not quantify worm compromises.
+- name: Trend Micro December 15 partner portal breach notice
+  url: https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html
+  primary: true
+  says: Confirms a leak from one IIS server during NemesIIS attacks, including partner portal passwords. Lists the affected fields, password resets, individual notifications, password reuse and phishing advice.
+- name: TrendAI customer protection infrastructure status
+  url: https://success.trendmicro.com/en-US/solution/KA-0025508
+  primary: true
+  says: December 15 technical advisory says its SaaS customer protection infrastructure had not been affected and customer-facing product and service servers remained under assessment.
 updated: '2026-12-16'
 ---
 
@@ -299,3 +312,5 @@ New Sorry network capture identifies changing payload-URL headers and progress b
 **SOCRadar’s separate operator-record analyses:** The first report’s December 12 update records 150 shells on 92 hosts at 78 organizations and code execution at 96 organizations, with 38 SYSTEM hosts. The global report claims memory-only loaders on 532 hosts in 56 countries and deeper intrusions at 23 organizations, with mixed footholds. These are unverified attacker-side records, not independently established victim totals; do not add them to Huntress telemetry. Some collection findings rest on filenames, not contents the researchers inspected. The reports find different infrastructure, tooling and victims, and no ransomware in these two operations; that does not retract the separate Sorry evidence. ARTEX was installed for the global operation’s largely reconnaissance work; the hands-on intrusions ran outside its task folders. Chinese-language notes do not establish nationality. Preserve memory before eviction, check all back-end nodes, and recover any stolen domain/cloud identities as well as patching. The public tables have 23 hash rows; their complete IP feed and exact exploit pattern are access-restricted.
 
 **December 15 follow-up:** NCSC-NL identifies NemesIIS Autohunt activity from already compromised hosts. This is separate evidence from the failed worm download on Unit 42’s honeypot. The alert establishes propagation activity but does not quantify its reach; the existing Huntress total covers broader NemesIIS activity. Retain the L4 assessment for confirmed exploitation without attributing that total to Autohunt. Check both the original .NET Framework fix and the later applicable Windows IIS update, then verify the full-server restart. The separate HTTP.sys assessment and patch requirements remain distinct.
+
+**Trend Micro partner portal:** On December 15, Trend Micro reported that one IIS server leaked some customers’ names, company names, email addresses, usernames and portal login passwords during a NemesIIS attack. The company took defensive measures and identified more than 50,000 group assets potentially exposed to the published attack method. That is a potential asset count. The company did not disclose the number of affected customers. It began contacting customers individually, reset all affected passwords and reported no unauthorised logins using the leaked details at the time of the notice. Its breach notice says the leak did not affect its products, services or contracts. Its separate December 15 technical advisory says TrendAI’s SaaS customer protection infrastructure had not been impacted and assessment of customer-facing product and service servers continued.
