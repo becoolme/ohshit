@@ -1,5 +1,5 @@
 ---
-title: IIS December flaws enable unauthenticated RCE and secret leaks; NemesIIS exploitation reported
+title: NCSC-NL reports NemesIIS worm activity; separate HTTP.sys memory leak still needs its own fix
 level: 4
 date: '2026-12-08'
 tags:
@@ -8,7 +8,7 @@ tags:
 - HTTP.sys
 - RCE
 - secret exposure
-summary: NemesIIS enables unauthenticated ASP.NET Framework RCE; Unit 42 reports Sorry ransomware on Exchange. Huntress telemetry covers at least 3,395 impacted servers. Separate iis2bleed leaks memory or crashes hosts. Install matching .NET/Windows fixes, reboot, investigate persistence, rotate keys/secrets, recover cloud identities and revoke sessions.
+summary: NCSC-NL reports NemesIIS worm activity; prior Huntress telemetry covers at least 3,395 impacted servers, not a worm count. Unit 42 reports Sorry ransomware on Exchange. Separate iis2bleed leaks memory or crashes hosts. Patch and reboot, investigate persistence, rotate exposed credentials and revoke sessions.
 splash: IIS with ASP.NET Framework; HTTP.sys HTTP/2 or HTTP/3 services, with additional conditions for web.config theft and RCE.
 wipe: Install both matching .NET Framework and Windows updates; reboot, investigate compromise, then replace exposed keys and credentials.
 inTheWild: 'yes'
@@ -78,7 +78,12 @@ timeline:
 - date: Dec 14, 2026, 06:17 UTC
   title: Etherscan discloses exploitation on some servers
   body: Its original status incident names NemesIIS and IIS2Bleed, confirms server exploitation and says patching, key/credential rotation and infrastructure hardening have begun. Scope and potential impact remain under investigation; it does not provide a per-CVE exploit trace or establish user-data theft, wallet compromise or financial loss.
+- date: Dec 15, 2026
+  title: NCSC-NL reports NemesIIS worm activity
+  body: The agency reports large-scale exploitation of CVE-2026-142748 and a worm launching attacks from compromised systems. It gives no worm victim count. This does not confirm exploitation of CVE-2026-145705.
 checklist:
+- title: Investigate exposed IIS hosts before returning them to service
+  hint: Follow NCSC-NL’s decision tree and linked hunting guide. Record internet exposure before the required restart, including direct-origin access. Preserve available memory and logs from at least December 8; correlate IIS, WAF, proxy, endpoint, firewall and directory evidence. Check for unexpected configuration or application-pool changes, persistence, anomalous outbound traffic and access to key stores. An indicator match needs corroboration, and clean logs alone do not rule out memory-only activity. Isolate suspected hosts, investigate connected systems, and follow the existing patch, full restart, credential replacement and trusted recovery steps before reconnecting.
 - title: Inventory the exposed runtime and HTTP.sys services
   hint: Check IIS Windows features for ASP.NET on .NET Framework, including Exchange and SharePoint hosts; a custom ASP.NET site is not required. Identify OS version/architecture and installed Framework branch, then match the vendor product rows below. For the HTTP.sys leak, check HTTP/2 and HTTP/3 at the origin, every site/application web.config and any configSource files, 8.3 names with dir /x, runAllManagedModulesForAllRequests and explicit machineKey settings. A CDN protocol test checks the CDN, not the origin. ASP.NET Core is outside NemesIIS and the machineKey route, but does not clear other HTTP.sys memory/crash exposure. The separate December10 OOB fix for CVE-2026-105519 is also required where applicable; see the linked companion incident for its nineteen Windows/Visual Studio mappings. These December8 thresholds do not prove protection against that later flaw.
 - title: Install both applicable patch families and restart
@@ -202,7 +207,11 @@ sources:
   url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/forest-recovery-guide/ad-forest-recovery-reset-the-krbtgt-password
   primary: true
   says: Writable-DC procedure, excludes RODCs; two password resets separated by 10 hours at default ticket lifetimes, or longer than changed configured maximum lifetimes. Used only for scoped domain-credential compromise recovery, not universal IIS remediation.
-updated: '2026-12-14'
+- name: NCSC-NL December 15 NemesIIS update and linked response guides
+  url: https://www.ncsc.nl/en/alerts/update-active-exploitation-of-a-vulnerability-in-microsoft-net-framework-nemesiis
+  primary: true
+  says: Confirms worm activity and large-scale NemesIIS exploitation, with isolation, patch and restart, evidence preservation and credential recovery guidance; does not quantify worm compromises.
+updated: '2026-12-16'
 ---
 
 These are two distinct platform vulnerabilities in the December 8 Microsoft release, grouped under CERT-EU advisory 2026-024. **NemesIIS** is a pre-authentication code-execution chain in IIS and ASP.NET on .NET Framework. It can use ASPX files already present on Windows, so the absence of a custom ASP.NET application is not a safe boundary. ASP.NET must be enabled; this does not mean every Windows installation is exposed. **ASP.NET Core and .NET 5+ are outside that flaw.**
@@ -288,3 +297,5 @@ New Sorry network capture identifies changing payload-URL headers and progress b
 
 
 **SOCRadar’s separate operator-record analyses:** The first report’s December 12 update records 150 shells on 92 hosts at 78 organizations and code execution at 96 organizations, with 38 SYSTEM hosts. The global report claims memory-only loaders on 532 hosts in 56 countries and deeper intrusions at 23 organizations, with mixed footholds. These are unverified attacker-side records, not independently established victim totals; do not add them to Huntress telemetry. Some collection findings rest on filenames, not contents the researchers inspected. The reports find different infrastructure, tooling and victims, and no ransomware in these two operations; that does not retract the separate Sorry evidence. ARTEX was installed for the global operation’s largely reconnaissance work; the hands-on intrusions ran outside its task folders. Chinese-language notes do not establish nationality. Preserve memory before eviction, check all back-end nodes, and recover any stolen domain/cloud identities as well as patching. The public tables have 23 hash rows; their complete IP feed and exact exploit pattern are access-restricted.
+
+**December 15 follow-up:** NCSC-NL identifies NemesIIS Autohunt activity from already compromised hosts. This is separate evidence from the failed worm download on Unit 42’s honeypot. The alert establishes propagation activity but does not quantify its reach; the existing Huntress total covers broader NemesIIS activity. Retain the L4 assessment for confirmed exploitation without attributing that total to Autohunt. Check both the original .NET Framework fix and the later applicable Windows IIS update, then verify the full-server restart. The separate HTTP.sys assessment and patch requirements remain distinct.
