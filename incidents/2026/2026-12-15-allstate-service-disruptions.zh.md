@@ -3,7 +3,7 @@ title: Allstate 称服务中断与疑似网络攻击有关
 summary: Allstate 称自 11 月 18 日起发现可疑活动，随后关闭部分应用并限制系统访问，影响客服、代理支持和新业务销售。公司认为活动可能涉及 AI 驱动的攻击，调查仍在进行。
 splash: 依赖受中断客服、销售或代理系统的 Allstate 客户和代理。
 wipe: 紧急理赔和账单问题通过既有 Allstate 或代理渠道办理，并保留与中断有关的费用或保障记录。
-inTheWildNote: Allstate 报告可疑活动及遏制措施，入侵细节尚未公布。
+inTheWildNote: Allstate 报告可疑活动及遏制措施，尚未公布入侵细节。
 timeline:
 - date: 2026年11月18日
   title: Allstate 开始发现可疑活动
