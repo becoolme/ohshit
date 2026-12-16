@@ -79,4 +79,4 @@ Cisco 于 12 月 16 日发布两份公告。**CVE-2026-131524** 影响启用了�
 
 同批另一份公告覆盖四项独立漏洞，影响使用 LDAP、RADIUS、本地认证等交互式认证隧道组的远程访问 SSL VPN。若 ASA、FTD 的所有隧道组（包括默认组）均采用证书认证，且已禁用 SCEP 注册，Cisco 将其排除在这四项漏洞的受影响范围外。Cisco 称已修复云端 Secure Access 的这四项问题，客户无需操作，且尚未发现这四项漏洞遭恶意利用。
 
-表中依据 **12 月同批公告** 给出覆盖整批漏洞的修复。Cisco 称 9 月加固公告所列的首批修复版本已经修复 CVE-2026-131524，但尚未包含另外四项修复。请用 Cisco Software Checker 和厂商当前表格核对暴露范围及兼容目标。10 月的 [ASA／FTD 重载事件](/zh/incidents/cisco-ssl-vpn-reload/) 涉及另一个漏洞。
+表中依据 **12 月同批公告** 给出覆盖整批漏洞的修复。Cisco 称 9 月加固公告所列的首批修复版本已经修复 CVE-2026-131524，但尚未包含另外四项修复。Cisco 列出 ASA 9.19 和 FTD 7.3 的受影响构建，但 12 月修复表未列这两个分支。请通过 Cisco Software Checker 或 Cisco TAC 核实兼容的修复目标。10 月的 [ASA／FTD 重载事件](/zh/incidents/cisco-ssl-vpn-reload/) 涉及另一个漏洞。
