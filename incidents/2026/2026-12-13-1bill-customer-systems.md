@@ -28,10 +28,6 @@ sources:
     url: https://company-announcements.afr.com/asx/org/71238c17-f740-11f1-94a4-0e9da124fa5b.pdf
     primary: true
     says: "Original two-page company release: unauthorized access found during testing, standalone 1Bill systems offline, data scope under investigation, ACSC notified and OAIC engagement planned. No specific threat to Origin systems identified at that stage."
-  - name: Origin company-hosted release text
-    url: https://www.originenergy.com.au/about/investors-media/governance-criteria/content-team/
-    primary: true
-    says: First release on this aggregate page repeats the 1Bill statement. Later paragraphs describe other, older Origin events and are not the scope of this case. Same company origin as the PDF.
   - name: Market Index announcement publication metadata
     url: https://www.marketindex.com.au/asx/org/announcements/1bill-investigating-cyber-security-incident-2A1716736
     says: Lists publication as December 14, 2026, 08:58 AEST, placing the public release on December 13 UTC. Used for publication timing, not as independent corroboration of the company’s investigation.

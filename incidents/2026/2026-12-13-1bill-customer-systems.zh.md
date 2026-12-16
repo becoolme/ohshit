@@ -18,8 +18,6 @@ checklist:
 sources:
   - name: Origin 12 月 14 日 ASX／媒体公告原始 PDF 公开副本
     says: 公司两页原始文件：测试发现未授权访问，独立 1Bill 系统下线，资料范围仍在调查；已通知 ACSC，计划与 OAIC 沟通。当时未发现 Origin 系统面临特定威胁。
-  - name: Origin 公司网站的公告原文
-    says: 聚合页第一篇公告重复 1Bill 声明；后续段落描述其他较早 Origin 事件，不属于本次范围。与 PDF 属于同一公司来源。
   - name: Market Index 公告刊载时间资料
     says: 列为 2026 年 12 月 14 日 08:58 AEST，对应 12 月 13 日 UTC；用于确认刊载时间，不是对公司调查的独立佐证。
 ---
