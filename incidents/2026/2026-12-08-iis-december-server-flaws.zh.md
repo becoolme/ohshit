@@ -1,6 +1,6 @@
 ---
 title: 荷兰 NCSC 报告 NemesIIS 蠕虫活动；独立 HTTP.sys 内存泄露仍须单独修补
-summary: 荷兰 NCSC 报告 NemesIIS 蠕虫活动；Huntress 先前统计至少 3,395 台服务器受影响，并非蠕虫数量。Unit 42 报告 Exchange 遭 Sorry 勒索加密；独立的 iis2bleed 可泄露内存或使主机崩溃。须修补重启、调查持久化、轮换暴露凭据并吊销会话。
+summary: 荷兰 NCSC 报告 NemesIIS 蠕虫活动；该漏洞可导致 ASP.NET Framework 未认证 RCE。Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 统计更广泛的事件至少影响 3,395 台服务器。独立的 iis2bleed 可泄露内存或使主机崩溃。须修补重启、排查持久化、轮换机密、恢复云身份及吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
 inTheWildNote: NemesIIS 已确认；Health-ISAC 转述 HTTP.sys 会员利用报告，微软仍标记未利用。
@@ -67,7 +67,7 @@ timeline:
   body: 该机构报告 CVE-2026-142748 遭大规模利用，且有蠕虫从失陷系统发起攻击。未公布蠕虫受害数量，不能据此确认 CVE-2026-145705 遭利用。
 checklist:
 - title: 恢复上线前排查曾暴露的 IIS 主机
-  hint: 按荷兰 NCSC 的决策树及所链接的排查指南处理。记录完成必要重启前的互联网暴露情况，包括源站直连。保全可用内存及至少从 12 月 8 日起的日志，关联 IIS、WAF、代理、终端、防火墙与目录证据，排查异常配置或应用池变更、持久化、异常出站流量和密钥存储访问。单项指标命中须进一步核实，未见日志异常也不能排除仅在内存中的活动。隔离可疑主机并排查连接系统，重新接入前按既有步骤修补、整机重启、更换凭据并验证可信恢复。
+  hint: 按荷兰 NCSC 的决策树及所链接的排查指南处理。确认补丁生效前曾暴露的系统，包括源站直连；将暴露且未修补的主机视为疑似失陷。保全可用内存及至少从 12 月 8 日起的日志，关联 IIS、WAF、代理、终端、防火墙与目录证据，排查异常配置或应用池变更、持久化、异常出站流量和密钥存储访问。单项指标命中须进一步核实，未见日志异常也不能排除仅在内存中的活动。隔离可疑主机并排查连接系统，重新接入前按既有步骤修补、整机重启、更换凭据并验证可信恢复。
 - title: 盘点暴露的运行时及 HTTP.sys 服务
   hint: 检查 IIS Windows 功能是否启用 .NET Framework 上的 ASP.NET，包括 Exchange、SharePoint 主机；无需部署自定义 ASP.NET 网站。确认操作系统版本／架构及已安装 Framework 分支，再匹配下方厂商产品行。针对 HTTP.sys 泄露，在源站检查 HTTP/2、HTTP/3、每个站点／应用的 web.config 及 configSource 文件、dir /x 显示的 8.3 名称、runAllManagedModulesForAllRequests 及显式 machineKey。CDN 协议测试只检查 CDN，不代表源站。ASP.NET Core 不在 NemesIIS 及 machineKey 路径范围内，但不能据此排除其他 HTTP.sys 内存／崩溃风险。 适用时还须安装 CVE-2026-105519 的独立 12 月 10 日带外修复，十九行 Windows／Visual Studio 对应见关联事件；此处 12 月 8 日阈值不能证明已防护该后续漏洞。
 - title: 同时安装适用的两套补丁并重启
