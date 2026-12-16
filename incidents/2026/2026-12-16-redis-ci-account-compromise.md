@@ -1,41 +1,61 @@
 ---
-title: Compromised GitHub accounts targeted Redis CI across nine repositories
+title: Redis confirms CI credential exposure, theft of some cloud backups and package-key rotation
 level: 4
 date: 2026-12-16
-tags: [Redis, GitHub Actions, supply chain]
+updated: 2026-12-16
+tags: [Redis, GitHub Actions, supply chain, cloud]
 ecosystems: [redis]
-summary: Researchers found unauthorized CI changes in nine Redis-related repositories on December 14. StepSecurity found a surviving workflow-run record, but public evidence does not establish which credentials were retrieved. Neither investigation identified a tampered release.
-splash: Redis maintainers and consumers of Redis-related packages, images, modules and Terraform providers should verify recent release artifacts.
-wipe: Review recent Redis artifact changes and pin verified digests or checksums. Maintainers should investigate and rotate potentially exposed CI credentials.
-inTheWild: "yes"
-inTheWildNote: Unauthorized CI changes observed; downstream compromise unconfirmed.
+summary: Redis confirms credentials leaked from internal CI jobs and 8.4 MB of backups were taken from 26 entry-level Redis Cloud databases purchased through third-party services. Redis replaced the APT and RPM signing keys. No package or image tampering was confirmed in the records checked.
+splash: Redis package, image, module and Terraform users should verify recent artifacts. Redis notified affected database owners.
+wipe: Replace package signing keys as Redis directs, verify recent artifacts, and use Redis Support to check possible backup exposure.
+inTheWild: 'yes'
+inTheWildNote: Redis confirms CI credential exposure and retrieval of some Redis Cloud backups.
 timeline:
+  - date: Dec 13, 2026
+    title: Attacker accesses a Redis development service
+    body: Redis says an attacker entered its test-results service and later used a compromised access key to read stored credentials.
   - date: Dec 14, 2026
-    title: Compromised accounts target Redis repositories
-    body: Researchers observed unauthorized workflow changes in nine repositories and branch activity without those workflow changes in the Redis Cloud Terraform provider repository.
+    title: Compromised tokens are used in repository activity
+    body: Researchers observed malicious workflow changes in nine public repositories and temporary branches in the Redis Cloud Terraform provider repository. Redis confirms execution in internal repositories and says it revoked the compromised GitHub tokens that day.
+  - date: Dec 15, 2026
+    title: Redis confirms CI suspension across its incident inventory
+    body: Redis says it had disabled GitHub Actions across 208 repositories. The count describes containment scope.
   - date: Dec 16, 2026
     title: Researchers disclose the CI incident
     body: Aikido reports notifying Redis. StepSecurity identifies a surviving workflow-run record and finds no evidence that examined release artifacts were tampered with.
+  - date: Dec 16, 2026, 16:14 UTC
+    title: Redis confirms internal credential and customer backup exposure
+    body: Redis confirms retrieval of 8.4 MB of backup data from 26 Redis Cloud databases on its entry-level tier purchased through third-party services. It says the affected database owners were notified.
+  - date: Dec 16, 2026, 18:00 UTC
+    title: Redis confirms replacement package signing keys
+    body: Redis created separate APT and RPM keys and re-signed the currently available APT metadata and RPM packages. It says its official client libraries were unaffected.
 checklist:
-  - title: Inventory deployments and verify recent upgrades
-    hint: Record installed versions, installation dates, image digests, package checksums and Terraform provider lockfile hashes. Flag Redis-related artifacts installed or rebuilt since December 14. Review release notes and verified source revisions and compare artifacts against known-good hashes from before the incident. Preserve suspect artifacts and deployment logs.
-  - title: Pause unverified upgrades
-    hint: Pause automated Redis-related upgrades while verifying provenance, using approved images pinned by digest and approved packages pinned by checksum or served from an internal mirror. Review upstream security fixes separately and use your normal change process to approve verified updates. For packages.redis.io, verify any signing-key change through an official Redis channel before trusting a new key.
-  - title: Maintainers should preserve CI evidence and rotate at-risk credentials
-    hint: Preserve repository audit logs and workflow-specific run history. Compare write access and workflow-environment controls with the affected repositories listed in StepSecurity’s report, audit registry and cloud access, and revoke and replace potentially exposed publishing, signing and automation credentials. Validate artifacts and tags before resuming publication.
+  - title: Replace the retired Redis package signing key
+    hint: Before the next install or update from packages.redis.io, use the Debian/Ubuntu APT or Rocky Linux/AlmaLinux RPM instructions linked in the Redis incident notice. Remove the old Redis key from active trust, configure the new key for the appropriate package format and test that repository or package verification succeeds. Update CI build environments and mirrors that still trust the old key. Keep APT signature verification enabled.
+  - title: Inventory recent Redis deployments and verify provenance
+    hint: Record installed versions, installation dates, image digests, package checksums and Terraform provider lockfile hashes. Flag artifacts installed or rebuilt on or after December 14. Preserve suspect artifacts and logs. Pause unverified automatic upgrades, including Terraform provider v2.21.0 pending the vendor’s review. Ask Redis Support about planned upgrades with your current and target versions and artifact type. Assess unrelated security fixes through your normal change process.
+  - title: Check whether Redis Cloud backups were affected
+    hint: Verify any notice in your established Redis account or contact Redis Support with your subscription and database IDs. If affected, assess what the retrieved backups contained. Revoke and replace any stored secrets and use your incident response and notification process for exposed data.
+  - title: Maintainers should review CI and publishing credentials
+    hint: Preserve repository and CI run history. Review the affected repositories listed by StepSecurity and audit cloud, registry and release access. Revoke and replace credentials you confirm or reasonably suspect were exposed. Validate release artifacts and tags before resuming publication.
 sources:
   - name: Aikido original investigation
     url: https://www.aikido.dev/blog/redis-github-accounts-compromised
     primary: true
-    says: Documents unauthorized repository activity, potential exposure and the release comparison, and reports notifying Redis.
+    says: Documents unauthorized repository activity, potential exposure and its release comparison, and links the vendor’s response.
   - name: StepSecurity independent CI and release review
     url: https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline
     primary: true
     says: Identifies a surviving Redis workflow-run record and checks distribution channels and release artifacts.
+  - name: Redis incident notice and package-signing update
+    url: https://redis.io/blog/security-incident-redis-development-systems-122026/
+    primary: true
+    says: Confirms internal CI credential exposure, backup retrieval, containment, release review and the two replacement signing keys. Links official APT and RPM migration instructions.
 ---
+Redis traces the incident to December 13 access to its software test-results service and use of a compromised access key to read stored credentials. The next day an attacker used compromised GitHub tokens to modify public and internal repositories. Redis confirms that malicious workflows in internal repositories exposed credentials in job output or files. StepSecurity found a surviving public RediSearch workflow record, which does not establish which public-repository secrets were retrieved. Redis reviewed records for deleted runs and rotated at-risk credentials. It reports replacing the release GitHub App keys for Redis JSON, Redis Time Series and Redis Bloom and reviewing additional cloud, AI service and crates.io credentials.
 
-Two compromised Redis engineers’ GitHub accounts were used in unauthorized repository activity on December 14. One account pushed unauthorized workflows intended to expose CI credentials to nine repositories, including repositories for RediSearch, RedisJSON and RedisTimeSeries. The other account briefly created branches in the Redis Cloud Terraform provider repository. The researchers did not observe the malicious workflow being pushed there. The observed activity depended on access to GitHub accounts with repository write access. The evidence concerns the build and release systems.
+Redis says an attacker retrieved **8.4 MB** of backups from **26 entry-level Redis Cloud databases purchased through third-party services**. It disabled the storage access key and notified the database owners. It reported no exposure on other Redis Cloud tiers in this notice and did not publish which customer data fields the backups contained.
 
-Aikido could not confirm a workflow run from the history it examined. StepSecurity subsequently found a surviving run record in RediSearch’s workflow-specific history. That record does not establish whether jobs completed successfully or which credentials were retrieved. StepSecurity identified package signing and artifact publication credentials among those potentially exposed. The public investigations did not establish credential rotation or downstream compromise.
+Redis found reads but no attacker writes or deletions in the December 14 software-distribution audit records it reviewed. It found no confirmed attacker activity in its Docker Hub review through December 15 at 04:55 UTC. Aikido and StepSecurity found no malicious change in the artifacts they examined. Redis verified that the malicious workflow was not pushed to the Redis Cloud Terraform provider repository, but vendor verification of **v2.21.0** against source and build records remains pending. No general fixed version applies to the incident.
 
-Redis Cloud Terraform provider **v2.21.0** was published during the incident. Aikido traced its source to a merge before the observed unauthorized activity and found no malicious changes in that release. StepSecurity found no tampering in the examined release channels. The confirmed CI compromise and potential exposure of distribution credentials justify L4. The researchers identify no fixed version for this account and CI incident.
+At 18:00 UTC on December 16, Redis said it had replaced the previous signing key with separate APT and RPM keys and re-signed the available repository metadata and RPM packages. It described moving signature generation into AWS KMS to keep private keys out of GitHub Actions. People using packages.redis.io should follow the vendor’s replacement instructions before installing or updating again. The confirmed CI credential exposure and customer backup retrieval support L4.
