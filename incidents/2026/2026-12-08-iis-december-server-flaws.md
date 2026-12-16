@@ -1,5 +1,5 @@
 ---
-title: NemesIIS worm activity spreads and CISA adds the separate iis2bleed flaw to KEV
+title: NCSC-NL reports a NemesIIS worm and CISA adds iis2bleed to KEV
 level: 4
 date: '2026-12-08'
 tags:
@@ -8,7 +8,7 @@ tags:
 - HTTP.sys
 - RCE
 - secret exposure
-summary: NCSC-NL reports a NemesIIS worm. The flaw enables unauthenticated ASP.NET Framework RCE. Unit 42 reports Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers overall. CISA adds separate HTTP.sys leak iis2bleed to KEV. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
+summary: NCSC-NL reports a NemesIIS worm. The flaw enables unauthenticated ASP.NET Framework RCE. Unit 42 reports Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers overall. CISA adds iis2bleed, a separate HTTP.sys leak and crash flaw, to KEV. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
 splash: IIS with ASP.NET Framework; HTTP.sys HTTP/2 or HTTP/3 services, with additional conditions for web.config theft and RCE.
 wipe: Install both matching .NET Framework and Windows updates; reboot, investigate compromise, then replace exposed keys and credentials.
 inTheWild: 'yes'
@@ -332,4 +332,4 @@ Luxembourg’s government confirmed on December 15 that NemesIIS was used on Dec
 
 **December 16 update:** Etherscan dates unauthorized access to December 9–11. It says it secured the affected web servers by applying Microsoft patches, rotating credentials and keys, hardening configurations and expanding monitoring. It reports no further sign of attacker activity as of December 14. Its review of involved files continues. Etherscan describes its explorer as read-only and says it does not hold user funds, private keys or seed phrases.
 
-CISA added **CVE-2026-145705** to KEV the same day, confirming in-the-wild exploitation. The U.S. federal civilian agency remediation deadline is **December 19**, the forensic triage flag is No and ransomware use is Unknown. Microsoft’s advisory API still shows Exploited No with a December 8 revision date. The listing does not attribute a particular incident to this flaw or remove the need to investigate systems exposed before patching.
+CISA added **CVE-2026-145705** to KEV the same day, confirming in-the-wild exploitation. The U.S. federal civilian agency remediation deadline is **December 19**, the forensic triage flag is No and ransomware use is Unknown. Microsoft’s advisory API still shows Exploited No with a December 8 revision date. The two sources differ on exploitation status. The KEV entry does not change Microsoft’s affected-product or update mappings. It does not identify a victim or remove the need to investigate systems exposed before patching.
