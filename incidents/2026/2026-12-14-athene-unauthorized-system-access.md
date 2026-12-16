@@ -7,14 +7,14 @@ summary: Athene detected unauthorized activity in some systems on December 9 and
 splash: Potentially affected Athene customers and other individuals. Athene had yet to publish the affected population or data types.
 wipe: Verify notices through your established Athene or adviser contact. Independently confirm any request for information or changes to payments.
 inTheWild: 'yes'
-inTheWildNote: Athene reports unauthorized system access. Personal data scope remains under investigation.
+inTheWildNote: Athene reports unauthorized access. Personal data scope remains under investigation.
 timeline:
 - date: Dec 9, 2026
   title: Athene detects unauthorized activity and takes some systems offline
-  body: It activates incident response and introduces enhanced verification for information or systems access requests.
+  body: Athene activates its incident response plan.
 - date: Dec 14, 2026
   title: Athene discloses expected personal information access
-  body: The company believes access was contained. It reports no evidence of lost company or customer funds at filing and plans to notify affected people and regulators as appropriate.
+  body: The company believes access was contained and reports enhanced verification for requests. It found no evidence of lost company or customer funds at filing and plans to notify affected people and regulators as appropriate.
 checklist:
 - title: Verify whether an individual notice applies
   hint: Reach Athene using the contact route on a policy or statement, your existing account or your established adviser. Ask which information and policy were involved and keep the response. Expect identity verification through official channels.
