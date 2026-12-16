@@ -4,7 +4,7 @@ tags:
 - Woolworths
 - Everyday Rewards
 - 数据泄露
-summary: Woolworths 确认澳大利亚客户数据遭访问。约 1,400 万是所存记录数，密码及支付资料被排除。大多数取消订单的退款已处理。分阶段恢复期间，门店 Rewards 余额及礼品卡服务陆续恢复，澳大利亚和新西兰线上购物仍暂停。
+summary: Woolworths 确认澳大利亚客户数据遭访问。约 1,400 万是所存记录数，密码及支付资料被排除。大多数取消订单的退款已处理。分阶段恢复期间，门店 Rewards 余额及礼品卡服务陆续恢复，澳大利亚和新西兰的自营线上服务预计至少暂停至 2027 年。
 splash: 受影响数据库中的澳大利亚会员及客户；澳大利亚和新西兰线上购物及 Rewards 用户还面临服务中断。
 wipe: 通过官方问答查询退款、Rewards 余额及礼品卡的门店使用方式，独立核实意外消息。
 inTheWildNote: Woolworths 确认客户数据库遭未授权访问。
@@ -27,13 +27,16 @@ timeline:
 - date: 2026年12月15日
   title: Inghams 因供应中断撤回全年盈利指引
   body: Woolworths 订单及配送受阻，对 Inghams 的影响主要在澳大利亚。Inghams 估计截至 12 月 26 日的半年度息税前利润（按 AASB 16 后口径）将减少 1,000 万至 2,000 万澳元。
+- date: 2026年12月16日
+  title: Woolworths 称自营线上服务将暂停至 2027 年
+  body: CEO 致客户信称，线上服务将通过安全核查后分阶段恢复，具体日期未定。澳大利亚和新西兰的部分地区可通过 DoorDash 配送部分 Woolworths 超市及 BIG W 商品。
 checklist:
 - title: 独立核实通知和个人范围
   hint: 通过企业网站打开 Woolworths Group 当前事件公告和完整问答。12 月 4 日晚开始发邮件，后续仍会直接补充个人信息。约 1,400 万是数据库记录数，不是已确认受影响人数或被取走的记录总数。请使用当前问答公布的澳大利亚 1300 906 598 或新西兰 0800 40 40 40。原始事件公告曾列出 1300 101 234。网上所谓样本未核实，不能据此确定新的受害者总数。
 - title: 对方知道 Rewards 卡号也应拒绝意外资料请求
   hint: 已访问字段包括姓名、生日、地址、邮箱、电话及 Everyday Rewards 卡号。公司提醒警惕异常消息，称 Woolworths 和 Everyday Rewards 不会要求分享密码或点击链接提供资料。通过已有官方渠道独立核实任何请求。
 - title: 查询取消订单的退款及 Delivery Unlimited 订阅
-  hint: Woolworths 称 12 月 8 日起取消的线上订单，大多数退款已处理。尚未收到退款可拨 1300 906 598。以礼品卡支付的订单仍在退款，客户目前无需操作，查询请拨 1800 000 610。Woolworths 将 Delivery Unlimited 年费会员的订阅延长了一个月，月费会员最近一期费用已退款，将退回原支付方式。保留凭证，独立核实任何索要退款资料的消息。送货上门和 Direct to Boot 仍暂停。
+  hint: Woolworths 称 12 月 8 日起取消的线上订单，大多数退款已处理。尚未收到退款可拨 1300 906 598。以礼品卡支付的订单仍在退款，客户目前无需操作，查询请拨 1800 000 610。Woolworths 将 Delivery Unlimited 年费会员的订阅延长了一个月，月费会员最近一期费用已退款，将退回原支付方式。保留凭证，独立核实任何索要退款资料的消息。Woolworths 自营送货上门和 Direct to Boot 仍暂停。在澳大利亚和新西兰部分地区，可直接到 DoorDash 查询可配送的 Woolworths 超市和 BIG W 商品。
 - title: 在门店使用可用的 Rewards 余额和礼品卡
   hint: 可刷实体 Rewards 卡，已登录应用的用户可从首页出示数字卡。在澳大利亚 Woolworths、Woolworths Metro、BIG W 或 BWS 结账时刷卡，选择使用金额，可用 Bank for Christmas 余额。12 月 8 日 15:00 至 12 月 12 日 06:00 AEDT 赚取的积分在系统恢复前暂未计入可用余额。已激活优惠在到期前符合条款时仍可到店使用。目前无法激活新优惠或在线兑换。早期问答建议，在应用余额管理功能不可用期间，如要保留 Bank for Christmas 余额，可以在结账时拒绝兑换。符合资格的 Insurance、Mobile 和 Extra 九折优惠已可在门店使用。Woolworths Group 礼品卡可在门店购买。可在门店兑换的卡包括 Woolworths Supermarkets、Everyday WISH、Simply Groceries、Essentials、BIG W、Dan Murphy’s 和 BWS。通过 Rewards 应用或网站购买的卡仍不可用。早期问答也曾建议在可访问时使用数字卡的原始发行邮件。使用前请先查当前问答。公司称 Qantas 兑换暂缓，恢复后再转换积分。
 - title: 通过电话办理保险，查询 Mobile 网络状态
@@ -59,6 +62,8 @@ sources:
   says: 撤回 FY27 盈利指引，并估算供应中断对半年度息税前利润的影响。
 - name: Woolworths Group 当前客户问答
   says: 未注明日期，列出退款进度、Delivery Unlimited、门店 Rewards 与礼品卡、Mobile 与保险支持及仍在持续的线上服务中断。
+- name: Woolworths Group 12 月 16 日提交 ASX 的 CEO 致客户信
+  says: 线上服务最早于 2027 年分阶段恢复，列出 DoorDash 配送选项，并重申信用卡资料未被访问。
 ---
 
 Woolworths Group 于 12 月 4 日披露客户数据库遭未授权访问。已访问字段包括姓名、出生日期、地址、邮箱、电话及 Everyday Rewards 卡号。公司已确认客户记录遭访问，但仍在核实实际受影响会员及客户人数。
@@ -69,6 +74,6 @@ Woolworths 最初称数据库已受控，将在调查期间保持离线。为保
 
 Endeavour Group 于 12 月 10 日报告部分系统受影响，BWS、Dan Murphy’s 及酒店继续营业，当时未报告重大财务影响。Woolworths 12 月 14 日称已开始分阶段恢复，门店重新可用 Rewards 余额。两国均有供货及配送中断，门店和配送中心仍营业。Woolworths 估计 12 月 8 日至 13 日集团销售额受到约 1.8 亿澳元影响，其中澳大利亚食品业务约 1.4 亿澳元。Inghams 12 月 15 日撤回 FY27 盈利指引，估计供应中断将使截至 12 月 26 日的半年度息税前利润（按 AASB 16 后口径）减少 1,000 万至 2,000 万澳元。两家公司采用不同的经营影响口径。
 
-Woolworths 当前问答未注明这些服务详情的发布日期。问答称已处理大多数取消订单的退款，礼品卡退款仍在进行，门店已恢复部分 Rewards、优惠和礼品卡服务。澳大利亚和新西兰 Woolworths、BIG W、MILKRUN 及 Everyday Rewards 的网站和应用仍离线，送货上门和 Direct to Boot 仍暂停。Woolworths 未公布全面恢复日期，也未确认有更多数据外传、两次事件存在共同入口，或公布修订后的受影响人数。新西兰的服务中断与最初披露的澳大利亚数据库暴露应分别看待。
+Woolworths CEO 12 月 16 日致客户信称，自营线上服务将暂停至新年，通过安全核查后分阶段恢复。DoorDash 可在澳大利亚配送部分 Woolworths 超市与 BIG W 商品，并从 12 月 16 日起在新西兰部分地区提供这项服务。另列的问答未注明退款和积分进展的具体日期。问答称已处理大多数取消订单的退款，礼品卡退款仍在进行，门店已恢复部分 Rewards、优惠和礼品卡服务。澳大利亚和新西兰 Woolworths、BIG W、MILKRUN 及 Everyday Rewards 的网站和应用仍离线，送货上门和 Direct to Boot 仍暂停。Woolworths 未公布全面恢复日期，也未确认有更多数据外传、两次事件存在共同入口，或公布修订后的受影响人数。新西兰的服务中断与最初披露的澳大利亚数据库暴露应分别看待。
 
 Woolworths 正与网络安全专家调查，并已通知 ACSC 和 OAIC。客户邮件于 12 月 4 日晚开始发送，公司仍承诺进一步直接告知受影响客户。12 月 7 日还确认 NSW 警方网络犯罪部门正在调查，公司明确表示网上所谓客户数据样本尚未核实。最终个人范围及全面恢复仍未公布。应独立核实消息，不通过意外链接提交资料。
