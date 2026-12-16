@@ -9,8 +9,8 @@ tags:
 summary: Trellix confirmed exploitation of an internet-facing HX appliance flaw and recommends Hotfix 25 for
   5.3.x and 10.0.x. The vendor’s public incident account and its HX Console CVE records list different identifiers.
   The exploited CVE is not established.
-splash: HX appliances with a reachable agent-facing web service, especially internet-facing controllers. Trellix
-  recommends patching every configuration.
+splash: HX appliances with a reachable agent web service, especially internet-facing controllers. Patch all
+  configurations.
 wipe: Verify Hotfix 25, request Trellix indicators, and follow vendor recovery guidance for appliances with
   suspected compromise.
 inTheWild: 'yes'
@@ -85,6 +85,10 @@ sources:
   url: https://www.ncsc.gov.ie/pdfs/2612150220_Trellix_Multiple_CVEs.pdf
   primary: true
   says: Lists the three Console CVEs and links the sign-in-gated Trellix bulletin.
+- name: Public CNA record for CVE-2026-13404
+  url: https://www.cve.org/CVERecord?id=CVE-2026-13404
+  says: The identifier listed in Trellix’s incident notice is assigned to a different product in this record.
+  primary: true
 fixed:
 - product: HX 5.3.x
   version: 5.3.x HF2
