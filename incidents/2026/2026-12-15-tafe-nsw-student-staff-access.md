@@ -11,7 +11,7 @@ inTheWildNote: The NSW government confirmed unauthorized access to student and s
 timeline:
   - date: Dec 15, 2026
     title: NSW government discloses unauthorized access and notification
-    body: The minister reports limited student and staff information was accessed. TAFE NSW says it contained the incident, notified affected people and is investigating with Cyber Security NSW.
+    body: The minister reports limited student and staff information was accessed. The government says TAFE NSW took steps to contain the incident, notified affected people and is investigating with Cyber Security NSW.
   - date: Dec 16, 2026
     title: NSW Privacy Commissioner confirms receipt of the breach notification
     body: The commissioner identifies TAFE NSW as an agency that notified an eligible data breach. The statement supplies no additional technical or victim details.
@@ -24,7 +24,7 @@ sources:
   - name: NSW Government TAFE NSW ministerial update
     url: https://www.nsw.gov.au/ministerial-releases/tafe-nsw-cyber-security-update
     primary: true
-    says: Confirms unauthorized access to limited information, the absence of evidence of data removal at that stage, containment, notifications and where to seek help.
+    says: Confirms unauthorized access to limited information, the absence of evidence of data removal at that stage, containment steps, notifications and where to seek help.
   - name: NSW Privacy Commissioner statement
     url: https://www.ipc.nsw.gov.au/news-events/statements/statement-relating-nsw-cyber-incidents
     primary: true
@@ -34,7 +34,7 @@ sources:
     says: Attributes the approximate count, email and user ID fields, student management system and automatic password resets to Minister Steve Whan.
 ---
 
-On December 15, the NSW government confirmed unauthorized access to limited student and staff information at TAFE NSW. It said it had no evidence that data had been taken from TAFE NSW systems. TAFE NSW reported containment and notification of affected people and the NSW Privacy Commissioner. The investigation continues with Cyber Security NSW.
+On December 15, the NSW government confirmed unauthorized access to limited student and staff information at TAFE NSW. It said it had no evidence that data had been taken from TAFE NSW systems. The minister said TAFE NSW took steps to contain the incident and notified affected people and the NSW Privacy Commissioner. The investigation continues with Cyber Security NSW.
 
 ABC News attributed to Minister Steve Whan an estimate of **about 1,600 people** whose **email addresses and user IDs** were accessed in the student management system. It also reported that he described automatic password resets for those people. The written government statement does not give that count, list the exact fields or say passwords were accessed.
 
