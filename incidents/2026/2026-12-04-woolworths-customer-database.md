@@ -6,7 +6,7 @@ tags:
 - Woolworths
 - Everyday Rewards
 - data breach
-summary: Woolworths confirms Australian customer-data access. The 14M figure counts stored records, and passwords and payment details were excluded. Most cancelled-order refunds have been processed. In-store Rewards and gift card services are returning during staged recovery, while its online services in Australia and New Zealand are expected to stay offline until 2027.
+summary: Woolworths confirms Australian customer-data access. About 14M records were stored, with passwords and payment details excluded from the exposure. Most cancelled-order refunds have been processed. In-store Rewards and gift card services are returning. Its Australian and New Zealand online services will stay offline until 2027.
 splash: Australian database members/customers; online shopping and Rewards users in Australia and New Zealand also face service disruption.
 wipe: Check the official FAQ for refunds, in-store Rewards and gift card use. Verify unexpected messages independently.
 inTheWildNote: Woolworths confirms unauthorized access to its customer database.
