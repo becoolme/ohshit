@@ -18,7 +18,7 @@ timeline:
   body: GMO stops the web servers to limit the impact, posts emergency maintenance notices and subsequently restores most mail sending and receiving.
 - date: Dec 14, 2026
   title: Service notices disclose unauthorized access
-  body: The service sites publish incident notices, followed by a company statement. GMO later confirms full mail sending and receiving resumed that day.
+  body: The service sites publish incident notices, followed by a company statement. GMO later confirms full mail sending and receiving resumed that day. Onamae.com says webmail remained under maintenance.
 - date: Dec 15, 2026
   title: GMO outlines a phased restore from backups
   body: Web hosting will be restored onto newly built servers from the latest available backup taken before the December 12 detection. Customers should check for changes that need to be reapplied.
@@ -31,7 +31,7 @@ checklist:
 - title: Check your site against known-good copies after restart
   hint: Verify pages, site configuration, databases and recent transactions against your own trusted records. Identify updates after the December 12 backup cutoff and restore them selectively from known-good copies. Check outstanding submissions and messages, as mail sent during the disruption may have bounced or arrived late.
 - title: Review credentials and data on affected hosting
-  hint: If GMO identifies your environment as affected, inventory the secrets and personal data stored there, review available access logs and rotate exposed credentials from a trusted system. Use the official Onamae.com or ConoHa support form linked from GMO’s notices if you need to confirm scope or report unexpected changes.
+  hint: If GMO identifies your environment as affected, inventory the secrets and personal data stored there, review available access logs and rotate exposed credentials from a trusted system. To confirm scope or report unexpected changes, use the official support form listed in GMO’s notice. Onamae.com lists 03-5456-2560 and ConoHa lists 03-6702-0428 on weekdays from 10:00 to 18:00 local time.
 sources:
 - name: GMO Internet December 14 incident disclosure
   url: https://internet.gmo/info/news/3
@@ -45,9 +45,13 @@ sources:
   url: https://internet.gmo/info/news/5/
   primary: true
   says: Reports a delay, confirmed access to some customer servers, possible viewing of hosted data and full mail sending and receiving restoration.
+- name: Onamae.com emergency maintenance and status log
+  url: https://www.onamae.com/news/article/11705
+  primary: true
+  says: The December 13 maintenance notice describes the service outage. Later entries distinguish resumed mail delivery from restricted webmail and link to the December 14 security notice.
 ---
 
-GMO Internet detected possible unauthorized access on some Onamae.com Rental Server web servers on December 12. After confirming the intrusion the next day, it stopped the web servers for Onamae.com Rental Server (Basic, RS and AI Website Pack) and ConoHa WING. The first detailed public disclosure was December 14 in Japan, following the previous day’s emergency maintenance notices. The shutdown affected site display, web-server tools such as SSH and FTP, webmail, phpMyAdmin and control-panel operations. GMO says full mail sending and receiving resumed on December 14.
+GMO Internet detected possible unauthorized access on some Onamae.com Rental Server web servers on December 12. After confirming the intrusion the next day, it stopped the web servers for Onamae.com Rental Server (Basic, RS and AI Website Pack) and ConoHa WING. The service sites first described possible unauthorized access publicly on December 14 in Japan. Their December 13 maintenance notices announced the outage. The shutdown affected site display, web-server tools such as SSH and FTP, webmail, phpMyAdmin and control-panel operations. GMO says full mail sending and receiving resumed on December 14.
 
 On December 15, GMO announced a plan for phased restoration on newly built hosts after security checks. It plans to use the latest backups taken before detection at around 19:50 on December 12, as stated in its local notice. Changes made after a customer’s restore point may have to be reapplied. The December 16 notice says the build and configuration checks delayed recovery. It establishes neither full web restoration nor a deadline and directs customers to their own restart emails and the status notice.
 
