@@ -14,7 +14,7 @@ timeline:
     body: Origin found the access during security testing. It says its team identified the entry route and took immediate steps to secure the system. Customers could continue to use the portal and other channels.
 checklist:
   - title: Check for updates through Origin’s official channels
-    hint: Open Origin’s website directly and find the December 16 incident announcement. Contact Origin through the website or the number on an existing bill if you have questions about your account. The company has yet to release a count of affected customers.
+    hint: Read the December 16 ASX release linked below. For account questions, open Origin’s website directly or use the customer-service number on an existing bill. The company has yet to release a count of affected customers.
   - title: Verify unexpected calls, texts and emails about your energy account
     hint: Names, addresses and phone numbers can make false account or billing messages convincing. Avoid links or numbers supplied in an unexpected message. End a suspicious call and contact Origin through a known channel before sharing personal details, login codes or payment information.
 sources:
