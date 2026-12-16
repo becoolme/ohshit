@@ -4,7 +4,7 @@ level: 3
 date: '2026-12-15'
 tags: [MetLife, insurance, data leak]
 summary: MetLife says it discovered a security event in its US Group Benefits portals on November 18 and later confirmed some portal data was exposed. It reports restored portals and no known attempted misuse. The filing does not identify the data types or affected count.
-splash: Customers using MetLife’s US Group Benefits portals. MetLife reports that the portals are stable and other systems were unaffected operationally.
+splash: US Group Benefits portal customers. MetLife reports stable portals and no operational impact to other systems.
 wipe: Use established benefits channels to verify individual notices, retain records and follow instructions specific to your benefits plan.
 inTheWild: 'yes'
 inTheWildNote: MetLife confirms portal data exposure. The company reports no known attempted misuse.
