@@ -19,7 +19,7 @@ checklist:
   - title: Verify any notice with LawAccess NSW
     hint: Open the Legal Aid NSW website yourself and use its incident contact. Call 1800 801 529 from 9 am to 5 pm, Monday to Friday, to reach LawAccess NSW. Avoid providing case or identity details through an unexpected message or a link in one.
   - title: Get identity support if you are concerned
-    hint: Open the official ID Support NSW site directly or call 1800 001 040 from 9 am to 5 pm, Monday to Friday. Keep a record of suspicious messages and tell the support team what information may have been exposed.
+    hint: Open the official ID Support NSW site directly or call 1800 001 040 from 9 am to 5 pm, Monday to Friday. If you are in immediate danger in Australia, the agency advises calling 000. Keep a record of suspicious messages and tell the support team what information may have been exposed.
 sources:
   - name: Legal Aid NSW incident notice
     url: https://www.legalaid.nsw.gov.au/about-us/news/other-news/cyber-security-incident-december-2026
