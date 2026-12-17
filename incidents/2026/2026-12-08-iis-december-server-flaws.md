@@ -93,6 +93,9 @@ timeline:
 - date: Dec 16, 2026
   title: CISA adds CVE-2026-145705 to KEV
   body: The iis2bleed entry has a December 19 federal remediation deadline, a forensic triage flag of No and unknown ransomware use. Microsoft’s advisory API still lists Exploited as No.
+- date: Dec 17, 2026
+  title: Trend Micro clarifies the affected portal cohort
+  body: Its revised notice identifies some registered users of the business Partner Portal as the affected group. It gives no total number of affected registrants.
 checklist:
 - title: Investigate exposed IIS hosts before returning them to service
   hint: Follow NCSC-NL’s decision tree and linked hunting guide. Identify systems exposed before the patches took effect, including direct-origin access, and treat exposed unpatched hosts as suspected compromises. Preserve available memory and logs from at least December 8; correlate IIS, WAF, proxy, endpoint, firewall and directory evidence. Check for unexpected configuration or application-pool changes, persistence, anomalous outbound traffic and access to key stores. An indicator match needs corroboration, and clean logs alone do not rule out memory-only activity. Isolate suspected hosts, investigate connected systems, and follow the existing patch, full restart, credential replacement and trusted recovery steps before reconnecting.
@@ -225,7 +228,7 @@ sources:
   url: https://www.ncsc.nl/en/alerts/update-active-exploitation-of-a-vulnerability-in-microsoft-net-framework-nemesiis
   primary: true
   says: Confirms worm activity and large-scale NemesIIS exploitation, with isolation, patch and restart, evidence preservation and credential recovery guidance; does not quantify worm compromises.
-- name: Trend Micro December 15 partner portal breach notice
+- name: Trend Micro partner portal breach notice, revised December 17
   url: https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html
   primary: true
   says: Confirms a leak from one IIS server during NemesIIS attacks, including partner portal passwords. Lists the affected fields, password resets, individual notifications, password reuse and phishing advice.
@@ -237,7 +240,7 @@ sources:
   url: https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/15-reunion-cerc.html
   primary: true
   says: Confirms a December 9 NemesIIS compromise at the social security inspectorate and further access, with technical analysis continuing after containment measures.
-updated: '2026-12-16'
+updated: '2026-12-17'
 ---
 
 These are two distinct platform vulnerabilities in the December 8 Microsoft release, grouped under CERT-EU advisory 2026-024. **NemesIIS** is a pre-authentication code-execution chain in IIS and ASP.NET on .NET Framework. It can use ASPX files already present on Windows, so the absence of a custom ASP.NET application is not a safe boundary. ASP.NET must be enabled; this does not mean every Windows installation is exposed. **ASP.NET Core and .NET 5+ are outside that flaw.**
@@ -326,7 +329,7 @@ New Sorry network capture identifies changing payload-URL headers and progress b
 
 **December 15 follow-up:** NCSC-NL identifies NemesIIS Autohunt activity from already compromised hosts. This is separate evidence from the failed worm download on Unit 42’s honeypot. The alert establishes propagation activity but does not quantify its reach; the existing Huntress total covers broader NemesIIS activity. Retain the L4 assessment for confirmed exploitation without attributing that total to Autohunt. Check both the original .NET Framework fix and the later applicable Windows IIS update, then verify the full-server restart. The separate HTTP.sys assessment and patch requirements remain distinct.
 
-**Trend Micro partner portal:** On December 15, Trend Micro reported that one IIS server leaked some customers’ names, company names, email addresses, usernames and portal login passwords during a NemesIIS attack. The company took defensive measures and identified more than 50,000 group assets potentially exposed to the published attack method. That is a potential asset count. The company did not disclose the number of affected customers. It began contacting customers individually, reset all affected passwords and reported no unauthorised logins using the leaked details at the time of the notice. Its breach notice says the leak did not affect its products, services or contracts. Its separate December 15 technical advisory says TrendAI’s SaaS customer protection infrastructure had not been impacted and assessment of customer-facing product and service servers continued.
+**Trend Micro partner portal:** On December 15, Trend Micro reported that one IIS server leaked names, company names, email addresses, usernames and portal login passwords during a NemesIIS attack. The December 17 revision explicitly identifies the affected people as some registrants of Trend Micro’s business Partner Portal. The company took defensive measures and identified more than 50,000 group assets potentially exposed to the published attack method. That is a potential asset count. The company did not disclose the number of affected registrants. It began contacting affected registrants individually, reset all affected passwords and reported no unauthorised logins using the leaked details at the time of the notice. Its breach notice says the leak did not affect its products, services or contracts. Its separate December 15 technical advisory says TrendAI’s SaaS customer protection infrastructure had not been impacted and assessment of customer-facing product and service servers continued.
 
 Luxembourg’s government confirmed on December 15 that NemesIIS was used on December 9 against an internet-facing server run by its General Inspectorate of Social Security. The announcement says additional administration systems and a technical server on the state network were accessed. GOVCERT and state IT responders isolated affected systems, investigated and undertook reinstallation measures. The government did not give a final data-impact assessment. This independently confirms a government intrusion and does not establish the scope of other reported campaigns.
 
