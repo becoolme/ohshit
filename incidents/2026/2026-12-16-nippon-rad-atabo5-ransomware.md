@@ -27,7 +27,7 @@ checklist:
 - title: Investigate your connected systems
   hint: Preserve relevant logs, review service-linked activity and coordinate credential rotation with your incident response team if investigation indicates exposure.
 - title: Patch any independently managed IIS workloads
-  hint: Use Microsoft’s guidance to select the applicable December 8 .NET Framework and December 10 out-of-band Windows IIS updates, or their applicable successors. Investigate suspected compromise before returning affected systems to service.
+  hint: Use Microsoft’s guidance to select the applicable December 8 .NET Framework and December 10 out-of-band Windows IIS updates, or their applicable successors. Keep systems with suspected compromise isolated for incident response before returning them to service.
 sources:
 - name: Nippon RAD’s December 16 incident filing
   says: Confirms two affected customer environments, service impact and the recovery and investigation plans.
@@ -41,6 +41,6 @@ sources:
 
 Nippon RAD provides ATaBO 5 on Azure as a managed business analytics service. The provider cited both CVE-2026-142748 and CVE-2026-105519 in its account of the IIS-related incident. The published facts do not attribute entry in either environment to a specific one of the two. Its weekly Windows Update schedule did not deploy the emergency security updates before the reported attack.
 
-At disclosure, all service data for both affected customers was unavailable and Nippon RAD had seen no spread from the service. It contacted those customers, kept affected systems isolated, and was working to restore the service in new environments. Data leakage remains under investigation. The impacted scope concerns this provider’s service. Customers can ask the provider for current restoration and forensic findings.
+At disclosure, all service data for both affected customers was unavailable and Nippon RAD had seen no spread from the service. It contacted those customers, kept affected systems isolated, and expected to restore the service, including data, in new environments within the week of its December 16 notice. That was a target, with recovery still in progress at disclosure. Data leakage remains under investigation. Customers can ask the provider for current restoration and forensic findings.
 
 The underlying vulnerabilities and self-managed deployment prerequisites are covered separately in the [December IIS and ASP.NET advisories](/incidents/iis-december-server-flaws/) and the [IIS Forms authentication advisory](/incidents/iis-forms-auth-bypass/).
