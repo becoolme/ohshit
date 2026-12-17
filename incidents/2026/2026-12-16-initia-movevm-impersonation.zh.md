@@ -1,9 +1,9 @@
 ---
 title: Initia 遭 MoveVM 漏洞攻击后暂停 L1，报告约 350 万 USDC 被盗
 summary: Initia 称，攻击者利用漏洞冒充链上地址后，L1 和数个汇总链暂停。约 350 万 USDC 被盗，随后在以太坊上兑换为 DAI。
-splash: 项目方初步调查指向其 MoveVM 和受影响的 USDC 跨链通道。Bithumb 因网络停止出块另行暂停 INIT 提现。
+splash: Initia 正调查 MoveVM 和一条 USDC 跨链通道。Bithumb 在网络停止出块后暂停 INIT 提现。
 wipe: 等待经核实的恢复公告后再使用受影响的通道。保留交易记录，通过官方支持渠道处理待完成的转账。
-inTheWildNote: Initia 确认资产遭窃，初步公告将其归因于 MoveVM 漏洞遭利用。
+inTheWildNote: Initia 确认资产被盗，初步归因为 MoveVM 漏洞遭利用。
 timeline:
 - date: 2026 年 12 月 16 日 12:56:45 UTC
   title: Initia L1 停止出块
