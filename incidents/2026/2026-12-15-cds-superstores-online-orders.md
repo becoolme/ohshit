@@ -1,6 +1,6 @@
 ---
 title: CDS Superstores confirms access to online customer and order data
-summary: CDS Superstores confirms unauthorised access to customer data. The Range accounts and some order and partial card data were affected or potentially affected. Wilko and Homebase customers face possible exposure of order information.
+summary: CDS Superstores confirms unauthorised access to customer data. The Range account information was affected. Some order and limited card information may also have been accessed. Wilko and Homebase customers face possible exposure of order information.
 splash: Some online customers of The Range, wilko and Homebase. The data categories vary by brand.
 wipe: Reset The Range passwords and any reused copies. Verify order messages independently and report unexpected payments to your bank.
 inTheWildNote: The retailer confirms that an unauthorised party accessed some online customer data.

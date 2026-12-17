@@ -1,6 +1,6 @@
 ---
 title: CDS Superstores 确认线上客户及订单资料遭访问
-summary: CDS Superstores 确认客户资料遭未经授权的访问。The Range 账户资料受到影响，部分订单和有限卡片资料可能涉及。wilko 和 Homebase 客户的订单资料可能受到影响。
+summary: CDS Superstores 确认客户资料遭未经授权的访问。The Range 账户资料受到影响，部分订单及有限的卡片资料也可能遭访问。wilko 和 Homebase 客户的订单资料可能受到影响。
 splash: 涉及 The Range、wilko 和 Homebase 的部分线上客户，各品牌涉及的数据类别不同。
 wipe: 重置 The Range 密码及其他账户重复使用的密码。独立核实订单消息，发现陌生扣款时联系银行。
 inTheWildNote: 零售商确认，未经授权的第三方访问了部分线上客户资料。
