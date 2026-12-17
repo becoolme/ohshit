@@ -1,6 +1,6 @@
 ---
 title: USEN-ALMEX confirms unauthorized access to five Wincal reservation servers
-summary: USEN-ALMEX confirmed unauthorized access to five Wincal hotel reservation servers and applied emergency patches. It is investigating whether guest information was exposed. The provider says the affected servers do not store card data.
+summary: USEN-ALMEX confirmed unauthorized access to five Wincal hotel reservation servers and applied emergency patches. It is investigating whether guest information was exposed. The provider says the affected servers do not store credit card information.
 splash: Hotels and reservation holders whose data was stored on the five affected Wincal servers.
 wipe: Confirm affected reservations with USEN-ALMEX, preserve relevant records, and verify unexpected booking messages.
 inTheWildNote: USEN-ALMEX confirmed unauthorized access to five Wincal servers.
