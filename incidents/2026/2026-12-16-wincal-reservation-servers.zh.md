@@ -1,6 +1,6 @@
 ---
 title: USEN-ALMEX 确认五台 Wincal 酒店预订服务器遭未授权访问
-summary: USEN-ALMEX 确认五台 Wincal 酒店预订服务器遭未授权访问，并已应用紧急补丁。公司正在调查客人资料是否暴露，并称涉事服务器未保存银行卡资料。
+summary: USEN-ALMEX 确认五台 Wincal 酒店预订服务器遭未授权访问，并已应用紧急补丁。公司正在调查客人资料是否暴露，并称涉事服务器未保存信用卡信息。
 splash: 资料存放在五台受影响 Wincal 服务器上的酒店及预订人。
 wipe: 向 USEN-ALMEX 核实受影响的预订，保全相关记录，并核实意外收到的预订消息。
 inTheWildNote: USEN-ALMEX 确认五台 Wincal 服务器遭未授权访问。
