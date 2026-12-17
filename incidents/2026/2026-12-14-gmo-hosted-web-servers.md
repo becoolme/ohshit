@@ -2,9 +2,9 @@
 title: GMO shuts down Onamae.com and ConoHa WING web servers after confirming an intrusion
 level: 4
 date: '2026-12-14'
-updated: '2026-12-16'
+updated: '2026-12-17'
 tags: [GMO Internet, web hosting, unauthorized access]
-summary: GMO Internet confirmed unauthorized access and shut down all web servers for Onamae.com Rental Server and ConoHa WING. Some customers’ hosted data may have been viewed. Email delivery has resumed, and rebuilding web hosting from pre-incident backups is taking longer than planned.
+summary: GMO Internet confirmed unauthorized access and shut down all web servers for Onamae.com Rental Server and ConoHa WING. Some customers’ hosted data may have been viewed. Email delivery has resumed. Web hosting began a phased restart at 08:00 JST on December 17.
 splash: Onamae.com Rental Server Basic, RS and AI Website Pack, and ConoHa WING. GMO has not disclosed the entry route.
 wipe: Confirm your individual restart notice, check your restored site and database, and reconcile changes made after the backup.
 inTheWild: 'yes'
@@ -25,9 +25,12 @@ timeline:
 - date: Dec 16, 2026
   title: Web recovery slips and GMO reports possible viewing of hosted data
   body: Building and verifying replacement environments is taking longer than planned. GMO confirms access to some customer servers and says hosted data may have been viewed. GMO plans to notify individual customers as their environments return.
+- date: Dec 17, 2026
+  title: GMO starts restoring website display server by server
+  body: GMO says the phased restart began at 08:00 JST (23:00 UTC on December 16) and it will email customers as each server returns. It has not given a completion estimate.
 checklist:
 - title: Confirm your own service status and follow individual instructions
-  hint: Read the GMO incident update and your hosting provider’s service page. GMO will email your registered address when your environment is ready and contact affected customers with individual instructions. Open support separately and watch for suspicious emails, texts and calls. GMO says it does not ask for passwords by email or phone.
+  hint: Read the GMO incident update and your hosting provider’s service page. GMO will email your registered address when each server is ready, so customers with multiple servers may receive several notices. It will contact affected customers with individual instructions. Open support separately and watch for suspicious emails, texts and calls. GMO says it does not ask for passwords by email or phone.
 - title: Check your site against known-good copies after restart
   hint: Verify pages, site configuration, databases and recent transactions against your own trusted records. Identify updates after the December 12 backup cutoff and restore them selectively from known-good copies. Check outstanding submissions and messages, as mail sent during the disruption may have bounced or arrived late.
 - title: Review credentials and data on affected hosting
@@ -49,10 +52,14 @@ sources:
   url: https://www.onamae.com/news/article/11705
   primary: true
   says: The December 13 maintenance notice describes the service outage. Later entries distinguish resumed mail delivery from restricted webmail and link to the December 14 security notice.
+- name: GMO Internet December 17 phased restart update
+  url: https://internet.gmo/info/news/6
+  primary: true
+  says: Reports the start of phased website restoration at 08:00 JST and describes server-by-server notices.
 ---
 
 GMO Internet detected possible unauthorized access on some Onamae.com Rental Server web servers on December 12. After confirming the intrusion the next day, it stopped the web servers for Onamae.com Rental Server (Basic, RS and AI Website Pack) and ConoHa WING. The service sites first described possible unauthorized access publicly on December 14 in Japan. Their December 13 maintenance notices announced the outage. The shutdown affected site display, web-server tools such as SSH and FTP, webmail, phpMyAdmin and control-panel operations. GMO says full mail sending and receiving resumed on December 14.
 
-On December 15, GMO announced a plan for phased restoration on newly built hosts after security checks. It plans to use the latest backups taken before detection at around 19:50 on December 12, as stated in its local notice. Changes made after a customer’s restore point may have to be reapplied. The December 16 notice says the build and configuration checks delayed recovery. It establishes neither full web restoration nor a deadline and directs customers to their own restart emails and the status notice.
+On December 15, GMO announced a plan for phased restoration on newly built hosts after security checks. It plans to use the latest backups taken before detection at around 19:50 on December 12, as stated in its local notice. Changes made after a customer’s restore point may have to be reapplied. The December 16 notice says the build and configuration checks delayed recovery. At 08:00 Japan time on December 17, GMO began restoring website display in stages. GMO will email customers separately as each server returns and has yet to give a completion estimate. It directs customers to their service’s own status page for restoration details.
 
 GMO confirms unauthorized access to some customers’ servers and says stored data may have been viewed. It has yet to establish the cause, access route, full scope or exfiltration. It reports no sign of mail server intrusion. Its December 14 and 15 notices reported no confirmed leak of customer personal information held by GMO itself and said GMO does not hold customers’ credit card information. Customer-hosted data is a separate investigation. The L4 rating reflects confirmed intrusion into customer hosting and the shutdown across both services. The October [Onamae.com Desktop Cloud incident](/incidents/onamae-desktop-cloud/) affected a different service.
