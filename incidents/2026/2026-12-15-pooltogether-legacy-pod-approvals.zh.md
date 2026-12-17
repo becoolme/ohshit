@@ -1,9 +1,9 @@
 ---
 title: PoolTogether 的旧版 Pod 合约遭利用，历史代币授权被用于盗取资金
 summary: Revoke.cash 估计，有 478 个钱包因历史授权被盗走约 15.7 万美元的 USDC 和 DAI，另有约 8,000 美元来自 Pod 合约持有的余额。
-splash: 在以太坊上仍向受影响旧合约授予额度的钱包可能受影响，即使当前未持有已授权代币。
+splash: 钱包若仍向受影响的旧合约提供有效的以太坊授权，即使代币余额为零也面临风险。
 wipe: 检查以太坊上受影响的授权，撤销仍有效的授权，即使相关代币余额为零。
-inTheWildNote: Revoke.cash 追踪到旧版 Pod 合约的未授权资金提取，以及利用钱包历史授权执行的转账。
+inTheWildNote: Revoke.cash 追踪到从旧版 Pod 和保有历史授权的钱包窃取资金的活动。
 timeline:
 - date: 2026 年 12 月 15 日 12:55 UTC
   title: 旧版部署权限遭滥用
