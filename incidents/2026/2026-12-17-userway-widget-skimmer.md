@@ -1,11 +1,12 @@
 ---
 title: Report URI finds a skimmer campaign delivered through UserWay’s widget
-summary: Report URI observed a tampered UserWay accessibility script and identified ten businesses targeted in two December 17 checkout windows. It later verified a restored clean copy of the widget. Cached copies and the true customer impact remain concerns.
+summary: Report URI observed a tampered UserWay accessibility script and identified ten businesses targeted in two December 17 checkout windows. Researchers later verified a clean copy. UserWay subsequently reported a widget outage across all sites.
 splash: Sites that served the modified UserWay widget and shoppers who paid during the observed activity windows.
 wipe: Temporarily disable the affected widget or enforce a policy blocking malicious loads. Keep an accessible fallback and investigate past exposure.
 inTheWildNote: Researchers recovered live skimmer code. The number of affected shoppers is unknown.
 level: 4
 date: '2026-12-17'
+updated: '2026-12-17'
 tags:
 - UserWay
 - browser scripts
@@ -21,6 +22,9 @@ timeline:
 - date: 2026-12-17 14:34 UTC
   title: Clean copy returns, with residual caching
   body: A clean file was restored at 14:34:21 UTC. Some CDN URLs still served stale copies at 14:54 UTC.
+- date: 2026-12-17 17:37 UTC
+  title: UserWay reports a widget outage
+  body: UserWay says the widget is temporarily offline on all sites and that it is working to restore service.
 checklist:
 - title: Contain the affected widget without losing access
   hint: Identify where checkout pages load UserWay. Temporarily disable the affected widget or verify an enforced content security policy blocks malicious loads, and test accessible alternatives. Verify clean assets and cached responses before restoring the widget.
@@ -33,10 +37,16 @@ sources:
   says: Documents the modified widget, investigation windows, restoration observations and incident indicators.
   url: https://blog.report-uri.com/magecart-supply-chain-attack-userway-accessibility-widget-compromised/
   primary: true
+- name: UserWay service status notice
+  says: Confirms the widget outage and reports that restoration is underway.
+  url: https://status.userway.org/incident/1158960?mp=true
+  primary: true
 ---
 
 Report URI found that UserWay’s accessibility widget script had been modified on December 17. The researchers recovered skimmers aimed at ten businesses across the observed activity. Targeting does not establish the number of merchants whose checkout data was actually sent or the number of customers affected. The report gives two UTC investigation windows, 09:28–10:33 and 11:15–11:33. Sites that loaded the altered widget were potentially exposed beyond those checkout windows.
 
 The clean script returned at 14:34:21 UTC. The researchers still observed stale copies at some CDN URLs at 14:54 UTC, and warned that cached copies could persist in browsers for up to an hour. The report did not establish the original intrusion method or how broadly UserWay was affected.
+
+At 17:37 UTC UserWay and Level Access reported that the widget was temporarily offline across all sites. The notice lists the widget and API services and gives no cause or restoration estimate. The clean copy observed earlier establishes the state of the file at that time. Sites should confirm widget availability and verify the served script before resuming use.
 
 Report URI links the campaign to related infrastructure seen in the separate [Lowe’s checkout incident](/incidents/lowes-checkout-skimmer/). This disclosure concerns a distinct compromised widget and additional targeted sites.
