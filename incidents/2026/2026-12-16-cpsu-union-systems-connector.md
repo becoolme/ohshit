@@ -21,7 +21,7 @@ timeline:
   body: CPSU says it notified all members and brought in external specialists to determine the exact scope.
 checklist:
 - title: Verify any incident or membership message
-  hint: Use the number in the official CPSU notice, 1300 137 636, if a message asks for account details or claims to be an incident update. Avoid opening unexpected links or attachments. CPSU says it never requests usernames or passwords by email, SMS or phone.
+  hint: Use the number in the official CPSU notice, 1300 137 636, if a message asks for account details or claims to be an incident update. Avoid opening unexpected links or attachments. CPSU says it never requests usernames or passwords by email, SMS or phone. Report suspicious messages to Scamwatch and let CPSU know if the sender claims to represent it.
 - title: Follow individual notices and secure accounts
   hint: Check CPSU’s incident page for new findings. The union says it will contact members directly if it confirms other data at risk. It recommends changing reused passwords and enabling multi-factor authentication as precautions, especially on email and banking accounts.
 sources:
@@ -37,4 +37,4 @@ sources:
 
 The Community and Public Sector Union (CPSU) confirmed that between December 8 and 11 an unauthorised party accessed a limited part of its internal systems. Its December 16 notice ties the intrusion to a vulnerability in a third-party tool that connects union membership systems to Microsoft 365. CPSU describes this as part of an incident affecting multiple Australian unions. It did not name the provider or disclose its own affected-member count.
 
-The union believes the exposed information consists mainly of member names, phone numbers and email addresses. It is checking whether a small number of cases involve other details. It says its iMIS membership system and members’ financial details were not accessed, and its preliminary findings exclude member passwords. CPSU notified all members, took steps to secure its systems and retained outside specialists. It reports no known online publication of CPSU information as of its notice. The confirmed intrusion via a shared provider supports L4. CPSU’s findings apply to its own systems and members.
+The union believes the exposed information consists mainly of member names, phone numbers and email addresses. It is checking whether a small number of cases involve other details. It says its iMIS membership system and members’ financial details were not accessed, and its preliminary findings exclude member passwords. CPSU also says it does not store credit card details. CPSU notified all members, took steps to secure its systems and retained outside specialists. It reports no known online publication of CPSU information as of its notice. The confirmed intrusion via a shared provider supports L4. CPSU’s findings apply to its own systems and members.
