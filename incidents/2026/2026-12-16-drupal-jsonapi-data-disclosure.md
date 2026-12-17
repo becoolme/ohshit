@@ -55,6 +55,6 @@ sources:
 
 Drupal’s core JSON:API module can expose restricted data or values because it does not apply all required access checks in affected versions. Drupal confirms exploitation and says the issue requires the module to be installed. This is a separate issue from the [November installer vulnerability](/incidents/drupal-installer-incomplete-fix/).
 
-Drupal released 10.6.24, 11.4.15, 11.5.1 and 12.0.1. The Drupal 10 fix is exceptional because that major version is out of support. Sites should move to Drupal 11.4 or higher as soon as feasible. If patching must wait, Drupal gives temporary uninstallation of JSON:API as a mitigation. Drupal Steward does not cover every known path.
+Drupal lists affected ranges below 10.6.24, 11.0.0 to below 11.4.15, 11.5.0 to below 11.5.1, and 12.0.0 to below 12.0.1. It released fixes in 10.6.24, 11.4.15, 11.5.1 and 12.0.1. The Drupal 10 fix is exceptional because that major version is out of support. Sites should move to Drupal 11.4 or higher as soon as feasible. If patching must wait, Drupal gives temporary uninstallation of JSON:API as a mitigation. Drupal Steward does not cover every known path.
 
 Review relevant HTTP and application logs for unexpected access to restricted information. Investigate suspicious requests against the site's access policy. CISA lists a December 20 deadline for covered US federal agencies.
