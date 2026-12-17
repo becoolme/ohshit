@@ -4,8 +4,7 @@ tags:
 - Trellix
 - 终端安全
 - 管理控制台
-summary: Trellix 确认面向互联网的 HX 设备漏洞遭利用，建议在 5.3.x 和 10.0.x 应用 Hotfix 25。厂商公开事件通报与 HX Console CVE 记录的编号不一致，遭利用漏洞对应的
-  CVE 尚未确定。
+summary: Trellix 确认面向互联网的 HX 设备漏洞遭利用，建议在 5.3.x 和 10.0.x 应用 Hotfix 25。12 月 16 日公告要求立即隔离 HX-DMZ 设备并安装 HF1。遭利用漏洞对应的 CVE 尚未确定。
 splash: 代理网页服务可达的 HX 设备，尤其是面向互联网的控制器。所有配置均应修补。
 wipe: 核验 Hotfix 25，向 Trellix 索取指标，并按厂商指引处置疑似失陷设备。
 inTheWildNote: Trellix 确认 HX 设备漏洞遭利用，确切对应的 CVE 尚不明确。
@@ -32,17 +31,22 @@ timeline:
 - date: 2026年12月15日
   title: Trellix 更新公告，爱尔兰 NCSC 建议修补
   body: 厂商提供核验和恢复步骤。NCSC 列出三个公开的 HX Console CVE，并指向 Trellix 支持公告。
+- date: 2026年12月16日
+  title: Trellix 新增 HX-DMZ 应急指引并更正 CVE 列表
+  body: 当前公告要求立即切断 HX-DMZ 设备的网络连接并应用 HX-DMZ HF1。三项 CVE 现与公开 HX Console 记录一致。
 checklist:
+- title: 隔离并修补 HX-DMZ 设备
+  hint: Trellix 要求 HX-DMZ 客户立即切断设备的网络连接并应用 HX-DMZ HF1。请与 Trellix 支持协作隔离和恢复。
 - title: 逐台核查 Hotfix 25 和安全内容包
   hint: 运行 show images hotfix，确认设备已应用厂商针对该事件列出的 5.3.x HF2 或 10.0.x HF3。核对对应渠道的 999.108 或 999.208 内容包，或获准使用的更新版本。自动推送未覆盖时应安装厂商更新。Hotfix
     25 会移除 HX Host Remediation Module，安装无需重启。通过支持公告 000015975 或 Trellix 支持核实各 HX Console CVE 的适用修复。
 - title: 与 Trellix 支持协同排查和恢复
-  hint: 向厂商索取指标及检查方法。保全证据，使用厂商支持的检查方法或离线磁盘映像，因为失陷设备上的检查可能不可靠。Trellix 要求重启后才可确认排查结果无异常。应先保全证据，并按厂商指引核验。怀疑失陷时，按厂商指引使用干净映像重建设备，随后轮换密钥并重新注册代理。
+  hint: 向厂商索取指标及检查方法。保全证据，使用厂商支持的检查方法或离线磁盘映像，因为失陷设备上的检查可能不可靠。Trellix 要求重启后才可确认排查结果无异常。应先保全证据，并按厂商指引核验。怀疑失陷时，应先安装适用的安全内容，然后轮换 PKI 密钥并重新部署代理。如需重建，请使用干净映像并遵循厂商恢复指引。
 - title: 限制未授权网络访问
   hint: 与 Trellix 联系人核查面向互联网设备及 VIP 上代理服务的暴露情况。将 WebUI、SSH、管理端口 3000 限制在可信网络内，并对代理需要访问的服务采用厂商的分段与代理指引。
 sources:
 - name: Trellix HX 设备事件公告
-  says: 确认在野利用，列出 Hotfix 25 及安全内容更新，并提供防护与恢复措施。其 CVE 列表与公开控制台记录存在冲突。
+  says: 确认在野利用，列出 Hotfix 25 及安全内容更新，并提供防护与恢复措施。12 月 16 日修订版所列 CVE 与公开控制台记录一致，并新增 HX-DMZ 隔离和修补指引。
 - name: Trellix 发布的 CVE-2026-13403 记录
   says: 列出命令执行风险及受影响控制台版本。
 - name: Trellix 发布的 CVE-2026-107101 记录
@@ -52,16 +56,18 @@ sources:
 - name: 爱尔兰 NCSC HX Console 公告
   says: 列出三个控制台 CVE 并链接需登录的 Trellix 支持公告。
 - name: CVE-2026-13404 公开 CNA 记录
-  says: Trellix 事件公告所列此编号在公开记录中对应另一产品。
+  says: Trellix 事件公告早先列出的此编号在公开记录中对应另一产品。
 fixed:
 - product: HX 5.3.x
   status: Hotfix 25，厂商设备事件指引
 - product: HX 10.0.x
   status: Hotfix 25，厂商设备事件指引
+- product: HX-DMZ
+  status: 12 月 16 日隔离与应急修补指引
 ---
 
 Trellix 称在收到少量客户报告后，于 12 月 5 日确认 HX 设备零日漏洞已遭利用。厂商 12 月 14 日的公开公告称，利用需要未认证访问面向代理的网页服务，并建议修补所有配置。厂商未公布确切受害数量。Trellix 已确认在野利用，支持评为 L4。
 
-厂商事件公告将 CVE-2026-13404 与 CVE-2026-107101 和 CVE-2026-107105 一并列出。但 CVE-2026-13404 的公开记录涉及另一款产品。Trellix 发布的 HX Console 漏洞记录和爱尔兰 NCSC 列出的是 CVE-2026-13403、CVE-2026-107101 及 CVE-2026-107105，三份记录均将 HX Console 10.0.5 及更早版本列为受影响，CVSS 4.0 分别为 10.0、9.2 和 9.2。公开报告尚未明确遭利用漏洞具体对应哪个编号。
+厂商早期公告列出的 CVE-2026-13404 在公开记录中对应另一款产品。12 月 16 日修订版所列 CVE-2026-13403、CVE-2026-107101 及 CVE-2026-107105 与 Trellix 的 HX Console 漏洞记录和爱尔兰 NCSC 公告一致。三份漏洞记录均将 HX Console 10.0.5 及更早版本列为受影响，CVSS 4.0 分别为 10.0、9.2 和 9.2。公开报告尚未明确遭利用漏洞具体对应哪个编号。
 
-表格列出 Trellix 公开事件公告中的设备应急热修复。HX Console 各漏洞的适用修复及具体设备操作指引，应通过需登录的 [Trellix 支持公告 000015975](https://support.trellix.com/s/article/000015975) 核实。
+表格列出 Trellix 公告中的设备应急热修复。12 月 16 日公告要求 HX-DMZ 客户立即切断设备的网络连接并应用 HX-DMZ HF1。HX Console 各漏洞的适用修复及具体设备操作指引，应通过需登录的 [Trellix 支持公告 000015975](https://support.trellix.com/s/article/000015975) 核实。

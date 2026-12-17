@@ -2,13 +2,13 @@
 title: Trellix confirms exploitation of an HX appliance flaw and publishes emergency hotfix guidance
 level: 4
 date: '2026-12-14'
+updated: '2026-12-16'
 tags:
 - Trellix
 - endpoint security
 - management console
 summary: Trellix confirmed exploitation of an internet-facing HX appliance flaw and recommends Hotfix 25 for
-  5.3.x and 10.0.x. The vendor’s public incident account and its HX Console CVE records list different identifiers.
-  The exploited CVE is not established.
+  5.3.x and 10.0.x. Its December 16 advisory adds an immediate isolation and HF1 patch instruction for HX-DMZ. The exploited CVE is not established.
 splash: HX appliances with a reachable agent web service, especially internet-facing controllers. Patch all
   configurations.
 wipe: Verify Hotfix 25, request Trellix indicators, and follow vendor recovery guidance for appliances with
@@ -47,7 +47,12 @@ timeline:
   title: Trellix updates its notice and Ireland NCSC advises patching
   body: The vendor gives verification and recovery steps. NCSC lists the three public HX Console CVEs and directs
     organizations to Trellix’s support bulletin.
+- date: Dec 16, 2026
+  title: Trellix adds emergency HX-DMZ guidance and corrects its CVE list
+  body: The current advisory calls for immediate network disconnection and HX-DMZ HF1. Its three CVEs now match the public HX Console records.
 checklist:
+- title: Isolate and patch HX-DMZ appliances
+  hint: Trellix asks HX-DMZ customers to disconnect appliances from the network immediately and apply HX-DMZ HF1. Coordinate the isolation and recovery with Trellix support.
 - title: Check Hotfix 25 and security content on every appliance
   hint: Run show images hotfix and confirm 5.3.x HF2 or 10.0.x HF3 for the documented appliance incident. Check
     content 999.108 or 999.208 for the applicable channel, or a newer approved package. Apply the vendor update
@@ -58,18 +63,17 @@ checklist:
   hint: Request the vendor’s indicators and check procedure. Preserve evidence and use the supported check
     or offline disk images because checks on a compromised appliance may be unreliable. Trellix requires a
     reboot before treating the compromise check as clean. Preserve evidence first and follow its verification
-    guidance. If compromise is suspected, rebuild from a clean image, rotate keys and re-enroll agents as Trellix
-    directs.
+    guidance. If compromise is suspected, install the applicable security content, then rotate PKI keys and redeploy agents. Use a clean image if rebuilding and follow Trellix recovery guidance.
 - title: Reduce unauthorized reachability
   hint: Review agent-service exposure on internet-facing appliances and VIPs with your Trellix contact. Restrict
     WebUI, SSH and management port 3000 to trusted networks, and use the vendor’s segmentation and proxy guidance
     for services that agents need to reach.
 sources:
 - name: Trellix HX appliance incident advisory
-  url: https://www.trellix.com/trust/information-security/security-advisory/
+  url: https://www.trellix.com/trust/security-advisory/
   primary: true
   says: Confirms exploitation, lists Hotfix 25 and content updates, and supplies defensive and recovery steps.
-    Its CVE list conflicts with the public Console records.
+    The December 16 revision lists the same three CVEs as the public Console records and adds specific HX-DMZ isolation and patch guidance.
 - name: Trellix CNA record for CVE-2026-13403
   url: https://www.cve.org/CVERecord?id=CVE-2026-13403
   primary: true
@@ -88,7 +92,7 @@ sources:
   says: Lists the three Console CVEs and links the sign-in-gated Trellix bulletin.
 - name: Public CNA record for CVE-2026-13404
   url: https://www.cve.org/CVERecord?id=CVE-2026-13404
-  says: The identifier listed in Trellix’s incident notice is assigned to a different product in this record.
+  says: The identifier listed in an earlier revision of the incident notice is assigned to a different product.
   primary: true
 fixed:
 - product: HX 5.3.x
@@ -97,10 +101,13 @@ fixed:
 - product: HX 10.0.x
   version: 10.0.x HF3
   status: Hotfix 25, vendor appliance incident guidance
+- product: HX-DMZ
+  version: HX-DMZ HF1
+  status: December 16 isolation and emergency patch guidance
 ---
 
 Trellix says it confirmed exploitation of an HX appliance zero-day on December 5 after receiving reports from a small number of customers. Its December 14 public advisory says unauthenticated access to the agent-facing web service was required and recommends patching every configuration. The vendor has not published an exact victim count. L4 reflects exploitation confirmed by Trellix.
 
-The advisory names CVE-2026-13404 alongside CVE-2026-107101 and CVE-2026-107105. The public record for CVE-2026-13404 describes a different product. Trellix’s HX Console vulnerability filings and Ireland NCSC instead list CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105. The three records list HX Console 10.0.5 and earlier as affected. Their CVSS 4.0 scores are 10.0, 9.2 and 9.2. The public reports do not establish which identifier corresponds to the exploited flaw.
+An earlier revision listed CVE-2026-13404, which the public record assigns to a different product. The December 16 revision names CVE-2026-13403, CVE-2026-107101 and CVE-2026-107105, in agreement with Trellix’s HX Console filings and Ireland NCSC. The three records list HX Console 10.0.5 and earlier as affected. Their CVSS 4.0 scores are 10.0, 9.2 and 9.2. The public reports do not establish which identifier corresponds to the exploited flaw.
 
-The table shows the emergency appliance hotfixes Trellix specifies in its public incident advisory. Confirm separate HX Console fixes and appliance-specific instructions through [Trellix support bulletin 000015975](https://support.trellix.com/s/article/000015975), which requires sign-in.
+The table shows the emergency appliance hotfixes Trellix specifies. The December 16 advisory tells HX-DMZ customers to disconnect appliances immediately and apply HX-DMZ HF1. Confirm separate HX Console fixes and appliance-specific instructions through [Trellix support bulletin 000015975](https://support.trellix.com/s/article/000015975), which requires sign-in.
