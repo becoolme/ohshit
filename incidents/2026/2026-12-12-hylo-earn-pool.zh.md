@@ -5,7 +5,7 @@ tags:
 - Solana
 - DeFi
 - 价格操纵
-summary: Hylo 报告 Earn Pool 销毁 9,863,670 枚 hyUSD，攻击者净所得估计为 519 万美元。xZEC、xBTC 和 xHYPE 已恢复并启用交易量限制措施。xONYC 是否恢复尚未确认，xSOL 等待安全检查，eHYUSD 持有人方案仍在制定。10% 赏金附有条件，尚未确认还款或赔付。
+summary: Hylo 报告 Earn Pool 销毁 9,863,670 枚 hyUSD，攻击者净所得估计为 519 万美元。xZEC、xBTC 和 xHYPE 已恢复并启用交易量限制。xONYC 是否恢复尚未确认，xSOL 等待安全检查，eHYUSD 持有人方案仍在制定。10% 赏金附有条件，尚未确认还款或赔付。
 splash: 直接攻击损失由 Earn Pool/eHYUSD 承担；Hylo 称 xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD 仍有足额抵押。
 wipe: 保全记录，逐市场核实是否实际重开；xSOL 和 eHYUSD 仍暂停，分别等待安全检查及持有人方案决定。
 inTheWildNote: Hylo 确认协议遭利用；损失拆分与资金追踪仍属初步结果。
