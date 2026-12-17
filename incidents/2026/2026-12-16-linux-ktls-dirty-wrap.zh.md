@@ -20,7 +20,7 @@ checklist:
 - title: 安装厂商修复并在重启后验证
   hint: 使用发行版支持的更新渠道。Debian 跟踪器列出的 linux 源包版本为 bookworm 安全仓库 6.1.195-1、trixie 安全仓库 6.12.122-1 和 sid 7.3.9-1。更新实际安装的相应内核镜像，重启后对照公告核查运行镜像及包版本。
 - title: 按需临时限制主机的 kTLS
-  hint: 在可以不用 kTLS 的 Ubuntu 主机上，先检查模块依赖并安排维护窗口。在 /etc/modprobe.d/ 的专用配置文件中写入 `install tls /bin/false`，然后在安全的情况下卸载 tls，或带着该配置重启。用 `lsmod` 确认 tls 模块没有加载。若内核内建 TLS 功能、业务依赖它或无法禁用，请限制不受信任的工作负载，直至能够启动修复内核。
+  hint: 在可以不用 kTLS 的 Ubuntu 主机上，先检查模块依赖并安排维护窗口。在 `/etc/modprobe.d/dirtywrap.conf` 中写入 `install tls /bin/false`。如果依赖项允许安全移除，用 `sudo modprobe -r tls` 卸载；否则在保留该配置的情况下安排重启。确认 `lsmod | grep -w tls` 没有输出。仅加入黑名单时，依赖项仍可能触发加载。若内核内建 TLS 功能、业务依赖它或无法禁用，请限制不受信任的工作负载，直至能够启动修复内核。
 sources:
 - name: Red Hat CVE-2026-145930 公告
   says: 确认利用需要本地访问，影响页缓存完整性，CVSS 3.1 分数为 7.8。

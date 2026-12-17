@@ -27,7 +27,7 @@ checklist:
 - title: Install the vendor fix and verify after reboot
   hint: Use the distribution’s supported update channel. Debian’s tracker lists linux source package versions 6.1.195-1 for bookworm security, 6.12.122-1 for trixie security and 7.3.9-1 for sid. Update the corresponding installed image, reboot, and compare the running image and package with the advisory.
 - title: Temporarily restrict kTLS on hosts that can run without it
-  hint: On Ubuntu hosts that can operate without kTLS, first check module dependencies and arrange a maintenance window. Put `install tls /bin/false` in a dedicated /etc/modprobe.d/ file, then unload tls if safe or reboot with the control in place. Verify `lsmod` shows no tls module. If TLS support is built in, required, or cannot be disabled, restrict untrusted workloads until a patched kernel can boot.
+  hint: On Ubuntu hosts that can operate without kTLS, first check module dependencies and arrange a maintenance window. Put `install tls /bin/false` in `/etc/modprobe.d/dirtywrap.conf`. If dependencies allow safe removal, unload it with `sudo modprobe -r tls`. Otherwise use a planned reboot with the control in place. Confirm `lsmod | grep -w tls` has no output. A simple blacklist can still allow dependency-driven loading. If TLS support is built in, required, or cannot be disabled, restrict untrusted workloads until a patched kernel can boot.
 sources:
 - name: Red Hat CVE-2026-145930 advisory
   says: Confirms local access, page-cache integrity impact and CVSS 3.1 score of 7.8.
