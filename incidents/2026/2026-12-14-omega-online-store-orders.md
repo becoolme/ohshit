@@ -28,8 +28,12 @@ sources:
   says: Describes the date range, affected order information, third-party integration, containment and customer guidance.
   url: https://oag.ca.gov/system/files/2026.12.14%20SGUS%20OMEGA%20Customer%20Notice%20Letter%20Data%20Breach.pdf
   primary: true
+- name: California Attorney General posted notice record
+  url: https://oag.ca.gov/ecrime/databreach/reports/sb24-634380
+  primary: true
+  says: Identifies the filer and links the dated customer notice.
 ---
 
-Swatch Group’s US subsidiary says unauthorized parties gained access to some customer data between November 27 and 29, 2026. The flaw was in a third-party module that connects the online store to payment providers. The information at issue includes contact details and purchase amounts for orders from 2017 through 2021. The notice excludes payment card details, bank information and passwords. The age of the purchases and the dates of the intrusion refer to different parts of the incident.
+Swatch Group’s US subsidiary says unauthorized parties gained access to some customer data between November 27 and 29, 2026. The flaw was in a third-party module that connects the online store to payment providers. The notice says contact details and purchase amounts for orders from 2017 through 2021 may be involved. The notice excludes payment card details, bank information and passwords. The age of the purchases and the dates of the intrusion refer to different parts of the incident.
 
 The company says it shut down the online store upon discovery, fixed the flaw and implemented additional protections. It did not disclose a victim total or a module name. Its notice identifies phishing that uses old order details as the main risk. L3 reflects confirmed access to retailer records and an undisclosed victim count.
