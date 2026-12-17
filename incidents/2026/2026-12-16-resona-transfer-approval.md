@@ -25,13 +25,17 @@ checklist:
 - title: Confirm alternate payment handling
   hint: Contact the bank or your management company through an existing number. Verify payee details and changed instructions through a separate trusted channel before approving a payment.
 - title: Respond to suspicious account activity
-  hint: Review payment activity and report unexpected transfers or credentials entered on a suspected phishing site through [Resona’s official security contact](https://www.resona-gr.co.jp/resonagr/aml/security/index.html).
+  hint: Review payment activity and report unexpected transfers or credentials entered on a suspected phishing site through Resona’s official security contact below.
 - title: Use the incident support line
   hint: Resona lists 0120-001-067 from December 16 through January 15, 09:00–17:00 JST on weekdays, excluding public holidays, December 31 and January 1. On December 16 the line stayed open until 19:00 JST.
 sources:
 - name: Resona Bank incident disclosure
   says: Confirms the intrusion and service suspension, details potential exposure by category, and explains alternative payments and customer contacts.
   url: https://www.resona-gr.co.jp/holdings/news/newsrelease_c/2026/files/20261216_1t.pdf
+  primary: true
+- name: Resona Group financial crime support
+  says: Official contact guidance for suspected phishing and unauthorized payments.
+  url: https://www.resona-gr.co.jp/resonagr/aml/security/index.html
   primary: true
 ---
 
