@@ -28,7 +28,7 @@ checklist:
 - title: Check service and application status
   hint: Use Rivsta’s official notices before retrying interrupted applications. For e-reverse.com or Buildee inquiries, contact rv-security@rvsta.co.jp with EBF1215 in the subject.
 - title: Follow Builders Point registration guidance
-  hint: Watch the official notice for registration resumption and the planned app update. Contact rv-security@rvsta.co.jp with BPG1215 for Builders Point inquiries.
+  hint: Check the official notice for registration resumption. Once registration is back, update the app to the current version before using it, including with an existing account. Contact rv-security@rvsta.co.jp with BPG1215 for Builders Point inquiries.
 - title: Verify unexpected messages and preserve activity
   hint: Confirm messages about the incident or pending applications through a known channel. Preserve relevant application and account activity for your investigation.
 sources:
@@ -39,6 +39,10 @@ sources:
 - name: Rivsta emergency maintenance notice
   says: Lists three services suspended from December 16 with no scheduled restart.
   url: https://www.rvsta.co.jp/news/20261216/
+  primary: true
+- name: Builders Point registration notice
+  says: Describes the temporary registration pause, continued use by existing members and app upgrade instructions upon reopening.
+  url: https://service.builders-point.jp/info/664760/
   primary: true
 ---
 
