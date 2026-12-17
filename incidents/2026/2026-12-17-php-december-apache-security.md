@@ -13,9 +13,11 @@ tags:
 inTheWild: 'no'
 cves:
 - id: CVE-2026-151113
+  score: 9.2
   name: Apache module use-after-free
   description: Affects PHP served through its Apache module during internal redirects.
 - id: CVE-2026-150630
+  score: 9.2
   name: Apache module memory corruption
   description: Affects PHP served through its Apache module when execution of an included script aborts.
 fixed:
@@ -41,6 +43,8 @@ checklist:
   hint: Check loaded modules and handler configuration on each Apache instance and inventory deployed container or distribution builds. A command-line PHP version may differ from the web runtime.
 - title: Install the corrected runtime and reload Apache
   hint: Use the fixed version for your PHP branch or a vendor package that explicitly backports both CVEs. Redeploy rebuilt images where applicable, reload or restart Apache, and check the served version and application health.
+- title: Reduce exposure until you can patch
+  hint: Use static or built-in Apache error pages and check inherited configuration. Avoid nested in-process PHP includes where feasible. Moving PHP execution to PHP-FPM avoids the affected module. The configuration changes cover only some paths, so complete the upgrade.
 sources:
 - name: PHP 8 changelog
   says: Lists fixed branch releases and release dates.
@@ -56,7 +60,7 @@ sources:
   primary: true
 ---
 
-PHP’s December 17 updates backport two fixes for its Apache module: CVE-2026-151113, a use-after-free during internal redirects, and CVE-2026-150630, memory corruption after an included script aborts. The PHP team rates both critical. The advisories apply to the Apache module. PHP-FPM does not load that module, and the December releases also include separate fixes for other components.
+PHP’s December 17 updates backport two fixes for its Apache module: CVE-2026-151113, a use-after-free during internal redirects, and CVE-2026-150630, memory corruption after an included script aborts. The PHP team rates both critical at 9.2 under CVSS 4.0. The advisories apply to the Apache module. PHP-FPM does not load that module, and the December releases also include separate fixes for other components.
 
 The corrected releases are 8.2.37, 8.3.38, 8.4.29 and 8.5.14. PHP’s changelog shows that 8.6.1 included both fixes on December 3. As of the public advisories, the PHP team has not reported exploitation in production.
 
