@@ -6,7 +6,7 @@ tags:
 - 管理控制台
 summary: Trellix 确认面向互联网的 HX 设备漏洞遭利用，建议在 5.3.x 和 10.0.x 应用 Hotfix 25。12 月 16 日公告要求立即隔离 HX-DMZ 设备并安装 HF1。遭利用漏洞对应的 CVE 尚未确定。
 splash: 代理网页服务可达的 HX 设备，尤其是面向互联网的控制器。所有配置均应修补。
-wipe: 核验 Hotfix 25，向 Trellix 索取指标，并按厂商指引处置疑似失陷设备。
+wipe: 隔离 HX-DMZ 并安装 HF1。对于 HX，核验 Hotfix 25，与 Trellix 协作排查失陷并按厂商指引恢复。
 inTheWildNote: Trellix 确认 HX 设备漏洞遭利用，确切对应的 CVE 尚不明确。
 cves:
 - name: 服务端请求伪造导致未认证执行
@@ -37,7 +37,7 @@ timeline:
 checklist:
 - title: 隔离并修补 HX-DMZ 设备
   hint: Trellix 要求 HX-DMZ 客户立即切断设备的网络连接并应用 HX-DMZ HF1。请与 Trellix 支持协作隔离和恢复。
-- title: 逐台核查 Hotfix 25 和安全内容包
+- title: 核查 HX 设备的 Hotfix 25 和安全内容包
   hint: 运行 show images hotfix，确认设备已应用厂商针对该事件列出的 5.3.x HF2 或 10.0.x HF3。核对对应渠道的 999.108 或 999.208 内容包，或获准使用的更新版本。自动推送未覆盖时应安装厂商更新。Hotfix
     25 会移除 HX Host Remediation Module，安装无需重启。通过支持公告 000015975 或 Trellix 支持核实各 HX Console CVE 的适用修复。
 - title: 与 Trellix 支持协同排查和恢复
