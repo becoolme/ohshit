@@ -21,7 +21,7 @@ checklist:
 - title: 查询服务及申请状态
   hint: 重试被中断的申请前，先看 Rivsta 官方公告。咨询 e-reverse.com 或 Buildee 时，请发邮件至 rv-security@rvsta.co.jp，主题注明 EBF1215。
 - title: 留意 Builders Point 注册指引
-  hint: 关注官方公告中的恢复注册和应用更新安排。咨询 Builders Point 时，请发邮件至 rv-security@rvsta.co.jp，主题注明 BPG1215。
+  hint: 查看官方公告确认恢复注册时间。注册恢复后，请先更新至最新版应用再使用，已有账号也需更新。咨询 Builders Point 时，请发邮件至 rv-security@rvsta.co.jp，主题注明 BPG1215。
 - title: 核实意外消息并保留记录
   hint: 通过已知渠道核实有关事件或待审申请的消息，并保留相关申请及账号活动记录以便调查。
 sources:
@@ -29,6 +29,8 @@ sources:
   says: 说明表单和客户管理系统、Builders Point 的单列影响范围、已采取措施及联系渠道。
 - name: Rivsta 紧急维护公告
   says: 列出 12 月 16 日起暂停的三项服务，恢复时间未定。
+- name: Builders Point 注册状态公告
+  says: 说明注册暂停、现有账号可继续使用，以及恢复后的应用更新要求。
 ---
 
 Rivsta 发现 e-reverse.com 和 Buildee 的部分申请表单遭未授权访问，关联客户管理系统遭未授权登录。公司暂停受影响表单的提交及相关系统集成，并停用涉事账号。这部分的登记信息和客户资料是否泄露仍在调查。12 月 16 日公告列出三项因紧急维护暂停的服务，恢复日期未定。
