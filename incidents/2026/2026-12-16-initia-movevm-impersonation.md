@@ -1,9 +1,9 @@
 ---
 title: Initia halts its L1 after a MoveVM attack and reports about 3.5 million USDC stolen
 summary: Initia says its L1 and several rollups halted after exploitation of an address impersonation flaw. About 3.5 million USDC was taken and converted to DAI on Ethereum.
-splash: The project’s preliminary finding concerns its MoveVM and the affected USDC bridge route. Bithumb separately suspended INIT withdrawals because block production stopped.
+splash: Initia’s MoveVM and a USDC bridge route are under investigation. Bithumb suspended INIT withdrawals when block production stopped.
 wipe: Wait for verified recovery notices before using affected routes. Preserve transaction records and use official support channels for pending transfers.
-inTheWildNote: Initia confirmed theft and attributed it to exploitation of its MoveVM in its preliminary notice.
+inTheWildNote: Initia confirms theft and preliminarily attributes it to exploitation of MoveVM.
 level: 4
 date: '2026-12-16'
 tags:
