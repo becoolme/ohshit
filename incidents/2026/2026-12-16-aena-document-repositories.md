@@ -3,14 +3,14 @@ title: Aena reports unauthorized access and suspected leakage from document repo
 summary: Aena’s preliminary investigation points to unauthorized external access and leakage from several document repositories. The Spanish airport operator says it has notified affected groups and is still determining the scope. Airport operations in Spain continue normally.
 splash: Groups notified by Aena. The company has yet to publish the affected data fields or a total count.
 wipe: Verify messages via Aena’s official channels, follow any guidance in your confirmed notice, and report suspicious requests.
-inTheWildNote: Aena’s preliminary findings identify unauthorized access by an external party.
+inTheWildNote: Aena reports preliminary indications of unauthorized access. Scope remains open.
 level: 3
 date: '2026-12-16'
 tags:
 - aviation
 - data leak
 - Spain
-inTheWild: 'yes'
+inTheWild: 'unknown'
 timeline:
 - date: Dec 14, 2026
   title: Aena learns of the incident
