@@ -1,9 +1,9 @@
 ---
 title: Attackers use old PoolTogether Pod approvals to drain wallets
 summary: Revoke.cash estimates $157,000 in USDC and DAI was taken from 478 wallets with old approvals. About $8,000 more came from balances held by the Pods.
-splash: Ethereum wallets with outstanding approvals for the affected legacy contracts can be at risk even when they currently hold no approved token.
+splash: Ethereum wallets with active approvals for affected legacy contracts can be at risk even when the token balance is zero.
 wipe: Check the affected Ethereum approvals and revoke any that remain active, including approvals with zero token balance.
-inTheWildNote: Revoke.cash traced both unauthorized withdrawals from legacy Pods and transfers using historical wallet approvals.
+inTheWildNote: Revoke.cash traced theft from the legacy Pods and from wallets with old approvals.
 level: 4
 date: '2026-12-15'
 tags:
