@@ -43,4 +43,4 @@ Cross Plus says a vulnerability in its store exposed some messages sent to custo
 
 In accounts that were accessed, personal, delivery and order information was viewed. A payment display that shows the cardholder name, expiry and last four digits was also viewed. The company says the other digits, security code and passwords were unavailable in that view. There is no published CVE or fixed version.
 
-Cross Plus temporarily suspended the store, removed the affected screen, enforced access through its protective service and removed historical outbound email data. It says it preserved the records needed for the investigation. It says the vulnerability was remediated and it is inspecting other screens and strengthening monitoring. L4 reflects active abuse and the potential exposure count.
+Cross Plus temporarily suspended the store, removed the affected screen, enforced access through its protective service and removed historical outbound email data. The company says it preserved investigation records and fixed the vulnerability. It is inspecting other screens and strengthening monitoring. L4 reflects active abuse and the potential exposure count.
