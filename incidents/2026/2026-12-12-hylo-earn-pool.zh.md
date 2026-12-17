@@ -5,7 +5,7 @@ tags:
 - Solana
 - DeFi
 - 价格操纵
-summary: Hylo 报告 Earn Pool 销毁 9,863,670 枚 hyUSD，攻击者净所得估计为 519 万美元。xZEC、xBTC 和 xHYPE 已恢复并启用交易量限制措施。xONYC 是否恢复尚未确认，xSOL 等待安全检查，eHYUSD 持有人方案仍在制定。尚无证据显示有条件的 10% 赏金提议带来了还款。
+summary: Hylo 报告 Earn Pool 销毁 9,863,670 枚 hyUSD，攻击者净所得估计为 519 万美元。xZEC、xBTC 和 xHYPE 已恢复并启用交易量限制措施。xONYC 是否恢复尚未确认，xSOL 等待安全检查，eHYUSD 持有人方案仍在制定。10% 赏金附有条件，尚未确认还款或赔付。
 splash: 直接攻击损失由 Earn Pool/eHYUSD 承担；Hylo 称 xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD 仍有足额抵押。
 wipe: 保全记录，逐市场核实是否实际重开；xSOL 和 eHYUSD 仍暂停，分别等待安全检查及持有人方案决定。
 inTheWildNote: Hylo 确认协议遭利用；损失拆分与资金追踪仍属初步结果。
@@ -38,7 +38,7 @@ timeline:
   body: Hylo 称直接攻击损失限于 eHYUSD，xSOL、xBTC、xHYPE、xZEC、xONYC 和 hyUSD 仍有足额抵押；这不代表市场已重开或持有人赔付已完成。
 - date: 2026年12月13日
   title: 计划逐一恢复四个市场，另两个仍暂停
-  body: 完成内部审查并与合作方／审计方沟通后，Hylo 计划逐一恢复 xBTC/xHYPE/xZEC/xONYC，称它们采用各抵押资产的 Pyth 喂价，不受本次 LST 定价差异影响。xSOL 等待工程与安全检查，eHYUSD 等待持有人方案获批。尚无已完成重启或确切时间表。
+  body: 完成内部审查并与合作方／审计方沟通后，Hylo 宣布计划逐一恢复 xBTC/xHYPE/xZEC/xONYC，称它们采用各抵押资产的 Pyth 喂价，不受本次 LST 定价差异影响。xSOL 等待工程与安全检查，eHYUSD 等待持有人方案获批。尚无已完成重启或确切时间表。
 - date: 2026年12月13日
   title: 审计方确认此前已发现定价问题
   body: Accretion 确认审计发现 ACC-I1 是攻击根因，并称当时低估了风险。
@@ -53,7 +53,7 @@ timeline:
   body: Hylo 确认 xBTC 和 xHYPE 恢复铸造和赎回，已启用交易量限制措施。eHYUSD 持有人方案仍在制定。
 checklist:
 - title: 核实协议状态及自身暴露范围
-  hint: 使用 Hylo 既有官方账户及已收藏的官方前端，对照自己的 Earn Pool/eHYUSD 仓位记录。Hylo 称直接损失限于 Earn Pool，xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD 仍有足额抵押。xZEC、xBTC 和 xHYPE 已恢复铸造及赎回并启用交易量限制。交易前核实市场及当前限额。Hylo 建议通过其官方前端使用这些市场，因为聚合器报价可能较差。xONYC 是否恢复仍待确认，xSOL 等待工程和安全检查，eHYUSD 等待持有人方案。团队未给出确切时间表、修复程序版本或通用提款替代办法。
+  hint: 使用 Hylo 既有官方账户及已收藏的官方前端，对照自己的 Earn Pool/eHYUSD 仓位记录。Hylo 称直接损失限于 Earn Pool，xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD 仍有足额抵押。xZEC、xBTC 和 xHYPE 已恢复铸造及赎回并启用交易量限制。交易前核实市场及当前限额。Hylo 建议通过其官方前端使用这些市场，因为聚合器报价可能较差。xONYC 是否恢复仍待确认，xSOL 等待工程和安全检查，eHYUSD 等待持有人方案。团队未给出确切时间表、修复程序版本或通用提款替代办法。请等 Hylo 确认恢复后再使用仍暂停的市场。
 - title: 寻求支持或申领前保全记录
   hint: 保留钱包公开地址、交易签名、存取历史、仓位余额，以及 12 月 11 日 22:16 UTC 前后的时间记录。与官方范围和后续资格／赔付流程核对。区分 hyUSD 枚数、代币市场价值、池损失、协议费用和攻击者净所得。不要向声称可加快赔付者发送助记词、私钥或“恢复款”。
 - title: 按团队声明的边界使用追踪指标
@@ -117,6 +117,6 @@ Hylo 追踪了 36 笔跨链交易，并识别后续与资金来源钱包关联�
 
 **12 月 12–13 日团队更新：** Hylo 将直接损失限定为 Earn Pool/eHYUSD，称 xSOL、xBTC、xHYPE、xZEC、xONYC 和 hyUSD 仍有足额抵押。团队报告于 12 月 12 日 13:15 UTC 将后续转出的 1,428 ETH 换成 208 万枚 USDS，14:01 UTC 发起 sUSDS 存入；两者均非还款。原钱包的 2,741 ETH／67,221 DAI 仅为发帖时的历史快照。
 
-内部审查及与合作方／审计方沟通后，Hylo 计划逐一恢复 xBTC、xHYPE、xZEC 和 xONYC，称各抵押资产的 Pyth 喂价避开了本次 LST 定价差异。**xSOL 仍暂停，等待工程与安全检查；eHYUSD 仍暂停，直到持有人方案获批。** 该公告仅说明当时的计划。
+内部审查及与合作方／审计方沟通后，Hylo 计划逐一恢复 xBTC、xHYPE、xZEC 和 xONYC，称各抵押资产的 Pyth 喂价避开了本次 LST 定价差异。**xSOL 仍暂停，等待工程与安全检查；eHYUSD 仍暂停，直到持有人方案获批。**
 
 Accretion 确认 7 月审计发现的 **ACC-I1** 是攻击根因，并称此前低估了风险。审计方正与 Hylo 合作审查修复。12 月 14 日，Hylo 表示计划采用的交易量限制正在接受外部审查。Hylo 随后确认，xZEC 于 12 月 15 日恢复铸造和赎回，xBTC 和 xHYPE 于 12 月 16 日恢复，三个市场均启用了交易量限制措施。所引公告尚未确认 xONYC 已恢复，也未公布该措施的最终审查结果、修复程序版本或资金已落实的赔付方案。Hylo 称仍在制定 eHYUSD 持有人方案。
