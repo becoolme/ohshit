@@ -1,8 +1,8 @@
 ---
 title: Julia revokes exposed CI credentials and warns about signatures on older releases
 summary: Julia confirmed misuse of a repository deploy key and theft of a Codecov upload token. It revoked exposed credentials and found no evidence that the checked package artifacts had changed.
-splash: Julia project and related CI credentials were affected. Users of older Julia releases may see signature or launch failures, depending on OS trust settings.
-wipe: Routine users need no incident-specific action. If signature verification fails on an older build, install the latest supported point release from Julia’s official downloads.
+splash: Julia CI credentials were exposed. Old releases may fail signature checks or fail to launch, depending on OS trust settings.
+wipe: Most users need no action. If an older build fails signature verification, install the latest supported point release from Julia’s official downloads.
 inTheWildNote: Julia confirmed GitHub deploy-key misuse and theft of a Codecov upload token.
 level: 4
 date: '2026-12-16'
