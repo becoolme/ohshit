@@ -29,7 +29,7 @@ checklist:
 - title: Confirm remediation for the installed branch
   hint: Use the vendor security reference and product downloads linked from the CVE record to obtain the applicable update or support guidance. Verify version and configuration on every instance after rollout.
 - title: Investigate privileged access
-  hint: Preserve authentication, registration and administrative audit logs. Correlate unfamiliar registrations and privilege changes with session activity. Follow your incident response process and applicable CISA triage guidance if you suspect compromise.
+  hint: Preserve authentication, registration and administrative audit logs. Correlate unfamiliar registrations and privilege changes with session activity. Follow your incident response process and applicable CISA triage guidance if you suspect compromise. Review suspect privileged sessions and revoke them as your incident response process directs.
 sources:
 - name: Ping Identity CNA record CVE-2026-133146
   says: Lists the affected ranges, deployment conditions and CVSS 4.0 rating.
@@ -49,4 +49,4 @@ Ping Identity rates CVE-2026-133146 9.5 under CVSS 4.0. Its public CVE record id
 
 The CNA lists affected versions 7.0.0–7.0.2, 7.1.0–7.1.4, 7.2.0–7.2.2, 7.3.0–7.3.3, 7.4.0–7.4.2, 7.5.0–7.5.3, 8.0.0–8.0.2 and 8.1.0–8.1.1. Confirm the supported remediation for your branch with Ping. The public record does not map those ranges to named patch packages.
 
-CISA added the CVE to KEV on December 17 and marked it for forensic triage. Its December 20 deadline applies to covered US federal agencies. If you cannot immediately apply vendor remediation, limit access to public registration where feasible and confirm intended registration and sign-in still work.
+CISA added the CVE to KEV on December 17 and marked it for [forensic triage](https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk). Its December 20 deadline applies to covered US federal agencies. If you cannot immediately apply vendor remediation, limit access to public registration where feasible and confirm intended registration and sign-in still work.
