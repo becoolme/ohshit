@@ -11,8 +11,7 @@ summary: Trellix confirmed exploitation of an internet-facing HX appliance flaw 
   5.3.x and 10.0.x. Its December 16 advisory adds an immediate isolation and HF1 patch instruction for HX-DMZ. The exploited CVE is not established.
 splash: HX appliances with a reachable agent web service, especially internet-facing controllers. Patch all
   configurations.
-wipe: Verify Hotfix 25, request Trellix indicators, and follow vendor recovery guidance for appliances with
-  suspected compromise.
+wipe: Isolate HX-DMZ and install HF1. For HX, verify Hotfix 25, check for compromise with Trellix and follow its recovery guidance.
 inTheWild: 'yes'
 inTheWildNote: Trellix confirms HX appliance exploitation. The exact exploited CVE is unclear.
 cves:
@@ -53,7 +52,7 @@ timeline:
 checklist:
 - title: Isolate and patch HX-DMZ appliances
   hint: Trellix asks HX-DMZ customers to disconnect appliances from the network immediately and apply HX-DMZ HF1. Coordinate the isolation and recovery with Trellix support.
-- title: Check Hotfix 25 and security content on every appliance
+- title: Verify Hotfix 25 and security content on HX appliances
   hint: Run show images hotfix and confirm 5.3.x HF2 or 10.0.x HF3 for the documented appliance incident. Check
     content 999.108 or 999.208 for the applicable channel, or a newer approved package. Apply the vendor update
     if automatic rollout did not reach your device. Hotfix 25 removes the HX Host Remediation Module and does
