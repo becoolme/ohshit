@@ -27,14 +27,18 @@ checklist:
 - title: Preserve records and verify integration activity
   hint: Retain available integration and reservation logs, review unexpected booking changes, and coordinate exposure assessment with the provider. Replace any connected credentials that investigation identifies as exposed.
 - title: Verify requests involving bookings and payments
-  hint: Treat unexpected booking, refund and payment requests as suspicious. Refer to the contact in the provider’s first notice or contact the hotel independently.
+  hint: Treat unexpected booking, refund and payment requests as suspicious. Use the provider’s privacy contact, kojinjoho-customer@usen-almex.jp, or contact the hotel independently.
 sources:
 - name: USEN-ALMEX first public disclosure
   says: Confirms access to five servers, emergency patching, customer notification and the investigation planned for reservations.
   url: https://www.usen-almex.jp/news/release/20261216.html
   primary: true
+- name: USEN-ALMEX incident notice PDF
+  says: Confirms the privacy contact address and the published scope.
+  url: https://www.usen-almex.jp/uploads/2026/12/20261216_wincal_notice.pdf
+  primary: true
 ---
 
 USEN-ALMEX detected suspicious activity in its server fleet on December 10 and confirmed unauthorized access to five servers running Wincal, a reservation system for business hotels. The provider applied emergency security patches. It reported no confirmed impact to its other servers or services at disclosure.
 
-The company is commissioning an external forensic investigation to determine the entry route, the full scope and whether guest information held by the affected properties was disclosed. It says credit card information was not held on the affected servers. The notice does not identify a CVE, patch version, affected hotel list or guest count. Server count describes infrastructure, and does not establish a number of affected facilities or people.
+The company is commissioning an external forensic investigation to determine the entry route, the full scope and whether guests’ personal information stored on those servers was disclosed. It says credit card information was not held on the affected servers. The notice does not identify a CVE, patch version, affected hotel list or guest count. Server count describes infrastructure, and does not establish a number of affected facilities or people.
