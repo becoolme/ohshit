@@ -25,13 +25,19 @@ checklist:
 - title: Audit shared templates and payment pages
   hint: Compare retained HTML, headers, footers, script inventories and browser telemetry with trusted copies. Review the repository owner and exact file behind each approved CDN URL.
 - title: Hunt the published indicators
-  hint: The six-site fake Vue file had SHA-256 c96423e1cf2b1296e27ee61685f16154839366bdbf9b973cb090892b314633d2. Correlate unexpected image event handlers or header libraries, unfamiliar GitHub-backed paths on cdn.jsdelivr[.]net, the ChatSDK global and anomalous WebRTC traffic on UDP 40000. The report counts nine peer addresses without listing their values. A match in isolation does not prove compromise.
+  hint: The six-site fake Vue file had SHA-256 c96423e1cf2b1296e27ee61685f16154839366bdbf9b973cb090892b314633d2. Correlate unexpected image event handlers or header libraries, unfamiliar GitHub-backed paths on cdn.jsdelivr[.]net, the ChatSDK global and anomalous WebRTC traffic on UDP 40000. The report counts nine peer addresses without listing their values. Check asset provenance and content as well. A match in isolation does not prove compromise.
 - title: Contain and verify
   hint: Preserve affected HTML, scripts and change logs. Remove unauthorized references, investigate who modified the content, and separately validate checkout with test data. Enforce a Content Security Policy that blocks unauthorized inline handlers and string evaluation. Coordinate the exposure window and any notifications with your payment processor or acquirer.
+- title: Check for payment-card misuse if notified
+  hint: If a merchant confirms your checkout was affected, verify the notice independently. Review card statements and discuss unexpected charges or card replacement with the issuer.
 sources:
 - name: Reflectiz original investigation
   says: Documents the eight live sites, the observed files and public indicators, removal, and what the research could establish about card-data impact.
   url: https://www.reflectiz.com/blog/webrtc-skimmer-github-jsdelivr/
+  primary: true
+- name: Guardio’s November PaperCut investigation
+  says: Documents the earlier newspaper checkout campaign used for the comparison.
+  url: https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer
   primary: true
 ---
 
