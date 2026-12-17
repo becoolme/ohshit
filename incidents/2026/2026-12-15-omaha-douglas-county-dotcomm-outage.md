@@ -20,7 +20,7 @@ timeline:
   body: County officials publicly attribute the outage to a cyberattack.
 - date: '2026-12-16'
   title: Judicial Branch describes continuity measures
-  body: State equipment replaces affected county technology in courts, which remain open. Court and probation data exposure is undetermined.
+  body: State equipment replaces affected county technology in courts, which remain open. Continuity measures cover essential court and probation services. Data exposure is undetermined.
 checklist:
 - title: Verify access to the service you need
   hint: Check the relevant city, county or Nebraska Judicial Branch notice and contact the office using its published details before relying on an affected service. Follow the court’s instructions for any scheduled appearance or filing.
@@ -39,6 +39,6 @@ sources:
 
 Douglas County officials said on December 15 that a cyberattack caused an outage in technology services shared by Omaha and the county through the Douglas Omaha Technology Commission (DOTComm). Nebraska’s Judicial Branch said it learned of the disruption to county-provided systems on December 14.
 
-In its December 16 update, the Judicial Branch said it reassigned state computers and networking equipment to keep Douglas County courts open and maintain essential operations. These measures concern court operations. The overall incident scope remains unknown, and the Judicial Branch says it has yet to determine whether court or probation personal information was exposed. It plans to notify affected people if it identifies such exposure.
+In its December 16 update, the Judicial Branch said it activated continuity measures for essential court and probation services. It reassigned state computers and networking equipment to keep Douglas County courts open. The overall incident scope remains unknown, and the Judicial Branch says it has yet to determine whether court or probation personal information was exposed. It plans to notify affected people if it identifies such exposure.
 
 Check the relevant office before depending on a potentially disrupted service. Use published contact details to verify any notice requesting personal information.
