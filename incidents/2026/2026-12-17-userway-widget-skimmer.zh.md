@@ -18,7 +18,7 @@ checklist:
 - title: 控制组件风险并保留无障碍访问
   hint: 确认结账页面何处加载 UserWay。临时禁用受影响组件，或检查强制内容安全策略能否拦截恶意加载，并测试无障碍替代方案。恢复组件前核验干净资源与缓存响应。
 - title: 保全浏览器证据并排查公开指标
-  hint: 检查浏览器遥测并保全受影响的 CDN 响应。排查以下公开的恶意网络指标： userway-static[.]s3[.]amazonaws[.]com、bigbullmarketing[.]com、topadi[.]com、libgyjka[.]top、hgnklghtu[.]top、204.194.50[.]215、204.194.51[.]216 和 104.234.172[.]128。将 UserWay 资源与已知干净文件比对，并参考 Report URI 完整表格核查哈希、URL 和脚本标记。ujs[.]cx 和 turn.cloudflare[.]com 是公共服务。单项命中不能证明支付资料被盗。
+  hint: 检查浏览器遥测并保全受影响的 CDN 响应。排查以下公开的恶意网络指标：userway-static[.]s3[.]amazonaws[.]com、bigbullmarketing[.]com、topadi[.]com、libgyjka[.]top、hgnklghtu[.]top、204.194.50[.]215、204.194.51[.]216 和 104.234.172[.]128。将 UserWay 资源与已知干净文件比对，并参考 Report URI 完整表格核查哈希、URL 和脚本标记。ujs[.]cx 和 turn.cloudflare[.]com 是公共服务。单项命中不能证明支付资料被盗。
 - title: 通过发卡机构核实可疑扣款
   hint: 如商户通知你的结账过程可能暴露，请遵循经核实的指引并检查卡片账单。遇到陌生扣款时，用卡片背面的号码联系发卡机构。
 sources:
