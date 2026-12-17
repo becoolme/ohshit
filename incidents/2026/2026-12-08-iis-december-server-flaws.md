@@ -231,7 +231,7 @@ sources:
 - name: Trend Micro partner portal breach notice, revised December 17
   url: https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html
   primary: true
-  says: Confirms a leak from one IIS server during NemesIIS attacks, including partner portal passwords. Lists the affected fields, password resets, individual notifications, password reuse and phishing advice.
+  says: Attributes the leak to one IIS server and limits the affected group to some business Partner Portal registrants. Documents the password resets and guidance on reuse, phishing and individual notices.
 - name: TrendAI customer protection infrastructure status
   url: https://success.trendmicro.com/en-US/solution/KA-0025508
   primary: true
