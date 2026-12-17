@@ -21,7 +21,7 @@ checklist:
 - title: Verify unexpected requests for information
   hint: Verify messages about visits, supervision, appointments or data-breach notices through published agency contact details. Avoid giving identification numbers or personal details to unsolicited callers or through links in their messages.
 - title: Check service availability before an appointment
-  hint: Use the official Just Connect access route or ask the facility or supervision office how to arrange the visit or appointment if a function remains disabled.
+  hint: Use the agency’s booking guide. For a Just Connect booking problem, call the published support line at 02 8759 0010. To arrange or change a visit when an online function remains disabled, contact the correctional centre directly.
 sources:
 - name: NSW Minister for Corrections statement
   says: Confirms the affected cohort, preliminary record estimate, exclusions, containment and limited restart.
@@ -30,6 +30,10 @@ sources:
 - name: NSW Privacy Commissioner statement
   says: Confirms receipt of the breach notification and gives agency contact guidance.
   url: https://www.ipc.nsw.gov.au/news-events/statements/statement-relating-corrective-services
+  primary: true
+- name: Corrective Services NSW visit booking and Just Connect support
+  says: Lists official booking routes, centre contacts and the Just Connect support phone.
+  url: https://dcj.nsw.gov.au/content/dcj/csnsw/csnsw-home/contact-and-visit-inmates/visit-an-inmate/book-a-visit.html
   primary: true
 ---
 
