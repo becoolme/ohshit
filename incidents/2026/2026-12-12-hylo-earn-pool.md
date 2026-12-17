@@ -7,7 +7,7 @@ tags:
 - Solana
 - DeFi
 - price manipulation
-summary: 'Hylo confines direct losses to Earn Pool: 9,863,670 hyUSD burned, with estimated attacker proceeds of $5.19M. It plans sequential xBTC/xHYPE/xZEC/xONYC reopening; xSOL awaits engineering/security checks and eHYUSD a holder plan. Its conditional 10% bounty is not repayment; no completed reopening or compensation is confirmed.'
+summary: Hylo reports 9,863,670 hyUSD burned from Earn Pool and estimates $5.19M in attacker proceeds. It reopened xZEC, xBTC and xHYPE with volume safeguards. xONYC reopening is unconfirmed, xSOL awaits security checks, and the eHYUSD holder plan is still in development. The conditional 10% bounty has not been confirmed as a repayment.
 splash: Earn Pool/eHYUSD bears the direct exploit loss; Hylo says xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD remain fully collateralized.
 wipe: Preserve records; verify actual reopening market by market. xSOL and eHYUSD remain paused pending separate security and holder decisions.
 inTheWild: 'yes'
@@ -42,9 +42,21 @@ timeline:
 - date: Dec 13, 2026
   title: Four markets planned for sequential reopening; two remain paused
   body: After an internal audit and partner/auditor consultations, Hylo plans xBTC/xHYPE/xZEC/xONYC reopening one at a time, attributing their exclusion from the exploited LST discrepancy to collateral-specific Pyth feeds. xSOL awaits engineering/security checks; eHYUSD awaits approval of a holder plan. No completed restart or exact schedule is supplied.
+- date: Dec 13, 2026
+  title: Auditor confirms the prior pricing finding
+  body: Accretion identifies audit finding ACC-I1 as the root cause and says it underestimated the risk.
+- date: Dec 14, 2026
+  title: Hylo announces volume safeguards
+  body: Hylo said an external security review of its planned volume limits was in progress.
+- date: Dec 15, 2026
+  title: xZEC resumes
+  body: Hylo confirmed that xZEC minting and redemptions had resumed with volume safeguards.
+- date: Dec 16, 2026
+  title: xBTC and xHYPE resume
+  body: Hylo confirmed minting and redemptions for xBTC and xHYPE with volume safeguards. Its eHYUSD holder plan was still being developed.
 checklist:
 - title: Verify protocol status and the scope of your exposure
-  hint: Use Hylo’s established official account and existing application bookmarks; compare Earn Pool/eHYUSD positions with your own records. Hylo confines direct losses to Earn Pool and says xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD remain fully collateralized. Its December13 plan is sequential xBTC/xHYPE/xZEC/xONYC reopening, not a completed restart. Confirm each market’s actual activation before transacting. xSOL awaits engineering/security checks; eHYUSD awaits an approved holder plan. No exact schedule, fixed program version or universal withdrawal workaround is supplied; collateralization is not permission to bypass a pause.
+  hint: Use Hylo’s established official account and bookmarked front end. Compare your Earn Pool/eHYUSD positions with your records. Hylo says direct losses were limited to Earn Pool and xSOL/xBTC/xHYPE/xZEC/xONYC/hyUSD remain fully collateralized. xZEC, xBTC and xHYPE minting and redemptions resumed with volume safeguards. Confirm the market and its live limits before transacting. Hylo recommends its own front end for the reopened markets because aggregator prices may be less competitive. xONYC reopening remains unconfirmed, xSOL awaits engineering and security checks, and eHYUSD awaits a holder plan. The team gave no exact schedule, fixed program version or universal withdrawal workaround.
 - title: Preserve records before seeking support or making a claim
   hint: Retain your wallet’s public addresses, transaction signatures, deposit/withdrawal history, position balances and timestamps from before and after December 11 22:16 UTC. Compare them with official scope and any later eligibility/compensation process. Keep hyUSD units, token market value, pool losses, protocol fees and net attacker proceeds separate. Do not send seed phrases, private keys or a recovery payment to anyone claiming to accelerate compensation.
 - title: Use the team’s tracing indicators with their stated limits
@@ -104,7 +116,23 @@ sources:
   url: https://x.com/hylo_so/status/2132185322440315248
   primary: true
   says: Plans four sequential reopenings after internal audit and partner/auditor consultations; Pyth/LST distinction, xSOL security hold and eHYUSD holder-plan hold. No exact schedule; displayed time has no stated timezone.
-updated: '2026-12-14'
+- name: Accretion incident statement
+  url: https://x.com/accretion_xyz/status/2131938189493375050
+  primary: true
+  says: Identifies ACC-I1 as the root cause and explains how its prior risk assessment changed.
+- name: Hylo December 14 volume safeguards notice
+  url: https://x.com/hylo_so/status/2132593751960715441
+  primary: true
+  says: Announces planned volume limits and external security review.
+- name: Hylo xZEC reopening notice
+  url: https://x.com/hylo_so/status/2132973385911062693
+  primary: true
+  says: Confirms xZEC minting and redemptions resumed with volume safeguards.
+- name: Hylo xBTC and xHYPE reopening notice
+  url: https://x.com/hylo_so/status/2133279388745572723
+  primary: true
+  says: Confirms two more reopenings with volume safeguards and says work on an eHYUSD holder plan continues.
+updated: '2026-12-16'
 ---
 
 Hylo’s December 12 preliminary disclosure confirms a **protocol exploit**, rather than an inference based solely on suspicious transfers. The team dates the attack to **December 11 at 22:16 UTC**, with eleven flash-loan transactions from one wallet in twelve seconds, and an emergency pause at **22:29 UTC**. The public-report date is distinct from the attack date.
@@ -125,4 +153,6 @@ The tracing inventories differ. Hylo initially states **36 bridge transactions**
 
 **December12–13 team updates:** Hylo now confines direct losses to Earn Pool/eHYUSD and says xSOL, xBTC, xHYPE, xZEC, xONYC and hyUSD remain fully collateralized. It reports converting the onward 1,428 ETH into 2.08M USDS at December12 13:15 UTC and initiating an sUSDS deposit at 14:01 UTC. Neither is repayment. Its 2,741 ETH/67,221 DAI original-wallet balance is a dated publication snapshot.
 
-After an internal audit and partner/auditor consultations, Hylo plans to reopen xBTC, xHYPE, xZEC and xONYC sequentially. The team says their collateral-specific Pyth feeds avoid the exploited LST discrepancy. **xSOL remains paused for engineering/security checks; eHYUSD remains paused until a holder plan is approved.** This is a plan, without confirmed activation or an exact schedule; full collateralization is separate from availability and compensation.
+After an internal audit and partner/auditor consultations, Hylo plans to reopen xBTC, xHYPE, xZEC and xONYC sequentially. The team says their collateral-specific Pyth feeds avoid the exploited LST discrepancy. **xSOL remains paused for engineering/security checks; eHYUSD remains paused until a holder plan is approved.** That announcement described the plan at that time.
+
+Accretion identified its July audit finding **ACC-I1** as the root cause and said it had underestimated the risk. It was working with Hylo to review the fix. On December 14 Hylo said planned volume limits were under external review. It confirmed xZEC minting and redemptions had resumed on December 15, followed by xBTC and xHYPE on December 16, each with volume safeguards. No cited notice confirms xONYC reopening or gives a completed review result for the safeguards, a fixed program version, or a funded repayment plan. Hylo said it was still working on a plan for eHYUSD holders.
