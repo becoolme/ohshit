@@ -22,7 +22,7 @@ checklist:
 - title: Check access and order details from the official store
   hint: Open the store directly and check your delivery address, orders and account activity. Use the official account recovery flow if you cannot sign in. Use a unique password and change it on other services if you reused it.
 - title: Verify incident notices and report suspicious activity
-  hint: Avoid links and attachments in unexpected messages. Use the inquiry form in the filing or call 03-6629-0397 at the hours listed in it. If you see an unauthorized charge, save the record and contact your card issuer.
+  hint: Avoid links and attachments in unexpected messages. Use the inquiry form in the filing or call 03-6629-0397 from 10:00 to 18:00 JST on weekdays, excluding public holidays and the closure from December 26 until 10:00 on January 4. If you see an unauthorized charge, save the record and contact your card issuer.
 sources:
 - name: Cross Plus corporate announcement
   says: Dates the disclosure December 15 and links the full filing.
@@ -43,4 +43,4 @@ Cross Plus says a vulnerability in its store exposed some messages sent to custo
 
 In accounts that were accessed, personal, delivery and order information was viewed. A payment display that shows the cardholder name, expiry and last four digits was also viewed. The company says the other digits, security code and passwords were unavailable in that view. There is no published CVE or fixed version.
 
-Cross Plus temporarily suspended the store, removed the affected screen, enforced access through its protective service and removed historical outbound email data after preserving investigation records. It says the vulnerability was remediated and it is inspecting other screens and strengthening monitoring. L4 reflects active abuse and the potential exposure count.
+Cross Plus temporarily suspended the store, removed the affected screen, enforced access through its protective service and removed historical outbound email data. It says it preserved the records needed for the investigation. It says the vulnerability was remediated and it is inspecting other screens and strengthening monitoring. L4 reflects active abuse and the potential exposure count.
