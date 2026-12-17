@@ -1,7 +1,7 @@
 ---
 title: NSW confirms unauthorised access to offender records in Just Connect
 summary: Corrective Services NSW says about 550,000 distinct records may be affected. One person can have multiple records. Just Connect reopened with the affected components disabled.
-splash: The confirmed access concerns information about current and former offenders. The minister excluded visitor, crime victim and staff information.
+splash: The minister confirmed access to current and former offender information and excluded visitors, crime victims and staff.
 wipe: Follow Corrective Services NSW notices and contact the agency directly to confirm your exposure or report suspicious contact.
 inTheWildNote: The NSW corrections minister confirmed unauthorised access to offender information.
 level: 4
