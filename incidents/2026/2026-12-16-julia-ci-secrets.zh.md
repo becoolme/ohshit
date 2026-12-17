@@ -1,8 +1,8 @@
 ---
 title: Julia 撤销泄露的 CI 凭据，提醒旧版本可能无法通过签名验证
 summary: Julia 确认一个仓库部署密钥遭滥用、一个 Codecov 上传令牌被窃。团队已撤销泄露凭据，核对的软件包制品未发现变动。
-splash: Julia 项目及相关 CI 凭据受影响。旧版 Julia 可能因操作系统信任设置不同而无法通过签名验证或启动。
-wipe: 普通用户无需因本事件采取行动。若旧版签名验证失败，请从 Julia 官方下载页安装仍受支持分支的最新补丁版本。
+splash: Julia 的 CI 凭据泄露。旧版 Julia 可能因操作系统信任设置而无法通过签名验证或启动。
+wipe: 多数用户无需采取行动。若旧版签名验证失败，请从 Julia 官方下载页安装仍受支持分支的最新补丁版本。
 inTheWildNote: Julia 确认 GitHub 部署密钥遭滥用，且一个 Codecov 上传令牌被窃。
 timeline:
 - date: 2026 年 6 月 11 日
