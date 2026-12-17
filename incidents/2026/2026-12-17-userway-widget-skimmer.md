@@ -31,7 +31,7 @@ checklist:
 - title: Preserve browser evidence and check published indicators
   hint: Review browser telemetry and preserve affected CDN responses. Hunt for published malicious network indicators including userway-static[.]s3[.]amazonaws[.]com, bigbullmarketing[.]com, topadi[.]com, libgyjka[.]top, hgnklghtu[.]top, 204.194.50[.]215, 204.194.51[.]216 and 104.234.172[.]128. Compare the UserWay asset to known-good files and use Report URI’s full table for hashes, URLs and script markers. ujs[.]cx and turn.cloudflare[.]com are public services. A match alone does not establish payment-data theft.
 - title: Verify unusual charges with the card issuer
-  hint: If a merchant notifies you that your checkout may have been exposed, follow its confirmed guidance and review card activity. Contact the issuer using the number on your card for unfamiliar charges.
+  hint: If a merchant notifies you that your checkout may have been exposed, follow its confirmed guidance and review card activity. Contact the issuer using the number on the back of your card for unfamiliar charges.
 sources:
 - name: Report URI research and restoration update
   says: Documents the modified widget, investigation windows, restoration observations and incident indicators.
@@ -47,6 +47,6 @@ Report URI found that UserWay’s accessibility widget script had been modified 
 
 The clean script returned at 14:34:21 UTC. The researchers still observed stale copies at some CDN URLs at 14:54 UTC, and warned that cached copies could persist in browsers for up to an hour. The report did not establish the original intrusion method or how broadly UserWay was affected.
 
-At 17:37 UTC UserWay and Level Access reported that the widget was temporarily offline across all sites. The notice lists the widget and API services and gives no cause or restoration estimate. The clean copy observed earlier establishes the state of the file at that time. Sites should confirm widget availability and verify the served script before resuming use.
+At 17:37 UTC UserWay and Level Access reported that the widget was temporarily offline across all sites. The notice lists the widget and API services and gives no cause or restoration estimate. While the widget is offline, keep an accessible fallback available. Before resuming use, confirm that the widget is available and verify the script actually served, including cached responses.
 
 Report URI links the campaign to related infrastructure seen in the separate [Lowe’s checkout incident](/incidents/lowes-checkout-skimmer/). This disclosure concerns a distinct compromised widget and additional targeted sites.
