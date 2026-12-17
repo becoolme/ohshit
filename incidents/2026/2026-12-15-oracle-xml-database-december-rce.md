@@ -13,6 +13,7 @@ tags:
 inTheWild: unknown
 cves:
 - id: CVE-2026-127507
+  score: 9.8
   name: Oracle XML Database remote code execution
   description: Affects supported Oracle Database Server versions 19.3–19.32, 21.3–21.24 and 23.4.0–23.26.3.
 timeline:
@@ -26,7 +27,7 @@ checklist:
 - title: Inventory Oracle Database Server
   hint: Use internal inventory and patch records to identify affected server releases and deployments that ship Oracle Database Server. Check whether access is limited to expected clients.
 - title: Install and verify the December security patch
-  hint: Use the Database patch-availability document linked in Oracle’s advisory for your release and platform. Check the patch inventory after installation and validate application health.
+  hint: Use the Database patch-availability document linked in Oracle’s advisory for your release and platform. NHS England advises applying it within 72 hours. Check the patch inventory and application health after installation.
 - title: Restrict access while the patch is pending
   hint: Use network controls to limit access to the affected service to required clients. Test the controls for application impact and complete patching promptly.
 sources:
