@@ -132,7 +132,7 @@ sources:
   url: https://x.com/hylo_so/status/2133279388745572723
   primary: true
   says: Confirms two more reopenings with volume safeguards and says work on an eHYUSD holder plan continues.
-updated: '2026-12-16'
+updated: '2026-12-17'
 ---
 
 Hylo’s December 12 preliminary disclosure confirms a **protocol exploit**, rather than an inference based solely on suspicious transfers. The team dates the attack to **December 11 at 22:16 UTC**, with eleven flash-loan transactions from one wallet in twelve seconds, and an emergency pause at **22:29 UTC**. The public-report date is distinct from the attack date.
