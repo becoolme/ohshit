@@ -24,7 +24,7 @@ checklist:
 - title: Verify messages and charges
   hint: Treat unsolicited calls, email, SMS and mail as suspicious. Use the official points site or the Meitetsu support line at 0570-02-5151, 09:00–18:00 JST.
 - title: Check which services are available
-  hint: Use the status notice before attempting a points or linked-ticket transaction. Credit card purchases for the limited-express ticketless service remain available.
+  hint: Use the status notice before attempting a points or linked-ticket transaction. Credit card purchases for the special-car ticketless service remain available.
 sources:
 - name: Nagoya Railroad incident disclosure
   says: List of potential data fields, the estimated upper bound and suspension details.
@@ -36,6 +36,6 @@ sources:
   primary: true
 ---
 
-Meitetsu’s maximum estimate is approximately 600,000 records. The system operator reported possible exposure. Fields include dates of birth, sex, postal codes, occupations, member IDs and points history. Meitetsu says names, street addresses, phone numbers, email addresses and member passwords were encrypted. Credit card numbers and bank account information are outside the reported scope.
+Meitetsu’s maximum estimate is approximately 600,000 records. Meitetsu received a report of possible exposure from the system management company. Fields include dates of birth, sex, postal codes, occupations, member IDs and points history. Meitetsu says names, street addresses, phone numbers, email addresses and member passwords were encrypted. Credit card numbers and bank account information are outside the reported scope.
 
 The suspension covers account login and related features, the Meitetsu μstar Touch app, LINE membership cards and coupons, station ticket-machine points and credit top-ups, and points-linked functions on the special-car ticketless service. Meitetsu notified Japan’s Personal Information Protection Commission and the police and is investigating with external specialists.
