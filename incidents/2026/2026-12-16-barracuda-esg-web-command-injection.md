@@ -25,7 +25,7 @@ timeline:
   body: The catalog flags forensic triage and lists a December 20 federal deadline.
 checklist:
 - title: Limit access and confirm the patch
-  hint: Restrict the appliance web interface to trusted networks. Confirm BNSF-40690 on firmware 9.2.x through 9.4.x. Upgrade older firmware to 9.4.0.033 first and verify the patch. Multiple firmware steps may be necessary.
+  hint: Restrict the appliance web interface to trusted networks. Confirm BNSF-40690 on firmware 9.2.x through 9.4.x. Upgrade older firmware to 9.4.0.033 first and verify the patch. Manually apply the patch if automatic patching did not install it. Multiple firmware steps may be necessary.
 - title: Triage suspected appliances
   hint: Follow your incident-response process to isolate suspicious appliances and preserve available logs and records. Check for unexpected files, scheduled tasks and unexplained gaps in logs. Contact Barracuda Support immediately if you find suspicious activity. Patching does not remove existing attacker changes.
 sources:
@@ -39,7 +39,7 @@ sources:
   primary: true
 ---
 
-Barracuda says an unauthenticated attacker with network access to the appliance web interface can execute commands. The vendor reports exploitation on a limited number of devices, including root access and persistent changes. Its public notice gives no count of affected customers. Barracuda identifies Email Security Gateway appliances and reports no other products affected by this issue.
+Barracuda says an unauthenticated attacker with network access to the appliance web interface can execute commands. The vendor reports exploitation on a limited number of devices, including root access, persistent changes and deletion of log entries. Its public notice gives no count of affected customers. Barracuda identifies Email Security Gateway appliances and reports no other products affected by this issue.
 
 Barracuda released hotfix BNSF-40690 for ESG 9.2.x, 9.3.x and 9.4.x. For 9.1.x and earlier, upgrade to 9.4.0.033 and confirm the hotfix is applied. Check appliance patch status even when auto-patching is configured and restrict the web interface to trusted networks. Follow the vendor’s [support channel](https://www.barracuda.com/support/contact) for suspicious devices and preserve evidence. CISA’s December 20 deadline applies to covered US federal agencies and its entry flags forensic triage.
 
