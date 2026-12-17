@@ -32,4 +32,4 @@ Nippon RAD 将 ATaBO 5 on Azure 作为托管企业分析服务提供。服务商
 
 公告发布时，两家受影响客户在该服务中的数据全部不可用，Nippon RAD 尚未发现感染经该服务扩散。服务商已联系两家客户，继续隔离受影响系统，预计在 12 月 16 日公告发布当周于新环境中恢复服务及数据。公告发布时恢复仍在进行。数据是否泄露仍在调查。客户可向服务商查询最新恢复进度和取证结果。
 
-底层漏洞及自管部署的影响前提另见 [12 月 IIS 与 ASP.NET 公告](/incidents/iis-december-server-flaws/)和 [IIS Forms 身份验证公告](/incidents/iis-forms-auth-bypass/)。
+底层漏洞及自管部署的影响前提另见 [12 月 IIS 与 ASP.NET 公告](/zh/incidents/iis-december-server-flaws/)和 [IIS Forms 身份验证公告](/zh/incidents/iis-forms-auth-bypass/)。
