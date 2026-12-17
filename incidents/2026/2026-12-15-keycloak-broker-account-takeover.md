@@ -2,7 +2,7 @@
 title: Keycloak fixes account takeover in external identity brokering
 summary: Keycloak fixed CVE-2026-127227, an authentication bypass in deployments using external identity brokering. An attacker needs a valid brokered account and can impersonate local users, including realm administrators.
 splash: Prioritise deployments that allow sign-in through an external identity provider.
-wipe: Upgrade community Keycloak to 26.8.3 or later. Use the corresponding Red Hat security update for managed distributions.
+wipe: Upgrade community Keycloak to 26.8.3 or later. Use the applicable security update for Red Hat builds.
 inTheWildNote: The vendor and CERT-EU advisories do not confirm exploitation in the wild.
 level: 3
 date: '2026-12-15'
@@ -60,6 +60,6 @@ sources:
 
 CVE-2026-127227 affects Keycloak deployments using an external identity provider for brokered sign-in. Red Hat says someone who already has access through that provider could gain a session as an arbitrary local user, including a realm administrator. The attacker does not need the target’s password or multifactor authentication. Red Hat rates the flaw critical with a CVSS 3.1 score of 9.6. The vendor and CERT-EU notices do not confirm active exploitation.
 
-The community project lists the fix in 26.8.3. Red Hat publishes updated OpenShift images for its Keycloak 26.4.19 build and Single Sign-On 7.6.15. Use the CVE page to locate the erratum for your actual distribution and platform. Check every realm for configured identity providers and verify the updated version and normal sign-ins after rollout.
+The community project lists 26.8.2 as affected and the fix in 26.8.3. Red Hat publishes updated OpenShift images for its Keycloak 26.4.19 build and Single Sign-On 7.6.15. Use the CVE page to locate the erratum for your actual distribution and platform. Check every realm for configured identity providers and verify the updated version and normal sign-ins after rollout.
 
 This is a separate December identity-brokering issue from the [November SAML redirect incident](/incidents/keycloak-saml-redirect/).
