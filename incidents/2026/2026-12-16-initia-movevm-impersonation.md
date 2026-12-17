@@ -16,6 +16,9 @@ timeline:
 - date: Dec 16, 2026, 12:56:45 UTC
   title: Initia L1 stops
   body: Initia says several rollups were halted after the L1.
+- date: Dec 16, 2026, 13:40 UTC
+  title: Coinone suspends INIT withdrawals
+  body: Coinone attributed its withdrawal restriction to a network disruption.
 - date: Dec 16, 2026
   title: Initia discloses theft and Bithumb issues a withdrawal notice
   body: Initia reports roughly 3.5 million USDC stolen. Bithumb announces a temporary INIT withdrawal suspension and says trading remains available.
@@ -33,10 +36,14 @@ sources:
   says: Confirms its own withdrawal restriction and how it handles pending withdrawals.
   url: https://feed.bithumb.com/notice/1656252
   primary: true
+- name: Coinone INIT withdrawal notice
+  says: States the withdrawal restriction and ties resumption to network and system stability checks.
+  url: https://coinone.co.kr/info/notice/6063
+  primary: true
 ---
 
 Initia reported that an attacker exploited a flaw in its MoveVM that could allow an unauthorized party to act as another on-chain address. Initia attributed the loss to abuse of its own on-chain controls on a USDC route. The estimated loss was approximately **3.5 million USDC**, which the project said was moved to Ethereum and exchanged for DAI. Its notice gave no affected-user count, recovery result or patched version.
 
-The project is working with validators, security teams, exchanges and law enforcement. Bithumb cited stopped block production when it suspended INIT withdrawals and said it would announce resumption once the network was stable. That notice describes an operational restriction at the exchange. The confirmed theft and network pause support L4.
+The project is working with validators, security teams, exchanges and law enforcement. Bithumb cited stopped block production when it suspended INIT withdrawals and said it would announce resumption once the network was stable. Coinone separately announced a temporary suspension of INIT withdrawals. Both notices describe operational restrictions triggered by the network disruption. The confirmed theft and network pause support L4.
 
 The earlier [Initia rollup escrow incident](/incidents/initia-rollup-escrow/) followed a compromise of credentials tied to interchain infrastructure. The initial findings in this case identify a separate MoveVM flaw.
