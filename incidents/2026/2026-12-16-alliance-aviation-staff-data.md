@@ -1,6 +1,6 @@
 ---
 title: Alliance Aviation investigates exposure of staff and commercial data
-summary: Alliance Aviation Services says a December cyber incident affected a small amount of personal information on current and former employees and contractors, as well as commercial data. It reported that flight operations and safety systems were unaffected and had identified no customer personal information impact.
+summary: Alliance Aviation Services says a December cyber incident affected a small amount of personal information on current and former employees and contractors, as well as commercial data. Alliance reported no impact to flight operations or safety systems and had found no customer personal information affected.
 splash: Alliance says some staff, contractor and commercial data was affected. The investigation continues.
 wipe: Staff and contractors should verify unexpected requests through known contacts and follow any direct instructions from Alliance.
 inTheWildNote: Alliance confirmed data was affected. The company did not disclose the cause.
@@ -20,13 +20,17 @@ timeline:
   body: The company disclosed the preliminary data scope and said it had notified the Australian Cyber Security Centre.
 checklist:
 - title: Check trusted Alliance channels
-  hint: Current and former employees and contractors can check for official updates and follow any instructions sent through a contact channel they already know.
+  hint: Check the Alliance investor announcements for updates. Follow instructions verified through your known Alliance or employer contact.
 - title: Verify unexpected requests separately
   hint: Use a saved company contact or the official website to verify messages asking for personal information, passwords or payment. Report suspicious messages through your organisation’s usual channel.
 sources:
 - name: Alliance Aviation Services ASX disclosure
   says: Describes the initial findings, flight systems and customer scope, and incident response.
   url: https://www.allianceairlines.com.au/docs/default-source/default-document-library/2026-12-16---alliance-investigating-cyber-security-incident%20.pdf
+  primary: true
+- name: Alliance Aviation investor announcements
+  says: Official channel for company announcements and material updates.
+  url: https://www.allianceairlines.com.au/investor-centre/investor-centre
   primary: true
 - name: Australian Cyber Security Centre online safety guidance
   says: General online safety and scam-prevention resources.

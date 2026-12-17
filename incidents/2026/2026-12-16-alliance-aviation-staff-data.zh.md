@@ -13,12 +13,14 @@ timeline:
   body: 公司披露了初步的数据影响范围，并称已通报澳大利亚网络安全中心。
 checklist:
 - title: 查看 Alliance 官方渠道
-  hint: 现任及离职员工和承包商可查看官方更新，并遵循通过已知可信渠道收到的指引。
+  hint: 在 Alliance 投资者公告页面查看更新。通过已知的 Alliance 或雇主联系方式核实指引后再采取措施。
 - title: 通过独立渠道核实意外请求
   hint: 遇到索要个人信息、密码或款项的消息时，用已保存的公司联系方式或官方网站核实，并通过所在机构的常规渠道报告可疑消息。
 sources:
 - name: Alliance Aviation Services ASX 公告
   says: 说明初步调查结果、飞行系统与客户影响范围以及事件处置情况。
+- name: Alliance Aviation 投资者公告
+  says: 公司公告和重大进展的官方发布渠道。
 - name: 澳大利亚网络安全中心在线安全指南
   says: 提供通用的在线安全和防诈骗资源。
 ---
