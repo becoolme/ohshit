@@ -25,7 +25,7 @@ checklist:
 - title: Check which employee records apply
   hint: Use a known HR or payroll contact. Check which group company and employment dates apply, and ask which fields were involved. Treat requests to alter payroll deposits or disclose family, bank or pension details as suspicious until independently verified.
 - title: Respond to payroll or identity misuse
-  hint: Review statements and payroll records. If you see an unexpected change, contact payroll and your bank using established channels, keep the records, and consult the relevant insurance or pension provider if identifiers were involved.
+  hint: Review statements and payroll records. If you see an unexpected change, contact payroll and your bank using established channels, keep the records, and consult the relevant insurance or pension provider if identifiers were involved. Valor lists jouhou@valor.co.jp and 052-551-1855 for inquiries, weekdays 10:00–16:00 JST, closed December 31 through January 3.
 sources:
 - name: Valor Holdings incident disclosure (PDF, Japanese)
   says: Confirms the contractor and cloud intrusions, data theft, three record counts and containment timeline.
@@ -39,4 +39,4 @@ sources:
 
 Valor says a company contracted to manage some of its systems was compromised, and the intruder stole administrator information needed to access Valor’s cloud. The subsequent cloud intrusion resulted in confirmed theft of some system information.
 
-The 140,536 total is the sum of 54,211 employee records for the population employed from July 27, 2026 onward, 33,916 records for departures from January 22, 2022 through August 15, 2026, and 52,409 historical records for people employed as of September 2015 or who had left by that period. The first two sets contain names, addresses and birth dates. The historical set also contains phone numbers, family names and birth dates, pay and bank deposit details, and employment insurance, health insurance and pension numbers. See the disclosure for the company lists by set. L4 reflects the confirmed theft and sensitive payroll and identity records involved.
+The 140,536 total is the sum of 54,211 employee records for the population employed from July 27, 2026 onward, 33,916 records for departures from January 22, 2022 through August 15, 2026, and 52,409 historical records for people employed as of September 2015 or who had left in September 2015 or earlier. The first two sets contain names, addresses and birth dates. The historical set also contains phone numbers, family names and birth dates, pay and bank deposit details, and employment insurance, health insurance and pension numbers. See the disclosure for the company lists by set. Valor reported no confirmed misuse at disclosure. L4 reflects the confirmed theft and sensitive payroll and identity records involved.
