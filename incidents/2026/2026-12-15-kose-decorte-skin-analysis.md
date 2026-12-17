@@ -31,6 +31,10 @@ sources:
   says: Confirms leaked data, the different record counts, the reset-email incident and customer guidance.
   url: https://koseholdings.co.jp/ja/kose/news/10379/
   primary: true
+- name: DECORTÉ boutique December 11 reset-email alert (Japanese)
+  url: https://www.decorte.com/site/t/t20261211/
+  primary: true
+  says: Reports unexpected reset emails and asks users to visit the boutique directly to check their account.
 ---
 
 Kosé says registration records include names, addresses, birth dates, sex and phone numbers. Images were used for skin analysis. Results include the analysis date, score, skin age and advice. The 5,752 email addresses were used as KOSE IDs. Kosé warns that categories overlap and counts may change. It says passwords and card data were outside the confirmed leak.
