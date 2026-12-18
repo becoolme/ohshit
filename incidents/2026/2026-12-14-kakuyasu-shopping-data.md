@@ -25,9 +25,9 @@ timeline:
 - date: Dec 15, 2026
   title: Updated notice adds corporate information
   body: The corporate notice adds company names for corporate accounts and corporate invoice-payment information. It excludes passwords/hashes, cards and bank-account information; police reporting is still being prepared.
-- date: Dec 16, 2026 (scheduled)
-  title: Individual email notices are due
-  body: The company plans notices to registered email addresses by this date; the deadline is not proof they have all arrived.
+- date: Dec 16, 2026
+  title: Published deadline for individual email notices
+  body: HitoMile set this deadline for sending notices to registered addresses. Its updated notice provides no delivery totals.
 - date: Dec 18, 2026
   title: HitoMile publishes the dedicated support number
   body: Its updated notice lists the incident line as open. The existing inquiry form remains available.
@@ -57,4 +57,4 @@ The intrusion and data leakage occurred on **December 11**. The source gives 20:
 
 The company excludes **passwords, including password hashes, credit-card details and bank-account information**. It says the affected EC system did not retain card data, and members who withdrew before the intrusion are outside scope because their personal data is deleted daily. It has not confirmed public dark-web disclosure or misuse; absence of observed misuse does not undo the confirmed leakage.
 
-Individual email notices are planned by **December 16**. Do not treat an absent email before that deadline as clearance. The updated Q&A says the Personal Information Protection Commission report has been made, while police consultation/reporting is **being prepared**. Further external security investigation and assessment are planned. The inquiry form remains available. On **December 18**, HitoMile published the dedicated line **0120-632-064**, available from 09:00 to 17:00, including weekends and holidays. The updated notice still gives the December 16 deadline for individual email notices and does not confirm delivery to every affected account. No completed compensation or final external assessment is announced.
+HitoMile planned to send individual notices by **December 16**. Its Q&A says customers who receive no notice are outside the affected group. If you are unsure which address was registered or whether a notice reached you, verify through the company. The updated Q&A says the Personal Information Protection Commission report has been made, while police consultation/reporting is **being prepared**. Further external security investigation and assessment are planned. The inquiry form remains available. On **December 18**, HitoMile published the dedicated line **0120-632-064**, available from 09:00 to 17:00, including weekends and holidays. The updated notice still gives the December 16 deadline for individual email notices and does not confirm delivery to every affected account. No completed compensation or final external assessment is announced.
