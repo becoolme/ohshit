@@ -35,6 +35,6 @@ sources:
     primary: true
 ---
 
-Telos confirmed a security incident affecting Telos EVM. Its block producers temporarily took certain EVM services and liquidity offline to contain the impact. Telos continued producing blocks. The December 18 updates say read-only RPC access had returned and a security patch had been completed and tested. The project began staged restoration, starting with liquidity on external networks. The remaining services depended on mainnet deployment by block producers.
+Telos confirmed a security incident affecting Telos EVM. Its block producers temporarily took certain EVM services and liquidity offline to contain the impact. Telos continued producing blocks. The December 18 updates say read-only RPC access had returned and a security patch had been completed and tested. Restoration was underway in stages, and liquidity recovery had begun on external networks. The remaining services depended on mainnet deployment by block producers.
 
 The public project excerpts verified here do not establish the entry point, affected contracts, loss total or completed restoration. An available read-only endpoint is useful for checking state while transaction support is pending.
