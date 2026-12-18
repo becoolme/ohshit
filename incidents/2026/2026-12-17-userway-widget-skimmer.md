@@ -1,12 +1,12 @@
 ---
 title: Report URI finds a skimmer campaign delivered through UserWay’s widget
-summary: Report URI observed a tampered UserWay accessibility script and identified ten businesses targeted in two December 17 checkout windows. Researchers later verified a clean copy. UserWay subsequently reported a widget outage across all sites.
+summary: Report URI observed three periods of skimmer activity tied to a tampered UserWay accessibility script on December 17. A later loader listed 16 targets. Researchers verified a clean script, and UserWay later reported an outage across all sites.
 splash: Sites that served the modified UserWay widget and shoppers who paid during the observed activity windows.
 wipe: Temporarily disable the affected widget or enforce a policy blocking malicious loads. Keep an accessible fallback and investigate past exposure.
 inTheWildNote: Researchers recovered live skimmer code. The number of affected shoppers is unknown.
 level: 4
 date: '2026-12-17'
-updated: '2026-12-17'
+updated: '2026-12-18'
 tags:
 - UserWay
 - browser scripts
@@ -17,11 +17,14 @@ timeline:
   title: Researchers observe the changed script
   body: The modified widget is observed at 03:46 UTC. The file metadata indicates an earlier change at about 03:37 UTC.
 - date: 2026-12-17 09:28 UTC
-  title: Two investigation windows open
+  title: The first two investigation windows open
   body: Report URI estimates 09:28–10:33 and 11:15–11:33 UTC from its observations.
+- date: 2026-12-17 14:15 UTC
+  title: Researchers observe the loader active for a third time
+  body: The third activation was after 14:04 UTC. At 14:17:20 UTC the loader listed 14 targets.
 - date: 2026-12-17 14:34 UTC
   title: Clean copy returns, with residual caching
-  body: A clean file was restored at 14:34:21 UTC. Some CDN URLs still served stale copies at 14:54 UTC.
+  body: A clean file was restored at 14:34:21 UTC. The loader listed 16 targets at 14:43:20 UTC. Some CDN URLs still served stale copies at 14:54 UTC.
 - date: 2026-12-17 17:37 UTC
   title: UserWay reports a widget outage
   body: UserWay says the widget is temporarily offline on all sites and that it is working to restore service.
@@ -29,7 +32,7 @@ checklist:
 - title: Contain the affected widget without losing access
   hint: Identify where checkout pages load UserWay. Temporarily disable the affected widget or verify an enforced content security policy blocks malicious loads, and test accessible alternatives. Verify clean assets and cached responses before restoring the widget.
 - title: Preserve browser evidence and check published indicators
-  hint: Review browser telemetry and preserve affected CDN responses. Hunt for published malicious network indicators including userway-static[.]s3[.]amazonaws[.]com, bigbullmarketing[.]com, topadi[.]com, libgyjka[.]top, hgnklghtu[.]top, 204.194.50[.]215, 204.194.51[.]216 and 104.234.172[.]128. Compare the UserWay asset to known-good files and use Report URI’s full table for hashes, URLs and script markers. ujs[.]cx and turn.cloudflare[.]com are public services. A match alone does not establish payment-data theft.
+  hint: Review browser telemetry for the first two windows and again from after 14:04 UTC, including the later cached responses. Preserve affected CDN responses and contact your payment acquirer if payment data may have been exposed. Hunt for published malicious network indicators including userway-static[.]s3[.]amazonaws[.]com, bigbullmarketing[.]com, topadi[.]com, libgyjka[.]top, hgnklghtu[.]top, 204.194.50[.]215, 204.194.51[.]216 and 104.234.172[.]128. Compare the UserWay asset to known-good files and use Report URI’s full table for hashes, URLs and script markers. ujs[.]cx and turn.cloudflare[.]com are public services. A match alone does not establish payment-data theft.
 - title: Verify unusual charges with the card issuer
   hint: If a merchant notifies you that your checkout may have been exposed, follow its confirmed guidance and review card activity. Contact the issuer using the number on the back of your card for unfamiliar charges.
 sources:
@@ -43,7 +46,7 @@ sources:
   primary: true
 ---
 
-Report URI found that UserWay’s accessibility widget script had been modified on December 17. The researchers recovered skimmers aimed at ten businesses across the observed activity. Targeting does not establish the number of merchants whose checkout data was actually sent or the number of customers affected. The report gives two UTC investigation windows, 09:28–10:33 and 11:15–11:33. Sites that loaded the altered widget were potentially exposed beyond those checkout windows.
+Report URI found that UserWay’s accessibility widget script had been modified on December 17. The researchers recovered skimmers for ten businesses in the initial investigation and used 09:28–10:33 and 11:15–11:33 UTC as conservative windows. Their expanded timeline records the loader active again at 14:15 UTC, after 14:04 UTC. A build listed 14 targets at 14:17:20 UTC and another listed 16 at 14:43:20 UTC. The lists describe targeting. The number of merchants whose checkout data was sent and the number of affected customers remain unknown. Sites that loaded the altered widget were potentially exposed outside the initial checkout windows.
 
 The clean script returned at 14:34:21 UTC. The researchers still observed stale copies at some CDN URLs at 14:54 UTC, and warned that cached copies could persist in browsers for up to an hour. The report did not establish the original intrusion method or how broadly UserWay was affected.
 
