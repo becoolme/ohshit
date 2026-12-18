@@ -2,7 +2,7 @@
 title: Impress Holdings 确认未授权访问并隔离两台会员服务器
 tags: [Impress Holdings, 出版, 数据泄露]
 summary: Impress Holdings 确认会员系统遭未授权访问，并暂停三个会员网站。可能涉及会员 ID、密码哈希、联系方式和购买记录。公司尚未确认受影响人数。
-splash: 账户存储在受影响服务器上的 Club Impress、Club Yamakei 和 Rittor Music 会员。
+splash: 账户可能受会员服务器入侵影响的 Club Impress、Club Yamakei 和 Rittor Music 会员。
 wipe: 更改在其他服务上重复使用的密码，并查看 Impress Holdings 的官方恢复和账户指引。
 inTheWildNote: Impress 确认发生未授权访问，正在调查可能的数据泄露。
 timeline:
@@ -16,7 +16,7 @@ checklist:
   - title: 保护共用会员密码的其他账户
     hint: 通过其他服务的官方网站更改重复使用的密码，并在支持时启用多因素认证。会员服务恢复后，按官方指引更新受影响的会员账户。
   - title: 核实意外收到的会员或订单消息
-    hint: 通过 Impress Holdings 官方公告查看当前支持方式和服务状态。即使消息包含真实会员或购买资料，也应避开意外消息里的链接和附件。
+    hint: 通过 Impress Holdings 官方公告查看当前支持方式和服务状态。公告列出的咨询渠道为电子邮件和公司网站。即使消息包含真实会员或购买资料，也应避开意外消息里的链接和附件。
 sources:
   - name: Impress Holdings 事件初报
     says: 确认未授权访问、两台服务器隔离和三个会员服务暂停，并列出可能受影响的数据字段。
