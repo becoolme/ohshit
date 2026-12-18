@@ -24,7 +24,10 @@ timeline:
   body: The third activation was after 14:04 UTC. At 14:17:20 UTC the loader listed 14 targets.
 - date: 2026-12-17 14:34 UTC
   title: Clean copy returns, with residual caching
-  body: A clean file was restored at 14:34:21 UTC. The loader listed 16 targets at 14:43:20 UTC. Some CDN URLs still served stale copies at 14:54 UTC.
+  body: A clean file was restored at 14:34:21 UTC.
+- date: 2026-12-17 14:43 UTC
+  title: A later loader lists 16 targets
+  body: Report URI observed the build at 14:43:20 UTC. Some CDN URLs still served stale widget copies at 14:54 UTC.
 - date: 2026-12-17 17:37 UTC
   title: UserWay reports a widget outage
   body: UserWay says the widget is temporarily offline on all sites and that it is working to restore service.
@@ -46,9 +49,9 @@ sources:
   primary: true
 ---
 
-Report URI found that UserWay’s accessibility widget script had been modified on December 17. The researchers recovered skimmers for ten businesses in the initial investigation and used 09:28–10:33 and 11:15–11:33 UTC as conservative windows. Their expanded timeline records the loader active again at 14:15 UTC, after 14:04 UTC. A build listed 14 targets at 14:17:20 UTC and another listed 16 at 14:43:20 UTC. The lists describe targeting. The number of merchants whose checkout data was sent and the number of affected customers remain unknown. Sites that loaded the altered widget were potentially exposed outside the initial checkout windows.
+Report URI found that UserWay’s accessibility widget script had been modified on December 17. The researchers recovered skimmers for ten businesses in the initial investigation and used 09:28–10:33 and 11:15–11:33 UTC as conservative windows. They confirmed that four of those businesses’ pages loaded the altered widget and contacted the malicious host. For the other six they recovered skimmers designed for those checkout pages. Their expanded timeline records the loader active again at 14:15 UTC, after 14:04 UTC. A build listed 14 targets at 14:17:20 UTC and another listed 16 at 14:43:20 UTC. The lists describe targeting. The number of merchants whose checkout data was sent and the number of affected customers remain unknown. Sites that loaded the altered widget were potentially exposed outside the initial checkout windows.
 
-The clean script returned at 14:34:21 UTC. The researchers still observed stale copies at some CDN URLs at 14:54 UTC, and warned that cached copies could persist in browsers for up to an hour. The report did not establish the original intrusion method or how broadly UserWay was affected.
+The clean script returned at 14:34:21 UTC. The researchers still observed stale copies at some CDN URLs at 14:54 UTC, and estimated that a browser could still be using a cached copy until about 15:55 UTC. The report did not establish the original intrusion method or how broadly UserWay was affected.
 
 At 17:37 UTC UserWay and Level Access reported that the widget was temporarily offline across all sites. The notice lists the widget and API services and gives no cause or restoration estimate. While the widget is offline, keep an accessible fallback available. Before resuming use, confirm that the widget is available and verify the script actually served, including cached responses.
 
