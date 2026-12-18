@@ -25,7 +25,7 @@ checklist:
 - title: Verify outreach through Alberta’s official site
   hint: Open Alberta.ca independently. Alberta says it will not ask by phone, email or text for a social insurance number, banking data, passwords or payment about this breach.
 - title: Review accounts and escalate suspected misuse
-  hint: Review transactions, use unique passwords and enable two-step verification. Contact your bank and Equifax Canada or TransUnion Canada about a fraud alert if needed. Report suspected social insurance number misuse to Service Canada, and scams to local police or the Canadian Anti-Fraud Centre.
+  hint: Review transactions, use unique passwords and enable two-step verification. Contact your bank and Equifax Canada or TransUnion Canada about a fraud alert if needed. Report suspected social insurance number misuse to Service Canada, and scams to local police or the Canadian Anti-Fraud Centre at 1-888-495-8501.
 sources:
 - name: Alberta public response
   says: Lists possible data categories and protective steps.
