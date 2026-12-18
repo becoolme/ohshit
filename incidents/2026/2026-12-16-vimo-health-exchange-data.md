@@ -26,9 +26,9 @@ timeline:
   body: Nevada reports about 41,000 consumers based on preliminary Vimo information.
 checklist:
 - title: Verify notices and credit monitoring
-  hint: Use your state exchange’s official site or assistance line. Affected Illinois customers are offered free monitoring. Nevada is sending notices electronically and by mail, with monitoring details to follow. Do not give passwords or one-time codes to unsolicited callers.
+  hint: Use your state exchange’s official site or assistance line. Illinois is 1-866-311-1119 and Nevada is 1-800-547-2927. Affected Illinois customers are offered free monitoring. Nevada is sending notices electronically and by mail, with monitoring details to follow. Do not give passwords or one-time codes to unsolicited callers.
 - title: Reconcile December 10 enrollment and payments
-  hint: Illinois asks customers to repeat changes they made December 10. In Nevada, check whether the insurer received your December 10 enrollment and payment before repeating a completed purchase; contact the insurer if payment is missing. Check your state’s deadlines and status directly.
+  hint: Illinois asks customers to repeat changes they made December 10. In Nevada, check whether the insurer received your December 10 enrollment and payment before repeating a completed purchase; contact the insurer if payment is missing. Both states give December 31, 2026 as the deadline for coverage starting January 1, 2027. Nevada additionally extended open enrollment through January 31, 2027. Verify your status with your state.
 sources:
 - name: Get Covered Illinois breach notice
   says: Confirms unauthorized access, Illinois count and notification.
@@ -45,6 +45,10 @@ sources:
 - name: Nevada Health Link outage FAQ
   says: Describes Nevada service restoration, notices and how to verify enrollment and payment.
   url: https://nevadahealthlink.com/december-10th-outage-faqs/
+  primary: true
+- name: Nevada restoration release
+  says: Sets the December 31, 2026 deadline for January 1 coverage and the extended open enrollment period.
+  url: https://nevadahealthlink.com/wp-content/uploads/2026/12/Outage-Press-Release-12.14-Final.pdf
   primary: true
 ---
 
