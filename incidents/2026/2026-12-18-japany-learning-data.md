@@ -1,9 +1,9 @@
 ---
-title: Japany server intrusion puts up to 30,085 learning accounts in scope
+title: Japany server intrusion puts up to 30,085 registered users in scope
 level: 3
 date: 2026-12-18
 tags: [Japany, education, data breach]
-summary: Meiko Network Japan confirmed unauthorized access to a Japany web server. Up to 30,085 registered users may be affected, including closed accounts. The investigation had found no evidence of data transmission outside the service at disclosure.
+summary: Meiko Network Japan confirmed unauthorized access to a Japany web server. Up to 30,085 registered users may be affected, including people with inactive accounts. The investigation had found no evidence of data transmission outside the service at disclosure.
 splash: Japany learners and administrators, including former users whose inactive accounts fall within the investigation.
 wipe: Follow Japany’s service notices. Change any reused password on other services now, and reset your Japany password through the official service when available.
 inTheWild: "yes"
