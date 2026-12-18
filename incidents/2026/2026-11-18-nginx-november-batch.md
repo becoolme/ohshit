@@ -1,7 +1,7 @@
 ---
 title: nginx November batch fixes HTTP/2 RCE paths and eight other flaws
 date: 2026-11-18
-updated: 2026-11-19
+updated: 2026-12-18
 level: 3
 tags:
   - nginx
@@ -9,7 +9,7 @@ tags:
   - RCE
   - TLS
   - F5
-summary: nginx 1.30.7 and 1.31.9 address a new ten-CVE batch. Five memory-safety flaws can lead to worker-level RCE in specific HTTP/2, HTTP/3, resolver or mail configurations. Researchers demonstrate exploitation, but CERT-EU reports no attacks in the wild. Plus needs the matching vendor fixes.
+summary: nginx 1.30.7 and 1.31.9 address a new ten-CVE batch. Five memory-safety flaws can lead to worker-level RCE in specific HTTP/2, HTTP/3, resolver or mail configurations. Researchers demonstrate exploitation, but CERT-EU reports no attacks in the wild. Plus needs matching vendor fixes. Arista lists separate EOS fixes for three CVEs.
 splash: Unpatched nginx/NGINX Plus with HTTP/2, HTTP/3, resolver subrequests, mail proxy or the listed TLS/stream configurations.
 wipe: Upgrade OSS to 1.30.7/1.31.9 or confirmed distro backports; Plus needs its branch fix. Replace running binaries and old workers.
 inTheWild: no
@@ -73,6 +73,18 @@ fixed:
   - product: Older upstream branches and Plus R33–R36
     version: none
     status: No complete fixed release established here; migrate or verify a supported vendor backport
+  - product: Arista EOS 4.33.x
+    version: 4.33.12M
+    status: Listed by Arista for CVE-2026-123007, CVE-2026-123633 and CVE-2026-118899
+  - product: Arista EOS 4.34.x
+    version: 4.34.10M
+    status: Listed by Arista for CVE-2026-123007, CVE-2026-123633 and CVE-2026-118899
+  - product: Arista EOS 4.35.x
+    version: 4.35.8M
+    status: Listed by Arista for CVE-2026-123007, CVE-2026-123633 and CVE-2026-118899
+  - product: Arista EOS 4.36.x
+    version: 4.36.4M
+    status: Listed by Arista for CVE-2026-123007, CVE-2026-123633 and CVE-2026-118899
 timeline:
   - date: Oct 21, 2026
     title: Wiz privately reports HTTP/2 use-after-free
@@ -86,6 +98,9 @@ timeline:
   - date: Nov 18, 2026
     title: Xint explains the separate SCTP host-root chain
     body: Its research demonstrates kernel privilege escalation and container escape after worker-level execution, and gives an interim module-loading restriction for hosts that do not use SCTP.
+  - date: Dec 17, 2026
+    title: Arista updates EOS fixes and its hotfix
+    body: Advisory 0231 revision 1.3 lists four fixed EOS release trains and hotfix 1.0.1 for eligible releases.
 checklist:
   - title: Inventory the actual binary, package and configuration
     hint: "Use nginx -v, nginx -V and nginx -T to inspect version, modules and effective listeners/configuration. Distribution backports can keep an old upstream version string: check the full installed package against the distribution advisory. Inventory proxy/appliance/container copies too; do not assume an image tag proves its binary is patched."
@@ -101,6 +116,8 @@ checklist:
     hint: On Linux hosts that do not use SCTP, Xint recommends placing install sctp /bin/false in a .conf file under /etc/modprobe.d/ while awaiting a kernel fix. This blocks loading through modprobe only; it neither unloads an already loaded module nor disables built-in SCTP. Check the host kernel configuration and loaded modules, and follow the kernel vendor's remediation if SCTP is already available or required. Do not interrupt SCTP-dependent workloads blindly. Updating nginx does not patch the host kernel, and a container image update alone does not replace it.
   - title: Correlate logs and process execution before declaring compromise
     hint: Review configured error logs (commonly /var/log/nginx/error.log) for worker exits, signal 11/segfault and core dumps. Correlate long-lived high-inbound/low-outbound connections, repeated TLS connections and bytes received that greatly exceed logged request lengths. Xint gives an optional h2_hunt format and /var/log/nginx/h2-hunt.log; adding it now cannot reconstruct old traffic. Review auditd execve/execveat records by worker UID and parent PID for unexpected /bin/sh, /bin/bash or other programs; same-UID applications and crashes can be legitimate. A match alone does not prove compromise; absence of newly enabled logs does not clear earlier activity.
+  - title: Check the advisory for your Arista product
+    hint: Match the installed version and service configuration to advisory 0231. Upgrade to the listed fix for the installed EOS train. For eligible EOS releases, verify Arista’s published SHA-512 checksum for hotfix 1.0.1 and schedule the nginx restart that installation causes. For other releases and products, follow the product-specific guidance and verify management access after the change.
 sources:
   - name: nginx.org security advisories
     url: https://nginx.org/en/security_advisories.html
@@ -174,6 +191,10 @@ sources:
     url: https://cveawg.mitre.org/api/cve/CVE-2026-123640
     primary: true
     says: Vendor-authored prerequisites, evaluated version ranges, CVSS 3.1/4.0 and workarounds. End-of-support versions are not evaluated.
+  - name: Arista security advisory 0231 revision 1.3
+    url: https://www.arista.com/en/support/advisories-notices/security-advisory/25277-security-advisory-0231
+    says: Lists downstream affected products, service conditions, fixed EOS versions and eligible branches for the EOS hotfix.
+    primary: true
 ---
 
 This is the November 18 batch, distinct from the [October nginx release](/incidents/nginx-oct-2026/). All displayed scores use F5’s CVSS 3.1 values; its five memory-safety records also score 9.2 under CVSS 4.0. nginx.org labels those findings major or medium rather than using the same scoring vocabulary. L3 reflects widely deployed software and demonstrated exploitation without reported real-world attacks. The nginx bugs run code as a worker, not automatically as host root: Xint’s root/container-escape demonstration also chains a separate Linux SCTP vulnerability.
@@ -181,3 +202,9 @@ This is the November 18 batch, distinct from the [October nginx release](/incide
 Keep source boundaries visible. F5 says RCE requires ASLR disabled or bypassed; Wiz demonstrates a bypass, so enabled ASLR is not a sufficient mitigation. The resolver/mail historical start versions differ between upstream ranges and Xint’s tested paths; do not treat the narrower tested range as a safe-version list. F5’s 121810 record contains a malformed 1.25.09 lower bound; nginx.org and the researcher identify 1.25.0. For 120993, the CNA additionally flags stable 1.30.6, while the upstream advisory lists only mainline and stable release notes omit that item; upgrade rather than declaring stable unaffected. No victim count or campaign-specific malicious network indicators are established by these sources.
 
 **Correction, November 19:** The earlier checklist covered nginx remediation but omitted the separate SCTP path in Xint's November 18 research. Xint traces that kernel bug to Linux 4.15 and demonstrates host-root access from an nginx worker, including from a Docker container. Reachability depends on the host kernel, available modules and container restrictions; this does not establish that every Linux host or container is exploitable. The report withholds most reproduction details pending a kernel patch and does not identify a kernel CVE or fixed kernel version. The added module-loading restriction is an interim measure for hosts that do not need SCTP, with the limitations stated above; keep nginx and host-kernel remediation separate.
+
+## Arista appliances
+
+Arista advisory 0231 covers CVE-2026-123007, CVE-2026-123633 and CVE-2026-118899 across its product lines. Each product has its own affected versions and service conditions. For EOS, the first two findings concern the HTTP/2 management server. CVE-2026-118899 concerns the HTTPS server when it allows TLS 1.3. Arista reports no known malicious exploitation on its customer networks.
+
+The December 17 revision lists EOS fixes 4.33.12M, 4.34.10M, 4.35.8M and 4.36.4M for all three findings. It lists EOS 4.37.0 as affected and eligible for hotfix 1.0.1. The same hotfix covers only the other releases explicitly listed in the advisory. EOS 4.32.x is listed as affected by CVE-2026-118899 and has no fix or compatible hotfix listed there. Follow Arista’s temporary TLS 1.2 guidance when applicable, account for TLS 1.3-only clients, and plan migration. For CloudVision, DANZ Monitoring Fabric, Multi Cloud Director, Converged Cloud Fabric and VeloCloud Orchestrator, use Arista’s product-specific guidance. The EOS versions and hotfix do not apply to those products.

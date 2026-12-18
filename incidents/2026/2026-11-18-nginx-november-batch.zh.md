@@ -1,6 +1,6 @@
 ---
 title: nginx 十一月批次修复 HTTP/2 代码执行路径等十项漏洞
-summary: nginx 1.30.7 和 1.31.9 修复新的十项 CVE。五项内存安全漏洞可在特定 HTTP/2、HTTP/3、解析器或邮件配置下导致 worker 权限代码执行。研究人员已展示利用，但 CERT-EU 尚未报告真实攻击。Plus 需要对应维护线的厂商修复。
+summary: nginx 1.30.7 和 1.31.9 修复新的十项 CVE。五项内存安全漏洞可在特定 HTTP/2、HTTP/3、解析器或邮件配置下导致 worker 权限代码执行。研究人员已展示利用，但 CERT-EU 尚未报告真实攻击。Plus 需要对应维护线的厂商修复。 Arista 另列 EOS 对其中三项漏洞的修复版本。
 splash: 未修补且启用了 HTTP/2、HTTP/3、解析子请求、邮件代理或所列 TLS/stream 配置的 nginx/NGINX Plus。
 wipe: 开源版升级至 1.30.7/1.31.9 或已确认的发行版回补；Plus 使用对应修复，并替换运行中的二进制及旧 worker。
 inTheWildNote: 研究人员已展示代码执行；CERT-EU 尚未报告在野利用。
@@ -36,6 +36,14 @@ fixed:
     status: 整批目标；37.2.0.1 只修复部分问题
   - product: 较旧上游分支及 Plus R33–R36
     status: 此处未确认完整修复版本；迁移或核实受支持的厂商回补
+  - product: Arista EOS 4.33.x
+    status: Arista 列明适用于 CVE-2026-123007、CVE-2026-123633 和 CVE-2026-118899
+  - product: Arista EOS 4.34.x
+    status: Arista 列明适用于 CVE-2026-123007、CVE-2026-123633 和 CVE-2026-118899
+  - product: Arista EOS 4.35.x
+    status: Arista 列明适用于 CVE-2026-123007、CVE-2026-123633 和 CVE-2026-118899
+  - product: Arista EOS 4.36.x
+    status: Arista 列明适用于 CVE-2026-123007、CVE-2026-123633 和 CVE-2026-118899
 timeline:
   - date: 2026年10月21日
     title: Wiz 私下报告 HTTP/2 释放后使用漏洞
@@ -49,6 +57,9 @@ timeline:
   - date: 2026年11月18日
     title: Xint 说明独立的 SCTP 主机提权链
     body: 研究展示获得 worker 代码执行后，利用内核漏洞提权并逃逸容器；同时为不使用 SCTP 的主机提供临时模块加载限制。
+  - date: 2026年12月17日
+    title: Arista 更新 EOS 修复版本及热修复
+    body: 0231 号公告第 1.3 版列出四条已修复的 EOS 维护线，以及适用于指定版本的热修复 1.0.1。
 checklist:
   - title: 盘点实际二进制、软件包及配置
     hint: 使用 nginx -v、nginx -V 和 nginx -T 查看版本、模块及生效监听器和配置。发行版回补可能保留旧上游版本号，应将完整软件包版本与发行版公告核对。也要盘点代理、设备及容器副本，不要只凭镜像标签判定已修复。
@@ -64,6 +75,8 @@ checklist:
     hint: 对不使用 SCTP 的 Linux 主机，Xint 建议在等待内核修复期间，将 install sctp /bin/false 写入 /etc/modprobe.d/ 下的 .conf 文件。这只阻止通过 modprobe 加载，不会卸载已加载模块，也不能禁用内置于内核的 SCTP。检查主机内核配置及已加载模块；若 SCTP 已可用或业务需要它，应遵循内核厂商的处置指引。不要盲目中断依赖 SCTP 的业务。更新 nginx 不会修复主机内核，仅更新容器镜像也不会替换它。
   - title: 结合日志及进程执行判断是否遭入侵
     hint: 查看配置中的错误日志（常见位置 /var/log/nginx/error.log），排查 worker 退出、signal 11、segfault 及 core dump。结合持续高入站低出站连接、重复 TLS 连接、接收字节远超已记录请求长度等迹象。Xint 提供可选 h2_hunt 格式及 /var/log/nginx/h2-hunt.log；现在添加无法还原旧流量。按 worker UID 和父 PID 复查 auditd 的 execve/execveat，寻找异常 /bin/sh、/bin/bash 等程序；同 UID 的应用及崩溃也可能正常。命中本身不能证明入侵，新启用日志没有记录也不能排除更早活动。
+  - title: 核对所用 Arista 产品的公告
+    hint: 按 0231 号公告核对已安装版本与服务配置。将 EOS 升级至所在维护线列出的修复版本。对支持热修复的 EOS 版本，核对 Arista 公布的热修复 1.0.1 SHA-512 校验值，并为安装引发的 nginx 重启安排维护窗口。其他版本和产品应遵循对应指引，变更后验证管理访问。
 sources:
   - name: nginx.org 安全公告
     says: 列出十一月十项漏洞、上游范围及修复版本。
@@ -101,6 +114,8 @@ sources:
     says: 厂商编写的前提、评估版本范围、CVSS 3.1/4.0 及临时方案；停止技术支持的版本不在评估范围。
   - name: F5 编写的 CVE-2026-123640 记录
     says: 厂商编写的前提、评估版本范围、CVSS 3.1/4.0 及临时方案；停止技术支持的版本不在评估范围。
+  - name: Arista 0231 号安全公告第 1.3 版
+    says: 列出下游受影响产品、服务配置前提、EOS 修复版本及可安装热修复的版本。
 ---
 
 这是 11月18日的新批次，与[十月 nginx 发行](/zh/incidents/nginx-oct-2026/)不同。展示的分数均采用 F5 的 CVSS 3.1；其五项内存安全记录在 CVSS 4.0 下还评为 9.2。nginx.org 使用 major 或 medium 等级，不能混作同一种评分。因软件部署广泛、研究人员已展示利用，但尚未报告真实攻击，定为 L3。nginx 漏洞以 worker 权限执行代码，不会自动获得主机 root；Xint 的 root 及容器逃逸演示还串联了独立的 Linux SCTP 漏洞。
@@ -108,3 +123,9 @@ sources:
 应保留来源边界。F5 称代码执行要求关闭或绕过 ASLR；Wiz 已展示绕过，因此开启 ASLR 不能单独作为缓解。解析器及邮件漏洞的上游历史起始版本与 Xint 测试路径不同，不能把较窄测试范围当成安全版本清单。F5 的 121810 记录写有格式异常的 1.25.09 下界，nginx.org 和研究人员给出 1.25.0。120993 的 CNA 还将稳定版 1.30.6 列为受影响，而上游公告只列主线，稳定版发行说明也未列此项；应升级，不要断言稳定版不受影响。这些来源未确立受害者数量或攻击活动专属的恶意网络指标。
 
 **11月19日更正：** 此前检查清单覆盖了 nginx 处置，但遗漏了 Xint 11月18日研究中的独立 SCTP 路径。Xint 将该内核漏洞追溯至 Linux 4.15，并展示从 nginx worker 获得主机 root，包括从 Docker 容器内发起。是否可触达取决于主机内核、可用模块及容器限制，不能据此断言所有 Linux 主机或容器均可被利用。报告称在内核补丁发布前保留大部分复现细节，未给出内核 CVE 或修复后的内核版本。新增的模块加载限制适用于不需要 SCTP 的主机，是具有上述限制的临时措施；应分别处理 nginx 与主机内核的修复。
+
+## Arista 设备
+
+Arista 0231 号公告涵盖其不同产品线中的 CVE-2026-123007、CVE-2026-123633 和 CVE-2026-118899。各产品的受影响版本及服务前提不同。对 EOS，前两项涉及 HTTP/2 管理服务。CVE-2026-118899 涉及允许 TLS 1.3 的 HTTPS 服务。Arista 表示尚未发现客户网络出现恶意利用。
+
+12 月 17 日的修订列出修复全部三项漏洞的 EOS 4.33.12M、4.34.10M、4.35.8M 和 4.36.4M。EOS 4.37.0 仍受影响，可安装热修复 1.0.1。该热修复仅适用于公告明列的其他版本。EOS 4.32.x 受 CVE-2026-118899 影响，公告未列修复版本或兼容热修复。适用时按 Arista 指引临时限制为 TLS 1.2，评估仅支持 TLS 1.3 的客户端并安排迁移。CloudVision、DANZ Monitoring Fabric、Multi Cloud Director、Converged Cloud Fabric 和 VeloCloud Orchestrator 应按 Arista 对应产品指引处置，EOS 版本及热修复不适用于这些产品。
