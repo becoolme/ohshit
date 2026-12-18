@@ -20,9 +20,9 @@ timeline:
     body: The issuer notice lists a temporary pause in new registrations for both products during maintenance.
 checklist:
   - title: Reset affected sign-in credentials
-    hint: Open the product or the Asteria security FAQ independently. Follow the vendor’s reset instructions, set a unique password and re-enroll two-step verification with fresh recovery codes. Change reused passwords on other services, including when you no longer use the affected product.
+    hint: Open the product or the Asteria security FAQ independently. Follow the vendor’s reset instructions, set a unique password and re-enroll two-step verification with fresh recovery codes. Change reused passwords on other services, including when you no longer use the affected product. If the reset notice is missing, check the registered email address and spam folder, then contact Asteria through its security FAQ.
   - title: Revoke and replace exposed integration keys
-    hint: If Asteria notified you about a key, revoke it at the external service that issued it even if you no longer use Platio Canvas or Click. Issue a replacement, update the relevant integration and check its audit logs for unexpected activity.
+    hint: If Asteria notified you about a key, revoke it at the external service that issued it even if you no longer use Platio Canvas or Click. Issue a replacement, update and test the integration, then check the issuing service’s audit logs for unexpected API activity.
   - title: Verify incident communications
     hint: Contact Asteria through the address in its security FAQ to confirm scope or report suspicious API activity. Avoid sign-in links and attachments in unexpected messages.
 sources:
@@ -40,4 +40,4 @@ Asteria and its subsidiary Asteria Canvas disclosed that an intrusion on Decembe
 
 The companies confirmed exposure of external-service API keys. Both sources list **two Platio Canvas keys**. The joint notice lists **61 Click keys**, while Asteria’s FAQ lists **31**. Asteria has not reconciled the public figures. Customers should follow their individual key notifications.
 
-Asteria blocked the unauthorized access, fixed a program flaw, increased monitoring and forced password and two-step verification resets. The FAQ says affected customers were contacted and asks them to invalidate exposed integration keys. Asteria reported the incident to Japan’s Personal Information Protection Commission. The same FAQ also covers earlier incidents in Asteria’s contract systems and Handbook. The joint notice identifies a separate December 17 intrusion into Platio Canvas and Click and gives no verified technical connection to those earlier events.
+Asteria blocked the unauthorized access, fixed a program flaw, increased monitoring and forced password and two-step verification resets. The issuer notice says the old passwords and recovery codes were invalidated. The FAQ says affected customers were contacted and asks them to invalidate exposed integration keys. Asteria reported the incident to Japan’s Personal Information Protection Commission. The notices give no CVE, patch version or entry prerequisites. The same FAQ also covers earlier incidents in Asteria’s contract systems and Handbook. The joint notice identifies a separate December 17 intrusion into Platio Canvas and Click and gives no verified technical connection to those earlier events.
