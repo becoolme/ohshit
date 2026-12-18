@@ -1,7 +1,7 @@
 ---
 title: nginx 十一月批次修复 HTTP/2 代码执行路径等十项漏洞
-summary: nginx 1.30.7 和 1.31.9 修复新的十项 CVE。五项内存安全漏洞可在特定 HTTP/2、HTTP/3、解析器或邮件配置下导致 worker 权限代码执行。研究人员已展示利用，但 CERT-EU 尚未报告真实攻击。Plus 需要对应维护线的厂商修复。 Arista 另列 EOS 对其中三项漏洞的修复版本。
-splash: 未修补且启用了 HTTP/2、HTTP/3、解析子请求、邮件代理或所列 TLS/stream 配置的 nginx/NGINX Plus。
+summary: nginx 1.30.7 和 1.31.9 修复新的十项 CVE。五项内存安全漏洞可在特定 HTTP/2、HTTP/3、解析器或邮件配置下导致 worker 权限代码执行。研究人员已展示利用，但 CERT-EU 尚未报告真实攻击。Plus 需要对应维护线的厂商修复。Arista 另列 EOS 对其中三项漏洞的修复版本。
+splash: 未修补且启用了 HTTP/2、HTTP/3、解析子请求、邮件代理或所列 TLS/stream 配置的 nginx/NGINX Plus，以及受影响的 Arista 设备。
 wipe: 开源版升级至 1.30.7/1.31.9 或已确认的发行版回补；Plus 使用对应修复，并替换运行中的二进制及旧 worker。
 inTheWildNote: 研究人员已展示代码执行；CERT-EU 尚未报告在野利用。
 cves:
@@ -76,7 +76,7 @@ checklist:
   - title: 结合日志及进程执行判断是否遭入侵
     hint: 查看配置中的错误日志（常见位置 /var/log/nginx/error.log），排查 worker 退出、signal 11、segfault 及 core dump。结合持续高入站低出站连接、重复 TLS 连接、接收字节远超已记录请求长度等迹象。Xint 提供可选 h2_hunt 格式及 /var/log/nginx/h2-hunt.log；现在添加无法还原旧流量。按 worker UID 和父 PID 复查 auditd 的 execve/execveat，寻找异常 /bin/sh、/bin/bash 等程序；同 UID 的应用及崩溃也可能正常。命中本身不能证明入侵，新启用日志没有记录也不能排除更早活动。
   - title: 核对所用 Arista 产品的公告
-    hint: 按 0231 号公告核对已安装版本与服务配置。将 EOS 升级至所在维护线列出的修复版本。对支持热修复的 EOS 版本，核对 Arista 公布的热修复 1.0.1 SHA-512 校验值，并为安装引发的 nginx 重启安排维护窗口。其他版本和产品应遵循对应指引，变更后验证管理访问。
+    hint: 按 0231 号公告核对已安装版本与服务配置。将 EOS 升级至所在维护线列出的修复版本。对支持热修复的 EOS 版本，核对 Arista 公布的热修复 1.0.1 SHA-512 校验值，并为安装或移除引发的 nginx 重启安排维护窗口。其他版本和产品应遵循对应指引，变更后验证管理访问。
 sources:
   - name: nginx.org 安全公告
     says: 列出十一月十项漏洞、上游范围及修复版本。
@@ -126,6 +126,6 @@ sources:
 
 ## Arista 设备
 
-Arista 0231 号公告涵盖其不同产品线中的 CVE-2026-123007、CVE-2026-123633 和 CVE-2026-118899。各产品的受影响版本及服务前提不同。对 EOS，前两项涉及 HTTP/2 管理服务。CVE-2026-118899 涉及允许 TLS 1.3 的 HTTPS 服务。Arista 表示尚未发现客户网络出现恶意利用。
+Arista 0231 号公告涵盖其不同产品线中的 CVE-2026-123007、CVE-2026-123633 和 CVE-2026-118899。各产品的受影响版本及服务前提不同。对 EOS，Arista 指出前两项 HTTP/2 漏洞要求 HTTP 服务端已启用且可访问，同时至少启用一项基于 HTTP 的服务，例如 eAPI。CVE-2026-118899 要求 HTTPS 启用 TLS 1.3。Arista 表示，除非 SSL 配置文件加以限制，否则 EOS HTTP 服务端默认启用 TLS 1.3。Arista 表示尚未发现客户网络出现恶意利用。
 
 12 月 17 日的修订列出修复全部三项漏洞的 EOS 4.33.12M、4.34.10M、4.35.8M 和 4.36.4M。EOS 4.37.0 仍受影响，可安装热修复 1.0.1。该热修复仅适用于公告明列的其他版本。EOS 4.32.x 受 CVE-2026-118899 影响，公告未列修复版本或兼容热修复。适用时按 Arista 指引临时限制为 TLS 1.2，评估仅支持 TLS 1.3 的客户端并安排迁移。CloudVision、DANZ Monitoring Fabric、Multi Cloud Director、Converged Cloud Fabric 和 VeloCloud Orchestrator 应按 Arista 对应产品指引处置，EOS 版本及热修复不适用于这些产品。

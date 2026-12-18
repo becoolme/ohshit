@@ -10,7 +10,7 @@ tags:
   - TLS
   - F5
 summary: nginx 1.30.7 and 1.31.9 address a new ten-CVE batch. Five memory-safety flaws can lead to worker-level RCE in specific HTTP/2, HTTP/3, resolver or mail configurations. Researchers demonstrate exploitation, but CERT-EU reports no attacks in the wild. Plus needs matching vendor fixes. Arista lists separate EOS fixes for three CVEs.
-splash: Unpatched nginx/NGINX Plus with HTTP/2, HTTP/3, resolver subrequests, mail proxy or the listed TLS/stream configurations.
+splash: Unpatched nginx/Plus in the listed HTTP/2, HTTP/3, resolver, mail or TLS/stream configurations, plus affected Arista appliances.
 wipe: Upgrade OSS to 1.30.7/1.31.9 or confirmed distro backports; Plus needs its branch fix. Replace running binaries and old workers.
 inTheWild: no
 inTheWildNote: Researchers demonstrate RCE; CERT-EU reports no exploitation in the wild.
@@ -117,7 +117,7 @@ checklist:
   - title: Correlate logs and process execution before declaring compromise
     hint: Review configured error logs (commonly /var/log/nginx/error.log) for worker exits, signal 11/segfault and core dumps. Correlate long-lived high-inbound/low-outbound connections, repeated TLS connections and bytes received that greatly exceed logged request lengths. Xint gives an optional h2_hunt format and /var/log/nginx/h2-hunt.log; adding it now cannot reconstruct old traffic. Review auditd execve/execveat records by worker UID and parent PID for unexpected /bin/sh, /bin/bash or other programs; same-UID applications and crashes can be legitimate. A match alone does not prove compromise; absence of newly enabled logs does not clear earlier activity.
   - title: Check the advisory for your Arista product
-    hint: Match the installed version and service configuration to advisory 0231. Upgrade to the listed fix for the installed EOS train. For eligible EOS releases, verify Arista’s published SHA-512 checksum for hotfix 1.0.1 and schedule the nginx restart that installation causes. For other releases and products, follow the product-specific guidance and verify management access after the change.
+    hint: Match the installed version and service configuration to advisory 0231. Upgrade to the listed fix for the installed EOS train. For eligible EOS releases, verify Arista’s published SHA-512 checksum for hotfix 1.0.1 and schedule the nginx restart caused by installing or removing it. For other releases and products, follow the product-specific guidance and verify management access after the change.
 sources:
   - name: nginx.org security advisories
     url: https://nginx.org/en/security_advisories.html
@@ -205,6 +205,6 @@ Keep source boundaries visible. F5 says RCE requires ASLR disabled or bypassed; 
 
 ## Arista appliances
 
-Arista advisory 0231 covers CVE-2026-123007, CVE-2026-123633 and CVE-2026-118899 across its product lines. Each product has its own affected versions and service conditions. For EOS, the first two findings concern the HTTP/2 management server. CVE-2026-118899 concerns the HTTPS server when it allows TLS 1.3. Arista reports no known malicious exploitation on its customer networks.
+Arista advisory 0231 covers CVE-2026-123007, CVE-2026-123633 and CVE-2026-118899 across its product lines. Each product has its own affected versions and service conditions. For the two HTTP/2 findings on EOS, Arista requires an active, reachable HTTP server and at least one HTTP-based service such as eAPI. CVE-2026-118899 requires HTTPS with TLS 1.3 enabled. Arista says TLS 1.3 is enabled by default on the EOS HTTP server unless restricted by its SSL profile. Arista reports no known malicious exploitation on its customer networks.
 
 The December 17 revision lists EOS fixes 4.33.12M, 4.34.10M, 4.35.8M and 4.36.4M for all three findings. It lists EOS 4.37.0 as affected and eligible for hotfix 1.0.1. The same hotfix covers only the other releases explicitly listed in the advisory. EOS 4.32.x is listed as affected by CVE-2026-118899 and has no fix or compatible hotfix listed there. Follow Arista’s temporary TLS 1.2 guidance when applicable, account for TLS 1.3-only clients, and plan migration. For CloudVision, DANZ Monitoring Fabric, Multi Cloud Director, Converged Cloud Fabric and VeloCloud Orchestrator, use Arista’s product-specific guidance. The EOS versions and hotfix do not apply to those products.
