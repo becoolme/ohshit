@@ -10,7 +10,7 @@ inTheWild: yes
 inTheWildNote: The bank confirmed abnormal queries and disclosure of customer identifiers.
 timeline:
   - date: Dec 13, 2026
-    title: Abnormal queries begin
+    title: Abnormal query attempts reported
     body: The bank reported abnormal query attempts that evening in Korea in an online banking add-on service.
   - date: Dec 14, 2026
     title: The bank identifies the incident
