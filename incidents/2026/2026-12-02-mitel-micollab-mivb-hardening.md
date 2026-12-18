@@ -102,7 +102,7 @@ checklist:
   - title: Hunt for the earlier MiCollab intrusion indicators
     hint: "CERT-FR lists 15 indicator entries, including network indicators 204[.]76[.]203[.]204, 204-76-203-204[.]sslip[.]io, hxxps://204[.]76[.]203[.]204/ and hxxps://204-76-203-204[.]sslip[.]io/. Use the complete Linux/Windows artifact, alias and SHA-256 lists in CERTFR-2026-ALE-018. A match alone does not prove compromise; preserve evidence and contact CERT-FR if found."
   - title: Investigate past exposure and preserve evidence
-    hint: Review unexpected conferences, account activity, system changes and network connections. If compromise is suspected, isolate the system, preserve logs and relevant evidence, and escalate to incident responders. US federal civilian agencies should check the December 21 deadline and seven forensic-triage flags in KEV.
+    hint: Review unexpected conferences, account activity, system changes and network connections. If compromise is suspected, isolate the system, preserve logs and relevant evidence, and escalate to incident responders. US federal civilian agencies should follow CISA’s forensic triage guidance for the seven flagged entries and meet the December 21 remediation deadline.
 sources:
   - name: Mitel MISA-2026-0015
     url: https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015
@@ -117,10 +117,14 @@ sources:
     url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
     says: Adds eight vulnerabilities on December 18 with seven forensic-triage flags and a December 21 deadline.
     primary: true
+  - name: CISA BOD 26-04 forensic triage guidance
+    url: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk
+    says: Explains evidence collection, containment and escalation for agencies responding to flagged entries.
+    primary: true
 ---
 
 Mitel first reported exploitation affecting MiCollab and MiVB SVI on December 2. It expanded hardening compatibility on December 10. Its December 17 revision named 15 CVEs and provided patches, confirming exploitation of eight. For MiVB SVI, this advisory lists CVE-2026-146868, which requires authentication. MiCollab also has flaws reachable without signing in and others that require a valid account, administrative privileges or local access. The vendor’s assessment covers supported releases.
 
-On December 18 CISA listed the eight CVEs Mitel confirmed exploited. CVE-2026-146879 is the only one in this batch without a forensic-triage flag. CISA lists ransomware use as unknown and gives no victim count.
+On December 18 CISA listed the eight CVEs Mitel confirmed exploited: CVE-2026-146857, CVE-2026-146859, CVE-2026-146868, CVE-2026-146879, CVE-2026-146888, CVE-2026-155111, CVE-2026-155112 and CVE-2026-155117. CVE-2026-146879 is the only one in this batch without a forensic-triage flag. CISA lists ransomware use as unknown and gives no victim count.
 
 MiCollab 10.3 HF1 (10.3.0.105) includes the earlier MISA-2026-0012 fixes. The earlier advisory’s patch does not replace this upgrade. CERT-FR’s artifacts come from the earlier conferencing investigations and do not establish indicators for every CVE here. Apply hardening in KB000129466 after updating and investigate exposure that preceded the upgrade.
