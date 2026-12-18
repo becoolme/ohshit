@@ -53,10 +53,14 @@ sources:
     url: https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/51xxx/CVE-2026-51936.json
     says: Identifies the separate SQLCipher component flaw and its fixed library version.
     primary: true
+  - name: WeChat official downloads
+    url: https://www.wechat.com/
+    says: Provides official Android download options.
+    primary: true
 ---
 
 Citizen Lab found logs on a server it linked to spyware vendor Candiru showing launches of the BADFRIEND attack against phone numbers in Israel, Finland, China and Yemen. The researchers assess that the particular server may have been used for development, testing or demonstrations. The logs do not establish who controlled the numbers or whether those devices were successfully infected. The report provides no total victim count.
 
 Users did not need to accept a friend request or tap a link. Opening or bringing WeChat to the foreground was sufficient user activity for the attack the researchers reproduced, subject to app and account state. Their reproduction reached execution with the Android app’s privileges. They did not recover the later stages or establish broader device privileges. The report does not establish an iOS impact.
 
-The researchers found multiple server-side and Android client flaws. One involved SQLCipher, for which CVE-2026-51936 was fixed upstream in 4.15.0. WeChat users need the patched Android app. Tencent’s server fixes and the regular 8.0.80 release address the known route, and users should install the latest official update.
+The researchers found multiple server-side and Android client flaws. One involved SQLCipher, for which CVE-2026-51936 was fixed upstream in 4.15.0. WeChat users need the patched Android app. Tencent’s server fixes and the regular 8.0.80 release address the known route. Use the [official download page](https://www.wechat.com/) or an official app store to update. The download page does not establish which version is installed on your device.
