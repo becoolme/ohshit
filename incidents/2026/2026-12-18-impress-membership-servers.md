@@ -4,7 +4,7 @@ level: 3
 date: 2026-12-18
 tags: [Impress Holdings, publishing, data breach]
 summary: Impress Holdings confirmed unauthorized access to membership infrastructure and suspended three membership sites. Member IDs, hashed passwords, contact details and purchase history may be affected. The company has not confirmed how many people are affected.
-splash: Members of Club Impress, Club Yamakei and Rittor Music whose accounts were stored on the affected servers.
+splash: Members of Club Impress, Club Yamakei and Rittor Music whose accounts may be affected by the membership server intrusion.
 wipe: Change reused passwords on other services and check Impress Holdings’ official recovery and account guidance.
 inTheWild: "yes"
 inTheWildNote: Impress confirmed unauthorized access and is investigating potential data exposure.
@@ -19,7 +19,7 @@ checklist:
   - title: Protect other accounts that share your membership password
     hint: Change reused passwords through those services’ official sites and enable MFA where supported. Follow official instructions to update your affected membership account when its service is available.
   - title: Verify unexpected membership or order messages
-    hint: Check Impress Holdings’ official notice for current support and service status. Avoid links and attachments in unsolicited messages that mention familiar membership or purchase details.
+    hint: Check Impress Holdings’ official notice for current support and service status. The published support channels are email and the corporate website. Avoid links and attachments in unsolicited messages that mention familiar membership or purchase details.
 sources:
   - name: Impress Holdings preliminary incident disclosure
     url: https://www.impressholdings.com/pdf.php?neid=950
