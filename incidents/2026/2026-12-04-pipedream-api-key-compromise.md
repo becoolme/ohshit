@@ -2,9 +2,9 @@
 title: Pipedream confirms end-user API-key compromise; Perplexity disables affected connectors
 level: 4
 date: '2026-12-04'
-updated: '2026-12-08'
+updated: '2026-12-18'
 tags: [Pipedream, Perplexity, API keys, supply chain]
-summary: Pipedream reports Dec 2 dev/code access and Dec 3 invitation-flaw key theft/third-party calls. Connect is estimated Dec 12 01:00 UTC; Workflows timing is pending. Inbound events are accepted, but delivery remains paused. OAuth Heartbeat resumed; Perplexity Slack restored after key access; Pipedream connectors remain off. Rotate affected static keys.
+summary: Pipedream reported development-environment access and later theft of some static API keys through a workspace invitation flaw. Connect is back. Pipedream restored the export tool and retired Workflows ahead of schedule. Rotate affected static keys.
 splash: End users whose API keys were stored through affected Pipedream customer integrations, including Perplexity Computer connectors.
 wipe: Rotate static API keys supplied through affected connectors at their issuing services; verify notices and review credential activity.
 inTheWild: 'yes'
@@ -57,13 +57,27 @@ timeline:
 - date: Dec 8, 2026, 20:46 UTC
   title: Connect estimate moves to December 11 PST; Workflows timing separate
   body: Pipedream now estimates Connect availability by December 11 at 17:00 PST, or December 12 at 01:00 UTC. It will update Workflows timing separately, superseding the earlier within-24-hours estimate. Additional architectural and feature hardening and validation extended recovery; the provider remains confident the exploited issues were remediated. This is an estimate, not restored service or completed credential revocation.
+- date: Dec 10, 2026, 18:48 UTC
+  title: Pipedream reports precautionary revocation
+  body: Pipedream revoked Connect API client secrets and Pipedream user API keys. It reports no evidence that either group was compromised in this attack.
+- date: Dec 10, 2026, 22:27 UTC
+  title: Connect returns
+  body: The vendor reports Connect available and directs customers using client-secret authentication to rotate. Some integrations are still unavailable or require extra configuration.
+- date: Dec 14, 2026
+  title: Perplexity closes its third-party connector status incident
+  body: Its resolution notice gives no details on whether individual Pipedream-powered connectors were re-enabled.
+- date: Dec 18, 2026, 00:06 UTC
+  title: Pipedream restores Workflows exports and retires Workflows
+  body: The vendor says the export tool is back, brings forward Workflows retirement from March 31, 2027 and says it emailed Workflows customers with next steps.
 checklist:
 - title: Rotate affected static keys at their issuing services
   hint: Perplexity explicitly urges immediate rotation of static API keys connected through Pipedream-powered connectors. Use the issuing provider’s official credential controls to revoke/replace those keys, then update legitimate consumers. Disabling a connector does not invalidate a copied key. Pipedream is asking vendors to revoke affected end-user keys; do not assume the request means revocation is already complete.
 - title: Verify notices and review credential use
   hint: Check your established Pipedream or Perplexity account/contact route. Pipedream contacted affected customers; Perplexity says it contacted all customers with affected credentials. As defensive follow-up, review issuing-service audit logs for unexpected key use and escalate findings to that provider. Pipedream asks its customers to notify impacted end users and is contacting vendors with known impact. If you operate an affected integration, reconcile your vendor notice with the end-user keys you stored, notify those users through established channels and confirm issuing-provider revocation. No public hunting indicators are supplied.
-- title: Confirm recovery before resuming dependent work
-  hint: Follow the original incident pages below. Pipedream’s December 8 20:46 UTC notice replaces its earlier estimates with Connect by December 12 01:00 UTC and a separate Workflows timing update. Its 04:32 UTC notice had put timing under review and promised an update by December 8 at 12:00 PST (20:00 UTC), not restoration by that deadline. The earlier Connect December 9 01:00 UTC and Workflows within 24 hours targets are historical, superseded estimates. Confirm actual availability before retrying failed jobs under your normal recovery process. OAuth Heartbeat has resumed, so requests from Pipedream systems can be expected; this does not make every request benign or establish key revocation. Perplexity’s Pipedream connectors remain disabled; Slack has a separate recovery procedure. Core web/app Computer service remains available. Pipedream’s 20:42 UTC update says internal services enabling Connect usage reporting and trace logging have resumed; use available records alongside issuing-provider audit logs, without assuming a complete historical record or full Connect recovery. Its December 7 04:19 UTC update added action-execution backend recovery and then retained the full-service targets; the later December 8 notice puts those estimates under review, so wait for explicit availability before resuming dependent work. The December 7 18:20 UTC notice says trigger-invocation/emission backends began coming up on December 6 at 03:12 UTC, but events are not yet being emitted to subscribed webhooks. Do not treat backend startup as webhook delivery or use it as a reason to replay tasks before checking the recovery notice and your downstream state. The December 8 17:38 UTC update says inbound events are now accepted after additional services began coming up at 15:58 UTC, but subscribed webhooks and workflows still receive no events. Verify delivery and downstream state before replaying; the notice gives no retention or replay guarantee. The December 8 20:46 UTC notice supersedes the earlier recovery estimates; Connect is now targeted for December 11 17:00 PST (December 12 01:00 UTC), and Workflows timing will be announced separately. Do not carry forward the old within-24-hours assumption or treat the provider’s remediation confidence as a completed key-revocation notice.
+- title: Replace Pipedream credentials and verify integrations
+  hint: In workspace API Clients, choose Rotate secret for each Connect client that authenticates with a secret and replace PIPEDREAM_CLIENT_SECRET wherever that client runs. For the legacy REST API, regenerate your user key in account settings and deploy the replacement. When the CLI is available, run pd login for each named profile with pd login -p <profile>, or update api_key in its config. Connect clients using private-key JWT need no rotation for this revocation. Check the restoration guide for app restrictions. Review the Connect proxy if your integration used include_credentials.
+- title: Export Workflows and reconcile missing or undelivered events
+  hint: Download the ZIP for each project using the vendor export tool and check manifest.json for warnings and skips. Rebuild on your replacement platform, reconnect accounts and enter fresh credentials. Check upstream delivery logs for events missed December 4–8. For later webhook-trigger events received but undelivered by Pipedream, use the list trigger events endpoint. Each deployed trigger retains up to its last 100 events for up to 30 days. Check downstream state before replaying to avoid duplicate processing.
 - title: Restore Slack workspace access through Perplexity’s documented steps
   hint: If Computer is unresponsive, a Slack admin should reinstall from https://www.perplexity.ai/rest/slackbot/install. Reinstallation does not restore channel membership. For one channel, use /invite @Computer, add it through the channel apps tab, or mention @Computer in a task and approve Slack’s prompt. For multiple channels, send !restore-channels as the entire message in a direct message with Computer, wait for its channel list and estimate, then reply OK or specify exclusions; no channels are added before your reply. It adds up to 30 per minute and reports successes/failures. Each person must run this for their own channels with Slack connected under Perplexity Connectors. Sign in again or reconnect Slack in connector settings if prompted. Continue affected-key rotation separately.
 sources:
@@ -87,6 +101,18 @@ sources:
   url: https://status.pipedream.com/incidents/b0z0nrj3gdk9
   primary: true
   says: The 20:46 UTC notice moves the Connect estimate to December 11 17:00 PST and separates Workflows timing. Architecture/feature improvements and validation extended the schedule; confidence in remediating exploited issues does not announce restored service. Same provider history as its earlier notices.
+- name: Pipedream December 18 status record
+  url: https://status.pipedream.com/api/v2/incidents/b0z0nrj3gdk9.json
+  primary: true
+  says: Structured incident history dates Connect recovery, credential revocation, export restoration and early Workflows retirement.
+- name: Pipedream service restoration guide
+  url: https://pipedream.com/docs/service-restoration
+  primary: true
+  says: Documents credential rotation, app restrictions and trigger-event recovery.
+- name: Pipedream Workflows export guide
+  url: https://pipedream.com/docs/workflows/export-workflows
+  primary: true
+  says: Documents project exports, manifest warnings and what the ZIP omits.
 ---
 
 Perplexity confirms malicious use of integration credentials. Pipedream confirms keys of end users of a subset of customers were compromised; neither customer nor end-user totals are given. Its broad outage-component list is not a list of proven credential thefts.
@@ -116,3 +142,9 @@ At **04:32 UTC on December 8**, Pipedream reported additional complexity in reme
 At **17:38 UTC on December 8**, Pipedream reported that additional services for deployed triggers began coming up at **15:58 UTC**. It is now **accepting inbound events from integrated applications**, but is **not yet emitting those events to subscribed webhooks or workflows**. This is partial recovery, not end-to-end trigger delivery, a guarantee of event retention or replay, a new recovery deadline or completed credential revocation. The promised 20:00 UTC timing update remains separate; continue affected-key rotation and verify downstream state before replaying work.
 
 At **20:46 UTC on December 8**, Pipedream replaced its earlier Connect estimate with **December 11 at 17:00 PST (December 12 at 01:00 UTC)**. It will announce **Workflows timing separately**; the earlier expectation of Workflows within 24 hours of Connect is no longer the current plan. The provider attributes the extended schedule to further architecture and feature improvements and validation, while remaining confident the exploited issues were remediated. This updates its timing guidance, not completed recovery, subscribed event delivery or revocation of every copied static key. Continue key rotation and confirm availability before resuming work.
+
+**Connect and credential recovery.** Pipedream announced Connect availability at 22:27 UTC on December 10, ahead of its prior estimate. It revoked Connect API client secrets and Pipedream user API keys as a precaution and reported no evidence that these two credential types were compromised in this attack. Connect clients that authenticate with private-key JWT do not need to rotate for this revocation. Independently, rotate static keys supplied through affected connectors at their issuing services. Perplexity marked its third-party connector incident resolved on December 14. Its resolution message gives no connector-by-connector restoration details.
+
+**Workflows exports and migration.** Pipedream’s December 18 update at 00:06 UTC restored the [Workflows export tool](https://connect.pipedream.com/@/workflows-export) and brought forward Workflows retirement from March 31, 2027. The earlier sunset guide described workflows running through March. The December 18 incident notice supersedes that runtime schedule. Pipedream says it emailed Workflows customers with next steps. Exports describe deployed workflows. Reconnect accounts and enter fresh credentials on the replacement platform because the export omits secret values, connected-account credentials and OAuth tokens.
+
+**Delivery reconciliation.** The restoration guide says inbound events did not reach Pipedream from approximately December 4 at 17:03 UTC through December 8 at 16:00 UTC. Check the originating apps’ delivery logs. Later events received by deployed webhook triggers are not replayed automatically. Retrieve retained events for each trigger.

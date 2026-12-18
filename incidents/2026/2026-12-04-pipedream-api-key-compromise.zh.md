@@ -1,7 +1,7 @@
 ---
 title: Pipedream 确认终端用户 API 密钥泄露，Perplexity 停用相关连接器
 tags: [Pipedream, Perplexity, API 密钥, 供应链]
-summary: Pipedream 报告 12 月 2 日开发环境／代码遭访问、12 月 3 日邀请漏洞导致密钥被盗并遭用于第三方调用。Connect 现预计于 12 月 12 日 01:00 UTC 恢复，Workflows 时间另行通知。已接收传入事件，但订阅端投递仍暂停。OAuth Heartbeat 已恢复；Perplexity 确认 Slack 密钥遭访问后已恢复 Slack，Pipedream 连接器仍停用；应轮换受影响静态密钥。
+summary: Pipedream 在开发环境遭入侵后，又遭遇工作区邀请漏洞利用，部分用户的静态 API 密钥被盗。Connect 已恢复；Pipedream 恢复了导出工具，并提前停用 Workflows。通过受影响连接器提交过静态密钥的用户仍应轮换这些密钥。
 splash: 通过受影响 Pipedream 客户集成保存 API 密钥的终端用户，包括 Perplexity Computer 连接器用户。
 wipe: 在密钥签发服务中轮换通过受影响连接器提交的静态 API 密钥，核实通知并检查凭据活动。
 inTheWildNote: Perplexity 检测到存放在 Pipedream 的静态密钥被恶意使用。
@@ -53,13 +53,27 @@ timeline:
 - date: 2026年12月8日 20:46 UTC
   title: Connect 估计延至 PST 12 月 11 日，Workflows 时间另行通知
   body: Pipedream 现预计 Connect 于 12 月 11 日 17:00 PST，即 12 月 12 日 01:00 UTC 可用；Workflows 时间另行通知，此前随后 24 小时内的估计已被替代。额外架构、功能加固及验证延长了恢复过程；提供商仍认为被利用的问题已处置。这是估计，不代表服务恢复或凭据撤销完成。
+- date: 2026年12月10日 18:48 UTC
+  title: Pipedream 报告已预防性吊销凭据
+  body: Pipedream 吊销了 Connect API 客户端密钥和 Pipedream 用户 API 密钥。公司称未发现这两类凭据在此次攻击中遭泄露的证据。
+- date: 2026年12月10日 22:27 UTC
+  title: Connect 恢复
+  body: Pipedream 宣布 Connect 已可用，要求使用客户端密钥认证的客户轮换凭据。部分集成仍不可用或需要额外配置。
+- date: 2026年12月14日
+  title: Perplexity 将第三方连接器状态事件标为已解决
+  body: 结案通知未说明各个由 Pipedream 提供支持的连接器是否重新启用。
+- date: 2026年12月18日 00:06 UTC
+  title: Pipedream 恢复 Workflows 导出并停用 Workflows
+  body: 公司宣布恢复导出工具，将 Workflows 的停用时间从 2027 年 3 月 31 日提前，并称已发邮件告知 Workflows 客户后续步骤。
 checklist:
 - title: 在签发服务中轮换受影响的静态密钥
   hint: Perplexity 明确要求立即轮换通过 Pipedream 连接器提交的静态 API 密钥。使用签发服务的官方凭据管理功能吊销和替换密钥，再更新合法使用方。停用连接器不会使已复制的密钥失效。Pipedream 正要求供应商吊销受影响终端用户密钥；不能把提出要求视为吊销已完成。
 - title: 核实通知并检查凭据使用记录
   hint: 使用既有 Pipedream 或 Perplexity 账户及联系渠道核实。Pipedream 已联系受影响客户；Perplexity 称已联系所有凭据受影响的客户。作为防御性后续措施，检查签发服务审计日志中异常的密钥使用，并向该服务报告发现。Pipedream 要求客户通知受影响终端用户，并正联系已知受影响供应商。若你运营相关集成，应将厂商通知与保存的终端用户密钥逐一核对，通过既有渠道通知用户，并确认签发服务已吊销密钥。未提供公开排查指标。
-- title: 确认恢复后再恢复依赖任务
-  hint: 跟踪下方原始事件页面。Pipedream 在 12 月 8 日 20:46 UTC 通知中取代此前估计，Connect 现以 12 月 12 日 01:00 UTC 为目标，Workflows 时间另行通知。04:32 UTC 通知曾因额外修复复杂性重新评估时间，并承诺于 12 月 8 日 12:00 PST（20:00 UTC）前公布进度，不是承诺届时恢复。此前 Connect 12 月 9 日 01:00 UTC、Workflows 随后 24 小时的目标已成为被取代的历史估计。应确认实际可用后，再按正常恢复流程重试失败任务。OAuth Heartbeat 已重启，来自 Pipedream 系统的请求可能是预期活动，但不代表所有请求均正常或密钥已吊销。Perplexity 的 Pipedream 连接器仍停用，Slack 则有独立恢复流程。网页及应用中的 Computer 核心服务仍可用。Pipedream 的 20:42 UTC 更新称，支持 Connect 用量报告和追踪日志的内部服务已重启；可将现有记录与密钥签发服务审计日志结合检查，但不能假定历史记录完整或 Connect 已全面恢复。12 月 7 日 04:19 UTC 更新补充操作执行后端恢复，当时维持全面恢复目标；后来的 12 月 8 日通知使这些估计进入重新评估，应等待明确可用通知后再恢复依赖任务。 12 月 7 日 18:20 UTC 公告称，触发器调用／事件发出后端于 12 月 6 日 03:12 UTC 开始上线，但仍未向订阅 webhook 发出事件。不能将后端启动视为 webhook 已交付，也不能据此在核实恢复公告及下游状态前重放任务。 12 月 8 日 17:38 UTC 更新称，15:58 UTC 起启动更多服务后，现已接收传入事件，但订阅的 webhook 和工作流仍收不到事件。重放前应核实投递及下游状态；该通知没有事件保留或重放保证。 12 月 8 日 20:46 UTC 通知取代此前恢复估计，Connect 现以 12 月 11 日 17:00 PST（12 月 12 日 01:00 UTC）为目标，Workflows 时间另行公布。不要沿用此前随后 24 小时内的假设，也不要将提供商的处置信心视为密钥撤销完成。
+- title: 更新 Pipedream 凭据并核对集成状态
+  hint: 在工作区的 API Clients 页面为使用客户端密钥认证的 Connect 客户端选择 Rotate secret，并在使用该客户端的每个环境中替换 PIPEDREAM_CLIENT_SECRET。旧版 REST API 用户需在账户设置中重新生成用户 API 密钥并替换旧值。CLI 可用后运行 pd login，每个命名配置分别运行 pd login -p <profile>，也可手工替换配置中的 api_key。使用私钥 JWT 的 Connect 客户端无需为此次吊销轮换。核对恢复指南中的应用限制。依赖 include_credentials 的应用应检查能否改用 Connect 代理。
+- title: 导出 Workflows，并核对漏收或未投递的事件
+  hint: 通过供应商提供的导出工具逐个项目下载 ZIP，检查 manifest.json 的警告和跳过项，然后在替代平台重建工作流、重新连接账户并输入新凭据。向事件源查询 12 月 4 日至 8 日间未到达的事件。对于此后由 webhook 触发器收到但未自动投递的事件，调用列出触发器事件的端点。每个触发器最多保留最近 100 条、最长 30 天。重放前核对下游状态，避免重复处理。
 - title: 按 Perplexity 完整指引恢复 Slack 工作区访问
   hint: 若 Computer 无响应，由 Slack 管理员通过 https://www.perplexity.ai/rest/slackbot/install 重装。重装不会恢复频道成员关系。恢复单个频道时，可用 /invite @Computer、从频道应用标签添加，或在任务中提及 @Computer 后批准 Slack 提示。恢复多个频道时，在与 Computer 的私信中仅发送 !restore-channels，等待频道列表及预计耗时，再回复 OK 或说明排除哪些频道；回复前不会添加频道。系统每分钟最多添加 30 个频道，并报告成功及失败情况。每个人需自行恢复其所属频道，且须在 Perplexity 的 Connectors 下连接 Slack。若提示，应重新登录或在连接器设置中重新连接 Slack。受影响密钥仍需另行轮换。
 sources:
@@ -73,6 +87,12 @@ sources:
   says: 17:38 UTC 发布；15:58 UTC 起启动更多已部署触发器服务，现接收应用传入事件，但向订阅 webhook 和工作流发送事件仍暂停。与首项来源属于同一提供商及事件记录；未给出新恢复期限或保留／重放保证。
 - name: Pipedream 12 月 8 日修订恢复估计
   says: 20:46 UTC 通知将 Connect 估计改为 12 月 11 日 17:00 PST，Workflows 时间另行通知。架构／功能改进及验证延长时间表；认为已处置被利用的问题，不等于已恢复服务。与此前通知属于同一提供商事件记录。
+- name: Pipedream 12 月 18 日状态记录
+  says: 结构化事件记录注明 Connect 恢复、凭据吊销、Workflows 导出恢复及提前停用的时间。
+- name: Pipedream 服务恢复指南
+  says: 说明凭据轮换、应用限制和触发器事件的补救措施。
+- name: Pipedream Workflows 导出指南
+  says: 说明按项目导出、清单警告以及不会随 ZIP 导出的内容。
 ---
 
 Perplexity 确认集成凭据遭恶意使用。Pipedream 确认部分客户的终端用户密钥被攻破，未公布客户或终端用户人数。大范围的故障组件清单不能视为已证实的凭据窃取清单。
@@ -102,3 +122,9 @@ Perplexity 的 **12 月 6 日 18:01 UTC** Slack 通知称，Slack 已于美国�
 **12 月 8 日 17:38 UTC**，Pipedream 报告自 **15:58 UTC** 起启动更多已部署触发器服务，现已**接收集成应用传入的事件**，但**尚未向订阅的 webhook 或工作流发送这些事件**。这是部分恢复，不代表触发器已端到端投递、保证事件保留或重放、公布新恢复期限，或已完成凭据撤销。承诺在 20:00 UTC 前提供的时程更新是另一事项；仍应轮换受影响密钥，并在重放任务前核实下游状态。
 
 **12 月 8 日 20:46 UTC**，Pipedream 将此前 Connect 估计改为 **12 月 11 日 17:00 PST（12 月 12 日 01:00 UTC）**，并称 **Workflows 时间另行通知**；此前 Connect 后 24 小时内恢复 Workflows 的预期已不是当前计划。提供商称进一步架构及功能改进与验证延长了时间表，同时仍认为被利用的问题已处置。这是时间指引更新，不代表恢复完成、订阅事件已投递或每项被复制静态密钥已撤销。应继续轮换密钥，并确认实际可用后再恢复任务。
+
+**Connect 与凭据恢复：** Pipedream 于 12 月 10 日 22:27 UTC 宣布 Connect 已恢复，早于此前预计时间。公司出于预防吊销了 Connect API 客户端密钥和 Pipedream 用户 API 密钥，并称未发现这两类凭据在此次攻击中遭泄露的证据。使用私钥 JWT 认证的 Connect 客户端无需为此次吊销轮换。仍需在各签发服务轮换经受影响连接器提交的静态密钥。Perplexity 于 12 月 14 日将其第三方连接器状态事件标为已解决，但结案通知未说明各个 Pipedream 连接器是否重新启用。
+
+**Workflows 导出与迁移：** Pipedream 于 12 月 18 日 00:06 UTC 宣布恢复 [Workflows 导出工具](https://connect.pipedream.com/@/workflows-export)，将 Workflows 的停用时间从 2027 年 3 月 31 日提前。此前的停用说明称工作流会运行到 3 月底，实际恢复安排以最新事件公告为准。公司称已向 Workflows 客户发送后续步骤。导出文件保存已部署工作流的结构。迁移时需重新连接账户并输入新凭据，因为导出不含密钥值、已连接账户的凭据或 OAuth 令牌。
+
+**补查投递：** 恢复指南称，约从 12 月 4 日 17:03 UTC 到 12 月 8 日 16:00 UTC，传入事件未到达 Pipedream。应查事件源的投递记录。之后由 webhook 触发器收到的事件不会自动补发，可按触发器查询仍保留的事件。
