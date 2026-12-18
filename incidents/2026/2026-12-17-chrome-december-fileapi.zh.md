@@ -38,20 +38,20 @@ cves:
   description: Google 定级为中危。桌面稳定版和扩展稳定版公告均列出。
 - name: 滚动组件授权错误
   description: Google 定级为低危。桌面稳定版和扩展稳定版公告均列出。
-- name: 扩展稳定版修复 121185
-  description: Google 定级为高危。扩展稳定版公告列出编号及严重程度。
-- name: 扩展稳定版修复 130982
-  description: Google 定级为高危。扩展稳定版公告列出编号及严重程度。
-- name: 扩展稳定版修复 153128
-  description: Google 定级为高危。扩展稳定版公告列出编号及严重程度。
-- name: 扩展稳定版修复 153232
-  description: Google 定级为高危。扩展稳定版公告列出编号及严重程度。
-- name: 扩展稳定版修复 153233
-  description: Google 定级为高危。扩展稳定版公告列出编号及严重程度。
-- name: 扩展稳定版修复 153311
-  description: Google 定级为高危。扩展稳定版公告列出编号及严重程度。
-- name: 扩展稳定版修复 121189
-  description: Google 定级为低危。扩展稳定版公告列出编号及严重程度。
+- name: 画中画释放后使用
+  description: Google 定级为高危。此前已在桌面稳定版披露。12 月 17 日扩展稳定版列出此项修复。
+- name: 地址栏授权错误
+  description: Google 定级为高危。此前已在桌面稳定版披露。12 月 17 日扩展稳定版列出此项修复。
+- name: 侧边栏释放后使用
+  description: Google 定级为高危。此前已在桌面稳定版披露。12 月 17 日扩展稳定版列出此项修复。
+- name: Tint 缓冲区溢出
+  description: Google 定级为高危。此前已在桌面稳定版披露。12 月 17 日扩展稳定版列出此项修复。
+- name: Canvas 释放后使用
+  description: Google 定级为高危。此前已在桌面稳定版披露。12 月 17 日扩展稳定版列出此项修复。
+- name: 绘制组件跨源信息泄露
+  description: Google 定级为高危。此前已在桌面稳定版披露。12 月 17 日扩展稳定版列出此项修复。
+- name: 浏览器组件释放后使用
+  description: Google 定级为低危。此前已在桌面稳定版披露。12 月 17 日扩展稳定版列出此项修复。
 fixed:
 - product: Windows 和 macOS Chrome 桌面稳定版
   status: Google 推送 .112 和 .113
@@ -86,8 +86,14 @@ sources:
   says: 确认严重的 FileAPI 漏洞及特制网页这一触发前提。
 - name: Google 桌面 Chrome 更新指引
   says: 介绍版本检查、更新及重启 Chrome 的步骤。
+- name: Google 12 月 15 日桌面稳定版公告
+  says: 列出扩展稳定版于 12 月 17 日补入的四个稳定版已披露漏洞。
+- name: Google 11 月 3 日桌面稳定版公告
+  says: 此前披露画中画和浏览器组件的两项修复。
+- name: Google 11 月 17 日桌面稳定版公告
+  says: 此前披露地址栏授权修复。
 ---
 
 Google 于 12 月 17 日发布的桌面稳定版包含 **16 项修复**。Google 将 CVE-2026-155242 定级为严重。其 CVE 记录称，受影响的版本处理特制网页时，可能在浏览器沙箱外执行代码。防护取决于浏览器当前运行的版本，应在重启后核对版本。
 
-Windows 和 macOS 稳定版接收 **159.0.8154.112 或 .113**。Linux 稳定版和 Android 接收 **159.0.8154.112**。Windows 和 macOS 扩展稳定版 **156.0.8078.159** 单独列出 **17 项修复**。两份桌面公告均列出其中 10 个漏洞，包括严重的 FileAPI 漏洞。请按各自发布渠道核对公告及已安装的版本。Google 的发布公告未报告漏洞遭在野利用。
+Windows 和 macOS 稳定版接收 **159.0.8154.112 或 .113**。Linux 稳定版和 Android 接收 **159.0.8154.112**。Windows 和 macOS 扩展稳定版 **156.0.8078.159** 单独列出 **17 项修复**。两份桌面公告均列出其中 10 个漏洞，包括严重的 FileAPI 漏洞。扩展稳定版另列出的七项修复此前已在桌面稳定版披露，其中四项见 [12 月 15 日更新](/zh/incidents/chrome-159-security/)。请按各自发布渠道核对公告及已安装的版本。Google 的发布公告未报告漏洞遭在野利用。

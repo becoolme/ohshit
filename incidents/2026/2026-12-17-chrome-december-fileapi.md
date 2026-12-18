@@ -58,26 +58,26 @@ cves:
   name: Scroll authorization error
   description: Google severity is Low. Listed for desktop Stable and Extended Stable.
 - id: CVE-2026-121185
-  name: Extended Stable fix 121185
-  description: Google severity is High. Listed for Extended Stable. Google’s release note gives the CVE and severity.
+  name: Picture-in-Picture use-after-free
+  description: Google severity is High. Previously disclosed for desktop Stable and listed in the December 17 Extended Stable release.
 - id: CVE-2026-130982
-  name: Extended Stable fix 130982
-  description: Google severity is High. Listed for Extended Stable. Google’s release note gives the CVE and severity.
+  name: Address bar authorization error
+  description: Google severity is High. Previously disclosed for desktop Stable and listed in the December 17 Extended Stable release.
 - id: CVE-2026-153128
-  name: Extended Stable fix 153128
-  description: Google severity is High. Listed for Extended Stable. Google’s release note gives the CVE and severity.
+  name: SidePanel use-after-free
+  description: Google severity is High. Previously disclosed for desktop Stable and listed in the December 17 Extended Stable release.
 - id: CVE-2026-153232
-  name: Extended Stable fix 153232
-  description: Google severity is High. Listed for Extended Stable. Google’s release note gives the CVE and severity.
+  name: Tint buffer overflow
+  description: Google severity is High. Previously disclosed for desktop Stable and listed in the December 17 Extended Stable release.
 - id: CVE-2026-153233
-  name: Extended Stable fix 153233
-  description: Google severity is High. Listed for Extended Stable. Google’s release note gives the CVE and severity.
+  name: Canvas use-after-free
+  description: Google severity is High. Previously disclosed for desktop Stable and listed in the December 17 Extended Stable release.
 - id: CVE-2026-153311
-  name: Extended Stable fix 153311
-  description: Google severity is High. Listed for Extended Stable. Google’s release note gives the CVE and severity.
+  name: Paint cross-origin information leak
+  description: Google severity is High. Previously disclosed for desktop Stable and listed in the December 17 Extended Stable release.
 - id: CVE-2026-121189
-  name: Extended Stable fix 121189
-  description: Google severity is Low. Listed for Extended Stable. Google’s release note gives the CVE and severity.
+  name: Browser use-after-free
+  description: Google severity is Low. Previously disclosed for desktop Stable and listed in the December 17 Extended Stable release.
 fixed:
 - product: Chrome desktop Stable on Windows and macOS
   version: 159.0.8154.112
@@ -126,8 +126,20 @@ sources:
   url: https://support.google.com/chrome/answer/95414
   says: Describes how to check a version, update and relaunch Chrome.
   primary: true
+- name: Google December 15 desktop Stable release
+  url: https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_0515809033.html
+  says: Previously disclosed four of the fixes listed in Extended Stable on December 17.
+  primary: true
+- name: Google November 3 desktop Stable release
+  url: https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop.html
+  says: Previously disclosed the Picture-in-Picture and Browser fixes.
+  primary: true
+- name: Google November 17 desktop Stable release
+  url: https://chromereleases.googleblog.com/2026/11/stable-channel-update-for-desktop_01699533288.html
+  says: Previously disclosed the address bar authorization fix.
+  primary: true
 ---
 
 Google’s December 17 desktop Stable release contains **16 fixes**. It rates CVE-2026-155242 critical. Google’s CVE record says a crafted webpage can cause code execution outside the browser sandbox in an affected release. The runtime’s currently running build is the relevant protection boundary, so check the version after restarting.
 
-Windows and macOS Stable receive **159.0.8154.112 or .113**. Linux Stable and Android receive **159.0.8154.112**. Google lists **17 fixes** in the separate Windows and macOS Extended Stable release **156.0.8078.159**. Ten CVEs are listed in both desktop notices, including the critical FileAPI issue. Check each channel’s own release notes and installed version. Google’s release notices do not report active exploitation.
+Windows and macOS Stable receive **159.0.8154.112 or .113**. Linux Stable and Android receive **159.0.8154.112**. Google lists **17 fixes** in the separate Windows and macOS Extended Stable release **156.0.8078.159**. Ten CVEs are listed in both desktop notices, including the critical FileAPI issue. The seven other Extended Stable entries were published in prior desktop Stable releases. Four are from the [December 15 release](/incidents/chrome-159-security/). Check each channel’s own release notes and installed version. Google’s release notices do not report active exploitation.
