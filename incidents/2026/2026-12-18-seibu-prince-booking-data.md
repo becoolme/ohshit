@@ -4,7 +4,7 @@ level: 3
 date: 2026-12-18
 tags: [Seibu Prince, hospitality, data breach]
 summary: Seibu Prince Hotels Worldwide disclosed unauthorized access to a supplier’s booking system. About 1,800 reservations may be affected, with possible exposure of guest contact information, booking details, passport numbers and limited card data.
-splash: Guests whose reservations were affected in Seibu Prince’s outsourced booking system.
+splash: Guests whose reservations may have been exposed through Seibu Prince’s outsourced booking system.
 wipe: Verify booking and payment requests through the hotel or your original booking channel. Report suspicious contact or card activity.
 inTheWild: "yes"
 inTheWildNote: Seibu Prince confirmed unauthorized access to the supplier booking lookup function.
@@ -31,4 +31,4 @@ Seibu Prince Hotels Worldwide says a third party made unauthorized use of a rese
 
 Depending on what a guest registered, the data could include name, phone number, email address, postal address, booking number, property, stay dates, a passport or similar document number, cardholder name, expiration date and a masked card number. Seibu Prince reported no confirmed exposure of unmasked card numbers or misuse of personal information at disclosure.
 
-The supplier fixed the affected function and blocked the sources of unauthorized access. The group reported no further unauthorized access after those measures, notified Japan’s Personal Information Protection Commission and said it would contact affected guests individually where it had contact information.
+The supplier fixed the affected function and blocked the sources of unauthorized access. The group reported no further unauthorized access after those measures, notified Japan’s Personal Information Protection Commission and said it would notify potentially affected guests individually where it had contact information. For guests it cannot reach directly, the public notice serves as notification.
