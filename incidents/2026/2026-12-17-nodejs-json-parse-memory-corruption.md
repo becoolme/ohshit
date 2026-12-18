@@ -46,11 +46,17 @@ sources:
     says: Records the December 17 LTS release that includes the V8 backport.
     primary: true
   - name: OpenJS CVE record
-    url: https://www.cve.org/CVERecord?id=CVE-2026-143945
+    url: https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/143xxx/CVE-2026-143945.json
     says: Publishes the CVE, the Node.js 26 affected range and its CVSS 3.0 score of 9.8.
+    primary: true
+  - name: Red Hat product security assessment
+    url: https://access.redhat.com/security/cve/cve-2026-143945
+    says: Scores the flaw 8.1 using CVSS 3.1 and recommends restricting access to trusted clients while applying the fix.
     primary: true
 ---
 
-The Node.js project confirmed a use-after-free in the version of V8’s JSON parser bundled with Node.js 26. A service is remotely exposed when an attacker can submit JSON that the affected process parses. This includes services that use their framework’s JSON body parser. Catching a syntax error does not prevent memory corruption. The project reproduced remote code execution in a test application. The result depended on the build and deployment, while the crash risk extends beyond the setup tested. The vendor calls upgrading the only fix. Do not rely on exception handling or the presence of a reverse proxy.
+The Node.js project confirmed a use-after-free in the version of V8’s JSON parser bundled with Node.js 26. A service is remotely exposed when an attacker can submit JSON that the affected process parses. This includes services that use their framework’s JSON body parser. Catching a syntax error does not prevent memory corruption. The project reproduced remote code execution in a test application. The result depended on the build and deployment, while the crash risk extends beyond the setup tested. The vendor calls upgrading the only fix. Do not rely on exception handling or the presence of a reverse proxy. If you cannot upgrade immediately, Red Hat recommends limiting access to affected services to trusted clients.
 
 Node.js 26.15.1 includes the fix from V8. The Node.js notice also lists `27.0.0-alpha.0.4.0` as the fixed Node.js 27 prerelease, in addition to the 26.x range in the CVE record. Node.js 24 and 22 are unaffected by this issue.
+
+OpenJS scores the flaw 9.8 (CVSS 3.0). Red Hat rates it Important and scores it 8.1 (CVSS 3.1), citing the higher complexity of achieving code execution. Both assessments support prioritizing exposed applications.
