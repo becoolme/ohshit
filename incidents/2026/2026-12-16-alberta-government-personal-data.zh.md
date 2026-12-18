@@ -22,7 +22,7 @@ checklist:
 - title: 通过省政府网站核实通知
   hint: 自行打开 Alberta.ca。省政府表示，不会就此事件通过电话、邮件或短信索要社会保险号码、银行资料、密码或付款。
 - title: 检查账户并上报疑似冒用
-  hint: 查看交易记录，使用独立密码并启用两步验证。如有必要，联系银行及 Equifax Canada 或 TransUnion Canada 设置欺诈警报。疑似社会保险号码被冒用时联系 Service Canada，遇到诈骗可向当地警方或加拿大反诈骗中心报告。
+  hint: 查看交易记录，使用独立密码并启用两步验证。如有必要，联系银行及 Equifax Canada 或 TransUnion Canada 设置欺诈警报。疑似社会保险号码被冒用时联系 Service Canada，遇到诈骗可向当地警方或加拿大反诈骗中心（1-888-495-8501）报告。
 sources:
 - name: 阿尔伯塔省公开应对指南
   says: 列出可能受影响的数据类型及防护措施。
