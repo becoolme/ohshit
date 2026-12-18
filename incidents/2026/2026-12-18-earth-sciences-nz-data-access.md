@@ -27,6 +27,6 @@ sources:
     primary: true
 ---
 
-Earth Sciences New Zealand / Te Whatu Ao confirmed unauthorized access to data it held on December 17 and published a notice the next day. The institute took containment steps and notified New Zealand’s National Cyber Security Centre and police. It also notified the Office of the Privacy Commissioner because the data may include sensitive personal information.
+On December 17, Earth Sciences New Zealand / Te Whatu Ao confirmed unauthorized access to data held by the institute. It published a notice on December 18. The institute took containment steps and notified New Zealand’s National Cyber Security Centre and police. It also notified the Office of the Privacy Commissioner because the data may include sensitive personal information.
 
 The institute is reviewing what was accessed and which people or organisations may be affected. The notice gives no verified data categories, affected-person count, evidence of external copying or access route. The institute said it will issue updates or contact affected parties as the investigation progresses.
