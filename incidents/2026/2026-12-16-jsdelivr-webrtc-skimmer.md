@@ -1,11 +1,12 @@
 ---
 title: Reflectiz finds disguised WebRTC payment skimmer loaders on eight websites
-summary: Reflectiz confirmed malicious loaders on eight live sites. The scripts imitated popular libraries and were delivered from GitHub repositories via jsDelivr. The researchers did not assess checkout or establish any theft of customers’ payment data.
+summary: Reflectiz found malicious loaders on eight sites. Report URI later documented 11 loaders across nine GitHub accounts with 1,061,562 CDN requests over 30 days. These counts establish neither the number of people affected nor the number of cards stolen.
 splash: Sites with the injected references in shared templates or page headers, and visitors to affected payment flows.
 wipe: Preserve and remove unauthorized scripts, review shared templates and payment pages, and enforce script authorization.
 inTheWildNote: Reflectiz observed malicious loaders on eight live sites. Card theft remains unknown.
 level: 4
 date: '2026-12-16'
+updated: '2026-12-18'
 tags:
 - skimming
 - WebRTC
@@ -21,6 +22,9 @@ timeline:
 - date: Dec 16, 2026
   title: Report published and accounts removed
   body: Reflectiz notified the affected organizations and both services. GitHub removed the five accounts. Reflectiz found the injected references gone from the public pages it rechecked on all six regional sites.
+- date: Dec 18, 2026
+  title: Report URI verifies more placements and CDN activity
+  body: The report counts 11 loaders, nine accounts and 1,061,562 CDN requests, describes observations on three sites and later reports the listed files stopped serving from the CDN.
 checklist:
 - title: Audit shared templates and payment pages
   hint: Compare retained HTML, headers, footers, script inventories and browser telemetry with trusted copies. Review the repository owner and exact file behind each approved CDN URL.
@@ -30,6 +34,8 @@ checklist:
   hint: Preserve affected HTML, scripts and change logs. Remove unauthorized references, investigate who modified the content, and separately validate checkout with test data. Enforce a Content Security Policy that blocks unauthorized inline handlers and string evaluation. Review browser telemetry separately for unexpected WebRTC connections. Coordinate the exposure window and any notifications with your payment processor or acquirer.
 - title: Check for payment-card misuse if notified
   hint: If a merchant confirms your checkout was affected, verify the notice independently. Review card statements and discuss unexpected charges or card replacement with the issuer.
+- title: Check the newer network indicators
+  hint: Match possible UDP 40000 connections against the 11 published peers 187[.]52[.]42[.]16, 187[.]52[.]42[.]25, 187[.]52[.]42[.]27, 89[.]116[.]246[.]4, 89[.]116[.]246[.]100, 89[.]116[.]246[.]131, 89[.]116[.]246[.]178, 89[.]117[.]134[.]66, 50[.]115[.]46[.]54, 107[.]149[.]55[.]159, 89[.]116[.]171[.]109. Use the original indicator table for all 11 script origins and the hash. Pin and verify legitimate CDN assets and narrow script permissions. A match alone does not prove theft, and no match does not rule it out.
 sources:
 - name: Reflectiz original investigation
   says: Documents the eight live sites, the observed files and public indicators, removal, and what the research could establish about card-data impact.
@@ -39,6 +45,10 @@ sources:
   says: Documents the earlier newspaper checkout campaign used for the comparison.
   url: https://guard.io/labs/papercut---80-us-newspaper-websites-served-a-credit-card-stealer
   primary: true
+- name: Report URI December 18 investigation and takedown update
+  says: Documents the loaders, accounts, request count, confirmed observations on sites and later CDN takedown.
+  url: https://blog.report-uri.com/over-a-million-loads-the-payment-card-skimmers-hiding-on-jsdelivr/
+  primary: true
 ---
 
 Reflectiz found the loaders on eight websites. Six regional sites on one platform loaded the same fake Vue file from a modified shared footer. The other two used different placements or variants. The research found 11 variants associated with five GitHub accounts and identified nine distinct peer addresses. The genuine jsDelivr service delivered files uploaded to those repositories. Reflectiz found no evidence that GitHub, jsDelivr or the official library packages were compromised.
@@ -46,3 +56,7 @@ Reflectiz found the loaders on eight websites. Six regional sites on one platfor
 The malicious code was present on live pages, including pages reached before checkout. Reflectiz did not test checkout, connect to the remote servers or retrieve the next-stage code. Whether customers’ card details were exposed is unknown. Public CDN statistics counted 240,383 requests across nine files over 30 days and excluded both fake Vue files. Of those requests, 211,516 were for eight variants with no confirmed deployment. Traffic includes repeat and automated requests and cannot determine the affected shopper count. Reflectiz reported that GitHub removed all five accounts and that jsDelivr had yet to remove the files when the research appeared. The cleanup observation covers only the public pages rechecked at the six regional sites.
 
 Reflectiz compared this group with Guardio’s November newspaper skimmer and found similar loaders with entirely different accounts and peer addresses. The common operator remains unverified. The separately documented [November retail WebRTC skimmer](/incidents/retail-webrtc-skimmer/) involved different retailers and delivery paths.
+
+On December 18, Report URI reported a separate sample of 11 loaders across nine GitHub accounts with **1,061,562 CDN requests in 30 days**. That total can include repeat and automated requests. Its sample can overlap Reflectiz’s, so the counts cannot be added or used to estimate visitors, transactions or stolen cards. The researchers verified a loader on FedPhoneLine’s homepage and documented earlier observations on Aviatur and the Australian Chamber Orchestra. They did not verify deployment on three other organizations associated only by file names or script targets. No theft of card data was established.
+
+Report URI initially found eight files still served on December 18. Its later update said the listed malicious accounts were suspended and their files were no longer served by the CDN. Check cached copies, site references and earlier exposure separately. The investigators found infrastructure overlapping with PaperCut and similarities in later-stage code across incidents. Those observations do not identify a single operator or show that the CDN itself was compromised.
