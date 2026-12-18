@@ -27,8 +27,8 @@ sources:
     primary: true
 ---
 
-EXIDEA says a third party accessed the administration interface for its Kashimo WiMAX Amazon gift card campaign and viewed **25,343 applicant records**. It confirmed file downloads covering **15 records**, with phonetic names, email addresses and gift card amounts. The affected system was operated by EXIDEA for the campaign. Its notice says the incident did not originate in ME Mobile’s Kashimo WiMAX systems.
+EXIDEA says a third party accessed the administration interface for its Kashimo WiMAX Amazon gift card campaign and viewed **25,343 applicant records**. It confirmed file downloads covering **15 records**, with phonetic names, email addresses and gift card amounts. EXIDEA says part of its campaign administration interface was reachable from outside its network despite intended access restrictions. EXIDEA operated the affected system. Its notice says the incident did not originate in ME Mobile’s Kashimo WiMAX systems.
 
 The viewed data includes names, phonetic names, email addresses, contract IDs, campaign information and phone numbers in **151 records**. The company says eight characters of a 16-character gift code were exposed in **17,895 records** and four characters in **404 records**. Full codes, credit card data, postal addresses, bank account details and passwords were outside the described exposure. EXIDEA had found no confirmed misuse of personal information at disclosure.
 
-The company shut down the affected system on December 16 and said replacement intake would require only an email address and contract ID, with no retained application data in the replacement system. It continues to review logs and says existing applicants will receive their remaining gift cards without submitting again.
+The company shut down the affected system on December 16 and announced it would reopen intake through the same form address on a replacement system. The new process requires an email address and contract ID, and EXIDEA says it will keep no application data in that system. It continues to review logs and says existing applicants will receive their remaining gift cards without submitting again.
