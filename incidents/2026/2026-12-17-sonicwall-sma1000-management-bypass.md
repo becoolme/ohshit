@@ -12,7 +12,7 @@ cves:
   - id: CVE-2026-152654
     score: 9.8
     name: SMA 1000 management API authentication bypass
-    description: An unauthenticated party with management access can read configuration and change security settings. OS takeover may be possible when SSH is also reachable.
+    description: An unauthenticated party who can reach the management interface can read configuration and change security settings. OS takeover may be possible when SSH is also reachable.
 fixed:
   - { product: SMA 1000 12.4.x, version: 12.4.3-04052, status: Platform hotfix }
 timeline:
@@ -28,7 +28,7 @@ checklist:
   - title: Restrict management and SSH at an upstream device
     hint: Allow TCP 8443 only from trusted administration networks. Block TCP 22 unless needed, or restrict it to approved administrator addresses. Keep those restrictions while patching.
   - title: Review administrative activity and configuration
-    hint: Check management API successes without corresponding logins, unexpected configuration exports, unexplained SSH settings or allowed-host changes, unknown authorized keys, unusual SSH or root logins, and new accounts, schedules or startup scripts. Compare with approved work. A match alone is not proof of compromise.
+    hint: Check management API successes without corresponding logins, unexpected configuration exports, unexplained SSH settings or allowed-host changes, unknown authorized keys, unusual SSH or root logins, and new accounts, schedules or startup scripts. For appliances whose management interface was reachable from untrusted networks, review centrally retained logs as well as local records. Compare with approved work. A match alone is not proof of compromise.
   - title: Investigate unexplained changes
     hint: Preserve logs and appliance state before cleanup. Follow your incident response process, rotate potentially exposed credentials and keys, and review connected authentication and logging systems.
 sources:
