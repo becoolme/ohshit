@@ -19,6 +19,9 @@ cves:
 fixed:
   - { product: Zimbra Collaboration, branch: "10.1", version: "10.1.23" }
 timeline:
+  - date: Dec 2, 2026
+    title: Rapid7 publishes calendar and delegation findings
+    body: Fixes for the two CVEs followed in 10.1.23.
   - date: Dec 17, 2026
     title: Zimbra releases 10.1.23
     body: The update fixes both CVEs and adds native Content Security Policy enforcement to Modern UI 5.0.0.
@@ -32,7 +35,7 @@ checklist:
   - title: Audit and remove unauthorized mailbox delegation
     hint: Compare existing LDAP loginAs grants with approved delegation records and remove unauthorized entries. Preserve relevant mail and logs if you suspect compromise. Password changes and session revocation alone do not remove these grants.
   - title: Verify services and follow outstanding fixes
-    hint: Check node versions, mail flow, both deployed web clients and migrated Zimlets. Track Zimbra’s next advisories for the remaining research findings.
+    hint: Check node versions, mail flow, the web clients enabled in your deployment and migrated Zimlets. Track Zimbra’s next advisories for the remaining research findings.
 sources:
   - name: Zimbra 10.1.23 release notes
     url: https://wiki.zimbra.com/wiki/Zimbra_Releases/10.1.23#Security_Fixes
