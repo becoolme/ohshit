@@ -2,7 +2,7 @@
 title: PHP December updates fix Apache module memory corruption and shell escaping
 summary: PHP's December updates fix two Apache module memory safety flaws and a shell escaping flaw that can lead to command injection with legacy multibyte encodings. Patches are available for five branches.
 splash: Prioritise mod_php deployments and apps that pass request data to a shell with legacy multibyte encodings.
-wipe: Upgrade to PHP 8.2.37, 8.3.38, 8.4.29, or 8.5.14, or 8.6.1 as appropriate. Restart the affected services and verify the runtime.
+wipe: Upgrade to PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, or 8.6.1 as appropriate. Restart the affected services and verify the runtime.
 inTheWildNote: PHP’s advisories do not report exploitation in production.
 level: 3
 date: '2026-12-17'
@@ -48,7 +48,7 @@ checklist:
 - title: Reduce exposure until you can patch
   hint: Use static or built-in Apache error pages and check inherited configuration. Avoid nested in-process PHP includes where feasible. Moving PHP execution to PHP-FPM avoids the affected module. The configuration changes cover only some paths, so complete the upgrade.
 - title: Review how request data reaches the shell
-  hint: Check extra mail() parameters and other command calls. Align PHP and shell locales to C or UTF-8, keep request data out of shell commands, and prefer process APIs that take argument arrays without invoking a shell.
+  hint: Check extra mail() parameters and other command calls. Align PHP and shell locales to C or UTF-8, keep request data out of shell commands, and prefer process APIs that take argument arrays without invoking a shell. On Windows with a double-byte ANSI code page, reject invalid UTF-8 request data before command use. A fixed, administrator-controlled mail.force_extra_parameters setting removes that input path.
 sources:
 - name: PHP 8 changelog
   says: Lists fixed branch releases and release dates.
