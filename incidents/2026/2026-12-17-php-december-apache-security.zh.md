@@ -29,7 +29,7 @@ checklist:
 - title: 完成修补前降低暴露风险
   hint: 使用静态或 Apache 内置错误页，并检查继承的配置。条件允许时避免在同一进程中嵌套包含 PHP。迁移至 PHP-FPM 可避开受影响的模块。配置调整仅覆盖部分路径，仍应完成升级。
 - title: 审计从请求到 shell 的调用链
-  hint: 检查 mail() 的附加参数和其他命令调用。将 PHP 与 shell 的区域设置统一为 C 或 UTF-8，避免把请求数据传给 shell，优先使用直接接收参数数组且不启动 shell 的 API。
+  hint: 检查 mail() 的附加参数和其他命令调用。将 PHP 与 shell 的区域设置统一为 C 或 UTF-8，避免把请求数据传给 shell，优先使用直接接收参数数组且不启动 shell 的 API。使用双字节 ANSI 代码页的 Windows 主机还应拒绝将无效 UTF-8 请求数据用于命令。可将 mail.force_extra_parameters 设为管理员控制的固定值，以消除相应的输入路径。
 sources:
 - name: PHP 8 变更日志
   says: 列出包含修复的各分支版本及发布日期。
