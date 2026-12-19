@@ -5,7 +5,7 @@ date: '2026-11-25'
 updated: '2026-12-19'
 tags: [1Password, data breach, GitHub, CI/CD]
 summary: 1Password traced its backend intrusion to a fraudulent interview. It confirms theft of private source code and a subset of US-environment account records. The vendor says vaults and their keys were unaffected, all affected customers were notified, and customers need no account changes.
-splash: A subset of US-environment 1Password account records; some emailed invitation/provisioning/recovery tokens were copied, not vault contents per the vendor.
+splash: Subset of US account records and some invitation, provisioning and recovery tokens. 1Password says vaults were unaffected.
 wipe: Verify unexpected invitations and recovery requests through official channels; 1Password requires no blanket account change.
 inTheWild: 'yes'
 inTheWildNote: Vendor confirms backend intrusion and copied account records; no evidence of vault access.
