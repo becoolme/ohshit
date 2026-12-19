@@ -2,7 +2,7 @@
 title: 1Password confirms backend intrusion and account-data theft; vaults reported unaffected
 level: 4
 date: '2026-11-25'
-updated: '2026-12-01'
+updated: '2026-12-19'
 tags: [1Password, data breach, GitHub, CI/CD]
 summary: 1Password confirms stolen account records and source code after an employee GitHub account enabled backend and CI/CD access. The company says vault contents and protecting keys were unaffected, and customers need no account changes. On December 1, it said all affected customers had been notified; no completed RCA is published.
 splash: A subset of 1Password account records; some emailed invitation/provisioning/recovery tokens were copied, not vault contents per the vendor.
@@ -12,6 +12,9 @@ inTheWildNote: Vendor confirms backend intrusion and copied account records; no 
 cves: []
 fixed: []
 timeline:
+- date: Nov 14, 2026
+  title: A developer encounters a fraudulent job interview
+  body: The retrospective identifies this as the starting point for the corporate GitHub token theft.
 - date: Nov 19, 2026
   title: 1Password begins investigating a corporate GitHub account compromise
   body: This is the investigation date in the later disclosure, not a stated start date for every attacker action or the public disclosure date.
@@ -30,6 +33,9 @@ timeline:
 - date: Dec 1, 2026
   title: Vendor says all affected customers have been notified
   body: The official incident blog now reports notification completion. This does not establish a published root-cause report, a new affected-user total or revocation of every customer email-link token.
+- date: Dec 17, 2026
+  title: 1Password publishes root cause and remediation
+  body: The company limits the exposure to a subset of US-environment records and reports a rollback 24 minutes after the malicious service went live. CrowdStrike is still validating the findings.
 checklist:
 - title: Verify invitation and recovery messages outside the message itself
   hint: >-
@@ -43,6 +49,8 @@ checklist:
 - title: Preserve suspicious contact and report it without sharing secrets
   hint: >-
     Keep the message, sender details, links and relevant dates so support can assess suspected phishing. Contact support@1password.com through a freshly opened official channel; never include your account password, Secret Key or vault contents in a reply. If you already disclosed credentials or accepted an unexpected recovery request, tell official support what occurred and obtain instructions for your account rather than following the sender's recovery steps.
+- title: Verify confirmation codes for recovery or provisioning
+  hint: The report says an email link token alone cannot complete recovery or provisioning. The separate confirmation code is now 10 alphanumeric characters, up from six digits. Keep that code private.
 sources:
 - name: 1Password November 2026 incident disclosure
   url: https://1password.com/blog/update-on-nov-2026-security-incident
@@ -52,6 +60,10 @@ sources:
   url: https://www.1password.community/announcements-52/update-on-a-security-incident-involving-1password-s-backend-systems-customer-vaults-were-not-affected-and-all-vault-contents-remain-secure-26259
   primary: true
   says: Official November 25 announcement; staff explain SRP verifier limits and no evidence of encrypted vault access. November 26 at 05:11 UTC confirms independent scope/containment assessment remains underway; November 27 staff replies clarify no released product version was impacted and SSO metadata/continuing customer notifications.
+- name: 1Password December 17 root cause and remediation report
+  url: https://1password.com/blog/security-incident-root-cause-remediation-nov-2026
+  primary: true
+  says: Confirms the fake recruitment approach, US scope, rollback timing and new controls.
 ---
 
 1Password's November 25 disclosure confirms that an attacker used an employee's corporate GitHub account to access private source code and push malicious code into backend services. The code copied administrative records for a subset of customers. The attacker also accessed the company's CI/CD system, which held infrastructure secrets. How the employee account was compromised, the complete attacker timeline, the number of affected people and the full technical path into production are not disclosed. This is an actual backend intrusion, rated L4; the report does not establish a stolen password vault or a malicious customer app release.
@@ -65,3 +77,7 @@ The email-link tokens have a separate scope from vault protection or account rec
 The company says vaults, vault items and their protecting keys, account recovery keys, apps and browser extensions were unaffected, and services continue normally. Staff separately say there is no evidence that encrypted vaults were accessed or downloaded. On November 26 at **05:11 UTC**, the community manager says independent experts' broader scope and containment validation is still underway. On November 27 at 16:29 UTC, the manager explicitly confirms that no released version of any 1Password product was impacted. The blog also promises an RCA in the coming weeks after investigation, without a firm publication date. Engagement of outside experts is not a completed independent audit or proof of final incident closure. The sources give no CVE, campaign-specific malicious indicators, confirmed customer-account-takeover count or published client patch threshold. Account data can make impersonation more convincing even while vault contents remain protected.
 
 **Update, December 1:** The official incident blog now says all affected customers have been notified. This supersedes the November 27 statement that notices were still being sent. It supplies no affected-customer count, completed RCA or new customer-wide reset instruction; it does not establish revocation of every invitation, provisioning or recovery link token. Continue to verify unexpected messages through independently opened official channels.
+
+On December 17, 1Password traced initial access to a fraudulent interview targeting a developer on November 14. The company says the stolen GitHub token was used to download private repositories and that malicious code later entered one production service through release automation. It rolled back that service 24 minutes after deployment. The copied records were a subset of two database tables in the US environment. The vendor says the Canadian, European and other environments were unaffected, encrypted vaults were not taken and all affected customers received notices. It did not publish a victim count.
+
+1Password blocked inbound remote access to corporate devices, tightened access requirements for Linux devices, restricted release tag creation to approved automation, and limited publishing credentials to reviewed code and the associated repository. CrowdStrike's independent validation of the investigation, containment and remediation is ongoing.
