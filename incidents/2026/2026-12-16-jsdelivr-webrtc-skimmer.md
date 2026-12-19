@@ -1,12 +1,12 @@
 ---
 title: Reflectiz finds disguised WebRTC payment skimmer loaders on eight websites
-summary: Reflectiz found malicious loaders on eight sites. Report URI later documented 11 loaders across nine GitHub accounts with 1,061,562 CDN requests over 30 days. These counts establish neither the number of people affected nor the number of cards stolen.
+summary: Reflectiz found malicious loaders on eight sites. Report URI counted 11 loaders across nine GitHub accounts and 1,061,562 CDN requests over 30 days. It later found 285 RenCommerce storefronts loading a modified script linked by shared infrastructure. The number of cards stolen remains unknown.
 splash: Sites with the injected references in shared templates or page headers, and visitors to affected payment flows.
 wipe: Preserve and remove unauthorized scripts, review shared templates and payment pages, and enforce script authorization.
 inTheWildNote: Reflectiz observed malicious loaders on eight live sites. Card theft remains unknown.
 level: 4
 date: '2026-12-16'
-updated: '2026-12-18'
+updated: '2026-12-19'
 tags:
 - skimming
 - WebRTC
@@ -25,6 +25,12 @@ timeline:
 - date: Dec 18, 2026
   title: Report URI verifies more placements and CDN activity
   body: The report counts 11 loaders, nine accounts and 1,061,562 CDN requests, describes observations on three sites and later reports the listed files stopped serving from the CDN.
+- date: Dec 18, 2026
+  title: Sansec discloses modified RenCommerce shared script
+  body: Sansec finds 79 storefronts still loading the modified file and notifies RenCommerce.
+- date: Dec 19, 2026
+  title: Report URI confirms a shared server and broadens the survey
+  body: Report URI identifies 285 distinct storefronts loading the modified file and links its WebRTC server to one of the jsDelivr loaders.
 checklist:
 - title: Audit shared templates and payment pages
   hint: Compare retained HTML, headers, footers, script inventories and browser telemetry with trusted copies. Review the repository owner and exact file behind each approved CDN URL.
@@ -36,6 +42,10 @@ checklist:
   hint: If a merchant confirms your checkout was affected, verify the notice independently. Review card statements and discuss unexpected charges or card replacement with the issuer.
 - title: Check the newer network indicators
   hint: Match possible UDP 40000 connections against the 11 published peers 187[.]52[.]42[.]16, 187[.]52[.]42[.]25, 187[.]52[.]42[.]27, 89[.]116[.]246[.]4, 89[.]116[.]246[.]100, 89[.]116[.]246[.]131, 89[.]116[.]246[.]178, 89[.]117[.]134[.]66, 50[.]115[.]46[.]54, 107[.]149[.]55[.]159, 89[.]116[.]171[.]109. Use the original indicator table for all 11 script origins and the hash. Pin and verify legitimate CDN assets and narrow script permissions. A match alone does not prove theft, and no match does not rule it out.
+- title: Check RenCommerce’s shared jQuery
+  hint: Inspect the response for cdn[.]rencdn[.]com/assets/global/plugins/front/jquery.min.js and compare it with the known-good copy and three malicious SHA-256 hashes in the reports. Check the object header, JavaScript globals, connection fingerprint and UDP 40000. A match alone does not establish card theft.
+- title: Suspend affected card payments and contact your acquirer
+  hint: Pause affected payments while the altered file is in use. Ask RenCommerce to confirm replacement and CDN cache clearing, then verify checkout. Contact your payment provider and investigate completed and abandoned checkouts since November 25.
 sources:
 - name: Reflectiz original investigation
   says: Documents the eight live sites, the observed files and public indicators, removal, and what the research could establish about card-data impact.
@@ -49,6 +59,14 @@ sources:
   says: Documents the loaders, accounts, request count, confirmed observations on sites and later CDN takedown.
   url: https://blog.report-uri.com/over-a-million-loads-the-payment-card-skimmers-hiding-on-jsdelivr/
   primary: true
+- name: Sansec original RenCommerce investigation
+  url: https://sansec.io/research/rencommerce-webrtc-skimmer
+  primary: true
+  says: Documents the modified shared file, 79 live placements and cleanup guidance.
+- name: Report URI original RenCommerce investigation
+  url: https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/
+  primary: true
+  says: Documents 285 distinct storefronts loading the modified file and links its peer to a jsDelivr loader.
 ---
 
 Reflectiz found the loaders on eight websites. Six regional sites on one platform loaded the same fake Vue file from a modified shared footer. The other two used different placements or variants. The research found 11 variants associated with five GitHub accounts and identified nine distinct peer addresses. The genuine jsDelivr service delivered files uploaded to those repositories. Reflectiz found no evidence that GitHub, jsDelivr or the official library packages were compromised.
@@ -60,3 +78,5 @@ Reflectiz compared this group with Guardio’s November newspaper skimmer and fo
 On December 18, Report URI reported a separate sample of 11 loaders across nine GitHub accounts with **1,061,562 CDN requests in 30 days**. That total can include repeat and automated requests. Its sample can overlap Reflectiz’s, so the counts cannot be added or used to estimate visitors, transactions or stolen cards. The researchers verified a loader on FedPhoneLine’s homepage and documented earlier observations on Aviatur on December 7 and the Australian Chamber Orchestra on December 8. The researchers did not observe those two placements again on recheck. They did not verify deployment on three other organizations associated only by file names or script targets. No theft of card data was established.
 
 Report URI initially found eight files still served on December 18. Its later update said the listed malicious accounts were suspended and their files were no longer served by the CDN. Check cached copies, site references and earlier exposure separately. The investigators found infrastructure overlapping with PaperCut and similarities in later-stage code across incidents. Those observations do not identify a single operator or show that the CDN itself was compromised.
+
+Sansec's December 18 disclosure found a modified shared jQuery file on RenCommerce's own CDN and 79 storefronts still loading it. On December 19, Report URI identified 285 distinct storefronts in its broader survey and verified that the file shared a WebRTC server with one jsDelivr loader. The two counts describe different surveys and cannot be added. The initial file modification route and the number of affected shoppers or cards stolen remain unknown. Exposure can include shoppers who entered card details and abandoned checkout. The jsDelivr takedown did not remove the separately hosted file.
