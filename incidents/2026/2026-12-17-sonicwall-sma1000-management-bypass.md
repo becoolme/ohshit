@@ -48,4 +48,4 @@ sources:
     says: Corroborates the fixed build, access restrictions and checks for suspected compromise.
 ---
 
-The affected range includes platform hotfix 12.4.3-03670 and older 12.4.x builds on the listed models. SonicWall reports the 12.5.x line is unaffected. The management interface must be reachable for the bypass. Takeover of the operating system also depends on SSH reachability. SonicWall disclosed suspected attempts without confirming successful compromise on customer systems. Patch affected devices even when their management interfaces are already restricted.
+The affected range includes platform hotfix 12.4.3-03670 and older 12.4.x builds on the listed models. SonicWall specifically lists the 12.5.0-03082 platform hotfix and earlier 12.5.x builds as unaffected. The management interface must be reachable for the bypass. Takeover of the operating system also depends on SSH reachability. SonicWall disclosed suspected attempts without confirming successful compromise on customer systems. Patch affected devices even when their management interfaces are already restricted.
