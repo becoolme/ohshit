@@ -2,7 +2,7 @@
 title: GMO shuts down Onamae.com and ConoHa WING web servers after confirming an intrusion
 level: 4
 date: '2026-12-14'
-updated: '2026-12-18'
+updated: '2026-12-19'
 tags: [GMO Internet, web hosting, unauthorized access]
 summary: GMO Internet confirmed unauthorized access and shut down all web servers for Onamae.com Rental Server and ConoHa WING. Some customers’ hosted data may have been viewed. Email delivery has resumed. Web hosting began a phased restart at 08:00 JST on December 17. GMO reported 80% progress in its December 19, 10:00 JST bulletin and gave no completion estimate.
 splash: Onamae.com Rental Server Basic, RS and AI Website Pack, and ConoHa WING. GMO has not disclosed the entry route.
