@@ -43,7 +43,9 @@ checklist:
 - title: Check the newer network indicators
   hint: Match possible UDP 40000 connections against the 11 published peers 187[.]52[.]42[.]16, 187[.]52[.]42[.]25, 187[.]52[.]42[.]27, 89[.]116[.]246[.]4, 89[.]116[.]246[.]100, 89[.]116[.]246[.]131, 89[.]116[.]246[.]178, 89[.]117[.]134[.]66, 50[.]115[.]46[.]54, 107[.]149[.]55[.]159, 89[.]116[.]171[.]109. Use the original indicator table for all 11 script origins and the hash. Pin and verify legitimate CDN assets and narrow script permissions. A match alone does not prove theft, and no match does not rule it out.
 - title: Check RenCommerce’s shared jQuery
-  hint: Inspect the response for cdn[.]rencdn[.]com/assets/global/plugins/front/jquery.min.js and compare it with the known-good copy and three malicious SHA-256 hashes in the reports. Check the object header, JavaScript globals, connection fingerprint and UDP 40000. A match alone does not establish card theft.
+  hint: >-
+    Inspect the response for cdn[.]rencdn[.]com/assets/global/plugins/front/jquery.min.js. The malicious file, loader and skimmer have SHA-256 values e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038, d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0, ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2, respectively. The researchers' clean copy hashes to c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103.
+    Correlate 187[.]52[.]42[.]25 on UDP 40000, DTLS fingerprint 88:29:B6:45:B2:AF:A8:0B:F4:50:8F:DD:0E:9C:34:A7:2D:2C:EA:9A:EA:3A:2D:B9:16:08:2C:C9:41:2D:3E:98, object header x-amz-meta-rtk with value append-20261125, globals ChatSDK and window.__chatFormMessageTemplate, and the ctrl and chat data channels. The CDN is a legitimate host. A match alone does not establish card theft.
 - title: Suspend affected card payments and contact your acquirer
   hint: Pause affected payments while the altered file is in use. Ask RenCommerce to confirm replacement and CDN cache clearing, then verify checkout. Contact your payment provider and investigate completed and abandoned checkouts since November 25.
 sources:
