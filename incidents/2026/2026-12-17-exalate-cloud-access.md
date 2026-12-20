@@ -4,7 +4,7 @@ level: 4
 date: '2026-12-17'
 updated: '2026-12-20'
 tags: [Exalate, SaaS, integrations, OAuth]
-summary: Exalate confirmed unauthorized access to part of its Cloud hosting environment on December 16. Zendesk sync has reopened for reauthorization. Jira Cloud and Salesforce remain paused. ServiceNow restoration, customer data access and the number affected remain unconfirmed.
+summary: Exalate confirmed unauthorized access to part of its Cloud hosting environment on December 16. Providers revoked integration tokens. Zendesk sync has reopened for reauthorization. Jira Cloud and Salesforce remain paused. ServiceNow restoration, customer data access and the number affected remain unconfirmed.
 splash: Exalate Cloud customers and administrators of connected systems, including Jira Cloud, Salesforce, ServiceNow and Zendesk.
 wipe: Reauthorize Zendesk and verify a test ticket. Keep paused integrations installed and audit integration-user activity from December 16.
 inTheWild: 'yes'
