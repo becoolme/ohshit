@@ -30,7 +30,7 @@ checklist:
   - title: Change affected passwords
     hint: Open the account site independently. Replace an affected password wherever you reused it and enable multifactor authentication where offered.
   - title: Check credit monitoring and watch for fraud
-    hint: Leafwell offers TransUnion services where a driver’s license number or Social Security number may have been involved. The California sample asks recipients to enroll within 90 days of their letter. Check your individual offer for the term and instructions, and keep the activation code private.
+    hint: Leafwell offers TransUnion services where a driver’s license number or Social Security number may have been involved. The California sample offers 12 months of monitoring and asks recipients to enroll within 90 days of their letter. Check your individual offer for the term and instructions, and keep the activation code private.
 sources:
   - name: Leafwell December 18 statement
     url: https://www.prnewswire.com/news-releases/leafwell-inc-notifies-individuals-of-data-security-incident-302972065.html
