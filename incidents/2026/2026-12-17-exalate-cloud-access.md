@@ -34,7 +34,7 @@ checklist:
 - title: Replace Freshdesk and Freshservice keys and reauthorize GitHub
   hint: Keep the Exalate console open, remove the old Freshdesk or Freshservice credential, create a new proxy-user API key and enter it under General Settings → Configure. For GitHub, Exalate revoked token access. Reauthorize under General Settings in Classic or System Properties in New Exalate. Verify synchronization when available and report the revocation time and time zone and the audit outcome through verified support for Freshdesk or Freshservice.
 - title: Audit and preserve integration activity
-  hint: Review connected systems’ audit logs from December 16 onward for activity by the Exalate integration user that you cannot account for. Preserve the records and report findings through the Exalate support portal. Request the incident indicators through Exalate’s Trust Center if authorized. Keep credentials and tokens out of email replies.
+  hint: Review connected systems’ audit logs from December 16 onward for activity by the Exalate integration user that you cannot account for. Preserve the records and report findings through the Exalate support portal. Exalate makes its incident indicators available through its Trust Center under NDA. Request access through your organization’s authorized contact. Keep credentials and tokens out of email replies.
 - title: Verify Classic connector rollout and service status separately
   hint: Check the vendor’s Classic 5.39.1 release notes for your connector. Check the incident detail and provider advisories before reauthorizing and testing sync. A completed hotfix rollout does not establish that provider suspensions have ended.
 sources:
