@@ -3,7 +3,7 @@ title: Web3Auth 暂停嵌入式钱包，Keplr 调查社交登录钱包的未授�
 tags: [Web3Auth, Keplr, 嵌入式钱包, 社交登录]
 summary: Keplr 确认，Web3Auth 基础设施漏洞导致部分通过 Google 或 Apple 登录创建的钱包私钥泄露。Bitquery 撤回了将 11 月 7 日保全地址约 601 万美元余额归为被盗资金的判断，并追踪到更多转账。Web3Auth 于 12 月 17 日开放返还地址登记，预计 2027 年 1 月初开始返还。
 splash: 部分通过 Google 或 Apple 登录创建的 Keplr 钱包。Keplr 称使用助记词或硬件钱包的账户未受影响。
-wipe: 停止向受影响的账户入金，避免重新导入。将剩余可转移资产转至另一只安全钱包，通过 Web3Auth 官方工具查询返还情况。
+wipe: 停止向受影响的账户入金，避免重新导入。将剩余可转移资产转至另一只由助记词或硬件钱包保护的钱包。通过 Web3Auth 官方工具查询。
 inTheWildNote: Keplr 收到未授权交易报告，其联合创始人称已有账户遭利用。
 timeline:
 - date: 11月6日 20:52 UTC
@@ -39,6 +39,9 @@ timeline:
 - date: 11月8日 19:31 UTC
   title: Bitquery 修正资金归属判断并追踪到更多转账
   body: 修订稿记录 Osmosis 和 Noble 的保全地址重新收到转账，并在更多链上观察到转账。这些后续转账未计入约 601 万美元的余额快照。
+- date: 2026 年 11 月 13 日
+  title: Web3Auth 通报现有用户可重新访问
+  body: 厂商称现有 Plug & Play 及 Single Factor Auth 用户已恢复登录和访问钱包。使用 SDK 9 或更早版本的开发者应迁移到 v10 或 v11。
 - date: 2026 年 12 月 8 日
   title: Web3Auth 确认返还状态查询工具已开放
   body: 受影响用户可以查询状态。质押及锁定仓位的资产找回工作仍在继续。
@@ -59,7 +62,7 @@ checklist:
 - title: 对照官方资产保全地址
   hint: Cosmos Hub cosmos1atuap9kfnt6y8ykvn3437e7j3z8qffh3qtnmwu。Osmosis osmo1atuap9kfnt6y8ykvn3437e7j3z8qffh3gsqtcw。Celestia celestia1atuap9kfnt6y8ykvn3437e7j3z8qffh33pzt53。Akash akash1atuap9kfnt6y8ykvn3437e7j3z8qffh3ds7uhx。Noble noble1atuap9kfnt6y8ykvn3437e7j3z8qffh3ggxnkj。Injective inj1lqmdmuczn5rxn5jkc34wwrqdeh70etpf5wvt7g。dYdX dydx1atuap9kfnt6y8ykvn3437e7j3z8qffh3fjalwt。Babylon bbn1atuap9kfnt6y8ykvn3437e7j3z8qffh3h4z239。Axelar axelar1atuap9kfnt6y8ykvn3437e7j3z8qffh3y99n9a。Saga saga1atuap9kfnt6y8ykvn3437e7j3z8qffh37c2ff6。Agoric agoric1atuap9kfnt6y8ykvn3437e7j3z8qffh3jk3y72。EVM 0x413e4F4De7E5FF010913488F781E679e76f706dA。Web3Auth 称最后一个地址供八条 EVM 链使用，公告未逐条列出链名。这些地址仅供比对交易记录，请勿向其转账。地址匹配可帮助识别保全转账，不能确认资产已返还或核实个人损失。
 - title: 恢复登录集成前核实上游状态
-  hint: 依赖 Web3Auth 的应用应查看厂商状态事件及开发者公告。等厂商确认恢复步骤后，再启用受影响流程。状态页显示的是计划维护时段。
+  hint: Web3Auth 在 11 月 13 日的更新中称，现有用户已恢复登录和访问钱包。应用若使用 SDK v9 或更早版本，应迁移至受支持的 v10 或 v11，并测试登录和钱包访问。新用户注册应查看对应网络的最新厂商指引。恢复访问不会使此前已暴露的钱包重新安全。
 - title: 核查接收地址、费用钱包和质押份额转移
   hint: 'Bitquery 列出的八个接收地址为 cosmos1atuap9kfnt6y8ykvn3437e7j3z8qffh3qtnmwu, osmo1atuap9kfnt6y8ykvn3437e7j3z8qffh3gsqtcw, inj1lqmdmuczn5rxn5jkc34wwrqdeh70etpf5wvt7g, akash1atuap9kfnt6y8ykvn3437e7j3z8qffh3ds7uhx, celestia1atuap9kfnt6y8ykvn3437e7j3z8qffh33pzt53, noble1atuap9kfnt6y8ykvn3437e7j3z8qffh3ggxnkj, dydx1atuap9kfnt6y8ykvn3437e7j3z8qffh3fjalwt, bbn1atuap9kfnt6y8ykvn3437e7j3z8qffh3h4z239。支付费用的钱包为 cosmos1pa0n22gcyyjnv6vqe9qgphrfhyhhf52t6kqud0，两处归属未明的付款地址为 cosmos1t5u0jfg3ljsjrh2m9e47d4ny2hea7eehxrzdgd, cosmos1jr9vwrjtv2z4nkngzu0yrmw9gfxj0n97uy9hkt，报告给出的两笔交易为 919D1C61D474DDB5BC16DB12639E15BBDBD1C95AEDDBDA063BC052918E8C9700, D1F9C2224490B6C705B6065F784993C8D4CDC732F4B8A1EF939EA719873505F9。报告另核查 Injective 接收地址的 EVM 表示 0xf836ddf3029d0669d256c46ae70c0dcdfcfcac29，以及关联密钥的 Bitcoin 表示 bc1qatuap9kfnt6y8ykvn3437e7j3z8qffh3k3ds23。结合修订报告第 5 节、第 11 节及链上浏览器核查背景。上文两处付款地址及第一笔交易 ID 见早期报告。Web3Auth 后续将这八个接收地址全部列为保全地址。其公告未单独确认上述费用钱包、付款地址、Injective 的 EVM 表示或 Bitcoin 表示的归属。Cosmos Hub 上同时检查奖励接收地址变更、质押份额代币化及份额转出。命中本身不能证明失陷或地址归属。'
 sources:

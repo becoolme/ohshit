@@ -4,9 +4,9 @@ level: 4
 date: '2026-11-06'
 updated: '2026-12-20'
 tags: [Web3Auth, Keplr, Embedded wallets, Social login]
-summary: Keplr confirmed that some Google or Apple login wallet keys were exposed through a Web3Auth infrastructure vulnerability. Bitquery withdrew its theft attribution for the $6.01M November 7 recovery-address snapshot and traced more transfers. Web3Auth opened return-address submissions on December 17. Distributions are planned for early January 2027.
+summary: Keplr confirmed that some Google or Apple login wallet keys were exposed through a Web3Auth infrastructure vulnerability. Bitquery withdrew its theft attribution for the $6.01M November 7 recovery-address snapshot and traced more transfers. Web3Auth opened return-address submissions on December 17. The provider expects returns to start in early January 2027.
 splash: Some Keplr wallets created with Google or Apple login. Keplr says recovery-phrase and hardware wallets are unaffected.
-wipe: Stop deposits and avoid re-importing the account. Move liquid assets to a separate secure wallet and use Web3Auth’s lookup for recovery.
+wipe: Stop deposits and avoid re-importing the account. Move liquid assets to a wallet secured by a recovery phrase or hardware wallet. Use Web3Auth’s lookup.
 inTheWild: 'yes'
 inTheWildNote: Keplr received unauthorized transaction reports. Its co-founder reports exploitation.
 timeline:
@@ -43,6 +43,9 @@ timeline:
 - date: Nov 8, 19:31 UTC
   title: Bitquery corrects its attribution and traces additional transfers
   body: The revised analysis identifies renewed transfers to recovery addresses on Osmosis and Noble and activity on more chains. These later transfers fall outside its $6.01M snapshot.
+- date: Nov 13, 2026
+  title: Web3Auth reports restored access for existing users
+  body: The provider reports that login and wallet access resumed for existing Plug & Play and Single Factor Auth users. It advises developers on SDK versions 9 and older to migrate to v10 or v11.
 - date: Dec 8, 2026
   title: Web3Auth confirms account recovery lookup is available
   body: Affected users can check recovery status while work continues on staked and locked positions.
@@ -63,7 +66,7 @@ checklist:
 - title: Compare destinations with the official recovery addresses
   hint: Cosmos Hub cosmos1atuap9kfnt6y8ykvn3437e7j3z8qffh3qtnmwu, Osmosis osmo1atuap9kfnt6y8ykvn3437e7j3z8qffh3gsqtcw, Celestia celestia1atuap9kfnt6y8ykvn3437e7j3z8qffh33pzt53, Akash akash1atuap9kfnt6y8ykvn3437e7j3z8qffh3ds7uhx, Noble noble1atuap9kfnt6y8ykvn3437e7j3z8qffh3ggxnkj, Injective inj1lqmdmuczn5rxn5jkc34wwrqdeh70etpf5wvt7g, dYdX dydx1atuap9kfnt6y8ykvn3437e7j3z8qffh3fjalwt, Babylon bbn1atuap9kfnt6y8ykvn3437e7j3z8qffh3h4z239, Axelar axelar1atuap9kfnt6y8ykvn3437e7j3z8qffh3y99n9a, Saga saga1atuap9kfnt6y8ykvn3437e7j3z8qffh37c2ff6, Agoric agoric1atuap9kfnt6y8ykvn3437e7j3z8qffh3jk3y72, EVM 0x413e4F4De7E5FF010913488F781E679e76f706dA. Web3Auth says the last address serves eight EVM chains and did not name those chains in this thread. Use these addresses to compare transaction records and do not send funds to them. A match helps identify a protective transfer. It does not establish a return of funds or individual loss.
 - title: Check upstream status before restoring login integrations
-  hint: If your app relies on Web3Auth, check the provider’s official status event and developer announcement. Wait for confirmed recovery instructions before resuming the affected flow. The displayed maintenance window is a schedule.
+  hint: Web3Auth’s November 13 update says existing users regained login and wallet access. If your app uses SDK v9 or earlier, migrate to a supported v10 or v11 release and test login and wallet access. Check current provider guidance for onboarding on your network. Restored access does not make a previously exposed wallet safe.
 - title: Check the collectors, fee wallet and staking-share transfers
   hint: 'Bitquery lists eight collector addresses: cosmos1atuap9kfnt6y8ykvn3437e7j3z8qffh3qtnmwu, osmo1atuap9kfnt6y8ykvn3437e7j3z8qffh3gsqtcw, inj1lqmdmuczn5rxn5jkc34wwrqdeh70etpf5wvt7g, akash1atuap9kfnt6y8ykvn3437e7j3z8qffh3ds7uhx, celestia1atuap9kfnt6y8ykvn3437e7j3z8qffh33pzt53, noble1atuap9kfnt6y8ykvn3437e7j3z8qffh3ggxnkj, dydx1atuap9kfnt6y8ykvn3437e7j3z8qffh3fjalwt, bbn1atuap9kfnt6y8ykvn3437e7j3z8qffh3h4z239. Fee wallet: cosmos1pa0n22gcyyjnv6vqe9qgphrfhyhhf52t6kqud0. Payout addresses of unconfirmed ownership: cosmos1t5u0jfg3ljsjrh2m9e47d4ny2hea7eehxrzdgd, cosmos1jr9vwrjtv2z4nkngzu0yrmw9gfxj0n97uy9hkt. Published transaction IDs: 919D1C61D474DDB5BC16DB12639E15BBDBD1C95AEDDBDA063BC052918E8C9700, D1F9C2224490B6C705B6065F784993C8D4CDC732F4B8A1EF939EA719873505F9. The report also checks the Injective collector’s EVM representation, 0xf836ddf3029d0669d256c46ae70c0dcdfcfcac29, and the linked key’s Bitcoin representation, bc1qatuap9kfnt6y8ykvn3437e7j3z8qffh3k3ds23. Use the revised report’s sections 5 and 11 and a chain explorer for context. The earlier report also listed the two payout addresses and the first transaction ID above. Web3Auth later identified all eight collectors as recovery addresses. Its announcement did not separately establish ownership of the fee wallet, payout addresses, Injective EVM representation or Bitcoin representation. On Cosmos Hub, also look for reward-recipient changes, delegation tokenization and share transfers. A match alone does not prove compromise or address ownership.'
 sources:
