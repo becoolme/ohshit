@@ -3,7 +3,7 @@ title: Fork pull request campaign exposes Gemini CLI CI credentials and Genesis 
 level: 4
 date: '2026-12-19'
 tags: [GitHub Actions, CI, Vercel, Netlify]
-summary: SafeDep linked 20 pull requests across 11 repositories. Two GitHub Actions jobs published encrypted artifacts containing sensitive data, and seven preview environments sent encrypted data. Node.js confirmed its preview exposed no secrets.
+summary: Researchers linked 20 pull requests across 11 repositories. Two GitHub Actions jobs published encrypted artifacts containing sensitive data, and seven preview environments sent encrypted data. Node.js confirmed its preview exposed no secrets.
 splash: Repository maintainers whose CI ran the affected fork code with credentials, and affected preview build operators.
 wipe: Revoke exposed credentials, remove public artifacts and untrusted caches, and isolate fork builds from secrets.
 inTheWild: 'yes'
@@ -26,9 +26,9 @@ timeline:
   body: The team says its preview environment contains public values and build configuration. SafeDep updated its report to reflect the finding.
 checklist:
 - title: Revoke exposed credentials and review use
-  hint: For Gemini CLI, revoke and replace GEMINI_API_KEY, review usage from December 18 at 17:52 UTC, and rotate the CI robot token as a precaution. For Genesis, rotate the private repository access token and other credentials available to the job, and audit private repository activity.
+  hint: For Gemini CLI, revoke and replace GEMINI_API_KEY, review usage from December 18 at 17:52 UTC, and rotate GEMINI_CLI_ROBOT_GITHUB_PAT as a precaution. For Genesis, rotate GENESIS_REPO_CONTENTS_READ_ONLY_ACCESS_TOKEN and other credentials available to the job, and audit private repository activity.
 - title: Secure artifacts and caches
-  hint: Preserve internal copies of logs and relevant metadata. Remove public artifacts 17259817580 and 17312125460 from the affected repositories. Review the affected runs and caches and quarantine untrusted entries before any release or trusted rebuild.
+  hint: Preserve internal copies of logs and relevant metadata. Remove public artifacts 17259817580 and 17312125460 and remove the affected Gemini CLI run logs after preserving evidence. Review the affected runs and caches and quarantine untrusted entries before any release or trusted rebuild.
 - title: Review access from affected preview builds
   hint: Identify project, platform and cloud credentials available to the affected jobs, revoke and rotate at-risk credentials, and review access and deployment logs. Check audit records for the account massimotest2028 and correlate with the investigator’s incident indicators. A match alone does not establish exposure.
 - title: Separate fork automation from privileged jobs
@@ -42,6 +42,10 @@ sources:
   url: https://github.com/nodejs/nodejs.org/issues/9414
   primary: true
   says: Confirms the website preview held public values and did not expose secrets. SafeDep acknowledges the correction.
+- name: Corgea original cross-repository analysis
+  url: https://corgea.com/research/massimotest2028-fork-pull-request-ci-preview-secret-theft-december-2026
+  primary: true
+  says: Documents the 20 pull requests across 11 repositories and compares CI and preview exposure.
 ---
 
 The two affected GitHub Actions jobs ran fork code in contexts that could reach repository credentials or private material. SafeDep reports that the Gemini CLI job published an encrypted API key and the Genesis job published encrypted private repository material and credential metadata. A separate attempt to write to Gemini CLI’s trusted build cache remains unverified.
