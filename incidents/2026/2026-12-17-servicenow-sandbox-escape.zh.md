@@ -9,9 +9,11 @@ cves:
   - name: 无需认证的脚本沙箱逃逸
     description: 能通过网络访问受影响实例的攻击者，无需认证即可在该实例执行任意代码。
 timeline:
-  - title: ServiceNow 于 UTC 19:46 发布 CVE
+  - date: 2026 年 12 月 17 日
+    title: ServiceNow 于 UTC 19:46 发布 CVE
     body: 厂商记录称，修复前已发现有限利用，并已直接通知确认受影响的客户。
-  - title: CISA 添加 SSVC 评估
+  - date: 2026 年 12 月 18 日
+    title: CISA 添加 SSVC 评估
     body: CVE 记录附带的 CISA 评估将利用状态标为无利用，与 ServiceNow 的说法不同。
 checklist:
   - title: 核对每个实例的完整构建版本

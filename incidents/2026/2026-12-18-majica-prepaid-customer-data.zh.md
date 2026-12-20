@@ -6,9 +6,11 @@ splash: "涉及 majica 部分门店及呼叫中心咨询记录、营销活动记
 wipe: "核实 majica 通知并检查账户活动。若卡号或银行账号已泄露，请联系相应发卡机构或银行。"
 inTheWildNote: "PPIH 确认数据库遭未经授权访问，且发生数据泄露。"
 timeline:
-  - title: majica 发现并遏制入侵
+  - date: 2026 年 12 月 16 日
+    title: majica 发现并遏制入侵
     body: 运营商停用受影响的服务器并阻断异常通信。
-  - title: PPIH 公布泄露事件
+  - date: 2026 年 12 月 18 日
+    title: PPIH 公布泄露事件
     body: PPIH 计划逐一联系受影响客户。截至 UTC 06:00，公司尚未确认有由此导致的后续损害报告。
 checklist:
   - title: 通过 majica 确认影响范围
