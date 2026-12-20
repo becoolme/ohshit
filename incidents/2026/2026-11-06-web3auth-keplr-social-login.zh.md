@@ -41,7 +41,7 @@ timeline:
   body: 修订稿记录 Osmosis 和 Noble 的保全地址重新收到转账，并在更多链上观察到转账。这些后续转账未计入约 601 万美元的余额快照。
 - date: 2026 年 11 月 13 日
   title: Web3Auth 通报现有用户可重新访问
-  body: 厂商称现有 Plug & Play 及 Single Factor Auth 用户已恢复登录和访问钱包。使用 SDK 9 或更早版本的开发者应迁移到 v10 或 v11。
+  body: 现有 Plug & Play 及 Single Factor Auth 用户已恢复登录和访问钱包。当时 Single Factor Auth 新用户注册仍受限。Web3Auth 建议使用 SDK v9 或更早版本的开发者迁移到 v10 或 v11。
 - date: 2026 年 12 月 8 日
   title: Web3Auth 确认返还状态查询工具已开放
   body: 受影响用户可以查询状态。质押及锁定仓位的资产找回工作仍在继续。
