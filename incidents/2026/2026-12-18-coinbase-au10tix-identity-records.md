@@ -22,7 +22,7 @@ checklist:
   - title: Verify your notice independently
     hint: Open the Coinbase app or website yourself and contact in-app support if you are unsure. Ignore unexpected verification links, requests for codes or calls asking you to transfer funds. Use the app to lock your account if you suspect misuse.
   - title: Check the IDX offer if notified
-    hint: Follow your verified individual notice for the monitoring term and unique enrollment code. The U.S. sample sets March 18, 2027 as the activation deadline. Keep the code private.
+    hint: Follow your verified individual notice for the monitoring term and unique enrollment code. The U.S. sample sets March 18, 2027 as the activation deadline. Keep the code private. The sample lists IDX at 1-877-201-1405 for help.
   - title: Watch for identity fraud and protect transfers
     hint: Review credit reports and account statements. Consider a fraud alert or credit freeze if appropriate. Coinbase recommends strong two-factor authentication, preferably a hardware key, and a withdrawal allowlist containing only addresses you control.
 sources:
@@ -42,6 +42,6 @@ sources:
 
 AU10TIX says a party who obtained legitimate identity verification links used a vulnerability to reach records relating to several customer organizations. It detected unauthorized access on November 25 and says it patched the issue within hours. The California filing lists October 19 and November 25 as breach dates. The Coinbase notice specifically identifies November 25 as the date AU10TIX discovered the incident.
 
-Coinbase’s December 18 notice confirms access to names, government ID details such as document numbers and dates of birth, and links that could have been used to view ID and verification photos. The notice does not establish which images were viewed or give a global victim count. Coinbase reports no evidence that the accessed records contained Social Security numbers, card or bank account details, or credentials that directly enable account access. It says the intrusion occurred on AU10TIX systems, customers’ Coinbase accounts continued to operate normally, and their funds were unaffected.
+Coinbase’s December 18 notice confirms access to names, government ID details such as document numbers and dates of birth, and links that could have been used to view ID and verification photos. The notice does not establish which images were viewed or give a global victim count. Coinbase reports no evidence that the accessed records contained Social Security numbers, card or bank account details, or credentials that directly enable account access. Coinbase was unaware of misuse at the time of the notice. It says the intrusion occurred on AU10TIX systems, customers’ Coinbase accounts continued to operate normally, and their funds were unaffected.
 
 Coinbase stopped sending data to AU10TIX, moved outstanding verifications to other providers and ended the relationship. AU10TIX says new verifications are no longer exposed through this vulnerability. Keep watching for identity theft and messages that use accurate personal details to impersonate support.
