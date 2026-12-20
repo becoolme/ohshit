@@ -30,7 +30,7 @@ checklist:
 - title: 更换 Freshdesk 和 Freshservice 密钥并重新授权 GitHub
   hint: 保持 Exalate 控制台打开，移除旧 Freshdesk 或 Freshservice 凭据，为代理用户创建新 API 密钥并在 General Settings → Configure 填入。Exalate 已撤销 GitHub 令牌访问，应在 Classic 的 General Settings 或新版 Exalate 的 System Properties 中重新授权。同步可用后验证，并通过已核实的支持渠道提交 Freshdesk 或 Freshservice 的撤销时间、时区及审计结果。
 - title: 审计并保留集成活动证据
-  hint: 查阅所连接系统自 12 月 16 日起的审计日志，排查无法解释的 Exalate 集成用户活动。保存记录并经 Exalate 支持门户报告。经授权的用户可通过 Exalate Trust Center 获取本事件的入侵指标。回复邮件时勿发送凭据或令牌。
+  hint: 查阅所连接系统自 12 月 16 日起的审计日志，排查无法解释的 Exalate 集成用户活动。保存记录并经 Exalate 支持门户报告。Exalate 通过 Trust Center 在保密协议下提供本事件的入侵指标。请由组织授权联系人申请访问。回复邮件时勿发送凭据或令牌。
 - title: 分别核实 Classic 连接器更新与服务状态
   hint: 查阅所用连接器的 Classic 5.39.1 发布说明。重新授权和验证同步前，检查事件详情及平台公告。热修复部署完成仍须另行确认平台是否解除暂停。
 sources:
@@ -46,4 +46,4 @@ sources:
 
 Exalate 称 12 月 16 日发生未授权访问，公司于 17 日发现入侵。公开公告明确涉及部分托管环境，未披露 CVE 或受影响客户数，也未证实所连接服务中的数据被复制。暂停同步属于遏制措施。Exalate 将应用及令牌限制归于 Atlassian、Salesforce 和 Zendesk，并将 ServiceNow 列为暂停的 Exalate 集成；公告未将单独的平台操作归于 ServiceNow。
 
-12 月 19 日，Exalate 称扩大维护将中断所有 Exalate Cloud 节点的同步，包括其他连接器。单独的维护记录预计于 12 月 21 日 07:15 UTC 结束。该时间是维护计划，Exalate 尚未确认四项暂停集成的恢复日期。Classic 5.39.1 升级记录链接了以下连接器的发布说明： Jira Cloud、GitHub、Azure DevOps、Salesforce、ServiceNow、Zendesk、Freshdesk、Freshservice 和 Asana。请核对所用连接器的发布说明。
+12 月 19 日，Exalate 称扩大维护将中断所有 Exalate Cloud 节点的同步，包括其他连接器。单独的维护记录预计于 12 月 21 日 07:15 UTC 结束。该时间是维护计划，Exalate 尚未确认四项暂停集成的恢复日期。Classic 5.39.1 升级记录提供 Jira Cloud、GitHub、Azure DevOps、Salesforce、ServiceNow、Zendesk、Freshdesk、Freshservice 和 Asana 的发布说明。请核对所用连接器的说明。
