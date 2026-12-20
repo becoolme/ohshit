@@ -14,8 +14,8 @@ timeline:
     title: Konami takes the store offline
     body: Konami blocked external access, began emergency maintenance and started investigating the cause and scope.
   - date: Dec 17, 2026
-    title: Konami discloses potential exposure at 10:30 UTC
-    body: Konami reported the incident to Japan's Personal Information Protection Commission and said it would notify affected customers once it knows the scope.
+    title: Konami discloses potential exposure
+    body: Konami reported the incident to Japan's Personal Information Protection Commission and said it would notify affected customers at their registered email addresses once the scope is clear.
 checklist:
   - title: Verify messages through Konami directly
     hint: Open the official support page independently. Avoid clicking links, replying or sharing information in unexpected calls, email or texts, even when they reference a real order.
