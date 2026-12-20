@@ -1,11 +1,12 @@
 ---
-title: Exalate Cloud confirms unauthorized access and pauses major connector syncs
+title: Exalate Cloud restores Zendesk sync after unauthorized hosting access
 level: 4
 date: '2026-12-17'
+updated: '2026-12-20'
 tags: [Exalate, SaaS, integrations, OAuth]
-summary: Exalate confirmed unauthorized access to part of its Cloud hosting environment on December 16. Providers revoked integration tokens and syncs stopped for Jira Cloud, Salesforce, ServiceNow and Zendesk. Customer data access, the number affected and a restoration date remain unconfirmed.
+summary: Exalate confirmed unauthorized access to part of its Cloud hosting environment on December 16. Zendesk sync has reopened for reauthorization. Jira Cloud and Salesforce remain paused. ServiceNow restoration, customer data access and the number affected remain unconfirmed.
 splash: Exalate Cloud customers and administrators of connected systems, including Jira Cloud, Salesforce, ServiceNow and Zendesk.
-wipe: Keep disabled apps installed, follow connector-specific credential instructions and audit integration-user activity from December 16.
+wipe: Reauthorize Zendesk and verify a test ticket. Keep paused integrations installed and audit integration-user activity from December 16.
 inTheWild: 'yes'
 inTheWildNote: Exalate confirmed unauthorized access to part of its Cloud hosting environment.
 timeline:
@@ -24,9 +25,14 @@ timeline:
 - date: Dec 19, 2026, 11:15 UTC
   title: Exalate consolidates suspension and recovery guidance
   body: The company lists four suspended integrations, reports broader sync downtime during maintenance, and supersedes earlier uninstall instructions.
+- date: Dec 20, 2026, 19:34 UTC
+  title: Exalate restores the Zendesk connector
+  body: Reauthorization is available for Classic and New Exalate Cloud. Jira Cloud and Salesforce remain unavailable, and the update does not announce a ServiceNow restoration.
 checklist:
 - title: Keep paused integrations installed
-  hint: Leave the Exalate app installed for Jira Cloud, including Forge, ServiceNow and Zendesk, and keep the Salesforce package installed. Exalate says the disabled integrations cannot be reinstalled. Wait for official reauthorization steps and verify sync after access returns.
+  hint: Leave the Exalate app installed for Jira Cloud, including Forge, and ServiceNow. Keep the Salesforce package installed. Exalate says the disabled integrations cannot be reinstalled. Wait for official reauthorization steps and verify sync after access returns.
+- title: Reauthorize Zendesk and test synchronization
+  hint: Open the Zendesk connection in the Classic node or New Exalate workspace. In New Exalate, choose Update authentication under System Authentication. Sign in as a Zendesk administrator and approve the new access request. Run a manual sync with a test ticket. If reauthorization fails, use the Exalate support portal.
 - title: Confirm timing before rotating ServiceNow credentials
   hint: Coordinate with verified Exalate support while synchronization is paused. For OAuth, open the node console before changing the ServiceNow client secret. When rotation and reauthorization are available, save the new secret in the node, authorize, test sync and revoke old tokens in ServiceNow. For Basic Auth, change the proxy-user password and reauthenticate it in the Exalate console.
 - title: Rotate Azure DevOps and Microsoft Entra integration credentials
@@ -41,7 +47,7 @@ sources:
 - name: Exalate Cloud security incident detail
   url: https://status.exalate.com/incidents/l5vdzxzzg0pr
   primary: true
-  says: Documents the initial disclosure, credential guidance, integration suspension and superseding instructions.
+  says: Documents the first disclosure, credential guidance, integration suspension and Zendesk reauthorization after restoration.
 - name: Exalate Classic 5.39.1 upgrade record
   url: https://status.exalate.com/incidents/d6z33vxyvwzf
   primary: true
@@ -58,4 +64,6 @@ sources:
 
 Exalate says it detected the intrusion on December 17, after unauthorized access on December 16. The public notice describes access to part of its hosting environment. It does not identify a CVE, publish a customer count or establish that data was copied from any connected service. Suspended syncs reflect containment measures. Exalate attributes app and token restrictions to Atlassian, Salesforce and Zendesk, and lists ServiceNow among the paused Exalate integrations without attributing a separate platform action to ServiceNow.
 
-On December 19, Exalate said the wider maintenance would interrupt sync on all Exalate Cloud nodes, including other connectors. The separate maintenance entry listed an end time of December 21 at 07:15 UTC. That time was a schedule, and Exalate gave no confirmed restoration date for the four suspended integrations. The Classic 5.39.1 upgrade record links release notes for Jira Cloud, GitHub, Azure DevOps, Salesforce, ServiceNow, Zendesk, Freshdesk, Freshservice and Asana. Check the release notes for the connector in use.
+On December 19, Exalate said the wider maintenance would interrupt sync on all Exalate Cloud nodes, including other connectors. The separate maintenance entry listed an end time of December 21 at 07:15 UTC. That time was a schedule, and Exalate gave no confirmed restoration date for the four suspended integrations at the time. The Classic 5.39.1 upgrade record links release notes for Jira Cloud, GitHub, Azure DevOps, Salesforce, ServiceNow, Zendesk, Freshdesk, Freshservice and Asana. Check the release notes for the connector in use.
+
+At 19:34 UTC on December 20, Exalate reported Zendesk restoration for Classic and New Exalate Cloud. Administrators need to reauthorize and test synchronization. Jira Cloud and Salesforce remain unavailable. The update gives no new ServiceNow restoration status or customer data findings.

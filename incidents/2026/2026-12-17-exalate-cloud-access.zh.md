@@ -1,8 +1,8 @@
 ---
-title: Exalate Cloud 确认遭未授权访问，多项主要连接器同步暂停
-summary: Exalate 确认其部分云托管环境于 12 月 16 日遭未授权访问。相关平台撤销集成令牌，Jira Cloud、Salesforce、ServiceNow 和 Zendesk 同步暂停。客户数据是否被访问、受影响客户数及恢复日期仍未确认。
+title: Exalate Cloud 遭未授权访问后恢复 Zendesk 同步
+summary: Exalate 确认其部分云托管环境于 12 月 16 日遭未授权访问，相关平台撤销集成令牌。Zendesk 已恢复，可重新授权。Jira Cloud 和 Salesforce 仍暂停。最新公告未说明 ServiceNow 已恢复，客户数据访问及受影响人数仍未确认。
 splash: Exalate Cloud 客户及所连接系统的管理员，包括 Jira Cloud、Salesforce、ServiceNow 和 Zendesk。
-wipe: 保留已停用的应用，按连接器指引处理凭据，并审计自 12 月 16 日起的集成用户活动。
+wipe: 重新授权 Zendesk 并用测试工单验证同步。保留仍暂停的集成，审计自 12 月 16 日起的集成用户活动。
 inTheWildNote: Exalate 确认其部分云托管环境遭未授权访问。
 timeline:
 - date: 2026年12月16日
@@ -20,9 +20,14 @@ timeline:
 - date: 2026年12月19日 11:15 UTC
   title: Exalate 汇总暂停及恢复指引
   body: 公司列出四项暂停集成，说明维护期间有更广泛的同步中断，并以新指引取代原卸载说明。
+- date: 2026年12月20日 19:34 UTC
+  title: Exalate 恢复 Zendesk 连接器
+  body: Classic 和新版 Exalate Cloud 均可重新授权。Jira Cloud 和 Salesforce 仍不可用，公告未说明 ServiceNow 已恢复。
 checklist:
 - title: 保留已暂停的集成
-  hint: 保留 Jira Cloud（含 Forge）、ServiceNow 和 Zendesk 的 Exalate 应用及 Salesforce 软件包。Exalate 称停用期间无法重新安装。等待官方重新授权指引，恢复访问后验证同步。
+  hint: 保留 Jira Cloud（含 Forge）、ServiceNow 的 Exalate 应用及 Salesforce 软件包。Exalate 称停用期间无法重新安装。等待官方重新授权指引，恢复访问后验证同步。
+- title: 重新授权 Zendesk 并验证同步
+  hint: 在 Classic 节点或新版 Exalate 工作区打开 Zendesk 连接。新版在 System Authentication 中选择 Update authentication。以 Zendesk 管理员身份登录并批准新的访问请求。手动同步一张测试工单；如授权失败，通过 Exalate 支持门户联系厂商。
 - title: 确认 ServiceNow 凭据轮换时机
   hint: 同步暂停期间，通过已核实的 Exalate 支持渠道协调。OAuth 用户应在更换 ServiceNow 客户端密钥之前打开节点控制台。可轮换并重新授权时，在节点保存新密钥、授权并测试同步，再在 ServiceNow 撤销旧令牌。使用基本身份验证时，更换代理用户密码并在 Exalate 控制台重新验证该用户。
 - title: 轮换 Azure DevOps 及 Microsoft Entra 集成凭据
@@ -35,7 +40,7 @@ checklist:
   hint: 查阅所用连接器的 Classic 5.39.1 发布说明。重新授权和验证同步前，检查事件详情及平台公告。热修复部署完成仍须另行确认平台是否解除暂停。
 sources:
 - name: Exalate Cloud 安全事件详情
-  says: 记录首次公开通报、凭据指引、集成暂停及取代旧说明的新指引。
+  says: 记录首次公开通报、凭据指引、集成暂停及 Zendesk 恢复后的重新授权步骤。
 - name: Exalate Classic 5.39.1 升级记录
   says: 记录已完成的升级维护并链接各连接器发布说明。
 - name: Exalate 状态及基础设施维护计划
@@ -46,4 +51,6 @@ sources:
 
 Exalate 称 12 月 16 日发生未授权访问，公司于 17 日发现入侵。公开公告明确涉及部分托管环境，未披露 CVE 或受影响客户数，也未证实所连接服务中的数据被复制。暂停同步属于遏制措施。Exalate 将应用及令牌限制归于 Atlassian、Salesforce 和 Zendesk，并将 ServiceNow 列为暂停的 Exalate 集成；公告未将单独的平台操作归于 ServiceNow。
 
-12 月 19 日，Exalate 称扩大维护将中断所有 Exalate Cloud 节点的同步，包括其他连接器。单独的维护记录预计于 12 月 21 日 07:15 UTC 结束。该时间是维护计划，Exalate 尚未确认四项暂停集成的恢复日期。Classic 5.39.1 升级记录提供 Jira Cloud、GitHub、Azure DevOps、Salesforce、ServiceNow、Zendesk、Freshdesk、Freshservice 和 Asana 的发布说明。请核对所用连接器的说明。
+12 月 19 日，Exalate 称扩大维护将中断所有 Exalate Cloud 节点的同步，包括其他连接器。单独的维护记录预计于 12 月 21 日 07:15 UTC 结束。该时间是维护计划，当时 Exalate 尚未确认四项暂停集成的恢复日期。Classic 5.39.1 升级记录提供 Jira Cloud、GitHub、Azure DevOps、Salesforce、ServiceNow、Zendesk、Freshdesk、Freshservice 和 Asana 的发布说明。请核对所用连接器的说明。
+
+12 月 20 日 19:34 UTC，Exalate 通报 Classic 和新版 Exalate Cloud 的 Zendesk 集成已恢复，管理员须重新授权并验证同步。Jira Cloud 和 Salesforce 仍不可用，公告未更新 ServiceNow 的恢复状态或客户数据调查范围。
