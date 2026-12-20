@@ -1,6 +1,6 @@
 ---
 title: Exalate Cloud 遭未授权访问后恢复 Zendesk 同步
-summary: Exalate 确认其部分云托管环境于 12 月 16 日遭未授权访问，相关平台撤销集成令牌。Zendesk 已恢复，可重新授权。Jira Cloud 和 Salesforce 仍暂停。最新公告未说明 ServiceNow 已恢复，客户数据访问及受影响人数仍未确认。
+summary: Exalate 确认其部分云托管环境于 12 月 16 日遭未授权访问。相关平台撤销集成令牌。Zendesk 已恢复，可重新授权。Jira Cloud 和 Salesforce 仍暂停。最新公告未说明 ServiceNow 已恢复，客户数据访问及受影响人数仍未确认。
 splash: Exalate Cloud 客户及所连接系统的管理员，包括 Jira Cloud、Salesforce、ServiceNow 和 Zendesk。
 wipe: 重新授权 Zendesk 并用测试工单验证同步。保留仍暂停的集成，审计自 12 月 16 日起的集成用户活动。
 inTheWildNote: Exalate 确认其部分云托管环境遭未授权访问。
