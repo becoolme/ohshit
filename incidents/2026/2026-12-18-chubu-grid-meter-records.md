@@ -8,7 +8,7 @@ summary: >-
 splash: "Chubu Electric Power Grid records shared with Osaki Electric through meter supplier Chubuseiki."
 wipe: "Verify messages through the utility, report suspected fraud and monitor its official notices for changes in scope."
 inTheWild: 'yes'
-inTheWildNote: "Osaki confirmed ransomware and data transfer. Utility record theft remains unconfirmed."
+inTheWildNote: "Osaki confirmed ransomware and external transfers. Utility data theft is unconfirmed."
 timeline:
   - date: Nov 15, 2026
     title: Osaki dates the initial intrusion
@@ -27,9 +27,9 @@ timeline:
     body: They identify 86,565 potentially affected records. Chubu Electric Power Grid reports the matter to Japan's Personal Information Protection Commission.
 checklist:
   - title: Verify any contact about your meter or account
-    hint: Use the contact details in the official Chubu Electric Power Grid notice. Its network call center is 0120-985-232. Avoid links, attachments and requests for information in unexpected messages, even when they refer to a real address or customer number.
+    hint: Use the contact details in the official Chubu Electric Power Grid notice. Its network call center is 0120-985-232, open weekdays 09:00–17:00 local time except holidays. Avoid links, attachments and requests for information in unexpected messages, even when they refer to a real address or customer number.
   - title: Report suspected misuse and retain evidence
-    hint: Preserve suspicious messages and call details. Check unusual account or service changes through a known utility channel and report them to the provider. Companies that shared data with Osaki can use its official notice to confirm their scope.
+    hint: Preserve suspicious messages and call details. Check unusual account or service changes through a known utility channel and report them to the provider. Organizations that shared data with Osaki should use its official notice to verify any individual notification and establish the scope of the records involved.
 sources:
   - name: Chubu Electric Power Grid and Chubuseiki December 18 disclosure
     url: https://powergrid.chuden.co.jp/news/press/1218871_3281.html
