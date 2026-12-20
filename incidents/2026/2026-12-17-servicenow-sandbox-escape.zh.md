@@ -2,7 +2,7 @@
 title: "ServiceNow 报告 AI Platform 漏洞 CVE-2026-138442 遭有限利用"
 summary: >-
   ServiceNow 在 CVE 记录中称，AI Platform 的一处严重沙箱逃逸漏洞在修复前遭到有限利用。厂商称已更新托管实例。由合作伙伴管理和自行托管的客户应按厂商公告核对完整构建版本。
-splash: "运行受影响 Yokohama、Zurich、Australia 或 Brazil 构建版本的 ServiceNow AI Platform。"
+splash: "可通过网络访问且运行受影响 Yokohama、Zurich、Australia 或 Brazil 版本的 ServiceNow AI Platform。利用无需登录。"
 wipe: "向 ServiceNow 核实每个实例是否已安装修复版本，并调查修复前的活动。"
 inTheWildNote: "ServiceNow 报告有限利用，CISA 在 12 月 18 日的 SSVC 评估中标记为无利用。"
 cves:
@@ -30,7 +30,7 @@ sources:
   - name: 云安全联盟对不同利用结论的分析
 ---
 
-ServiceNow 的 CNA 记录给出的 CVSS 4.0 基础评分为 9.3。ServiceNow 称已向托管实例部署更新，并向合作伙伴及自行托管客户提供更新。记录未公布受影响客户的数量或名单。
+能通过网络访问受影响实例的攻击者无需认证即可在该实例执行代码。ServiceNow 的 CNA 记录给出的 CVSS 4.0 基础评分为 9.3。ServiceNow 称已向托管实例部署更新，并向合作伙伴及自行托管客户提供更新。记录未公布受影响客户的数量或名单。
 
 CVE 记录使用自定义版本边界，列出 Yokohama Patch 13 Hot Fix 5a、Zurich Patch 10 Hot Fix 4b 及补丁 12、12a 和 13、Australia 补丁 5、5a、6、7 和 8，以及 Brazil 补丁 1 和 2。应对照 KB3241765 核实完整补丁及热修复分支，或向 ServiceNow 支持确认。单独的补丁编号不足以确定实例运行的构建版本。
 
