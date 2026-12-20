@@ -5,7 +5,7 @@ date: 2026-12-17
 tags: [servicenow, rce, enterprise]
 summary: >-
   ServiceNow's CVE record reports limited exploitation of a critical AI Platform sandbox escape before remediation. ServiceNow says it deployed an update to hosted instances. Partner-managed and self-hosted customers should confirm their exact build against the vendor advisory.
-splash: "ServiceNow AI Platform on affected Yokohama, Zurich, Australia and Brazil builds."
+splash: "Network-reachable ServiceNow AI Platform on affected Yokohama, Zurich, Australia and Brazil builds. No login required."
 wipe: "Verify each instance's patched build with ServiceNow and investigate activity from before remediation."
 inTheWild: disputed
 inTheWildNote: "ServiceNow reports limited exploitation. CISA's Dec 18 SSVC marks it as none."
@@ -40,7 +40,7 @@ sources:
     url: https://labs.cloudsecurityalliance.org/research/csa-research-note-servicenow-cve-2026-138442-sandbox-escape/
 ---
 
-The ServiceNow CNA record assigns CVSS 4.0 severity 9.3. It says ServiceNow deployed the update to hosted instances and made it available to partners and self-hosted customers. The company has not specified a customer count or named the affected customers in the record.
+An unauthenticated actor with network access to an affected instance could execute code on that instance. The ServiceNow CNA record assigns a CVSS 4.0 base score of 9.3. It says ServiceNow deployed the update to hosted instances and made it available to partners and self-hosted customers. The company has not specified a customer count or named the affected customers in the record.
 
 The CVE lists custom affected-version cutoffs at Yokohama Patch 13 Hot Fix 5a, Zurich Patch 10 Hot Fix 4b and patches 12, 12a and 13, Australia patches 5, 5a, 6, 7 and 8, and Brazil patches 1 and 2. Compare the exact patch and hotfix line with KB3241765 or confirm it with ServiceNow support. A patch number by itself does not identify the build installed on an instance.
 
