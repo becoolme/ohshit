@@ -32,7 +32,7 @@ checklist:
 - title: 通过公布的数据保护联系人查询事件
   hint: CD Eldense 公布 dpd@prodatvalencia.es 接受事件咨询、dpd@cdeldense.es 处理数据权利请求；Leganés 公布 dpd@audidat.com。发送个人信息前，应在自己俱乐部当前通知中核实地址。Eldense 还指向西班牙 INCIBE 017 网络安全帮助热线。通知将 AEPD 列为投诉渠道，但未承诺赔付，也未确认已删除被窃数据。 Girona 公布 protecciondedatos@gironafc.cat，Real Sporting 公布 dpd@audidat.com。Tenerife 公布 pd@clubdeportivotenerife.es、incidente.seguridad@clubdeportivotenerife.es 及 922 298 100，并表示个别通知从事件专用邮箱发出。应通过俱乐部当前官网核实；显示的发件地址可能被伪造，不能单凭地址确认邮件真实。
 - title: 独立核实 LALIGA 的个人邮件
-  hint: 查看所有曾注册的邮箱及垃圾邮件文件夹。12 月 17 日问答把 no-reply@fans.laliga.com 列为发件地址，称通知无链接或附件。发件地址可能被伪造。如有疑问，通过联盟官网或所属俱乐部的已知渠道核实。
+  hint: 查看所有曾注册的邮箱及垃圾邮件文件夹。12 月 17 日问答把 no-reply@fans.laliga.com 列为发件地址，称通知无链接或附件。发件地址可能被伪造。如有疑问，通过联盟官网、所属俱乐部的已知渠道，或问答列出的 +34 865 620 258 和 dpo@fans.laliga.com 核实。数据权利请求可发至 derechos@laliga.es。
 sources:
 - name: LALIGA 官方泄露通知
   says: 11 月 23 日公告确认 11 月 13–16 日入侵及窃取、11 月 16 日控制攻击、持续范围分析及通知工作。按其评估，联盟其他系统及赛事未受影响。
