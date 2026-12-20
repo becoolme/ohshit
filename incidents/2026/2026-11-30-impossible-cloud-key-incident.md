@@ -7,7 +7,7 @@ tags:
 - S3
 - cloud
 - credentials
-summary: Impossible Cloud’s postmortem identifies a self-hosted registry as the entry point and confirms access to account data, including addresses and invoices for a small subset. Forensics found no signs of storage access or key export. Services are restored and revoked S3 and partner API keys still need replacement.
+summary: Impossible Cloud’s postmortem identifies a self-hosted registry as the entry point and confirms access to account data, including addresses and invoices for a small subset. The vendor found no signs of object access, key export or console password exposure. Services are restored and revoked S3 and partner API keys still need replacement.
 splash: Impossible Cloud storage and partner customers using revoked S3 access/secret keys or partner API keys, including backup integrations.
 wipe: Create replacement keys in the official consoles, update every integration and verify backups; revoked keys will not be re-enabled.
 inTheWild: 'yes'
@@ -33,7 +33,7 @@ timeline:
   body: Depending on account type, accessed information includes contact names, email addresses and usage metrics; a small number of accounts also had postal addresses and invoice data accessed. The vendor says credit card data and login passwords remained safe and a full postmortem is still forthcoming.
 - date: Dec 17, 2026
   title: Provider publishes its postmortem after forensic review
-  body: The provider identifies its self-hosted software registry as the entry point. Independent forensics reviewed the storage-access analysis and found no evidence of customer bucket access or key export.
+  body: The provider identifies its self-hosted software registry as the entry point. Independent forensics reviewed the storage-access analysis. The provider found no evidence of malicious access to customer buckets or key export.
 checklist:
 - title: Replace revoked S3 and partner API credentials everywhere
   hint: Sign in through the official Impossible Cloud storage or partner console, create replacement keys and update applications, integrations and backup jobs. Disabled keys will not be re-enabled. Inventory CI secrets, credential stores and scheduled jobs so a working console does not leave integrations using rejected keys.
@@ -71,6 +71,6 @@ This is rated L3 because a storage provider's key-management incident required w
 The company’s December 3 explanation expands the public data scope: contact names, email addresses and usage metrics depend on account type; for a small number of accounts, postal addresses and invoice data were also accessed. It does not quantify that subset. Credit card data and login passwords remained safe, according to the provider. It found no indication that stored objects were accessed, changed or deleted. This remains the provider’s investigation finding, not an independent forensic guarantee. The new post confirms unauthorized backend access, retains the uncertain-key-exposure distinction and replacement-key instructions, and still promises a later full postmortem.
 
 
-The December 17 postmortem identifies a self-hosted software registry as the entry point. The provider has not published a component name, CVE or affected version. It removed the registry, rebuilt affected systems from verified images, rotated application secrets and certificates, and tightened build permissions and network access.
+The December 17 postmortem identifies a self-hosted software registry as the entry point. The provider attributes the intrusion to a third-party component used by the registry. It has not published a component name, CVE or affected version. It removed the registry, rebuilt affected systems from verified images, rotated application secrets and certificates, and tightened build permissions and network access.
 
 Independent forensics reviewed the provider’s storage-log analysis, which found no indication of malicious access to customer buckets. The examined systems showed no malware, persistence or unauthorized production software changes. The provider found no evidence that S3 or partner API keys were exported and revoked all such keys as a precaution. It reaffirmed that some administrative account data was accessed, notified affected customers and partners directly, and reported the incident to the data protection authority and Germany’s Federal Office for Information Security.
