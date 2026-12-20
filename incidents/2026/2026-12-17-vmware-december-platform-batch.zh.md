@@ -20,7 +20,7 @@ cves:
   - name: "Workstation 虚拟机配置路径遍历"
     description: "打开并启动不可信虚拟机时，可能以宿主机用户权限写入虚拟机目录之外的文件。"
   - name: "9PFS 拒绝服务"
-    description: "受影响虚拟机内的管理员可能使虚拟机进程崩溃。"
+    description: "受影响虚拟机内的管理员可能使虚拟机进程崩溃。公告正文列出 Workstation，修复矩阵也列出 Fusion。"
   - name: "Workstation 驱动拒绝服务"
     description: "持有 hcmon 驱动句柄的用户可能导致宿主机拒绝服务。"
   - name: "vCenter 备份流程命令注入"
@@ -57,7 +57,7 @@ checklist:
   - title: 盘点构建版本及虚拟设备
     hint: 分别记录 ESX 和 vCenter 构建版本。检查哪些虚拟机使用 3D 加速、共享文件夹或 VMXNET3，以及哪些操作人员或租户拥有虚拟机内管理员权限。
   - title: 依据厂商最新修复矩阵更新
-    hint: 维护前对照 12 月公告核对完整构建版本及互操作性。VCF 5.x 异步更新参照 KB344935，公告列出的电信产品参照 KB467817。更新后复核构建版本和服务状态。
+    hint: 维护前对照 12 月公告核对完整构建版本及互操作性。VCF 5.x 异步更新参照 KB344935，公告列出的电信产品参照 KB467817。按 Broadcom 指引随集群主机一并更新 vSAN Witness Appliance，更新后复核构建版本和服务状态。
   - title: 优先保护虚拟机隔离与管理访问
     hint: 如必须推迟补丁，请参照厂商 FAQ，在业务允许时禁用不使用的虚拟功能。将 vCenter 访问限制在管理网络，并限制对文件备份存储库的写入权限。Broadcom 未给出该批次的官方临时解决方案。
   - title: 迁移已停止常规支持的部署

@@ -12,15 +12,15 @@ cves:
   - id: CVE-2026-149556
     score: 9.3
     name: "SVGA guest-to-host escape"
-    description: "Guest administrators can reach the host on ESX, Workstation or Fusion when the VM has 3D acceleration enabled."
+    description: "Guest administrators can execute code on the host on ESX, Workstation or Fusion when the VM has 3D acceleration enabled."
   - id: CVE-2026-149557
     score: 9.3
     name: "9PFS shared-folder guest-to-host escape"
-    description: "Workstation or Fusion guest administrators can reach the host when shared folders are enabled. The feature is off by default."
+    description: "Workstation or Fusion guest administrators can execute code on the host when shared folders are enabled. The feature is off by default."
   - id: CVE-2026-149558
     score: 9.3
     name: "VMXNET3 guest-to-host escape"
-    description: "Workstation or Fusion guest administrators can reach the host when the VM uses a VMXNET3 virtual adapter."
+    description: "Workstation or Fusion guest administrators can execute code on the host when the VM uses a VMXNET3 virtual adapter."
   - id: CVE-2026-149559
     score: 8.1
     name: "Windows Workstation shared-folder boundary bypass"
@@ -40,7 +40,7 @@ cves:
   - id: CVE-2026-149563
     score: 6.0
     name: "9PFS denial of service"
-    description: "An administrator inside an affected guest can crash the VM process."
+    description: "An administrator inside an affected guest can crash the VM process. The advisory description names Workstation, and its response matrix also lists Fusion."
   - id: CVE-2026-149564
     score: 4.4
     name: "Workstation driver denial of service"
@@ -101,7 +101,7 @@ checklist:
   - title: Inventory builds and virtual devices
     hint: Record ESX and vCenter builds separately. Check which VMs use 3D acceleration, shared folders or VMXNET3 and which operators or tenants have guest administrator access.
   - title: Apply the current vendor response matrix
-    hint: Compare exact builds with the December advisory and check interoperability before maintenance. Use KB344935 for VCF 5.x asynchronous updates and KB467817 for the listed Telco products. Check build numbers and service health after patching.
+    hint: Compare exact builds with the December advisory and check interoperability before maintenance. Use KB344935 for VCF 5.x asynchronous updates and KB467817 for the listed Telco products. Update the vSAN Witness Appliance alongside cluster hosts as Broadcom advises. Check build numbers and service health after patching.
   - title: Prioritize guest isolation and protect management access
     hint: If a patch must wait, review the vendor FAQ and disable unused virtual features where workloads allow. Limit vCenter access to management networks and restrict write access to file-based backups. Broadcom lists no official workaround for this batch.
   - title: Replace unsupported deployments
