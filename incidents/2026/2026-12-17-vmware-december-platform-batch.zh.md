@@ -1,7 +1,7 @@
 ---
 title: VMware 修复 ESX、vCenter 及桌面虚拟化的 13 个漏洞，包括三个虚拟机逃逸漏洞
 summary: Broadcom 在 VMSA-2026-0012 中修复 13 个漏洞。三处漏洞可让具备虚拟机内管理员权限的攻击者，在存在对应虚拟设备时于宿主机执行代码。12 月 18 日修订了公告，补充 vCenter 9.0.x 修复版本。
-splash: "使用受影响虚拟设备且攻击者具备虚拟机内管理员权限的 ESX、Workstation 和 Fusion。vCenter 与 Remote Console 涉及其他漏洞。"
+splash: "攻击者需具备虚拟机内管理员权限。ESX、Workstation 或 Fusion 需启用 3D 加速；Workstation 或 Fusion 也可能因启用共享文件夹或 VMXNET3 受影响。"
 wipe: "按 VMSA-2026-0012.1 分别核对 ESX 和 vCenter，并更新 Workstation、Fusion 和 Remote Console。"
 inTheWildNote: Broadcom 称漏洞通过私下渠道报告，公告未报告实际利用。
 cves:
@@ -71,6 +71,6 @@ sources:
 
 三个评分 9.3 的虚拟机逃逸漏洞条件各异。CVE-2026-149556 是 ESX、Workstation 和 Fusion 的 SVGA 漏洞，需要虚拟机内管理员权限且启用了 3D 图形加速。CVE-2026-149557 需要在 Workstation 或 Fusion 中启用 9PFS 共享文件夹。CVE-2026-149558 需要在 Workstation 或 Fusion 中使用 VMXNET3 虚拟适配器。后两项仅影响桌面产品，也需要虚拟机内管理员权限。
 
-vCenter 漏洞视具体 CVE 涉及备份访问、已认证的命令执行或访问 API Gateway 的网络权限。Remote Console 需要单独更新以修复 CVE-2026-149568。Broadcom 称 Workstation 和 Fusion 的 26H1u1 修复了该链接处理漏洞，当前修复矩阵列出的 26H2 涵盖整个桌面批次。
+vCenter 漏洞视具体 CVE 涉及备份写入权限、已认证的命令执行或访问 API Gateway 的网络权限。Remote Console 需要单独更新以修复 CVE-2026-149568。Broadcom 称 Workstation 和 Fusion 的 26H1u1 修复了该链接处理漏洞，当前修复矩阵列出的 26H2 涵盖整个桌面批次。
 
 ESX 的修复构建与较早的 [11 月公告](/zh/incidents/vmware-november-platform-batch/) 相同。已安装该批次补丁的用户应核对实际构建版本。12 月的 vCenter 修复独立提供，包括 0012.1 新增的 9.0.2.0400。12 月公告未提供 vSphere 7.0 的公开补丁。Broadcom 建议将停止支持的构建视为可能受影响，符合条件的用户可联系延长支持。FAQ 称，此前通过延长支持提供的 ESX 补丁也可修复 CVE-2026-149556。
