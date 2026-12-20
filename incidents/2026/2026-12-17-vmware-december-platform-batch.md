@@ -4,7 +4,7 @@ level: 3
 date: 2026-12-17
 tags: [VMware, virtualization, ESX, vCenter]
 summary: Broadcom fixed 13 vulnerabilities in VMSA-2026-0012. Three can let an administrator inside a VM execute code on the host when the relevant virtual device is present. The December 18 advisory revision added the vCenter 9.0.x fix.
-splash: "ESX, Workstation and Fusion guests with admin access and affected virtual devices. vCenter and Remote Console have separate issues."
+splash: "Guest admins on ESX, Workstation or Fusion with 3D enabled, or on Workstation/Fusion with shared folders or VMXNET3 enabled."
 wipe: "Match ESX and vCenter separately to VMSA-2026-0012.1, and patch Workstation, Fusion and Remote Console."
 inTheWild: unknown
 inTheWildNote: Broadcom says the issues were privately reported and does not report exploitation.
@@ -12,7 +12,7 @@ cves:
   - id: CVE-2026-149556
     score: 9.3
     name: "SVGA guest-to-host escape"
-    description: "Guest administrators can execute code on the host on ESX, Workstation or Fusion when the VM has 3D acceleration enabled."
+    description: "With 3D acceleration enabled, guest administrators can execute host code on ESX, Workstation or Fusion."
   - id: CVE-2026-149557
     score: 9.3
     name: "9PFS shared-folder guest-to-host escape"
@@ -119,6 +119,6 @@ sources:
 
 The three 9.3 guest escapes have different prerequisites. CVE-2026-149556 is the ESX, Workstation and Fusion SVGA issue and requires a guest administrator and enabled 3D graphics. CVE-2026-149557 requires enabled 9PFS shared folders on Workstation or Fusion. CVE-2026-149558 requires a VMXNET3 virtual adapter on Workstation or Fusion. Both desktop-only issues also require administration rights inside the guest.
 
-The vCenter issues involve backup access, authenticated command execution or network access to the API Gateway, depending on the CVE. Remote Console requires a separate update for CVE-2026-149568. Broadcom says the Workstation and Fusion 26H1u1 release addressed that link-handling issue alone. The current matrix lists 26H2 for the complete desktop batch.
+The vCenter issues involve backup write access, authenticated command execution or network access to the API Gateway, depending on the CVE. Remote Console requires a separate update for CVE-2026-149568. Broadcom says the Workstation and Fusion 26H1u1 release addressed that link-handling issue alone. The current matrix lists 26H2 for the complete desktop batch.
 
 The ESX builds are the same as in the earlier [November advisory](/incidents/vmware-november-platform-batch/). Check the build if you already applied it. The December vCenter fixes are separate, including 9.0.2.0400 in revision 0012.1. The December advisory gives no public vSphere 7.0 patch. Broadcom advises treating unsupported builds as potentially affected and directs eligible users to extended support. A previously provided extended-support ESX patch also addresses CVE-2026-149556, according to the FAQ.
