@@ -15,7 +15,7 @@ timeline:
     body: The operator stopped the affected servers and blocked unauthorized communications.
   - date: Dec 18, 2026
     title: PPIH discloses the leak
-    body: PPIH plans to contact affected customers individually. It said it had received no confirmed reports of downstream harm at the time of its notice.
+    body: PPIH plans to contact affected customers individually. In its December 18 disclosure, PPIH said it had yet to confirm any specific reports of harm from the leak.
 checklist:
   - title: Confirm exposure through majica
     hint: Use the call center or form linked from PPIH's notice. Avoid clicking unsolicited links or disclosing personal information in unexpected calls, emails or texts.
