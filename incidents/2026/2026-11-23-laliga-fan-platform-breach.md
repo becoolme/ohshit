@@ -6,7 +6,7 @@ tags:
 - LALIGA
 - data breach
 - shared platform
-summary: LALIGA confirms theft of identifying and contact data from its shared fan-services platform and provides guidance for checking individual emails. The league excludes passwords and banking information from the affected data. It has not released a victim total.
+summary: LALIGA confirms theft of identifying and contact data from a shared fan platform. It says it contained the intrusion on November 16 and now explains how to verify individual emails. CD Tenerife is also notifying fans. Passwords and banking details are excluded. The victim total and entry route remain undisclosed.
 splash: Registered users of the affected LALIGA fan-services platform and participating clubs; no complete affected-user list is public.
 wipe: Check your club's official notice, verify unexpected messages independently, and reject requests for passwords, codes or payments.
 inTheWild: 'yes'
