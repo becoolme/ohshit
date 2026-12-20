@@ -3,7 +3,7 @@ title: AALL Insurance incident may have exposed driver’s license and identity 
 level: 4
 date: 2026-12-17
 tags: [AALL Insurance, iiX, personal data, insurance]
-summary: AALL Insurance Group Southwest reported an incident that may have exposed names, driver’s license numbers and dates of birth. Oregon’s register lists 311,964 affected people. Its service provider iiX says the incident was limited to the agency’s environment.
+summary: An incident at AALL Insurance Group Southwest may have exposed names, driver’s license numbers and dates of birth. Oregon’s register lists 311,964 affected people. Its service provider iiX says the incident was limited to the agency’s environment.
 splash: People whose data was potentially accessed in the AALL Insurance Group Southwest environment.
 wipe: Verify the individual notice, check the IDX offer if eligible, and watch for identity misuse.
 inTheWild: unknown
@@ -22,7 +22,7 @@ checklist:
   - title: Verify any notice using a known contact
     hint: Contact your insurance agency outside the message to confirm the notice and the data fields involved. Watch for callers or messages impersonating iiX or the agency.
   - title: Review the IDX offer
-    hint: The iiX sample offers 24 months of identity protection and credit monitoring. Check your own verified letter for the enrollment deadline and keep the activation code private.
+    hint: The iiX sample offers 24 months of identity protection and credit monitoring. The sample sets a March 21, 2027 enrollment deadline. Check your own verified letter and keep the activation code private.
   - title: Watch for identity misuse
     hint: Review credit reports and financial statements. Consider a fraud alert or credit freeze if appropriate, and report unauthorized activity through contacts you already trust.
 sources:
