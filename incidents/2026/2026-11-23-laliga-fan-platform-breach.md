@@ -6,17 +6,17 @@ tags:
 - LALIGA
 - data breach
 - shared platform
-summary: LALIGA confirms personal-data theft from a shared fan-services platform. CD Tenerife also confirms affected fans and individual email notifications, with official contact routes. The league reports November 16 containment; affected-user totals and the entry mechanism remain undisclosed. Notices warn of phishing.
+summary: LALIGA confirms theft of identifying and contact data from its shared fan-services platform and provides guidance for checking individual emails. The league excludes passwords and banking information from the affected data. It has not released a victim total.
 splash: Registered users of the affected LALIGA fan-services platform and participating clubs; no complete affected-user list is public.
 wipe: Check your club's official notice, verify unexpected messages independently, and reject requests for passwords, codes or payments.
 inTheWild: 'yes'
-inTheWildNote: LALIGA confirms unauthorized access and personal-data extraction on November 14–16.
+inTheWildNote: LALIGA confirms unauthorized access and personal-data extraction on November 13–16.
 cves: []
 fixed: []
 timeline:
-- date: Nov 14, 2026
+- date: Nov 13, 2026
   title: Reported intrusion period begins
-  body: LALIGA later dates unauthorized access and data extraction to November 14–16; it does not publish the entry mechanism.
+  body: LALIGA later dates unauthorized access and data extraction to November 13–16; it does not publish the entry mechanism.
 - date: Nov 16, 2026
   title: LALIGA reports containing the attacker
   body: The league says it identified the access origin, stopped extraction and blocked the intruder. Its scope investigation continued afterward.
@@ -26,6 +26,9 @@ timeline:
 - date: Nov 24, 2026
   title: Girona and Real Sporting confirm affected fans
   body: Both club notices confirm inclusion in the league-platform incident. Girona says its own systems were unaffected. Sporting plans direct notices once individuals are identified, without links, attachments or requests for data or payment.
+- date: Dec 17, 2026
+  title: LALIGA updates its fan FAQ and notification guidance
+  body: The league describes individual emails naming the affected fields, confirms identifying and contact data are in scope, and excludes passwords, payment details and special categories of personal data.
 checklist:
 - title: Find the notice for your own club and service
   hint: Open the club's established website directly and check whether its notice concerns the LALIGA platform where you registered. CD Eldense, C.D. Leganés, CD Tenerife, Girona FC and Real Sporting have published notices; do not assume every club, season-ticket account or LALIGA system was compromised. Ask the club's official support or data-protection contact about your account rather than trusting an unsolicited message.
@@ -35,11 +38,13 @@ checklist:
   hint: Preserve suspicious emails, texts and call details and report them through the club's established channels. As a precaution, if you entered a password or code into a suspected phishing site, change the affected password through the genuine service, review active sessions and contact that service's support. The notices do not establish that all passwords were stolen or prescribe a universal reset.
 - title: Use the published data-protection contacts for incident questions
   hint: 'CD Eldense lists dpd@prodatvalencia.es for incident queries and dpd@cdeldense.es for data-rights requests; Leganés lists dpd@audidat.com. Verify the address on your own club''s live notice before sending personal information. Eldense also points to Spain''s INCIBE 017 cyber-help line. The notices identify AEPD as a complaint channel; they do not promise compensation or completed deletion of stolen data. Girona lists protecciondedatos@gironafc.cat and Real Sporting lists dpd@audidat.com. Tenerife lists pd@clubdeportivotenerife.es, incidente.seguridad@clubdeportivotenerife.es and 922 298 100; it says individual notices come from the incident address. Verify through the live club website: a displayed sender address alone can be spoofed and does not authenticate a message.'
+- title: Verify individual LALIGA notices independently
+  hint: Check every email account you registered, including spam folders. The December 17 FAQ names no-reply@fans.laliga.com as the sender and says notices have no links or attachments. Addresses can be spoofed. Verify any concern through the official league or club website.
 sources:
 - name: LALIGA official breach notice
   url: https://www.laliga.com/noticias/laliga-ha-sido-victima-de-un-ciberataque-que-ha-afectado-a-datos-personales-de-aficionados
   primary: true
-  says: November 23 disclosure confirms November 14–16 intrusion and extraction, November 16 containment, ongoing scope analysis and notifications. Other league systems and competition were unaffected in its assessment.
+  says: November 23 disclosure confirms November 13–16 intrusion and extraction, November 16 containment, ongoing scope analysis and notifications. Other league systems and competition were unaffected in its assessment.
 - name: C.D. Leganés official fan notice
   url: https://www.cdleganes.com/comunicado-oficial-sobre-seguridad-de-la-informacion-y-proteccion-de-datos-personales
   primary: true
@@ -60,10 +65,14 @@ sources:
   url: https://www.realsporting.com/noticias/comunicado-oficial-2411
   primary: true
   says: November 24 publication metadata; affected fans, no known fraudulent use at the notice date, future direct notices without links or attachments and incident contact.
-updated: '2026-11-26'
+- name: LALIGA December 17 incident FAQ
+  url: https://assets.laliga.com/assets/2026/12/17/originals/439f26b3f21b5c70dee9139a4a0e905e.pdf
+  primary: true
+  says: Confirms the intrusion dates, individual notices and sender, and the categories included and excluded.
+updated: '2026-12-20'
 ---
 
-LALIGA's November 23 notice confirms theft of registered fans' personal data from a league-managed platform also used by some clubs. The reported intrusion ran from November 14 to 16. LALIGA says it stopped extraction and blocked the attacker on November 16, with no effect on its other systems or the competition. These are the league's containment and scope statements; the number of affected people, complete field inventory and technical entry mechanism remain undisclosed.
+LALIGA's November 23 notice confirms theft of registered fans' personal data from a league-managed platform also used by some clubs. The league notice and later FAQ date the intrusion to November 13–16. An earlier version of this entry gave November 14 as the start. LALIGA says it stopped extraction and blocked the attacker on November 16, with no effect on its other systems or the competition. These are the league's containment and scope statements; the number of affected people, complete field inventory and technical entry mechanism remain undisclosed.
 
 The club notices describe identification and contact data. CD Eldense says its information at the time excludes passwords and banking/payment data. Leganés says it is not aware of publication or fraudulent use of the stolen data at its notice date. Those bounded assessments do not reverse the confirmed extraction or establish that every fan account is unaffected. The clubs largely relay the same LALIGA notification; these pages do not constitute independent technical investigations of the intrusion.
 
@@ -74,3 +83,5 @@ The practical risk identified by the clubs is impersonation through email, text 
 CD Tenerife’s official notice confirms that its fans are among those affected. It describes the identification/contact-data scope as preliminary and subject to revision, says it is notifying affected fans individually by email, and reports that the club has reviewed its own accesses and controls. The club and LALIGA notified AEPD. Normal service operation does not establish that copied personal data has been recovered or deleted. Tenerife does not supply a victim count or confirm banking/password theft; Eldense’s narrower exclusions must not be generalized to every club.
 
 Girona FC and Real Sporting also confirm their fans are included. Their notices were published on November 24 according to page metadata; they do not add a victim count or a complete field inventory. Girona explicitly excludes its own systems, databases and platforms. Sporting says it has no knowledge of fraudulent use at the notice date and will notify affected people once individually identified; this is a planned notification, not confirmation that every affected fan has already received one. These remain club responses to the same league-platform incident, not separate club intrusions.
+
+The December 17 FAQ says LALIGA is emailing affected people directly with the identifying and contact fields involved. The league excludes passwords, payment card and bank account details, and special categories of personal data. It reported no known publication or fraudulent use of the data as of that FAQ. A fan may hear from both the league and their club about the same breach. The league has not published an affected-person total.
