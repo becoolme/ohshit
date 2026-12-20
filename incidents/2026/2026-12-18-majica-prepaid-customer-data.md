@@ -15,7 +15,7 @@ timeline:
     body: The operator stopped the affected servers and blocked unauthorized communications.
   - date: Dec 18, 2026
     title: PPIH discloses the leak
-    body: PPIH plans to contact affected customers individually. It had confirmed no reported downstream harm as of 06:00 UTC.
+    body: PPIH plans to contact affected customers individually. It said it had received no confirmed reports of downstream harm at the time of its notice.
 checklist:
   - title: Confirm exposure through majica
     hint: Use the call center or form linked from PPIH's notice. Avoid clicking unsolicited links or disclosing personal information in unexpected calls, emails or texts.
@@ -29,7 +29,7 @@ sources:
     primary: true
 ---
 
-Pan Pacific International Holdings and its financial services subsidiary confirmed a leak after an intruder accessed multiple majica databases. The operator suspects a vulnerability in a server it managed and is still investigating the cause and scope.
+Pan Pacific International Holdings and its financial services subsidiary confirmed a leak after an intruder accessed multiple majica databases. The operator suspects a vulnerability in a server it managed and is still investigating the cause and scope. It plans to review access permissions and operations, strengthen monitoring and assess the wider site for vulnerabilities.
 
 The inquiry records covered 748,515 customers. They contained 566,967 phone numbers, 261,457 names, 256,815 majica numbers, 124,181 email addresses, 26,654 addresses and 24,894 dates of birth. The report also lists 547 credit-card numbers (without security codes or expiration dates), 582 bank-account numbers, 169 passport numbers (no photos or other passport details beyond names) and 1,212 Visa prepaid numbers. Counts overlap across fields and should not be added to estimate people affected.
 
