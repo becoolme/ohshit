@@ -1,9 +1,9 @@
 ---
 title: AALL Insurance 安全事件可能泄露驾照号码及身份资料
 tags: [AALL Insurance, iiX, 个人资料, 保险]
-summary: AALL Insurance Group Southwest 的安全事件可能导致姓名、驾照号码和出生日期泄露。俄勒冈州登记册列出 311,964 名受影响者。服务供应商 iiX 称，事件仅发生在该保险代理机构的环境内。
+summary: 俄勒冈州登记册列出的 AALL Insurance Group Southwest 安全事件可能导致姓名、驾照号码和出生日期泄露。备案列出 311,964 名受影响者。服务供应商 iiX 称，事件仅发生在该保险代理机构的环境内。
 splash: 个人资料在 AALL Insurance Group Southwest 环境中可能遭访问的人员。
-wipe: 核实个人通知，符合条件时查询 IDX 服务，并留意识别资料遭冒用。
+wipe: 核实个人通知，符合条件时查询 IDX 服务，并留意身份资料遭冒用。
 inTheWildNote: iiX 报告代理机构出现可疑活动，个人资料可能遭访问。
 timeline:
   - date: 2026 年 10 月 30 日
@@ -19,7 +19,7 @@ checklist:
   - title: 通过已知渠道核实通知
     hint: 脱离消息本身联系保险代理机构，核实通知和所涉数据字段。警惕冒充 iiX 或代理机构的电话与消息。
   - title: 查看 IDX 服务
-    hint: iiX 通知样本提供为期 24 个月的身份保护和信用监控。以核实后的个人信件为准查看登记截止日期，并保护专属开通码。
+    hint: iiX 通知样本提供为期 24 个月的身份保护和信用监控。样本列出的登记截止日期为 2027 年 3 月 21 日。请核对经核实的个人信件，并保护专属开通码。
   - title: 留意身份冒用
     hint: 查看信用报告和金融账单。必要时考虑设置欺诈警报或信用冻结，并通过已知可信渠道报告未经授权的活动。
 sources:
