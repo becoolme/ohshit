@@ -6,7 +6,7 @@ updated: '2026-12-20'
 tags: [Web3Auth, Keplr, Embedded wallets, Social login]
 summary: Keplr confirmed that some Google or Apple login wallet keys were exposed through a Web3Auth infrastructure vulnerability. Bitquery withdrew its theft attribution for the $6.01M November 7 recovery-address snapshot and traced more transfers. Web3Auth opened return-address submissions on December 17. The provider expects returns to start in early January 2027.
 splash: Some Keplr wallets created with Google or Apple login. Keplr says recovery-phrase and hardware wallets are unaffected.
-wipe: Stop deposits and avoid re-importing the account. Move liquid assets to a wallet secured by a recovery phrase or hardware wallet. Use Web3Auth’s lookup.
+wipe: Stop deposits and avoid re-importing the account. Move liquid assets to a separate seed-phrase or hardware wallet. Use Web3Auth’s lookup.
 inTheWild: 'yes'
 inTheWildNote: Keplr received unauthorized transaction reports. Its co-founder reports exploitation.
 timeline:
@@ -45,7 +45,7 @@ timeline:
   body: The revised analysis identifies renewed transfers to recovery addresses on Osmosis and Noble and activity on more chains. These later transfers fall outside its $6.01M snapshot.
 - date: Nov 13, 2026
   title: Web3Auth reports restored access for existing users
-  body: The provider reports that login and wallet access resumed for existing Plug & Play and Single Factor Auth users. It advises developers on SDK versions 9 and older to migrate to v10 or v11.
+  body: Login and wallet access resumed for existing Plug & Play and Single Factor Auth users. New Single Factor Auth registrations remained restricted at that point. Web3Auth advised developers on SDK v9 or older to migrate to v10 or v11.
 - date: Dec 8, 2026
   title: Web3Auth confirms account recovery lookup is available
   body: Affected users can check recovery status while work continues on staked and locked positions.
