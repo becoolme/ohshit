@@ -1,0 +1,76 @@
+---
+title: VMware 修复 ESX、vCenter 及桌面虚拟化的 13 个漏洞，包括三个虚拟机逃逸漏洞
+summary: Broadcom 在 VMSA-2026-0012 中修复 13 个漏洞。三处漏洞可让具备虚拟机内管理员权限的攻击者，在存在对应虚拟设备时于宿主机执行代码。12 月 18 日修订了公告，补充 vCenter 9.0.x 修复版本。
+splash: "使用受影响虚拟设备且攻击者具备虚拟机内管理员权限的 ESX、Workstation 和 Fusion。vCenter 与 Remote Console 涉及其他漏洞。"
+wipe: "按 VMSA-2026-0012.1 分别核对 ESX 和 vCenter，并更新 Workstation、Fusion 和 Remote Console。"
+inTheWildNote: Broadcom 称漏洞通过私下渠道报告，公告未报告实际利用。
+cves:
+  - name: "SVGA 虚拟机逃逸"
+    description: "在 ESX、Workstation 或 Fusion 上，启用 3D 加速的虚拟机内管理员可能在宿主机执行代码。"
+  - name: "9PFS 共享文件夹虚拟机逃逸"
+    description: "Workstation 或 Fusion 启用共享文件夹时，虚拟机内管理员可能在宿主机执行代码。该功能默认关闭。"
+  - name: "VMXNET3 虚拟机逃逸"
+    description: "Workstation 或 Fusion 的虚拟机使用 VMXNET3 虚拟适配器时，虚拟机内管理员可能在宿主机执行代码。"
+  - name: "Windows Workstation 共享文件夹越界访问"
+    description: "启用可写共享文件夹时，虚拟机内本地用户可能访问或修改宿主机上该目录之外的文件。"
+  - name: "Windows Workstation 本地提权"
+    description: "Windows 宿主机上的非管理员用户可能通过 VMware Authorization Service 获得 SYSTEM 权限。"
+  - name: "Windows Workstation 服务提权"
+    description: "VMware Authorization Service 的另一漏洞可能让 Windows 宿主机上的非管理员用户获得 SYSTEM 权限。"
+  - name: "Workstation 虚拟机配置路径遍历"
+    description: "打开并启动不可信虚拟机时，可能以宿主机用户权限写入虚拟机目录之外的文件。"
+  - name: "9PFS 拒绝服务"
+    description: "受影响虚拟机内的管理员可能使虚拟机进程崩溃。"
+  - name: "Workstation 驱动拒绝服务"
+    description: "持有 hcmon 驱动句柄的用户可能导致宿主机拒绝服务。"
+  - name: "vCenter 备份流程命令注入"
+    description: "拥有 vCenter 文件备份存储库写入权限的人员可能在 vCenter 上执行代码。"
+  - name: "vCenter 已认证命令注入"
+    description: "拥有网络访问权限的管理员可能在 vCenter 上执行命令。"
+  - name: "vCenter 服务端请求伪造"
+    description: "能从网络访问 vCenter 的人员无需登录即可访问部分内部服务。"
+  - name: "VMware 桌面及控制台链接处理漏洞"
+    description: "打开不可信链接可能导致在运行 Workstation、Fusion 或 Remote Console 的系统上执行代码。"
+fixed:
+  - product: "VCF 或 VVF 中的 ESX 9.1.x"
+  - product: "VCF 或 VVF 中的 ESX 9.0.x"
+  - product: "ESX 8.0"
+  - product: "Workstation 26H1 / 26H1u1"
+  - product: "Fusion 26H1 / 26H1u1"
+  - product: "Remote Console 13.x"
+  - product: "VCF 5.x 中的 ESX"
+  - product: "Telco Cloud Platform 5.0.x / 5.1.x 中的 ESX"
+  - product: "VCF 或 VVF 中的 vCenter 9.1.x"
+  - product: "VCF 或 VVF 中的 vCenter 9.0.x"
+  - product: "vCenter 8.0"
+  - product: "VCF 5.x 中的 vCenter"
+  - product: "Telco Cloud Platform 3.0 / 4.x / 5.0.x / 5.1.x / 5.2 中的 vCenter"
+  - product: "Telco Cloud Infrastructure 3.0 中的 vCenter"
+timeline:
+  - date: 2026 年 12 月 17 日
+    title: Broadcom 发布 VMSA-2026-0012
+    body: 公告列出 ESX、vCenter 及桌面产品修复。vCenter 9.0.x 的修复最初尚未发布。
+  - date: 2026 年 12 月 18 日
+    title: 0012.1 修订版补充 vCenter 9.0.x 修复
+    body: Broadcom 为 9.0.x 分支列出 vCenter 9.0.2.0400。
+checklist:
+  - title: 盘点构建版本及虚拟设备
+    hint: 分别记录 ESX 和 vCenter 构建版本。检查哪些虚拟机使用 3D 加速、共享文件夹或 VMXNET3，以及哪些操作人员或租户拥有虚拟机内管理员权限。
+  - title: 依据厂商最新修复矩阵更新
+    hint: 维护前对照 12 月公告核对完整构建版本及互操作性。VCF 5.x 异步更新参照 KB344935，公告列出的电信产品参照 KB467817。更新后复核构建版本和服务状态。
+  - title: 优先保护虚拟机隔离与管理访问
+    hint: 如必须推迟补丁，请参照厂商 FAQ，在业务允许时禁用不使用的虚拟功能。将 vCenter 访问限制在管理网络，并限制对文件备份存储库的写入权限。Broadcom 未给出该批次的官方临时解决方案。
+  - title: 迁移已停止常规支持的部署
+    hint: 将 vSphere 7.0 迁移到受支持分支。有延长支持合同时请联系 Broadcom。同一平台的 ESX 修复不涵盖 vCenter。
+sources:
+  - name: Broadcom 公告 VMSA-2026-0012.1
+    says: 列出 13 个 CVE、利用前提、构建矩阵及 12 月 18 日的 vCenter 修订。
+  - name: VMware 12 月公告常见问题
+    says: 说明更新顺序、累积补丁、停止支持的版本及降低暴露面的措施。该文对应初版，vCenter 9.0.x 请以当前公告为准。
+---
+
+三个评分 9.3 的虚拟机逃逸漏洞条件各异。CVE-2026-149556 是 ESX、Workstation 和 Fusion 的 SVGA 漏洞，需要虚拟机内管理员权限且启用了 3D 图形加速。CVE-2026-149557 需要在 Workstation 或 Fusion 中启用 9PFS 共享文件夹。CVE-2026-149558 需要在 Workstation 或 Fusion 中使用 VMXNET3 虚拟适配器。后两项仅影响桌面产品，也需要虚拟机内管理员权限。
+
+vCenter 漏洞视具体 CVE 涉及备份访问、已认证的命令执行或访问 API Gateway 的网络权限。Remote Console 需要单独更新以修复 CVE-2026-149568。Broadcom 称 Workstation 和 Fusion 的 26H1u1 修复了该链接处理漏洞，当前修复矩阵列出的 26H2 涵盖整个桌面批次。
+
+ESX 的修复构建与较早的 [11 月公告](/zh/incidents/vmware-november-platform-batch/) 相同。已安装该批次补丁的用户应核对实际构建版本。12 月的 vCenter 修复独立提供，包括 0012.1 新增的 9.0.2.0400。12 月公告未提供 vSphere 7.0 的公开补丁。Broadcom 建议将停止支持的构建视为可能受影响，符合条件的用户可联系延长支持。FAQ 称，此前通过延长支持提供的 ESX 补丁也可修复 CVE-2026-149556。
