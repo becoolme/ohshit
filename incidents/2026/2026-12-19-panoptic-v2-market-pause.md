@@ -24,9 +24,12 @@ sources:
   - name: Panoptic V2 incident notice
     url: https://panoptic.xyz/
     primary: true
+  - name: Panoptic incident announcement linked from its website
+    url: https://x.com/Panoptic_xyz/status/2134102528132632884
+    says: This is the project announcement linked from the incident page. The public site provides the readable operator notice.
   - name: BitsDay review of Ethereum transaction receipts
     url: https://bitsday.com/en/panoptic-v2-pause-usdc-transfers-december-19/
     says: Identifies several transfers to one address and reports the public announcement date. Those transfers alone do not establish losses.
 ---
 
-Panoptic said the suspected attacker appeared to have converted USDC to ETH and sent funds to Tornado Cash. It is still investigating the cause and assessing whether it can recover funds. The project did not name the affected contracts or specify the total assets lost or recovered in its notice. Observed transfers cannot establish individual losses or final accounting.
+Panoptic said the suspected attacker appeared to have converted USDC to ETH and sent funds to Tornado Cash. It is still investigating the cause and assessing whether it can recover funds. The project did not name the affected contracts or specify the total assets lost or recovered in its notice. BitsDay identified four transfers totaling about 351,024 USDC to one address. That independently observed transfer total cannot establish individual losses or final accounting.
