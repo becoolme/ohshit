@@ -29,6 +29,8 @@ checklist:
     hint: Check recent balances, transfers and recipients using a known bank channel. Contact the bank promptly about transactions or account activity you do not recognize.
   - title: Verify unexpected requests through a known bank channel
     hint: Ignore unsolicited links and requests for PINs, passwords or one-time codes. Call a number already on your statement or on the bank’s official site if you receive a suspicious message.
+  - title: Verify containment before restoring a client app
+    hint: Bank and platform operators should use the current SBI and SoftBank notices, preserve access logs, confirm patch status with their supplier and invalidate affected tokens. Confirm the specific environment is cleared before resuming service.
 sources:
   - name: SBI Neo Banking System incident disclosure
     url: https://www.sbineobanking.co.jp/news/20261217
@@ -56,4 +58,4 @@ SBI Neo Banking System confirmed that a third party accessed its development man
 
 SBI confirmed exposure of names, sex, dates of birth, email addresses, account numbers, some transfer recipient information and notes about transaction counterparties. Miyazaki Bank separately listed its own customers’ exposed names, dates of birth, phone numbers, email addresses, customer and account numbers, and access tokens. Miyazaki invalidated the tokens and suspended its app. Yamaguchi, Momiji and Kitakyushu banks suspended their smartphone portal apps while investigating possible customer data exposure. Their group reported no confirmed unauthorized access to its own systems. The notices did not provide a total number of affected customers.
 
-On December 18, SBI attributed the initial compromise to a vulnerability in Volt MX Development Platform, a service supplied by SoftBank and HCL. SBI found signs of unauthorized access in multiple server environments and suspended its apps at all 13 client banks. SBI is still investigating the impact of the additional access. The number describes the scope of the app suspension. SoftBank says HCL America reported the vulnerability and that some customer environments were suspended for emergency maintenance. Neither notice specifies a CVE or a restart date.
+On December 18, SBI attributed the initial compromise to a vulnerability in Volt MX Development Platform, a service supplied by SoftBank and HCL. SBI found signs of unauthorized access in multiple server environments and suspended its apps at all 13 client banks. SBI is still investigating the impact of the additional access. The 13-bank count measures the app suspension. SBI has not established that all 13 banks had customer data exposed. SoftBank says platform developer HCL America reported the vulnerability and that some customer environments were suspended for emergency maintenance. Neither notice specifies a CVE or a restart date.
