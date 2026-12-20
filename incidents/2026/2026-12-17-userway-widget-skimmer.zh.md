@@ -28,9 +28,9 @@ timeline:
   body: UserWay 表示所有网站上的组件暂时离线，正在恢复服务。
 checklist:
 - title: 控制组件风险并保留无障碍访问
-  hint: 确认结账页面何处加载 UserWay。停用受影响组件，测试无障碍替代方案。将内容安全策略和浏览器监控用作补充控制。Source Defense 提醒，connect-src 指令可能无法覆盖 WebRTC 流量。恢复组件前核验干净资源与缓存响应。
+  hint: 确认结账页面何处加载 UserWay。停用受影响组件，测试无障碍替代方案。将浏览器监控和内容安全策略用作补充控制，并检查结账及支付页面的异常 WebRTC 连接。Source Defense 提醒，connect-src 指令可能无法覆盖 WebRTC 流量。恢复组件前核验干净资源与缓存响应。
 - title: 保全浏览器证据并排查公开指标
-  hint: 复查首两段时窗以及 14:04 UTC 之后的浏览器遥测，包括后续缓存响应。保全受影响的 CDN 响应。如支付资料可能暴露，请联系收单机构。排查以下公开的恶意网络指标：userway-static[.]s3[.]amazonaws[.]com、bigbullmarketing[.]com、topadi[.]com、libgyjka[.]top、hgnklghtu[.]top、204.194.50[.]215、204.194.51[.]216 和 104.234.172[.]128。将 UserWay 资源与已知干净文件比对。Source Defense 报告的其他活动指标包括 qzmxui[.]com、puhomu[.]com、penns-static.s3.amazonaws[.]com、dovuwu[.]com、jqzwex[.]com、rojuso[.]com、jakeve[.]com、gufitu[.]com、zjxqav[.]com、northbridgeads[.]com、shoeshowmega.bigbullmarketing[.]com、liveghotbfg[.]top、134.122.208[.]174、134.122.208[.]181 和 104.234.172[.]198。其完整表格还列出 URL 路径、9 个文件哈希及脚本标记。其他哈希、URL 及脚本标记见 Report URI 的完整表格。ujs[.]cx 和 turn.cloudflare[.]com 是公共服务。单项命中不能证明支付资料被盗。
+  hint: 复查首两段时窗以及 14:04 UTC 之后的浏览器遥测，包括后续缓存响应。保全受影响的 CDN 响应。如支付资料可能暴露，请联系收单机构。排查以下公开的恶意网络指标：userway-static[.]s3[.]amazonaws[.]com、bigbullmarketing[.]com、topadi[.]com、libgyjka[.]top、hgnklghtu[.]top、204.194.50[.]215、204.194.51[.]216 和 104.234.172[.]128。将 UserWay 资源与已知干净文件比对。Source Defense 报告的其他活动指标包括路径 /_cf/ice、/_cf/rel，以及主机 qzmxui[.]com、puhomu[.]com、penns-static.s3.amazonaws[.]com、dovuwu[.]com、jqzwex[.]com、rojuso[.]com、jakeve[.]com、gufitu[.]com、zjxqav[.]com、northbridgeads[.]com、shoeshowmega.bigbullmarketing[.]com、liveghotbfg[.]top、134.122.208[.]174、134.122.208[.]181 和 104.234.172[.]198。其完整表格还列出 URL 路径、9 个文件哈希及脚本标记。其他哈希、URL 及脚本标记见 Report URI 的完整表格。ujs[.]cx 和 turn.cloudflare[.]com 是公共服务。单项命中不能证明支付资料被盗。
 - title: 通过发卡机构核实可疑扣款
   hint: 如商户通知你的结账过程可能暴露，请遵循经核实的指引并检查卡片账单。遇到陌生扣款时，用卡片背面的号码联系发卡机构。
 sources:
