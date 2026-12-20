@@ -162,11 +162,11 @@ sources:
 - name: Mercado Bitcoin official incident FAQ
   url: https://central.ajuda.mercadobitcoin.com.br/wiki/spaces/TF/pages/2968387585
   primary: true
-  says: Over $16M blocked; balances versus replacement assets, cancelled orders, investment-payment sequencing, restricted account changes and staged November 9 viewing-only access. Historical November 6 account; the current revision 16 adds phased trading/Pix recovery, mandatory app update and profile-specific revalidation, disabled old API keys, future API/market dates and loan/collateral conditions.
+  says: Over $16M blocked; balances versus replacement assets, cancelled orders, investment-payment sequencing, restricted account changes and staged November 9 viewing-only access. Historical November 6 account; revision 16 added phased trading/Pix recovery, mandatory app update and profile-specific revalidation, disabled old API keys, future API/market dates and loan/collateral conditions. The newer FAQ lists December recovery dates, revalidation and verification of the origin of deposits received during the pause.
 - name: Public FAQ revision metadata
   url: https://central.ajuda.mercadobitcoin.com.br/wiki/rest/api/content/2968387585?expand=version,history
   primary: true
-  says: Version 7 was updated November 6 at 12:29:10 UTC; revision 8 at 23:33:33 UTC removes statements from the initial access list. Revision 9 was published November 9 at 00:30:17 UTC. The FAQ was created November 3. The revision time does not date every individual freeze. Current public metadata identifies revision 16 at November 27 16:17:42 UTC; this is the document revision time, not the time every service returned.
+  says: Version 7 was updated November 6 at 12:29:10 UTC; revision 8 at 23:33:33 UTC removes statements from the initial access list. Revision 9 was published November 9 at 00:30:17 UTC. The FAQ was created November 3. The revision time does not date every individual freeze. An earlier public metadata snapshot identifies revision 16 at November 27 16:17:42 UTC; this is the document revision time, not the time every service returned.
 - name: Teiten corrected original investigation, November 5
   url: https://teiten.lat/analysis/inside-the-mercado-bitcoin-drain
   primary: true
@@ -187,10 +187,10 @@ sources:
   url: https://central.ajuda.mercadobitcoin.com.br/wiki/rest/api/content/2968387585?expand=body.storage,version&version=16
   primary: true
   says: 'Complete November 27 revision 16, read via the public unauthenticated content API: staged BRL/Pix/trading recovery, customer/profile controls, disabled pre-Nov2 API keys, crypto-transfer restrictions and dated loan/market plans.'
-- name: Mercado Bitcoin current security incident FAQ
-  url: https://central.ajuda.mercadobitcoin.com.br/wiki/spaces/TF/pages/2968387585
+- name: Mercado Bitcoin asset and network status
+  url: https://www.mercadobitcoin.com.br/network
   primary: true
-  says: Lists the staged recovery dates, revalidation and the origin verification required for deposits received during the pause.
+  says: Provides the per-asset and per-network lookup and explains trading, deposit and withdrawal statuses.
 - name: Carta Circular report on the December 17 reopening
   url: https://www.cartacircular.com/mercado-bitcoin-retoma-saques-cripto-188-moedas-45-dias-ataque-2-novembro/
   primary: false
