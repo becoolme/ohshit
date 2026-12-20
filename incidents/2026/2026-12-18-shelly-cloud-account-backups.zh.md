@@ -16,7 +16,7 @@ timeline:
   body: 详细公告列出邮箱和设备 IP 地址，说明密码重置及 API 密钥变化，并称重建更新系统期间暂停固件更新。
 checklist:
 - title: 在官方应用更换 Shelly Cloud 密码
-  hint: 直接打开 Shelly Smart Control，使用改密或重置流程。设置独立密码，并更换其他服务上复用的密码。若未收到自己请求的重置邮件，检查垃圾邮件并联系已核实的 Shelly 支持。避开未经自己请求的改密链接。
+  hint: 直接打开官方 Shelly Smart Control 应用，自行发起改密或重置。设置独立密码，并更换其他服务上复用的密码。若未收到自己请求的重置邮件，检查垃圾邮件并联系已核实的 Shelly 支持。仅使用自己通过应用请求的重置邮件。
 - title: 重新关联云集成
   hint: 更换密码会生成新 API 密钥，断开已有 Cloud API 集成。通过官方设置重新连接所使用的 Amazon Alexa、Google Home、SmartThings 等集成。更新所有保存旧密钥的集成，并测试常用设备及自动化。
 - title: 检查账户并通过官方渠道更新设备

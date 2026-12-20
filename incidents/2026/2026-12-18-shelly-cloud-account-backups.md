@@ -20,7 +20,7 @@ timeline:
   body: Its detailed notice identifies email and device IP addresses, describes the password reset and API key change, and says it paused firmware updates while rebuilding the update system.
 checklist:
 - title: Change your Shelly Cloud password in the official app
-  hint: Open Shelly Smart Control directly and use the password-change or reset flow. Use a unique password and change it wherever you reused it. If your requested reset email does not arrive, check spam and contact verified Shelly support. Avoid password links you did not request.
+  hint: Open the official Shelly Smart Control app and start the password change or request a reset yourself. Use a unique password and change it wherever you reused it. If your requested reset email does not arrive, check spam and contact verified Shelly support. Use only the reset message you requested through the app.
 - title: Relink your Cloud integrations
   hint: The password change creates a new API key and disconnects existing Cloud API integrations. Reconnect Amazon Alexa, Google Home, SmartThings and other integrations you use through their official settings. Update any integration that stores the old key and test the devices and automations you rely on.
 - title: Review your account and update devices through official channels
