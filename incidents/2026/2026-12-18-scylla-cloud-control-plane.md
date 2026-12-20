@@ -37,7 +37,7 @@ checklist:
 - title: Restore portal access and automation securely
   hint: Open the official Cloud portal directly and use Forgot Password at first sign-in. Create replacements for revoked personal API tokens, update secret stores and integrations, and test automation. Do not share passwords or tokens with anyone contacting you about the incident.
 - title: Check your cluster-specific notice
-  hint: ScyllaDB says it notified all Cloud customers and sent additional details for potentially impacted clusters. Contact official support if no notice arrived or findings are unclear. Review the current notice before acting on an unexpected host-key change.
+  hint: ScyllaDB says it notified all Cloud customers and sent additional details for potentially impacted clusters. Use independently verified ScyllaDB support if no notice arrived or findings are unclear. Verify the expected host key through a trusted channel before updating a local trust record.
 sources:
 - name: ScyllaDB official incident status history
   url: https://status.cloud.scylladb.com/incidents/8fs1nfq141x0
@@ -51,4 +51,4 @@ sources:
 
 ScyllaDB says stolen credentials enabled access to an internal development and test environment before the Cloud control plane was reached. It attributes the breach to its hosted environment and excludes self-managed ScyllaDB Enterprise and open-source deployments. The provider removed unauthorized access and network changes, rotated credentials, and temporarily shut down the portal and API. It says database clusters continued serving traffic.
 
-ScyllaDB describes a small number of affected customers and reports that network metrics show data left a small number of clusters. It has not published an exact customer count, the contents of the outbound data or evidence of data alteration. NebuSec’s preliminary review found no active persistence in the cloud control plane. Host-level analysis was still ongoing. The December 20 recovery posts restore specific functions for existing users while node replacement and the investigation continue.
+ScyllaDB describes a small number of affected customers and reports that network metrics show data left a small number of clusters. It has not published an exact customer count, the contents of the outbound data or evidence of data alteration. ScyllaDB reports that NebuSec’s preliminary review found no active persistence in the cloud control plane. Host-level analysis was still ongoing. The December 20 recovery posts restore specific functions for existing users while node replacement and the investigation continue.
