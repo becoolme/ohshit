@@ -2,8 +2,9 @@
 title: Scylla Cloud control-plane intrusion exposes cluster credentials
 level: 4
 date: '2026-12-18'
+updated: '2026-12-21'
 tags: [ScyllaDB, cloud, database, credentials]
-summary: ScyllaDB says an intruder read cluster credentials and changed network access for some Scylla Cloud clusters. It observed outbound data from a small number of clusters. The portal and API reopened for existing users, and host-key and node replacement work followed.
+summary: ScyllaDB says an intruder read cluster credentials and changed network access for some Scylla Cloud clusters. It observed outbound data from a small number of clusters. ScyllaDB restored new account registration on December 21 and closed its status incident. It has yet to publish a final data inventory.
 splash: Scylla Cloud customers, including clusters in customer-owned cloud accounts. The vendor excludes self-managed ScyllaDB.
 wipe: Rotate customer-owned CQL passwords, review network and cloud permissions, reset portal access and replace revoked personal API tokens.
 inTheWild: 'yes'
@@ -27,6 +28,9 @@ timeline:
 - date: Dec 20, 2026, 16:34 UTC
   title: Host keys replaced and precautionary node replacement underway
   body: ScyllaDB says all Cloud host keys were replaced and customer node replacement is underway. New account creation remains unavailable.
+- date: Dec 21, 2026, 17:58–18:08 UTC
+  title: New account registration restored and status incident closed
+  body: ScyllaDB reopened production registration. The closure notice did not establish final customer impact or confirm completion of the node replacements.
 checklist:
 - title: Rotate database passwords and review privileges
   hint: Change passwords for all customer-owned CQL users, including any customer-owned superuser. Review unfamiliar users, roles and grants before removing unauthorized entries. Keep vendor-managed scylla_* users, which ScyllaDB rotated. Review database authentication and audit logs from December 16 onward where available.
@@ -42,7 +46,7 @@ sources:
 - name: ScyllaDB official incident status history
   url: https://status.cloud.scylladb.com/incidents/8fs1nfq141x0
   primary: true
-  says: Contains the initial disclosure, credential and audit instructions, portal recovery and December 20 host-key and node update.
+  says: Contains the initial disclosure, credential and audit instructions, portal and registration recovery, host-key replacement and the December 21 status closure.
 - name: ScyllaDB CEO letter and incident FAQ
   url: https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/
   primary: true
@@ -52,3 +56,5 @@ sources:
 ScyllaDB says stolen credentials enabled access to an internal development and test environment before the Cloud control plane was reached. It attributes the breach to its hosted environment and excludes self-managed ScyllaDB Enterprise and open-source deployments. The provider removed unauthorized access and network changes, rotated credentials, and temporarily shut down the portal and API. It says database clusters continued serving traffic.
 
 ScyllaDB describes a small number of affected customers and reports that network metrics show data left a small number of clusters. It has not published an exact customer count, the contents of the outbound data or evidence of data alteration. ScyllaDB reports that NebuSec’s preliminary review found no active persistence in the cloud control plane. Host-level analysis was still ongoing. The December 20 recovery posts restore specific functions for existing users while node replacement and the investigation continue.
+
+ScyllaDB restored new production account registrations at 17:58 UTC on December 21 and marked the status incident resolved at 18:08 UTC. The closure update did not confirm completion of customer node replacement, publish a final data inventory or provide a forensic postmortem. The database credential rotation and audit guidance still applies. Use an existing verified support ticket or your Customer Success contact for cluster-specific findings.
