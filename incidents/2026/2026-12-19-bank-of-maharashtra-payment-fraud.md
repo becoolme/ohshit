@@ -15,7 +15,7 @@ timeline:
     body: Pune police traced the activity to mid-December and said the bank detected the breach on December 17.
   - date: Dec 19, 2026
     title: The bank notifies the stock exchanges
-    body: The bank says the assessment is ongoing and its preliminary findings indicate that business continuity should be unaffected.
+    body: The bank says the assessment is ongoing and its preliminary findings indicate no material impact on operations or business continuity is expected.
   - date: Dec 20, 2026
     title: The cricket board confirms full reversal of its debit
     body: The board says the bank reversed the ₹3.92 crore debit in full. Pune police report about ₹17.5 crore frozen or recovered across the investigation.
@@ -39,4 +39,4 @@ sources:
 
 Pune police reported a compromise of the bank's internal payment approval controls. Investigators identified institutional and individual accounts and were still assessing the full scope. The bank's filing gave no account count, data exposure details or confirmed loss figure.
 
-The police estimate of more than ₹92.5 crore describes money transferred. Police combined sums frozen and recovered in their approximately ₹17.5 crore figure. The cricket board reported zero financial loss after its own reversal. The total permanent loss and the final cause remained under investigation.
+The police estimate of more than ₹92.5 crore describes gross unauthorized transfers before any recovery. Police combined sums frozen and recovered in their approximately ₹17.5 crore figure. The cricket board reported zero financial loss after its own reversal. The total permanent loss and the final cause remained under investigation.
