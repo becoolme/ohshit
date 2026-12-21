@@ -18,7 +18,7 @@ timeline:
     body: "The company says it emailed affected customers and provides independent verification and email-change steps."
 checklist:
   - title: "Verify any warning in the Casa app"
-    hint: "Open the app independently and contact support there. End unsolicited calls. During a call you arranged with a Casa advisor, use the app’s Verification Codes feature and follow the official support guide. Casa says it does not ask for passwords, seed phrases or transfers to new addresses."
+    hint: "Open the app independently and contact support there. End unsolicited calls. On a video call you booked through Casa, ask the advisor for their Verification Code and verify it in the app. Casa says it does not ask for passwords, seed phrases or transfers to new addresses."
   - title: "Protect Casa and the associated email account"
     hint: "Enable two-factor authentication on both accounts and other financial services. If you suspect email-account takeover, use your provider’s known security settings to review recent sign-ins and check for forwarding rules or deleted security messages."
   - title: "Change your Casa email through support if needed"
@@ -40,4 +40,4 @@ sources:
 
 Casa says an unauthorized third party accessed its subscription management system on December 13. The exposed fields for a subset of accounts were email address, subscription tier, account creation date and subscription expiry. Some records also held a free-form display name from an old optional field. Casa says the data did not include legal names, physical or billing addresses, phone numbers, government IDs, keys, vault balances or transaction history.
 
-Casa’s [announcement](https://x.com/CasaHODL/status/2135063335741882447) says it notified all affected customers by email. It has not published the affected count or the entry route. The verified exposure of subscription metadata can enable targeted phishing against a widely used self-custody service, which supports L3. The disclosure gives no evidence that this access exposed wallets or caused loss of funds.
+Casa’s [announcement](https://x.com/CasaHODL/status/2135063335741882447) says it notified all affected customers by email. It has not published the affected count or the entry route. The verified exposure of subscription metadata can enable targeted phishing against a bitcoin self-custody service, which supports L3. The disclosure gives no evidence that this access exposed wallets or caused loss of funds.
