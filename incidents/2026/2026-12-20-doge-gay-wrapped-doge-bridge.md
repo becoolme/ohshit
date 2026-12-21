@@ -4,14 +4,14 @@ level: 4
 date: 2026-12-20
 tags: [Dogecoin, Ethereum, BNB Chain, bridge]
 summary: >-
-  On-chain researchers reported unbacked wrapped DOGE issuance on Ethereum and BNB Chain through the doge.gay bridge. The Block traced about $2.9 million in token sales and separately identified 40 million native DOGE in apparent reserve payouts. The bridge operator has not confirmed a total loss.
+  On-chain researchers reported unbacked wrapped DOGE issuance on Ethereum and BNB Chain through the doge.gay bridge. The Block traced about $2.9 million in token sales and separately identified 40 million native DOGE in apparent reserve payouts. The investigations give no operator-confirmed total loss.
 splash: "The reported incident concerns the doge.gay bridge, its wrapped tokens on Ethereum and BNB Chain, and apparent payouts from bridge reserves."
 wipe: "Pause use of the affected bridge and wrapped tokens. Record any pending transfer and verify notices before taking action."
 inTheWild: 'yes'
 inTheWildNote: "Independent on-chain investigations documented unbacked issuance and token sales."
 timeline:
   - date: Dec 20, 2026, 14:50 UTC
-    title: Unbacked wrapped DOGE appears on two networks
+    title: Large unbacked wrapped DOGE mints appear on two networks
     body: On-chain analysis identifies about 10^24 wrapped tokens issued on each of Ethereum and BNB Chain within seconds.
   - date: Dec 20, 2026
     title: Investigators trace token sales and apparent reserve payouts
@@ -34,4 +34,4 @@ sources:
 
 The affected asset is wrapped DOGE issued by a third-party bridge. The reports did not identify a compromise of the Dogecoin network. The number of tokens minted far exceeds the amount sold and cannot measure losses.
 
-The roughly $2.08 million estimate cited by DeFi Due Diligence concerns Ethereum sale proceeds. The Block's roughly $2.9 million sale estimate covers Ethereum and BNB Chain. Its broader $4.9 million estimate also includes the apparent native DOGE payouts, valued at about $2 million at the time. The link between those payouts and the apparent redemptions is the investigators' assessment. The operator has not confirmed the cause, reserve or customer losses, recovery, or reopening.
+The roughly $2.08 million estimate cited by DeFi Due Diligence concerns Ethereum sale proceeds. The Block's roughly $2.9 million sale estimate covers Ethereum and BNB Chain. Its broader $4.9 million estimate also includes the apparent native DOGE payouts, valued at about $2 million at the time. The link between those payouts and the apparent redemptions is the investigators' assessment. The original investigations give no operator confirmation of the cause, reserve or customer losses, recovery, or reopening.
