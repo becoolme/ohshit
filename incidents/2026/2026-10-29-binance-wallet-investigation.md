@@ -2,7 +2,7 @@
 title: Binance confirms receipt of frozen assets from BitGo; overall asset recovery continues
 level: 4
 date: 2026-10-29
-updated: 2026-12-02
+updated: 2026-12-21
 tags:
   - Binance
   - crypto
@@ -192,6 +192,9 @@ timeline:
     title: First withdrawal phase is planned
 
 
+  - date: Dec 21, 2026
+    title: Optimism governance vote is active on returning secured OP
+    body: The proposal requests return of 44,231,858.7 OP to Binance. An active vote does not establish approval or execution.
 checklist:
   - title: Check live network status after incident-related recovery
     hint: Binance’s November 26 notice says the October-incident withdrawal suspension is fully lifted, while a small number of networks remain paused for routine maintenance or planned upgrades. Use the official app and https://www.binance.com/en/network to check the selected network before submitting; contact official support if needed. Never provide a password, 2FA code or seed phrase to anyone offering faster withdrawals, priority processing or transfers to a supposed Binance vault. The exchange repeats its asset-backing assurance; use its official reserve portal for the relevant snapshot rather than treating reopened withdrawals as proof of recovered stolen assets.
@@ -496,6 +499,14 @@ sources:
     primary: true
     says: Successful December 1 21:24:59 UTC transfer of 27,824,039.936896471320891162 USD1 to an explorer-labelled Binance deposit address. Token quantity and transfer status do not establish unrestricted custody, legal title or the full recovered amount.
 
+  - name: Binance proposal on Optimism’s forum
+    url: https://gov.optimism.io/t/return-of-op-following-the-29-october-2026-binance-security-incident/11029
+    primary: true
+    says: Binance’s December 10 request identifies the secured OP, conditions for return and planned use of returned assets.
+  - name: Optimism Foundation’s formal OP return vote
+    url: https://vote.optimism.io/proposals/96376808803628834433578319381433628950461398115748837428830002348244037959502
+    primary: true
+    says: The official governance page lists the vote as active and makes return conditional on approval and execution.
 ---
 
 Binance’s initial notice said it had not confirmed an impact on user funds. The exchange then edited that notice to state that user funds are safe, and subsequently said withdrawals would resume after the security issue is fully resolved. These are the vendor’s statements, not an independently audited reserve or loss assessment. No resumption time or technical containment report was supplied in those notices. The withdrawal notice does not specify affected networks or withdrawal routes; do not infer that every Binance product is affected. Those earlier notices supported L3 because they acknowledged disruption without confirming the suspected theft.
@@ -600,3 +611,5 @@ In a companion analysis, Bitquery estimates that by **November 6 at 10:00 UTC**,
 **December 2 asset-return update.** Binance now confirms that it has received funds from BitGo as recovery of assets frozen in the hack begins. This advances its November 18 description of a legal recovery pathway, which gave no newly returned amount. The new statement does not announce completion of overall asset recovery or a new cumulative total. It is distinct from the November 26 completion of incident-related withdrawal restoration and the company-funded coverage described earlier.
 
 The transaction Binance links is recorded by Etherscan as successful at **December 1, 21:24:59 UTC**, transferring **about 27.824 million USD1** to an address the explorer labels as a Binance deposit address. That is a token quantity, not a new independently reconciled dollar loss or total recovered amount. Binance’s own statement supplies the receipt claim; the transfer and explorer label alone do not prove ownership, legal release or unrestricted use. Do not add this transfer to earlier frozen, seized and/or returned totals, whose overlap is unresolved, or interpret it as an additional customer payment. The statement requests no wallet connection, claim signature or fee.
+
+**Optimism OP recovery vote.** Binance opened the forum proposal on December 10. By December 21, the Optimism Foundation’s formal vote was active. It concerns 44,231,858.7 OP that the Optimism Security Council moved to a holding address after the October 29 incident. If approved, the Foundation and Security Council plan to execute a reviewed transfer to a Binance recovery address. The proposal says the assets would cover incident losses and costs, including possible replenishment of reserves already used. The vote does not establish release, additional customer reimbursement or a new loss. Customers do not need to sign a transaction or send assets for this vote.
