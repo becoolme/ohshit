@@ -10,7 +10,7 @@ wipe: "Review the wallet's Approvals list and revoke unused or outdated permissi
 inTheWild: 'unknown'
 inTheWildNote: "Gate reported affected funds and pledged reimbursement. Final losses remain unverified."
 timeline:
-  - date: Dec 19, 2026
+  - date: Dec 19, 2026, 18:05 UTC
     title: Gate Web3 discloses exposure and commits to compensation
     body: Gate attributes the exposure to outstanding approvals for a deprecated router and says it will send tokens directly to affected addresses based on their actual losses.
 checklist:
