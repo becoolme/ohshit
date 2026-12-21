@@ -1,6 +1,6 @@
 ---
 title: Reflectiz finds disguised WebRTC payment skimmer loaders on eight websites
-summary: Reflectiz found malicious loaders on eight sites. Report URI counted 11 loaders across nine GitHub accounts and 1,061,562 CDN requests over 30 days. It later found 285 RenCommerce storefronts loading a modified script linked by shared infrastructure. On December 20, Sansec raised its own count to 220 and said RenCommerce's CDN still served the modified script. The number of cards stolen remains unknown.
+summary: Reflectiz found loaders on eight sites. Report URI counted 11 loaders across nine GitHub accounts, 1,061,562 CDN requests in 30 days and 285 RenCommerce stores using a linked script. On December 20, Sansec revised its count to 220 and said RenCommerce's CDN still served the modified script. The number of cards stolen remains unknown.
 splash: Sites with the injected references in shared templates or page headers, and visitors to affected payment flows.
 wipe: Preserve and remove unauthorized scripts, review shared templates and payment pages, and enforce script authorization.
 inTheWildNote: Reflectiz observed malicious loaders on eight live sites. Card theft remains unknown.
