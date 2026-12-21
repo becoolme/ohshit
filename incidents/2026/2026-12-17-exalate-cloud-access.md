@@ -45,7 +45,7 @@ checklist:
 - title: Audit and preserve integration activity
   hint: Review connected systems’ audit logs from December 16 onward for activity by the Exalate integration user that you cannot account for. Preserve the records and report findings through the Exalate support portal. Exalate makes its incident indicators available through its Trust Center under NDA. Request access through your organization’s authorized contact. Keep credentials and tokens out of email replies.
 - title: Verify Classic connector rollout and service status separately
-  hint: Check the vendor’s Classic 5.39.1 release notes for your connector. Check the incident detail and provider advisories before reauthorizing and testing sync. Check the incident notice for your connector even after the hotfix rollout or infrastructure maintenance completes.
+  hint: Check the Classic 5.39.1 release notes for your connector. Before reauthorizing and testing sync, check the security incident notice and provider advisories for connector-specific restoration, even after the hotfix rollout or infrastructure maintenance completes.
 sources:
 - name: Exalate Cloud security incident detail
   url: https://status.exalate.com/incidents/l5vdzxzzg0pr
