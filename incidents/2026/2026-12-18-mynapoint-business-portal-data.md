@@ -10,9 +10,9 @@ wipe: "Verify any notice through Payments Japan. Payment provider and municipal 
 inTheWild: 'yes'
 inTheWildNote: "Payments Japan confirmed unauthorized access and information disclosure."
 timeline:
-  - date: Dec 8, 2026, 03:45–06:00 UTC
+  - date: Dec 8, 2026
     title: Payments Japan detects and isolates the portal intrusion
-    body: The association places initial access at about 03:45 UTC, detection at 05:00 UTC and isolation at about 06:00 UTC.
+    body: The association detected the intrusion and took the portal offline about an hour later.
   - date: Dec 9, 2026
     title: Payments Japan contacts Japanese authorities
     body: It contacts the Ministry of Internal Affairs and Communications and gives the Personal Information Protection Commission an initial report.
