@@ -30,7 +30,7 @@ timeline:
   body: Reauthorization is available for Classic and New Exalate Cloud. Jira Cloud and Salesforce remain unavailable, and the update does not announce a ServiceNow restoration.
 - date: Dec 21, 2026, 07:15 UTC
   title: Exalate completes infrastructure hardening maintenance
-  body: The maintenance record covers the Cloud hosting platform and connection services. The security incident notice still gives no additional connector restoration.
+  body: The maintenance record covers Cloud hosting and connection services. The Classic 5.39.1 rollout was tracked separately. The security incident notice still gives no additional connector restoration.
 checklist:
 - title: Keep paused integrations installed
   hint: Leave the Exalate app installed for Jira Cloud, including Forge, and ServiceNow. Keep the Salesforce package installed. Exalate says the disabled integrations cannot be reinstalled. Wait for official reauthorization steps and verify sync after access returns.
