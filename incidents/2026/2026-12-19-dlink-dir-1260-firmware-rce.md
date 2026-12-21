@@ -35,6 +35,9 @@ sources:
   - name: D-Link regional DIR-1260/R1 firmware listing
     url: https://dlink.ru/mn/products/1637/2494.html
     primary: true
+  - name: CISA Known Exploited Vulnerabilities Catalog
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    primary: true
 ---
 
 The CVE record lists firmware 4.5.0, 4.5.1 and 4.5.2. D-Link publishes those versions for the regional DIR-1260/R1. The CVE record does not specify the status of other revisions or regional firmware branches. Use the support page for the exact hardware and region when checking for updates.

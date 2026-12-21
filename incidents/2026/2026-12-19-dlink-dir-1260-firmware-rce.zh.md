@@ -35,6 +35,9 @@ sources:
   - name: D-Link 地区版 DIR-1260/R1 固件列表
     url: https://dlink.ru/mn/products/1637/2494.html
     primary: true
+  - name: CISA 已知遭利用漏洞目录
+    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    primary: true
 ---
 
 CVE 记录列出固件 4.5.0、4.5.1 和 4.5.2。D-Link 为地区版 DIR-1260/R1 发布了这些版本。CVE 记录未说明其他硬件版本或地区固件分支是否受影响。检查更新时，请使用适用于具体硬件和地区的支持页面。
