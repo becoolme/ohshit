@@ -2,6 +2,7 @@
 title: "bpost cybersecurity incident disrupts Belgian shipping labels and retailer integrations"
 level: 3
 date: 2026-12-19
+updated: 2026-12-21
 tags: [bpost, logistics, service disruption, ecommerce]
 summary: "A cybersecurity incident at bpost interrupted shipping-label creation. Marketplace partner bol disconnected its carrier integration and reported some routes still unavailable on December 21 despite alternate-carrier arrangements. Data exposure remains unconfirmed."
 splash: "Online shops that use bpost Shipping Manager, merchants on bol and customers waiting for Belgian shipments or returns."
@@ -46,4 +47,4 @@ sources:
 
 Marketplace operator bol says it disconnected its digital links to bpost as a precaution during the cyber incident. Its December 21 notice says bol's bpost labels within Belgium and from Belgium to the Netherlands were still temporarily unavailable. It identifies alternate routes and says parcels already with bpost continue to move according to the carrier, even when tracking updates lag.
 
-Press reports quoting bpost describe unauthorized access to some platforms and partial Shipping Manager recovery. bol's narrower route update is evidence for its own integration. The available disclosures do not give the entry route, a final recovery time for all merchants or confirmed exposure of customer records.
+Press reports quoting bpost describe unauthorized access to some platforms and partial Shipping Manager recovery. The carrier’s merchant update also says ordinary letter delivery and postal counters remained available. Merchants should use bol’s own route update to judge availability of that integration. The available disclosures do not give the entry route, a final recovery time for all merchants or confirmed exposure of customer records.
