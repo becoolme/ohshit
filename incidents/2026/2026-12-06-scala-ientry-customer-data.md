@@ -56,8 +56,8 @@ sources:
   says: Confirms data theft affecting eight client environments and administrative account data, with hashed administrative passwords, containment and forensics pending.
   primary: true
 - name: Sompo Japan December 21 second notice
-  url: https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2026/20261221_1.pdf?la=ja-JP
-  says: Gives client-specific data categories, record ceilings, continued identification, customer notification plans and the contact desk.
+  url: https://www.sompo-japan.co.jp/-/media/SJNK/files/news/2026/20261221_1.pdf
+  says: Gives client-specific data categories, record ceilings, continued identification, individual notification plans and the dedicated contact desk.
   primary: true
 ---
 
