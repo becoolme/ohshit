@@ -4,7 +4,7 @@ level: 4
 date: 2026-12-20
 tags: [DexFi, DeFi, liquidity vaults]
 ecosystems: [base, arbitrum, robinhood-chain]
-summary: "DexFi confirmed vault losses and traced transfers on Base, Arbitrum and Robinhood Chain. Blockaid estimated at least about $1.2 million in LP positions withdrawn. DexFi replaced two suspect signing accounts on five chains and asked users to stop new deposits and vault approvals."
+summary: "DexFi confirmed vault losses and traced transfers on Base, Arbitrum and Robinhood Chain. Blockaid made an initial estimate of roughly $1.2 million or more in LP positions withdrawn. DexFi replaced two suspect signing accounts on five chains and asked users to stop new deposits and vault approvals."
 splash: "Users with positions in affected DexFi vaults on Base, Arbitrum or Robinhood Chain, and integrations that rely on DexFi Bonds."
 wipe: "Avoid new deposits and vault approvals. Save transaction and position records, and follow instructions for your specific vault and network."
 inTheWild: 'yes'
@@ -23,7 +23,7 @@ checklist:
   - title: "Stop new deposits and vault approvals"
     hint: "Pause deposit or approval automations for DexFi vaults. If your app integrates with DexFi Bonds, confirm the status of your exact product and network through the official channel before resuming."
   - title: "Keep records and reconcile positions by network"
-    hint: "Save your wallet and vault addresses, position balances, timestamps and transaction IDs. Compare the vault’s records with chain history before reporting a discrepancy. Blockaid’s follow-up lists Base addresses 0xfa959BbbF772fD5cbe56d840e68ab64820ea1d9F, 0x9Bd3fd4Ec268854a4Bbc15845c804e7dCACd7A01 and 0x4C14FE74CF97dce6d5E3b0A3508588C60D1A98BC, Base vault 0x991872559f227337e300382077f0045ae9e50da2, Arbitrum vault 0x34cc57c7f1ce05e4be4b3e3f24b6c128f007089a and Base transaction 0x471688e5fd9eba8fce53f3d012dc05d6213e5a7af0403ff6bb0a0fdc83d84487. A match alone cannot establish your exposure, an address owner or a loss."
+    hint: "Save your wallet and vault addresses, position balances, timestamps and transaction IDs. Compare the vault’s records with chain history before reporting a discrepancy. Blockaid’s follow-up lists Base addresses 0xfa959BbbF772fD5cbe56d840e68ab64820ea1d9F, 0x9Bd3fd4Ec268854a4Bbc15845c804e7dCACd7A01 and 0x4C14FE74CF97dce6d5E3b0A3508588C60D1A98BC, affected Base contract 0x991872559f227337e300382077f0045ae9e50da2, affected Arbitrum contract 0x34cc57c7f1ce05e4be4b3e3f24b6c128f007089a and Base transaction 0x471688e5fd9eba8fce53f3d012dc05d6213e5a7af0403ff6bb0a0fdc83d84487. A match alone cannot establish your exposure, an address owner or a loss."
   - title: "Verify recovery messages independently"
     hint: "Open the official DexFi account or site yourself. Reject requests to pay a recovery fee, reveal a seed phrase or sign a transaction to verify a claim. The operator has yet to give a recovery timetable or claim instructions."
 sources:
@@ -47,4 +47,4 @@ DexFi says it traced transfers on those three chains to a common address and is 
 
 The team says it paused other protocols that rely on DexFi Bonds where it could. DexFi’s assurance about Aave applies to the Bond Fund’s position on Aave. Check notices for your own vault and network before assuming any paused service has reopened.
 
-The original posts are on X from [Blockaid](https://x.com/blockaid_/status/2134758938729906301) and DexFi’s [initial confirmation](https://x.com/DexFinance/status/2134793586218832048) and [preliminary update](https://x.com/DexFinance/status/2134827697931170016). The source list links to the public copies used to read them.
+The original posts are on X from Blockaid’s [alert](https://x.com/blockaid_/status/2134758938729906301) and [identifier follow-up](https://x.com/blockaid_/status/2134758995306938637), and DexFi’s [initial confirmation](https://x.com/DexFinance/status/2134793586218832048) and [preliminary update](https://x.com/DexFinance/status/2134827697931170016). The source list links to the public copies used in verification.
