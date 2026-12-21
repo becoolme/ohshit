@@ -9,6 +9,9 @@ timeline:
   - date: 2026年12月19日
     title: "bpost 事件影响配送，bol 断开与承运商的连接"
     body: "bol 提醒比利时配送、订单及退货可能延迟或中断。PostNL 承接部分配送。"
+  - date: 2026年12月20日
+    title: "bpost 确认已采取遏制措施，部分服务仍中断"
+    body: "给商家的更新称，已进入配送网络的包裹继续处理。"
   - date: 2026年12月21日
     title: "bol 通过 DHL 恢复部分路线接单"
     body: "bol 仍将部分 bpost 运单列为不可用，媒体同时报告 bpost 已恢复部分服务。"
@@ -22,6 +25,10 @@ sources:
     says: "确认 bol 断开与 bpost 的连接，记录替代承运商选项和 12 月 21 日的路线限制。"
   - name: "bpost 官方服务提示"
     says: "确认部分服务受到技术事件影响。"
+  - name: "bpost 发给商家的更新（公开副本）"
+    says: "Broekmans 转载 bpost 12 月 20 日关于遏制措施、线上服务中断和继续配送的更新。"
+  - name: "The Brussels Times 刊载的 bpost 声明报道"
+    says: "报道 bpost 确认发生未授权访问，并调查个人数据是否被盗。"
   - name: "RetailDetail 关于部分服务恢复的报道"
     says: "报道邮局、投递点和部分网店已恢复运单生成，其他网店仍受影响。"
 ---

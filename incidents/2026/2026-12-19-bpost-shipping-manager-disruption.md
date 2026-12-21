@@ -12,6 +12,9 @@ timeline:
   - date: Dec 19, 2026
     title: "bpost incident disrupts shipping and bol disconnects the carrier"
     body: "bol warns of delays or interruptions to Belgian deliveries, orders and returns. PostNL takes on part of the volume."
+  - date: Dec 20, 2026
+    title: "bpost confirms containment and ongoing disruption"
+    body: "Its merchant update says packages already in the delivery network were still being processed."
   - date: Dec 21, 2026
     title: "bol reopens some new-order routes via DHL"
     body: "bol still lists some bpost labels as unavailable, although press reports describe partial restoration at bpost."
@@ -29,6 +32,13 @@ sources:
     url: https://www.bpost.be/fr
     says: "Acknowledges a technical incident affecting some services."
     primary: true
+  - name: "bpost merchant updates (public copies)"
+    url: https://www.broekmans.be/en/blog/detail/174/bpost-cyber-incident-latest-updates-26-december-20-19-44
+    says: "Broekmans republishes bpost’s December 20 updates on containment, disrupted online services and continuing delivery."
+    primary: true
+  - name: "The Brussels Times coverage with bpost’s statement"
+    url: https://www.brusselstimes.com/belgium-news/2457763/bpost-unable-to-create-shipping-labels-after-cyberattack
+    says: "Reports the carrier’s confirmation of unauthorized access and inquiry into possible personal data theft."
   - name: "RetailDetail report on partial recovery"
     url: https://www.retaildetail.eu/news/general/bpost-resumes-package-delivery-after-cyberattack-christmas-deliveries-seem-to-be-saved/
     says: "Reports label creation restored at post offices, drop-off points and some online retailers, with other retailers still affected."
