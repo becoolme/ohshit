@@ -25,7 +25,7 @@ timeline:
   body: Classic 和新版 Exalate Cloud 均可重新授权。Jira Cloud 和 Salesforce 仍不可用，公告未说明 ServiceNow 已恢复。
 - date: 2026年12月21日 07:15 UTC
   title: Exalate 完成基础设施加固维护
-  body: 维护记录覆盖云托管平台和连接服务。安全事件公告仍未确认其他连接器恢复。
+  body: 维护记录覆盖云托管平台和连接服务。Classic 5.39.1 部署有单独的维护记录。安全事件公告仍未确认其他连接器恢复。
 checklist:
 - title: 保留已暂停的集成
   hint: 保留 Jira Cloud（含 Forge）、ServiceNow 的 Exalate 应用及 Salesforce 软件包。Exalate 称停用期间无法重新安装。等待官方重新授权指引，恢复访问后验证同步。
