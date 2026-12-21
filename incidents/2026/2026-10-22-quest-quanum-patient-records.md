@@ -34,7 +34,7 @@ checklist:
 - title: Preserve continuity without duplicating orders
   hint: Reconcile interim eLabs orders and results with restored LSM; Quest says results from eLabs orders are also available in LSM
 - title: Follow official patient and provider notifications
-  hint: Check the official source or contact Quest independently. Your notice specifies which fields may be involved and how to enroll in complimentary Kroll monitoring. Follow the enrollment deadline in your letter and keep the membership number private. Parents or guardians should use the separate minor enrollment instructions if their letter is addressed to them.
+  hint: Check the official source or contact Quest independently. If you did not receive a letter, use the dedicated number published on Quest’s notice page. Your letter specifies which fields may be involved and how to enroll in complimentary Kroll monitoring. Follow the enrollment deadline in your letter and keep the membership number private. Parents or guardians should use the separate minor enrollment instructions if their letter is addressed to them.
 - title: Review records for possible misuse
   hint: If your notice lists an exposed Social Security number, review credit reports and consider the fraud alert or credit freeze described in the notice. Review insurer statements for tests or claims you do not recognize and report discrepancies directly to your insurer.
 sources:
@@ -44,7 +44,7 @@ sources:
   primary: true
 - name: Quest Quanum notice and FAQs
   url: https://www.questdiagnostics.com/links/quanum-notice
-  says: October 23 19:00 ET update confirms LSM, Essential Insights and LabHQ restored; PHI / PII scope remains under investigation and direct LIS / EMR interfaces were unaffected
+  says: Confirms the October 12–21 access window, password resets, restoration, notice eligibility and the official support route.
   primary: true
 - name: SEC filing index
   url: https://www.sec.gov/Archives/edgar/data/1022079/000094787126000941/0000947871-26-000941-index.htm
@@ -59,8 +59,8 @@ sources:
   primary: true
 ---
 
-Quest says an unauthorized party obtained access to certain patient information in its Quanum Lab Services Manager. The filed notices date the start of access to October 12, with discovery on October 21. The December 18 filing replaces the earlier undetermined scope with an estimate of about 2.45 million individuals being notified. The access method remains undisclosed.
+Quest says an unauthorized party obtained access to certain patient information in its Quanum Lab Services Manager. Quest’s current FAQ dates patient information access to October 12–21 and confirms that user passwords were reset. The filed patient notices also give October 12 as the start date. The December 18 filing replaces the earlier undetermined scope with an estimate of about 2.45 million individuals being notified. The access method remains undisclosed.
 
 Essential Insights and LabHQ were paused as a precaution; Quest says no data was accessed there. Its October 23, 19:00 ET update confirms that LSM and these systems have been restored. This superseded the earlier tentative restoration estimate.
 
-The exposed fields varied by person. Quest identifies demographic information such as names, contact details, gender and dates of birth, Social Security numbers, ordered tests, diagnosis codes or results, and health plan names or group or member IDs. Its patient notice excludes payment and banking information and driver’s license numbers. Quest says it has no evidence their personal information was misused, sold or published. It is also providing substitute website notice and making required regulator notifications.
+The exposed fields varied by person. Quest identifies demographic information such as names, contact details, gender and dates of birth, Social Security numbers, ordered tests, diagnosis codes or results, and health plan names or group or member IDs. Its patient notice excludes payment and banking information and driver’s license numbers. Quest says it has no evidence their personal information was misused, sold or published. Quest says it mailed notices to affected individuals with a valid address on file. It also provides substitute website notice and making required regulator notifications.
