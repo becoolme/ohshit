@@ -36,4 +36,4 @@ Reflectiz 在约 **290 家门店订餐页面**使用的被篡改 JavaScript 文�
 
 首轮代码于 12 月 7 日起在加载共享文件的页面上运行，直到 12 月 11 日换上干净版本。12 月 16 日再次注入后，仅在购物车页面生效，12 月 20 日 UTC 上午仍可见。Reflectiz 发现外部脚本通过 HTTPS 获取连接配置，再通过 WebRTC 接收后续代码。常规 HTTP 日志可用于排查建立连接时的请求。最终代码收集了什么，以及共享文件起初如何被篡改，仍未确定。
 
-研究人员根据相似的代码及共用基础设施，将 ArrowPOS 与 UserWay 联系起来。ArrowPOS 的受影响文件与订餐网站属于独立部署，与 [jsDelivr 和 RenCommerce 的盗刷事件](/zh/incidents/jsdelivr-webrtc-skimmer/)涉及的文件和网站不同。约 12 月 11 日的干净版本未阻止再次注入。商户应要求供应商确认已清理文件并保护发布权限，同时核查自己的购物车页面。
+研究人员根据相似的代码及共用基础设施，将 ArrowPOS 与 [UserWay](/zh/incidents/userway-widget-skimmer/) 联系起来。ArrowPOS 的受影响文件与订餐网站属于独立部署，与 [jsDelivr 和 RenCommerce 的盗刷事件](/zh/incidents/jsdelivr-webrtc-skimmer/)涉及的文件和网站不同。12 月 11 日的干净版本未阻止再次注入。商户应要求供应商确认已清理文件并保护发布权限，同时核查自己的购物车页面。
