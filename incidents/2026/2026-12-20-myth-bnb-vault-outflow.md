@@ -1,5 +1,5 @@
 ---
-title: "MYTH trading vault on BNB Chain loses 777,349 in stablecoin outflow"
+title: "777,349 stablecoins flow out of MYTH trading vault on BNB Chain"
 level: 4
 date: 2026-12-20
 tags: [MYTH, BNB Chain, DeFi, trading vault]
@@ -18,7 +18,7 @@ timeline:
     body: Blockaid identifies the affected vault on BNB Chain and describes the incident as ongoing at the time of its alert.
 checklist:
   - title: Verify the affected integration
-    hint: Compare the network, vault and token contracts in your own records against trusted project documentation and the alert. Pause new transactions involving the affected vault while its status is unclear.
+    hint: The address Blockaid identifies for the BNB Chain vault is 0x6bBC93B627C1B66f62f175bd907F9222F6fe6335. Compare your integration’s network, vault and token with your records and trusted project documentation. Pause new transactions involving the affected vault while its status is unclear.
   - title: Record exposure and verify follow-up
     hint: Save your transaction hashes, position records, networks and amounts. Check official project announcements before retrying a transfer or reacting to a recovery offer. Never share private keys or sign an unsolicited claim request.
   - title: Isolate affected routes
@@ -29,11 +29,14 @@ sources:
   - name: Public copy of the Blockaid alert
     url: https://api.fxtwitter.com/blockaid_/status/2134717912045043790
     primary: true
+  - name: Public copy of Blockaid’s vault identification
+    url: https://api.fxtwitter.com/blockaid_/status/2134717914322215374
+    primary: true
   - name: The Defiant on-chain balance analysis
     url: https://thedefiant.io/news/hacks/myth-vault-loses-777-349-usdt-in-bnb-chain-attack
     primary: true
 ---
 
-Blockaid attributed the outflow to manipulation of the vault's market price. The analysis identifies the transferred stablecoin as Binance-Peg BSC-USD. The Defiant measured a decrease of 777,349 units at the vault, of which about 570,189 units went to the liquidity pool. The roughly 75,679 units retained by the flagged address describe its net balance increase in the reported transaction. The figures measure different balances and do not establish total losses for holders or a recovery amount.
+Blockaid attributed the outflow to manipulation of the price used by the vault. The analysis identifies the transferred stablecoin as Binance-Peg BSC-USD. The Defiant measured a decrease of 777,349 units at the vault, of which about 570,189 units went to the liquidity pool. The roughly 75,679 units retained by the flagged address describe its net balance increase in the reported transaction. The figures measure different balances and do not establish total losses for holders or a recovery amount.
 
 The cited investigations identify one vault associated with a token using the MYTH ticker. They do not establish an incident affecting other projects using that ticker. A final operator assessment, payout plan and restoration status remain unverified.
