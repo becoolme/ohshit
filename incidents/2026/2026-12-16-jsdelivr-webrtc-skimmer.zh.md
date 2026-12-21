@@ -1,6 +1,6 @@
 ---
 title: Reflectiz 在八个网站发现伪装的 WebRTC 支付窃取脚本加载器
-summary: Reflectiz 在八个网站发现恶意加载器。Report URI 随后在另一组数据中核实九个 GitHub 账户的 11 个加载器，30 天内共收到 1,061,562 次 CDN 请求。Report URI 还发现 285 家 RenCommerce 店面加载了被篡改的脚本。12 月 20 日，Sansec 将自身统计修订为 220 家，并确认 RenCommerce 的 CDN 仍在分发被篡改的脚本。相关调查均未确认受害人数或被盗卡片数量。
+summary: Reflectiz 在八个网站发现恶意加载器。Report URI 核实九个 GitHub 账户的 11 个加载器、30 天内的 1,061,562 次 CDN 请求，以及加载关联脚本的 285 家 RenCommerce 店面。12 月 20 日，Sansec 将自身统计修订为 220 家，并报告 RenCommerce 的 CDN 仍在分发被篡改的脚本。被盗卡片数量仍未知。
 splash: 共享模板或页面头部含恶意引用的网站，以及访问受影响支付流程的用户。
 wipe: 保全证据并移除未授权脚本，核查共享模板和支付页面，并严格控制脚本授权。
 inTheWildNote: Reflectiz 在八个网站观察到恶意加载器，是否发生盗刷或盗取支付数据尚不明确。
