@@ -33,6 +33,6 @@ sources:
 
 Blockaid reported exploitation involving manipulated market prices on **SynFutures V3 on Base**. OnchainBeat's follow-up identifies the BTC and ETH perpetual markets. The exact underlying flaw and any additional prerequisites remain unconfirmed. Active exploitation reported by Blockaid supports L4.
 
-Blockaid's initial **approximately 610,000 USDC** covered two transactions. OnchainBeat's later **approximately 655,152 USDC** covers estimated losses to the markets across three transactions. Those estimates cover different observation windows. Neither gives a final user loss total or establishes the ownership of any receiving address. The sources reviewed contain no operator confirmation of the loss, a verified reopening, or a recovery amount.
+Blockaid's initial **approximately 610,000 USDC** covered two transactions. OnchainBeat's later **approximately 655,152 USDC** covers estimated losses to the markets across three transactions. Those estimates cover different observation windows. OnchainBeat separately counted about 632,892 USDC reaching two addresses. Its analysis found both markets were still processing transactions at 17:18 UTC on December 21. These observations do not establish final user losses or who controlled the receiving addresses. The sources reviewed contain no operator confirmation of the loss, a verified reopening, or a recovery amount.
 
 [Blockaid's original alert](https://x.com/blockaid_/status/2135059557495832702) was also available as a public copy.
