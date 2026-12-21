@@ -34,7 +34,7 @@ checklist:
 - title: Preserve continuity without duplicating orders
   hint: Reconcile interim eLabs orders and results with restored LSM; Quest says results from eLabs orders are also available in LSM
 - title: Follow official patient and provider notifications
-  hint: Check the official source or contact Quest independently. Your notice specifies which fields may be involved and how to enroll in complimentary Kroll monitoring. Follow your own enrollment deadline and keep your membership number private.
+  hint: Check the official source or contact Quest independently. Your notice specifies which fields may be involved and how to enroll in complimentary Kroll monitoring. Follow the enrollment deadline in your letter and keep the membership number private. Parents or guardians should use the separate minor enrollment instructions if their letter is addressed to them.
 - title: Review records for possible misuse
   hint: If your notice lists an exposed Social Security number, review credit reports and consider the fraud alert or credit freeze described in the notice. Review insurer statements for tests or claims you do not recognize and report discrepancies directly to your insurer.
 sources:
