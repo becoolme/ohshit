@@ -20,7 +20,7 @@ checklist:
   - title: "Check your vault and position"
     hint: "Use your saved Kai Finance entry point and official updates. Record the vault, wallet, position and transaction IDs. Treat dashboard balances and yields for affected vaults as provisional."
   - title: "Check which lending functions remain available"
-    hint: "The guidance reported from Kai permits collateral top-ups and debt repayments. Deposits, withdrawals, liquidation and LP position management are paused, and interest accrues. Verify the latest official instructions before signing a repayment or collateral transaction."
+    hint: "The guidance reported from Kai permits collateral top-ups and debt repayments. Deposits, withdrawals, liquidation and LP position management are paused, and interest accrues. Verify the latest official instructions before signing a repayment or collateral transaction. Kai's reported guidance says the incident itself does not require users to move funds or revoke approvals."
   - title: "Verify recovery instructions independently"
     hint: "Check Kai Finance's official account directly. Do not sign a transaction, reveal a seed phrase or send a fee in response to an unsolicited recovery message."
 sources:
