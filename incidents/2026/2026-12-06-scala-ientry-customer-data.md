@@ -8,7 +8,7 @@ tags:
 - SIGMA
 - data breach
 - passwords
-summary: Scala confirms theft from shared i-entry databases serving eight clients. SIGMA reports up to 79,798 email-deduplicated records with possible passwords. Its online shop is separate. Sompo Japan estimates up to 11.62 million records in one category and is still identifying affected people.
+summary: Scala confirms theft from the shared i-entry database serving eight clients. SIGMA reports up to 79,798 email-deduplicated records with possible passwords. Its shop is separate and affected services hold no payment data. Sompo Japan estimates up to 11.62 million records in one category and is still identifying affected people.
 splash: Users of affected i-entry forms, including SIGMA registrations and Sompo Japan policy, claim and other surveys.
 wipe: Replace reused SIGMA passwords. Verify Sompo Japan messages and individual exposure through its dedicated hotline.
 inTheWild: 'yes'
