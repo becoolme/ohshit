@@ -26,12 +26,12 @@ timeline:
   - date: Dec 20, 2026
     title: "Metis confirms the minting and reports a partial supply cleanup"
     body: "At Andromeda block 23,552,355 the upgrade removed about 13,920.86 METIS from eight associated addresses. The official bridge remained suspended."
-  - date: Dec 21, 2026
+  - date: Dec 21, 14:40 UTC
     title: "Metis confirms official bridge restoration and publishes a postmortem"
     body: "Metis says the bridge is operating again, with the 14 identified messages still blocked. The Foundation pledges to cover incident-related user losses. The postmortem retains the reserve estimate and details remaining node verification."
 checklist:
   - title: "Reconcile old pending transfers before retrying"
-    hint: "Save the original transaction hash, asset, amount, source and destination chain, and timestamp. Check the original transaction and destination receipt first. If unresolved, contact support through metis.io before retrying."
+    hint: "Save the original transaction hash, asset, amount, source and destination chain, and timestamp. Check the original transaction and destination receipt first. If unresolved, retain the records and ask support through metis.io for transfer-specific guidance before resubmitting."
   - title: "Protect wallet access and verify recovery instructions"
     hint: "The upgrade requires no token migration or exchange. Open Metis announcements yourself and ignore unsolicited links offering migration, unfreezing or compensation. Never share your private key or recovery phrase."
   - title: "Reconcile affected protocol and bridge records"
