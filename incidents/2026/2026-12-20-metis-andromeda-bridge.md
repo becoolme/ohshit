@@ -17,9 +17,9 @@ timeline:
   - date: Dec 16, 2026
     title: "Six more bridged assets are minted without authorization"
     body: "The same amounts were burned on Andromeda when withdrawals were requested. Metis tightened node validation rules."
-  - date: Dec 17, 2026
+  - date: Dec 17, 12:11 UTC
     title: "Metis pauses the cross-chain messaging contract on Ethereum"
-    body: "The team subsequently blocked 14 related messages. None of those messages resulted in a payout on Ethereum."
+    body: "The team’s blocking measures for 14 related messages took effect at 16:37 UTC. None of those messages resulted in a payout on Ethereum."
   - date: Dec 18, 2026
     title: "Metis restricts four batches with state discrepancies"
     body: "The restrictions prevent those historical records from being used to authorize cross-chain payments."
@@ -63,6 +63,6 @@ Metis estimates a **12,025.04 METIS** bridge reserve shortfall if all METIS on A
 
 Metis reported unauthorized mints of 3,857,965.736295 m.USDC, 1,305,048.220067 m.USDT, 405.10588971 WETH, 194,703.38435510 m.DAI, 0.47859767 m.WBTC and 3,037.85800598 m.BUSD. The same quantities were burned within the same Andromeda block when withdrawals were requested. Six of the 14 blocked Ethereum messages corresponded to those assets. Five had no matching bridge burn and three requested 1.35 METIS in total. Ethereum paid none of the 14. The official findings use records through December 20, 05:38 UTC.
 
-On December 21, Metis reported that the official bridge had resumed normal operations. Its [original postmortem](https://x.com/MetisL2/status/2135022651345375352) says the 14 identified messages remain blocked. The Foundation says it will cover incident-related user losses in full. The report gives no final loss figure or completed payout and retains the **12,025.04 METIS** estimated reserve gap under full redemption. The December 20 supply adjustment did not replenish Ethereum-side reserves.
+On December 21 at 14:40 UTC, Metis [announced](https://www.nitter.cf/MetisL2/status/2135022651345375352) that the official bridge had resumed normal operations. Its [original postmortem](https://x.com/MetisL2/status/2135022651345375352) says the 14 identified messages remain blocked. The Foundation says it will cover incident-related user losses in full. The report gives no final loss figure or completed payout and retains the **12,025.04 METIS** estimated reserve gap under full redemption. The December 20 supply adjustment did not replenish Ethereum-side reserves.
 
-The postmortem describes four changes to node validation covering cross-chain requests, message senders, sequencer signatures and sequencer-change authorization. The revised rules apply from Andromeda block 23,530,029. Metis has not established that all four weaknesses were used in this incident. A node synchronization issue and historical replay verification also remain open. Users with older pending transfers should reconcile their original transaction and destination receipt and contact official support if needed before resubmitting.
+The postmortem describes four changes to node validation covering cross-chain requests, message senders, sequencer signatures and sequencer-change authorization. The revised rules apply from Andromeda block 23,530,029. Metis has not established that all four weaknesses were used in this incident. Metis still needs to resolve a node synchronization issue and verify historical replay results. Users with older pending transfers should reconcile their original transaction and destination receipt and contact official support if needed before resubmitting.
