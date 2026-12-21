@@ -2,7 +2,7 @@
 title: Exalate Cloud 确认节点数据库遭访问并要求轮换 ServiceNow 凭据
 summary: Exalate 确认云节点数据库遭未授权访问并被创建备份。调查仍在进行，厂商按客户数据已被复制处理。ServiceNow 管理员应立即轮换集成凭据。Zendesk 可重新授权。
 splash: Exalate Cloud 客户及所连接系统的管理员，包括 Jira Cloud、Salesforce、ServiceNow 和 Zendesk。
-wipe: 立即轮换 ServiceNow 凭据。更换其他 Exalate 凭据，审计自 12 月 16 日 18:27 UTC 起的活动，并保留已暂停的集成。
+wipe: 立即轮换 ServiceNow 凭据。审计自 12 月 16 日 18:27 UTC 起的活动，保留已暂停的集成。
 inTheWildNote: Exalate 确认其部分云托管环境遭未授权访问。
 timeline:
 - date: 2026年12月16日
@@ -64,7 +64,7 @@ sources:
   says: 说明数据库访问和备份时间窗、受影响字段、凭据暴露、遏制措施及自托管更新指引。
 ---
 
-Exalate 称 12 月 16 日发生未授权访问，公司于 17 日发现入侵。公开公告明确涉及部分托管环境，未披露 CVE 或受影响客户数，也未证实所连接服务中的数据被复制。暂停同步属于遏制措施。Exalate 将应用及令牌限制归于 Atlassian、Salesforce 和 Zendesk，并将 ServiceNow 列为暂停的 Exalate 集成；公告未将单独的平台操作归于 ServiceNow。
+Exalate 称 12 月 16 日发生未授权访问，公司于 17 日发现入侵。最初的公开公告称部分托管环境遭访问。暂停同步属于遏制措施。后续常见问题说明确认 Atlassian、Salesforce 和 ServiceNow 停用了受影响的应用。Atlassian 已更换 Jira Cloud 凭据，Salesforce 和 Zendesk 已撤销各自的凭据。ServiceNow 管理员仍需采取行动。
 
 12 月 19 日，Exalate 称扩大维护将中断所有 Exalate Cloud 节点的同步，包括其他连接器。单独的维护记录预计于 12 月 21 日 07:15 UTC 结束。该时间是维护计划，当时 Exalate 尚未确认四项暂停集成的恢复日期。Classic 5.39.1 升级记录提供 Jira Cloud、GitHub、Azure DevOps、Salesforce、ServiceNow、Zendesk、Freshdesk、Freshservice 和 Asana 的发布说明。请核对所用连接器的说明。
 
@@ -74,6 +74,6 @@ Exalate 称 12 月 16 日发生未授权访问，公司于 17 日发现入侵。
 
 在 12 月 21 日标注为 19:10 UTC、于 19:12 UTC 发布的更新中，Exalate 确认 Jira Cloud、Salesforce 和 ServiceNow 仍处于停用状态，恢复时间未定。由于旧凭据可能仍有效，最新指引要求立即更换 ServiceNow 客户端密钥并重置集成用户密码。其他 Exalate Cloud 连接器运行在 5.39.1。厂商计划于 12 月 22 日向云端部署 5.39.2，并将在自托管 Docker 版可用时通知用户。厂商在 Trust Center 提供需签署保密协议才能查阅的根因摘要，并计划于 12 月 30 日发布详细报告。厂商的公开常见问题说明提供了下述数据范围。
 
-Exalate 的公开常见问题说明称，托管隔离存在缺陷，攻击者于 12 月 16 日 18:27 UTC 至 12 月 17 日 04:47 UTC 访问了云节点数据库，并于 12 月 16 日 21:59 UTC 至 12 月 17 日 02:03 UTC 之间，在 Exalate 环境内触发创建了节点的完整备份。厂商仍在调查备份是否被传出，在此期间按客户资料已被复制处理。厂商未发现节点数据库中的数据被修改或删除的证据。受影响人数仍未知。
+Exalate 的公开常见问题说明称，托管隔离存在缺陷，攻击者于 12 月 16 日 18:27 UTC 至 12 月 17 日 04:47 UTC 访问了云节点数据库，并于 12 月 16 日 21:59 UTC 至 12 月 17 日 02:03 UTC 之间，在 Exalate 环境内触发创建了节点的完整备份。厂商仍在调查备份是否被传出，在此期间按客户资料已被复制处理。厂商未发现节点数据库中的数据被修改或删除的证据。受影响人数仍未知。Exalate 计划于 12 月 25 日前联系同步内容包含其他个人数据的客户。
 
 涉及的数据包括集成凭据、连接设置、同步规则及其中保存的密钥、同步条目最近一次发送和接收的快照、附件元数据和仍处于待处理或失败状态的附件文件，以及同步失败的记录。Exalate 称应将所有云节点视为受影响，包括固定或定制版本以及新版 Exalate 使用的节点。遭访问的环境不包括自托管系统，但自托管系统与云节点交换的数据可能在云节点一侧暴露。厂商称已阻断查明的路径，于 12 月 18 日部署 Classic 5.39.1，并于 12 月 20 日完成使用新服务器和密钥重建受影响集群。常见问题说明指出，拥有管理员角色的 ServiceNow 集成用户的凭据在更换前仍有效。
