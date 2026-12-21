@@ -6,7 +6,7 @@ splash: "风险涉及仍授权已停用路由合约的钱包。Gate 称在用路
 wipe: "查看钱包的授权列表，撤销闲置或过时的权限。赔付无需申领或签名。"
 inTheWildNote: "Gate 公布了受影响金额并承诺赔付。最终损失仍待核实。"
 timeline:
-  - date: 2026 年 12 月 19 日
+  - date: 2026 年 12 月 19 日 18:05 UTC
     title: Gate Web3 披露风险并承诺赔付
     body: Gate 将风险归因于未撤销的旧版路由授权，并表示将按实际损失直接向受影响地址发放代币。
 checklist:
