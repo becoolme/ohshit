@@ -1,6 +1,6 @@
 ---
 title: Reflectiz 在八个网站发现伪装的 WebRTC 支付窃取脚本加载器
-summary: Reflectiz 在八个网站发现恶意加载器。Report URI 随后在另一组数据中核实九个 GitHub 账户的 11 个加载器，30 天内共收到 1,061,562 次 CDN 请求。Report URI 还发现 285 家 RenCommerce 店面加载了被篡改的脚本。相关调查均未确认受害人数或被盗卡片数量。
+summary: Reflectiz 在八个网站发现恶意加载器。Report URI 随后在另一组数据中核实九个 GitHub 账户的 11 个加载器，30 天内共收到 1,061,562 次 CDN 请求。Report URI 还发现 285 家 RenCommerce 店面加载了被篡改的脚本。12 月 20 日，Sansec 将自身统计修订为 220 家，并确认 RenCommerce 的 CDN 仍在分发被篡改的脚本。相关调查均未确认受害人数或被盗卡片数量。
 splash: 共享模板或页面头部含恶意引用的网站，以及访问受影响支付流程的用户。
 wipe: 保全证据并移除未授权脚本，核查共享模板和支付页面，并严格控制脚本授权。
 inTheWildNote: Reflectiz 在八个网站观察到恶意加载器，是否发生盗刷或盗取支付数据尚不明确。
@@ -23,6 +23,9 @@ timeline:
 - date: 2026年12月19日
   title: Report URI 确认共用服务器并扩大排查范围
   body: 研究人员发现 285 家独立店面加载了修改后的文件，并确认其与一份 jsDelivr 加载器使用同一个 WebRTC 服务器。
+- date: 2026年12月20日
+  title: Sansec 扩大统计并确认脚本仍在分发
+  body: Sansec 确认 220 家店面在自有域名上加载该文件，并报告 RenCommerce 的 CDN 仍可获取被篡改的文件。
 checklist:
 - title: 核查共享模板和支付页面
   hint: 将留存的 HTML、页面头部与页脚、脚本清单和浏览器遥测与可信副本比对。核实每个已批准 CDN URL 的仓库所有者及实际文件。
@@ -48,7 +51,7 @@ sources:
 - name: Report URI 12 月 18 日调查及处置更新
   says: 记录加载器、账户、请求量、已核实的站点观测和后续 CDN 下架情况。
 - name: Sansec 的 RenCommerce 原始调查
-  says: 确认共享脚本遭篡改，记录 79 家仍加载该脚本的店面，并提供清理指引。
+  says: 确认共享脚本遭篡改，记录最初发现的 79 家店面、12 月 20 日修订为 220 家的统计、脚本仍在分发的状态及清理指引。
 - name: Report URI 的 RenCommerce 原始调查
   says: 确认 285 家店面加载被修改的文件，并发现与一份 jsDelivr 加载器共用服务器。
 ---
@@ -63,4 +66,4 @@ Reflectiz 将这批脚本与 Guardio 11 月披露的报纸网站窃取脚本进�
 
 Report URI 于 12 月 18 日先确认仍有八个文件可获取，随后报告所列恶意账户已被暂停，文件在 CDN 上已无法获取。历史浏览器缓存、站点引用及过去的暴露情况仍需检查。研究人员观察到与 PaperCut 的基础设施重叠，且不同事件中的后续恶意代码存在相似之处。这些证据无法确定是否由同一操作者负责，也未显示 CDN 自身被攻破。
 
-12 月 18 日，Sansec 公开披露 RenCommerce 自有 CDN 上的共享 jQuery 文件遭篡改，并发现 79 家仍加载该文件的店面。12 月 19 日，Report URI 在范围更广的排查中识别出 285 家独立店面，并确认该文件与其此前分析的一份 jsDelivr 加载器共用 WebRTC 服务器。两组数字来自各自排查范围，不可相加。研究人员尚未确认攻击者如何修改文件、实际受害人数或被盗卡片数量。用户输入卡片信息后，即使未提交订单也可能受影响。jsDelivr 下架相关文件并未消除 RenCommerce CDN 上的暴露。
+12 月 18 日，Sansec 公开披露 RenCommerce 自有 CDN 上的共享 jQuery 文件遭篡改，并发现 79 家仍加载该文件的店面。12 月 19 日，Report URI 在范围更广的排查中识别出 285 家独立店面，并确认该文件与其此前分析的一份 jsDelivr 加载器共用 WebRTC 服务器。12 月 20 日，Sansec 将自身统计由 79 家修订为 220 家，均在自有域名加载该文件，并报告 RenCommerce 的 CDN 仍在分发该文件。Sansec 的 220 家与 Report URI 的 285 家来自不同调查，不可相加。研究人员尚未确认攻击者如何修改文件、实际受害人数或被盗卡片数量。用户输入卡片信息后，即使未提交订单也可能受影响。jsDelivr 下架相关文件并未消除 RenCommerce CDN 上的暴露。
