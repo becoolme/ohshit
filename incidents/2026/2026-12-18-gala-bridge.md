@@ -2,13 +2,14 @@
 title: Gala bridge investigation finds abnormal GALA issuance on Ethereum and Solana
 level: 4
 date: '2026-12-18'
+updated: '2026-12-22'
 tags: [Gala, bridge, crypto]
 ecosystems: [crypto]
-summary: Anceta traced 3.5 billion newly minted GALA on Ethereum and about 184.4 billion on Solana, alongside withdrawals of existing bridge assets. Kraken reported possible delays or unavailability for Ethereum GALA funding. Customer losses and the entry point remain unconfirmed.
+summary: Gala confirmed that an attacker moved tokens through its bridge and minted GALA on Solana. Gala kept Ethereum GALA transfers paused and warned against using GALA on Solana. Anceta tracked issuance and bridge withdrawals on both chains. Customer losses and the entry point remain unconfirmed.
 splash: Users with assets in Gala’s Ethereum or Solana bridge and customers moving GALA on affected routes.
 wipe: Pause affected bridge activity, verify the network and contract through official channels, and preserve transaction evidence.
 inTheWild: 'yes'
-inTheWildNote: Anceta identified abnormal issuance and withdrawals on both chains.
+inTheWildNote: Gala confirmed unauthorized bridge activity and GALA minting on Solana.
 timeline:
 - date: Dec 18, 2026, 18:59 UTC
   title: Abnormal issuance and withdrawals on both chains
@@ -19,9 +20,18 @@ timeline:
 - date: Dec 18, 2026, 21:38 UTC
   title: Kraken opens an Ethereum GALA funding incident
   body: Kraken said GALA deposits and withdrawals on Ethereum might be delayed or temporarily unavailable. It reported that other funding methods were operating normally.
+- date: 'Dec 20, 2026, 21:55 UTC'
+  title: Gala confirms the bridge attack and Solana minting
+  body: Gala says GalaChain, its bridges and Ethereum GALA transfers remain paused and advises against buying, selling or transferring GALA on Solana.
+- date: 'Dec 21, 2026, 21:19 UTC'
+  title: Kraken awaits restoration of Ethereum GALA transfers
+  body: Kraken says trading and other funding methods remain unaffected on its exchange. Ethereum GALA funding has yet to be re-enabled.
+- date: 'Dec 21, 2026, 21:46 UTC'
+  title: Gala continues rebuilding and investigating
+  body: Gala says services remain offline and reiterates its Ethereum pause and Solana warning.
 checklist:
 - title: Check the exact route before transferring
-  hint: Pause affected bridge deposits and withdrawals until Gala confirms which routes and token contracts are supported. Check your exchange’s status separately before sending Ethereum GALA.
+  hint: Pause affected bridge deposits and withdrawals until Gala confirms which routes and token contracts are supported. Follow Gala’s warning to avoid buying, selling or transferring GALA on Solana. Check your exchange’s status separately before sending Ethereum GALA.
 - title: Preserve evidence of pending transfers
   hint: Save the network, token contract, transaction hash, timestamp, amount and bridge or exchange reference. Open a ticket through the official support channel and confirm the original transfer status before retrying.
 - title: Avoid recovery scams
@@ -37,8 +47,16 @@ sources:
   url: https://status.kraken.com/incidents/5ydjmfrrflgz
   primary: true
   says: Reports the funding impact for its Ethereum GALA route.
+- name: Gala Games December 20 security update
+  url: https://x.com/GoGalaGames/status/2134769661380042826
+  primary: true
+  says: Confirms the bridge incident, Solana minting, pauses and law enforcement coordination.
+- name: Gala Games December 21 update
+  url: https://x.com/GoGalaGames/status/2135129781398311037
+  primary: true
+  says: Reports continued service suspension and rebuilding, and repeats the Solana warning.
 ---
 
 Anceta linked the December 18 activity across both bridges by tracing flows that converged on Ethereum. It documented withdrawals of assets already held by the bridges alongside the new issuance. The quantities minted describe changes in token supply. Anceta separately estimated about $4.5 million in conversion proceeds across both chains during its observation window. The amount owed to customers and any recoveries require separate accounting.
 
-The investigation could not establish who obtained access, how access was obtained, who controls every receiving wallet, or whether bridges to other chains were affected. Gala’s public news index had no December incident statement when checked on December 20. Kraken confirmed a funding problem on its own Ethereum GALA route and gave no cause. Check Gala and the receiving service for current recovery status before moving funds.
+The investigation could not establish who obtained access, how access was obtained, who controls every receiving wallet, or whether bridges to other chains were affected. Gala confirmed the bridge attack and Solana minting on December 20. It said it was working with law enforcement and planned to help affected users. Its December 21 follow-up gave no recovery date or customer loss total. The original posts are also readable as public copies of the [December 20 statement](https://fxtwitter.com/GoGalaGames/status/2134769661380042826) and [December 21 statement](https://fxtwitter.com/GoGalaGames/status/2135129781398311037). Kraken’s status applies to its own funding routes. Check both Gala and the receiving service before moving funds.
