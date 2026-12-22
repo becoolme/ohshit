@@ -4,7 +4,7 @@ level: 3
 date: 2026-12-21
 tags: [Pokecazilla, Kabuki, data breach, password reset]
 summary: "Kabuki confirmed that intruders retrieved Pokecazilla member data and merchant portal login information. Older member passwords had weaker protection. Members should reset passwords and change any reused credentials."
-splash: "Registered Pokecazilla members and merchant portal accounts. User passwords still unchanged since December 2024 or earlier are at higher risk."
+splash: "Pokecazilla members and merchant portal accounts. Member passwords unchanged since December 2024 or earlier are at higher risk."
 wipe: "Reset your Pokecazilla password through the official site. Replace reused passwords and check merchant portal activity."
 inTheWild: 'yes'
 inTheWildNote: "Kabuki confirms unauthorized access and retrieval of member and merchant account data."
