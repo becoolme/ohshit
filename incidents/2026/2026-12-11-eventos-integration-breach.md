@@ -37,7 +37,7 @@ timeline:
   title: bravesoft announces a preventive holiday shutdown
   body: It plans to pause eventos and Exhibitor Booster from December 27, 2026 at 20:00 to January 5, 2027 at 11:00 Japan time, including administration access.
 - date: Dec 21, 2026
-  title: Tokyo Disney Resort operators identify exposed field categories and open a hotline
+  title: Tokyo Disney Resort operators identify potentially exposed fields and open a hotline
   body: The three operators will email affected applicants where possible. All their eventos-backed services remain suspended.
 checklist:
 - title: Confirm exposure with your event organizer
@@ -53,10 +53,10 @@ sources:
   url: https://bravesoft.co.jp/news/20261211/
   primary: true
   says: Provides the administrator/key-access chronology, 74-client retrieval, provisional record count, field categories/exclusions, containment, normal vendor operations, customer guidance and planned hardening.
-- name: Tokyo Disney Resort original downstream notice
+- name: Tokyo Disney Resort notice page
   url: https://www.tokyodisneyresort.jp/attention/20261212/
   primary: true
-  says: The three resort companies identify their eventos-backed service scope, shutdown from December 11, exclusions, ongoing investigation and published support route.
+  says: The current page lists the affected eventos offerings, exclusions and dedicated hotline. The dated December 12 PDF preserves the original disclosure.
 - name: OLC group dated December 12 original report
   url: https://www.olc.co.jp/ja/news/news_olc/20261212_1/main/0/link/20261212.pdf
   primary: true
