@@ -1,0 +1,45 @@
+---
+title: 恶意 PyMilvus 构建通过官方发布流程上传
+tags: [PyMilvus, PyPI, 供应链, 凭据]
+summary: 研究人员在 PyPI 上的 PyMilvus 3.0.6 和 TestPyPI 上的 3.1.0rc122 发现凭据窃取代码。两个版本均已移除。StepSecurity 发现发布时的代码无法传出数据。应退回已核实干净的 3.0.5。
+splash: 安装 PyMilvus 3.0.6 或 TestPyPI 3.1.0rc122 的开发者、CI、容器或服务，尤其是曾导入该包的环境。
+wipe: 移除两个受影响构建，固定到 3.0.5，清除缓存并重建。审查及轮换受影响导入进程可接触的凭据。
+inTheWildNote: 两个恶意构建已发布，凭据被盗尚未确认。
+fixed:
+- product: PyMilvus
+  status: 经核实可回退的干净版本
+timeline:
+- date: '2026年12月22日 07:06 UTC'
+  title: 被篡改源代码进入发布分支
+  body: StepSecurity 将一个 TestPyPI 构建追溯到官方仓库中被篡改的提交。
+- date: '2026年12月22日 07:24 UTC'
+  title: 官方工作流向 PyPI 发布 3.0.6
+  body: Socket 独立检查了受影响的源码包。约 07:25 UTC 源代码改动被回退，但软件包仍可下载。
+- date: '2026年12月22日 07:50–08:02 UTC'
+  title: 软件包仓库移除恶意版本
+  body: StepSecurity 记录 PyPI 于 07:50 至 07:59 UTC 移除版本，维护者于 08:02 UTC 确认两个仓库均已移除。
+checklist:
+- title: 识别并替换受影响版本
+  hint: 用 pip show pymilvus 或环境元数据确认版本，避免导入软件包。检查锁文件、依赖清单、CI 安装日志、TestPyPI 任务和镜像清单中的 3.0.6 和 3.1.0rc122，也检查间接依赖。移除受影响构建，使用经核实的哈希固定 pymilvus==3.0.5，从干净基线重建虚拟环境和镜像，并从镜像源及缓存清除受影响文件。
+- title: 排查已公布的指标
+  hint: >-
+    检查 12 月 22 日 07:00 UTC 起的 CI 和主机日志。阻断已知目的地址，并调查到
+    131[.]162[.]125[.]176 端口 8080、路径 /collect 的任何请求。检查 pymilvus/__init__.py 中的标记
+    Supply chain injection: pymilvus package 和 SHA-256 4a15afd2e627763b22d9ccba980d8a48a32ed7169dad4df7148dab0f1e5b8bef。
+    在构建记录查找提交 89eb3cd11a3fa2ce9c0319c8b5fe64204f0e86be 及分支 sre-ci-robot/pymilvus:probe-inject。
+    StepSecurity 给出的 3.0.6 wheel 哈希为 cb09b05151f251c0daa552122b8e9a61922ff305102dc9ffdd46d9973daaed8d，
+    源码包哈希为 c85afda291f2f942f4d6972b7085cfd04837abcb6c377c01f8c2f8b5096d98ab。仅指标命中无法证明凭据被盗。
+- title: 审查受影响进程可接触的凭据
+  hint: 保留软件包、导入及网络出口证据。作为预防措施，吊销或轮换导入过受影响版本的进程可接触的云、源代码管理、CI 和 AI 工具凭据。检查身份及服务日志有无异常活动。扩大影响范围前，向软件负责人核实其他相关版本。
+sources:
+- name: Socket 原始源码包分析
+  says: 确认恶意 3.0.6 源码包、导入触发条件、公开上传时间及 3.0.5 无该代码。
+- name: StepSecurity 原始发布调查
+  says: 记录 PyPI 和 TestPyPI 受影响版本、仓库时间线、发送失败行为、指标及回退步骤。
+- name: PyPI 的 PyMilvus 官方发布记录
+  says: 当前版本为 3.0.5，在线发布记录已无恶意的 3.0.6。
+---
+
+Socket 在 Milvus 官方 Python SDK PyMilvus **3.0.6** 发现凭据收集代码。StepSecurity 将其追溯至项目自己的发布工作流，并确定 TestPyPI **3.1.0rc122** 同样受影响。导入受影响构建会启动恶意代码，目标包括环境变量及云、开发和自动化凭据。StepSecurity 发现已发布的代码在传输数据前会失败。研究人员尚未确认实际凭据盗取、受影响安装数或仓库权限如何失守。
+
+PyPI 已不再列出 3.0.6。两家研究机构均确认 **3.0.5** 干净，StepSecurity 建议回退。仓库下架后，私有镜像、缓存和已构建环境中仍可能留有副本。恶意构建曾通过官方软件包渠道发布，因此定为 L4。
