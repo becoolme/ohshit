@@ -5,7 +5,7 @@ date: 2026-12-17
 updated: '2026-12-22'
 tags: [servicenow, rce, enterprise]
 summary: >-
-  CISA confirms exploitation of the ServiceNow AI Platform sandbox escape and sets a December 25 federal deadline. ServiceNow reports limited exploitation before it updated hosted instances. Partner-managed and self-hosted customers should verify the exact patched build.
+  CISA confirms exploitation of the ServiceNow AI Platform sandbox escape and sets a December 25 federal deadline. ServiceNow reports limited exploitation before remediation and says it updated hosted instances. Partner-managed and self-hosted customers should verify the exact patched build.
 splash: "Network-reachable ServiceNow AI Platform on affected Yokohama, Zurich, Australia and Brazil builds. No login required."
 wipe: "Verify each instance's patched build with ServiceNow and investigate activity from before remediation."
 inTheWild: 'yes'
