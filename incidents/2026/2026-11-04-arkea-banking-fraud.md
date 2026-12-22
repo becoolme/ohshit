@@ -6,7 +6,7 @@ tags:
 - Arkéa
 - banking
 - fraud
-summary: Arkéa says attackers used third-party software to compromise authentication and transfer funds from the bank’s own accounts. Its December investor presentation puts the group’s estimated financial impact at around €100M. The final loss is still unknown. The bank says customer assets were unaffected.
+summary: Arkéa says attackers entered through third-party software and transferred funds from its own accounts. Its December investor presentation estimates the financial impact at around €100M while recovery continues. The final loss remains unknown. The bank says most operations resumed and customer assets were unaffected.
 splash: Crédit Mutuel Arkéa customers with delayed transfers; exact affected systems, subsidiaries and customer count are not disclosed.
 wipe: Verify pending transfers through your usual bank channel and contact your adviser about suspicious messages or account activity.
 inTheWild: 'yes'
@@ -23,6 +23,9 @@ timeline:
 - date: Nov 5, 2026
   title: Research revises the suspected crypto cash-out scope
   body: Bitquery now traces $126.04M to 17 wallets and corrects its earlier morning-only cutoff to November 2 16:30 UTC after finding two more wallets. Its November 5 08:47 UTC snapshot reports $37.26M held and 1.14M USDT frozen. These are unverified on-chain estimates, not the bank’s final loss or recovered funds.
+- date: 'Dec 9, 2026, 06:59 UTC'
+  title: Bitquery updates attributed wallet balances and freezes
+  body: The researchers estimate $10.88M remained, including about $2.8M frozen. The bank has not confirmed a returned amount.
 - date: Dec 2026
   title: Arkéa gives its own provisional estimate and further scope
   body: Its investor presentation puts the estimated financial impact at around €100M, while recovery and investigation continue. The document gives the month only.
@@ -42,10 +45,10 @@ sources:
   url: https://www.cm-arkea.com/arkea/banque/assurances/pa_38386/fr/informations-complementaires-suite-a-l-attaque-dont-le-credit-mutuel-arkea-a-ete-victime
   primary: true
   says: Company FAQ clarifies provider entry rather than Fortuneo, own-account transfers, near-total morning resumption, some blocked funds and only order-of-magnitude validation of reported €118M/$133M.
-- name: Bitquery November 5 original cash-out research revision
+- name: Bitquery original on-chain investigation and December 9 snapshot
   url: https://www.bitquery.io/investigations/eu-106m-crypto-theft
   primary: true
-  says: Researcher’s own 17-wallet/$126.04M tracing, corrected November2 payout cutoff, November5 08:47UTC holdings/freeze snapshot and explicit limits on seeing bank transfers or exchange-account ownership. Not independent confirmation of the bank loss.
+  says: Researcher’s own 17-wallet/$126.04M tracing, corrected November2 payout cutoff, November 5 08:47 UTC and December 9 holdings and freeze snapshots and explicit limits on seeing bank transfers or exchange-account ownership. Not independent confirmation of the bank loss.
 - name: Crédit Mutuel Arkéa December sustainable finance investor presentation
   url: https://www.cm-arkea.com/arkea/banque/upload/docs/application/pdf/2026-12/cm_arkea_investor_presentation_sustainable_finance_december_2026.pdf#page=7
   primary: true
@@ -65,4 +68,6 @@ Asked about **€118M ($133M)**, the bank declines to confirm those exact figure
 
 **November 5 research follow-up:** Bitquery now traces **$126.04M** in USDC paid from Kraken, Crypto.com and OKX to **17 wallets**, replacing its earlier $108.80M/15-wallet analysis. Two newly identified wallets account for about $17.2M paid on November 2 between **15:46 and 16:30 UTC**; the researcher corrects its earlier claim that payouts ended that morning. This traces a suspected crypto cash-out leg, not the bank transfers themselves. At **08:47 UTC on November 5**, the researcher counts **$37.26M** remaining in attributed Ethereum wallets, including **1.14M USDT frozen**; neither remaining holdings nor freezes are confirmed returned funds. These figures and attribution remain **unverified**, and must not be added to the bank’s reported order of magnitude or called its final loss. The research cannot see bank transfers, verify exchange-account identities or reconcile every difference with earlier $133M reports. The bank’s own-account/provider-entry account and customer-holdings assurances remain the authoritative company position; this is not proof that any of those exchanges or Trust Wallet was compromised.
 
-**December investor update:** Arkéa says attackers used access to third-party software to obtain material that compromised authentication. They sent instant payments from the bank’s own accounts to other banks. Arkéa says part of those funds was directed to cryptocurrency platforms. Its slide deck estimates the group’s financial impact at **around €100 million** while investigations and recovery continue. The bank gives no final loss, returned amount or remediation cost. The November order-of-magnitude response to €118 million and Bitquery’s crypto-flow estimate describe different claims. The bank says no client assets were affected, including at its white-label banking services division, and reports no evidence of stolen customer data. It plans a remediation announcement after investigations conclude.
+**December 9 on-chain snapshot:** Bitquery estimates that, by **06:59 UTC**, **$10.88 million** remained in wallets it attributed to the activity, including about **$2.8 million** frozen. The latter includes 1.14 million USDT frozen by Tether on November 2 and 1.70 million USDC frozen by Circle on November 12. Bitquery’s figures have yet to be independently verified and do not establish what the bank has recovered.
+
+**December investor update:** Arkéa says attackers used access to third-party software to obtain material capable of compromising authentication. They sent instant payments from the bank’s own accounts to other banks. Arkéa says part of those funds was directed to cryptocurrency platforms. Its slide deck estimates the group’s financial impact at **around €100 million** while investigations and recovery continue. The bank gives no final loss, returned amount or remediation cost. The earlier €118 million figure came from reporting that the bank addressed in November. Bitquery’s estimate measures the cryptocurrency flow it traced. The bank says no client assets were affected, including at its white-label banking services division, and reports no evidence of stolen customer data. It plans a remediation announcement after investigations conclude.
