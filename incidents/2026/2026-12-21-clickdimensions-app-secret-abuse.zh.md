@@ -1,7 +1,7 @@
 ---
 title: "客户租户的应用密钥遭滥用，Click 暂停平台服务"
 tags: [ClickDimensions, Entra ID, SaaS, 凭据窃取]
-summary: "Huntress 在其监控的 18 个租户中观察到 ClickDimensions 应用密钥遭滥用。Click 暂停平台服务，要求在线客户删除 Entra 应用密钥，并要求本地部署客户修改 Click 服务账户密码。"
+summary: "Huntress 在其监控的 18 个租户中观察到 ClickDimensions 应用密钥遭滥用。Click 暂停平台服务，要求在线客户删除 Entra 应用密钥，并要求本地部署客户修改 Click 服务账户密码。Click 随后说明，CRM 服务用户权限需在服务恢复后重新授予。"
 splash: "使用 Entra 应用密钥接入 Click 的 Dynamics 365 Online 客户。本地部署客户收到的是预防性处置指引。"
 wipe: "在线客户删除 Click 应用密钥并等待公告再替换。本地部署客户修改 Click 服务账户密码。审计访问记录。"
 inTheWildNote: "Huntress 在 18 个受监控租户中观察到应用密钥被未经授权地使用。"
