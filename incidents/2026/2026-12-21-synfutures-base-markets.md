@@ -7,7 +7,7 @@ tags: [SynFutures, DeFi, perpetual futures]
 ecosystems: [base]
 summary: "SynFutures says manipulation of two markets on Base caused less than $650,000 in losses. The operator paused protocol contracts and promised to cover losses in full. It has yet to announce a reopening date or claim process."
 splash: "Traders, liquidity providers and integrations using the SynFutures V3 BTC and ETH perpetual markets on Base."
-wipe: "Check official pause, reopening and compensation instructions. Preserve position and transaction records and reject unexpected signatures."
+wipe: "Suspend new exposure until SynFutures confirms reopening. Preserve records and verify compensation instructions through official channels."
 inTheWild: 'yes'
 inTheWildNote: "SynFutures confirms manipulation of two markets on Base."
 timeline:
