@@ -50,7 +50,7 @@ sources:
     primary: true
   - name: "JPCERT/CC December 22 alert"
     url: https://www.jpcert.or.jp/english/at/2026/at260042.html
-    says: "Corroborates the observed exploitation and explains the remaining administrator access when the Data API is disabled."
+    says: "Relays Six Apart’s exploitation finding and explains the remaining administrator access when the Data API is disabled."
     primary: true
   - name: "JVN coordinated advisory"
     url: https://jvn.jp/en/jp/JVN87281170/
@@ -60,6 +60,6 @@ sources:
 
 Six Apart says it observed attacks exploiting **CVE-2026-144980**, which can expose hidden information through the Data API without authentication. The vendor has not published the number of affected installations or what information attackers obtained. JVN identifies three additional unauthenticated vulnerabilities in the same batch, including a Perl code execution issue. The releases address all four.
 
-Affected software branches run through **9.3.2**, **9.0.12** and **8.8.8**, and Premium branches through **9.3.2**, **9.0.12** and **2.20**. Advanced variants are included. Six Apart also identifies affected end-of-life branches dating back to Movable Type 5.1 and older Premium 1.x and 2.x releases. It reports that the December 22 Cloud Edition maintenance applied the fixes even where automatic updates were disabled. Check the official AMI instructions and current Marketplace availability if you use that edition.
+Affected software branches run through **9.3.2**, **9.0.12** and **8.8.8**, and Premium branches through **9.3.2**, **9.0.12** and **2.20**. Advanced variants are included. Six Apart also identifies affected end-of-life branches dating back to Movable Type 5.1 and older Premium 1.x and 2.x releases. It reports that the December 22 Cloud Edition maintenance applied the fixes even where automatic updates were disabled. The vendor said it would publish new images to AWS Marketplace when ready. For existing instances follow its [AMI upgrade guide](https://www.movabletype.jp/documentation/mt9/installation/aws/update/).
 
 This batch is separate from the December 1 [installation wizard vulnerability](/incidents/movable-type-install-wizard/). Removing the wizard addresses that earlier issue. The December 22 update and containment steps address the new Data API and listing framework flaws.
