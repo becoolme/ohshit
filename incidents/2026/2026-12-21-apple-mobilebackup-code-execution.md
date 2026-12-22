@@ -36,7 +36,7 @@ checklist:
   - title: Verify older devices by exact model before marking them remediated
     hint: Apple's same-day iPadOS 26.7.5, iOS and iPadOS 18.7.13, and iPadOS 17.7.12 bulletins list BoringSSL, without listing MobileBackup. Ask Apple or your device support team whether your specific model and update line has a MobileBackup fix.
   - title: Escalate suspected compromise before erasing or restoring
-    hint: Retain any Apple threat notification and the last known OS version and event times. Coordinate collection and containment with the response team, using a separate trusted device to contact them. Covered federal agencies should follow CISA's December 25 deadline and forensic-triage instructions.
+    hint: If you received an apparent Apple threat notification, open account.apple.com directly from a trusted device and verify the alert after signing in. Retain the notification, the last known OS version and event times. Coordinate collection and containment with the response team, using a separate trusted device to contact them. Covered federal agencies should follow CISA's December 25 deadline and forensic-triage instructions.
 sources:
   - name: Apple iOS and iPadOS 27.3.1 security bulletin
     url: https://support.apple.com/en-us/150281
@@ -62,11 +62,15 @@ sources:
   - name: Apple iPhone and iPad software update instructions
     url: https://support.apple.com/en-us/118575
     primary: true
+  - name: Apple threat notification verification and response instructions
+    url: https://support.apple.com/en-us/102174
+    primary: true
+    says: Describes how to verify a threat notification directly and when to seek expert help.
 ---
 
 Apple limited which folders MobileBackup processes SQLite databases from in **iOS and iPadOS 27.3.1**. The vulnerability, **CVE-2026-145459**, can allow code execution when a crafted database is processed during backup. CISA rates it as a local issue requiring user interaction. Apple has not said what interaction occurred in the reported attacks, who was targeted or how many people were affected.
 
-Apple describes a report of possible exploitation against specific individuals running **iOS versions before 27.3**. That is the scope of the report. The company documents the fix in **27.3.1**. CISA separately added the vulnerability to KEV on December 22, confirming in-the-wild exploitation. CISA marks forensic triage as required and ransomware use as unknown.
+Apple describes a report of possible exploitation against specific individuals running **iOS versions before 27.3**. That is the scope of the report. The company documents the fix in **27.3.1**. CISA separately added the vulnerability to KEV on December 22, confirming in-the-wild exploitation. CISA flags forensic triage for covered U.S. federal civilian agencies and lists ransomware use as unknown.
 
 The update is available for **iPhone 11 or later**, **12.9-inch iPad Pro (4th generation or later)**, **11-inch iPad Pro (2nd generation or later)**, **iPad Air (4th generation or later)**, **iPad (9th generation or later)** and **iPad mini (6th generation or later)**. Apple's same-day older-device bulletins list the certificate validation fix and do not document a MobileBackup backport. Check the [Apple security releases index](https://support.apple.com/en-us/100100) for the bulletin that applies to your device.
 
