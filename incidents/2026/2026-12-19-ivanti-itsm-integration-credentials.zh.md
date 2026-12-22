@@ -1,6 +1,6 @@
 ---
 title: "客户集成凭据遭滥用，Ivanti 暂停云端 ITSM"
-summary: "Ivanti 在安全调查期间暂停托管的 IT 服务管理系统。Nomios 发现与 Ivanti 集成关联的凭据被用于成功登录，并观察到可疑的 Microsoft Graph 活动。客户受影响的完整范围仍在调查。"
+summary: "Ivanti 在安全调查期间暂停托管的 IT 服务管理系统。Nomios 发现与 Ivanti 集成关联的凭据被用于成功登录，并观察到可疑的 Microsoft Graph 活动。微软报告了邮箱搜索和维持访问的行为。客户受影响的完整范围仍在调查。"
 splash: "Ivanti 云端 ITSM 客户，以及使用与 ITSM 共享的应用密钥、API 密钥或服务账号凭据连接的系统。"
 wipe: "轮换可能暴露的集成凭据，确认旧凭据失效，并关联分析应用登录和下游活动。"
 inTheWildNote: "Nomios 确认有应用成功登录，随后出现可疑 Graph 活动。"
@@ -20,7 +20,10 @@ timeline:
   - date: 12月21日 03:22 UTC
     title: "Ivanti 宣布暂停云端 ITSM"
     body: "Ivanti 将多个状态帖合并到当前事件中。旧帖关闭并不表示服务已恢复。"
-  - date: 12月22日 01:02 UTC
+  - date: 12月21日 22:10 UTC
+    title: "微软披露与 Ivanti 关联的 Entra 集成遭滥用"
+    body: "微软自 12 月 19 日起检测到活动，将其追踪为 Storm-3429，并观察到 Graph 访问、邮箱搜索及维持访问的行为。"
+  - date: 12月22日 10:07 UTC
     title: "官方状态仍显示服务暂停"
     body: "Ivanti 重申遏制措施，并引导受影响客户查阅需登录的公告。"
 checklist:
@@ -39,13 +42,15 @@ sources:
     says: "确认服务暂停，记录最近的遏制进展及官方支持入口。"
   - name: "Nomios UK 事件响应发现"
     says: "报告成功的应用登录、可疑 Graph 活动，以及调查和凭据轮换指引。"
+  - name: "Microsoft 威胁情报活动披露（公开副本）"
+    says: "报告已连接环境中的活动，并建议检查异常的服务主体登录、移除未经授权的凭据及轮换已暴露的密钥。"
   - name: "The Hacker News 对 Ivanti 客户公告的报道"
     says: "报道集成凭据数据库被访问，并转载需登录公告中扩充至 23 个的 IP 清单。"
 ---
 
 12 月 18 日晚，Ivanti 对单一区域实施预防性锁定。12 月 19 日，Ivanti 将**云端 IT 服务管理（ITSM）**中断与正在进行的安全调查联系起来。12 月 21 日，Ivanti 暂停托管服务。12 月 22 日的状态更新仍显示服务暂停。这些公开通报的日期无法确定最初入侵的日期。
 
-Nomios 确认，与 Ivanti ITSM 集成关联的 Microsoft Entra 应用被成功用于身份验证，随后出现可疑的 Microsoft Graph 活动。如果集成凭据曾与 ITSM 共享，且仍能登录已连接的服务，该集成就可能受影响。有效的应用凭据可以在没有交互式用户登录的情况下通过身份验证。可访问的资源取决于应用已获授的权限。凭据已被成功滥用且托管服务已暂停，因此定为 L4。
+Nomios 确认，与 Ivanti ITSM 集成关联的 Microsoft Entra 应用被成功用于身份验证，随后出现可疑的 Microsoft Graph 活动。如果集成凭据曾与 ITSM 共享，且仍能登录已连接的服务，该集成就可能受影响。有效的应用凭据可以在没有交互式用户登录的情况下通过身份验证。可访问的资源取决于应用已获授的权限。微软独立报告，其追踪为 Storm-3429 的活动利用这些凭据访问 Graph、搜索邮箱并建立持续访问。微软自 12 月 19 日起检测到该活动。观测结果无法证实所有已连接环境都遭到访问。
 
 据 Nomios 和 The Hacker News 引述，Ivanti 的客户公告确认集成凭据数据库被访问，且少量客户环境可能受影响。本次查看的公开来源仍未核实受影响客户数、被取走的数据或入侵途径。另行发布的 [12 月 CVE-2026-126124 产品公告](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-181/)无法证明该漏洞导致了本次事件。本条目涉及托管服务及其连接的系统，包括由客户另行托管的集成。另一起 [Cegedim 工单系统入侵](/zh/incidents/cegedim-ivanti-ticketing/)于 12 月 12 日披露。公开公告尚未证实该事件与此次云端凭据事件有关。
 

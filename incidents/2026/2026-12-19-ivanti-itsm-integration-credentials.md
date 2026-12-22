@@ -2,8 +2,9 @@
 title: "Ivanti suspends cloud ITSM after customer integration credentials are misused"
 level: 4
 date: 2026-12-19
+updated: 2026-12-22
 tags: [Ivanti, cloud, credentials, Microsoft Entra]
-summary: "Ivanti suspended its hosted IT Service Management service during a security investigation. Nomios observed successful sign-ins with credentials associated with Ivanti integrations and suspicious Microsoft Graph activity. The full customer impact remains under investigation."
+summary: "Ivanti suspended its hosted IT Service Management service during a security investigation. Nomios observed successful sign-ins with credentials associated with Ivanti integrations and suspicious Microsoft Graph activity. Microsoft reports mailbox searches and attempts to maintain access. The full customer impact remains under investigation."
 splash: "Ivanti Cloud ITSM customers and systems connected using application secrets, API keys or service-account credentials shared with ITSM."
 wipe: "Rotate exposed integration credentials, verify the old credentials fail, and correlate application sign-ins with downstream activity."
 inTheWild: 'yes'
@@ -24,7 +25,10 @@ timeline:
   - date: Dec 21, 03:22 UTC
     title: "Ivanti announces cloud ITSM suspension"
     body: "Ivanti consolidates several status threads into the active incident. Closing those earlier threads does not indicate service restoration."
-  - date: Dec 22, 01:02 UTC
+  - date: Dec 21, 22:10 UTC
+    title: "Microsoft details abuse of Ivanti-linked Entra integrations"
+    body: "Microsoft dates its own detections to December 19. It tracks the activity as Storm-3429 and observed Graph access, mailbox searches and activity to maintain access."
+  - date: Dec 22, 10:07 UTC
     title: "The official status still shows service suspended"
     body: "Ivanti repeats the containment notice and directs affected customers to its authenticated advisory."
 checklist:
@@ -51,6 +55,10 @@ sources:
     url: https://www.nomios.co.uk/news-blog/ivanti-itsm-incident-nomios-soc-findings-guidance/
     says: "Reports successful application sign-ins and suspicious Graph activity, with investigation and rotation guidance."
     primary: true
+  - name: "Microsoft Threat Intelligence campaign disclosure (public copy)"
+    url: https://api.fxtwitter.com/MsftSecIntel/status/2135135786915807389
+    says: "Reports activity in connected environments and advises checking abnormal service-principal sign-ins, removing unauthorized credentials and rotating exposed secrets."
+    primary: true
   - name: "The Hacker News reporting from Ivanti's customer advisory"
     url: https://thehackernews.com/2026/12/ivanti-takes-cloud-itsm-offline-after.html
     says: "Reports access to an integration credential database and reproduces the expanded 23-IP list from the sign-in-required advisory."
@@ -58,7 +66,7 @@ sources:
 
 Ivanti linked its **Cloud IT Service Management (ITSM)** disruption to an ongoing security investigation on December 19, after a precautionary regional lockout the preceding evening. Ivanti suspended the hosted service on December 21. The December 22 status update still reported the suspension. The dates of those public notices do not establish the initial intrusion date.
 
-Nomios confirmed successful authentication involving Microsoft Entra applications associated with Ivanti ITSM integrations and subsequent suspicious activity through Microsoft Graph. A connection is exposed when its credentials were shared with ITSM and could still authenticate to the connected service. A working application credential can authenticate without an interactive user sign-in. Its existing permissions determine which resources it can reach. Successful credential misuse and suspension of the hosted service warrant L4.
+Nomios confirmed successful authentication involving Microsoft Entra applications associated with Ivanti ITSM integrations and subsequent suspicious activity through Microsoft Graph. A connection is exposed when its credentials were shared with ITSM and could still authenticate to the connected service. A working application credential can authenticate without an interactive user sign-in. Its existing permissions determine which resources it can reach. Microsoft independently reports that the campaign it tracks as Storm-3429 used the credentials to access Graph, search mailboxes and establish persistent access. Microsoft dates its detection to December 19. These observations do not establish that all connected environments were accessed.
 
 Nomios and The Hacker News report that Ivanti's customer advisory identified access to a database of integration credentials and possible effects in a limited number of customer environments. The number affected, data taken and entry route remain unverified in the public sources reviewed. The [separate December product advisory for CVE-2026-126124](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-181/) does not establish that the flaw caused this incident. This entry covers the hosted service and connected systems, including integrations a customer hosts separately. The separate [Cegedim ticketing intrusion](/incidents/cegedim-ivanti-ticketing/) was disclosed on December 12. The public notices give no confirmed link to the cloud credential incident.
 
