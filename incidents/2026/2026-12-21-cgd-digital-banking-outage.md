@@ -34,4 +34,4 @@ sources:
 
 Portugal's National Cybersecurity Centre, CNCS, says it was notified on December 20 of a cyber incident affecting the state-owned bank Caixa Geral de Depósitos. CNCS said the bank suspended access to its website and app as a precaution and was working with CERT.PT to restore services. Its December 21 notice reported no indications of compromise of customer data or accounts.
 
-The bank subsequently told the press that the public website was available again and the rest of its services were returning in stages. Full restoration, the cause and the number of affected customers have not been established in the sources reviewed.
+CNCS expected access to return gradually over two days from December 21. The bank subsequently told the press that the public website was available again and the rest of its services were returning in stages. Full restoration, the cause and the number of affected customers have not been established in the sources reviewed.
