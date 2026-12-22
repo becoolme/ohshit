@@ -20,7 +20,7 @@ timeline:
     body: "Life Guide remains suspended. The bank says it will protect the relevant accounts and notify affected customers individually."
 checklist:
   - title: "Confirm possible PIN exposure with the bank"
-    hint: "Use 0120-701-675 for savings inquiries. Ask what safeguards apply to your account and follow verified instructions for your card. Do not provide your PIN or hand over a card in response to an unsolicited message."
+    hint: "Use 0120-701-675 for savings inquiries, 09:00–20:00 weekdays and 09:00–17:00 Saturdays in Japan, excluding holidays and December 31–January 3. Ask what safeguards apply to your account and follow verified instructions for your card. Do not provide your PIN or hand over a card in response to an unsolicited message."
   - title: "Use your pension plan's assigned recordkeeper"
     hint: "Use the link listed for your specific plan in the bank's notice, either NRK (top.nrkn.co.jp) or JIS&T (www.jis-t.co.jp), to check balances or change investments. For defined-contribution inquiries, use 0800-3000-401."
   - title: "Verify individual notices before acting"
