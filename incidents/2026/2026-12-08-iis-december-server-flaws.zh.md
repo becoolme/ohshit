@@ -1,6 +1,6 @@
 ---
-title: 荷兰 NCSC 报告 NemesIIS 蠕虫，JPCERT/CC 确认日本出现入侵活动，CISA 将 iis2bleed 纳入 KEV
-summary: 荷兰 NCSC 报告 NemesIIS 蠕虫，JPCERT/CC 确认日本出现入侵活动；该漏洞可导致 ASP.NET Framework 未认证 RCE。Unit 42 报告 Exchange 遭 Sorry 勒索加密，Huntress 统计更广泛的事件至少影响 3,395 台服务器。CISA 将独立的 iis2bleed 纳入 KEV，该漏洞可泄露 HTTP.sys 内存或导致崩溃。须修补重启、排查持久化、轮换机密、恢复云身份及吊销会话。
+title: 荷兰 NCSC 报告 NemesIIS 蠕虫活动，CISA 将 iis2bleed 纳入 KEV
+summary: 荷兰 NCSC 报告 NemesIIS 蠕虫，JPCERT/CC 确认日本出现入侵。Unit 42 在 Exchange 观察到 Sorry 勒索软件，Huntress 统计至少 3,395 台服务器受影响。CISA 将独立的 HTTP.sys 漏洞 iis2bleed 纳入 KEV。须修补重启、排查持久化、轮换机密、恢复云身份并吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
 inTheWildNote: CISA 已将两项漏洞纳入 KEV。微软仍将 iis2bleed 标记为未利用。
@@ -63,7 +63,7 @@ timeline:
   title: Etherscan 披露部分服务器遭利用
   body: 原始状态事件同时提及 NemesIIS 和 IIS2Bleed，确认服务器遭利用，并称已启动修补、密钥／凭据轮换及基础设施加固。范围和潜在影响仍在调查；未提供逐个 CVE 的利用轨迹，也未证实用户数据被窃、钱包失陷或资金损失。
 - date: 2026年12月15日
-  title: 荷兰 NCSC 报告 NemesIIS 蠕虫，JPCERT/CC 确认日本出现入侵活动
+  title: 荷兰 NCSC 报告 NemesIIS 蠕虫活动
   body: 该机构报告 CVE-2026-142748 遭大规模利用，且有蠕虫从失陷系统发起攻击。未公布蠕虫受害数量，不能据此确认 CVE-2026-145705 遭利用。
 - date: 2026年12月15日
   title: Trend Micro 确认合作伙伴门户凭据泄露

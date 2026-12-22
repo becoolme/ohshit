@@ -8,7 +8,7 @@ tags:
 - HTTP.sys
 - RCE
 - secret exposure
-summary: NCSC-NL reports a NemesIIS worm, and JPCERT/CC confirms compromises in Japan. The flaw enables unauthenticated ASP.NET Framework RCE. Unit 42 reports Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers overall. CISA adds iis2bleed, a separate HTTP.sys leak and crash flaw, to KEV. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
+summary: NCSC-NL reports a NemesIIS worm and JPCERT/CC confirms compromises in Japan. Unit 42 observed Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers. CISA lists the separate iis2bleed HTTP.sys flaw in KEV. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
 splash: IIS with ASP.NET Framework; HTTP.sys HTTP/2 or HTTP/3 services, with additional conditions for web.config theft and RCE.
 wipe: Install both matching .NET Framework and Windows updates; reboot, investigate compromise, then replace exposed keys and credentials.
 inTheWild: 'yes'
