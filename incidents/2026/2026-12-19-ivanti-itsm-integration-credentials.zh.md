@@ -7,7 +7,7 @@ inTheWildNote: "Nomios 确认有应用成功登录，随后出现可疑 Graph �
 timeline:
   - date: 2026年12月17日
     title: "Ivanti 随后确认最早在 WAZ 发现可疑活动的日期"
-    body: "Nomios 引述 Ivanti 给出的日期。这是已知最早的观测时间，入侵途径仍不清楚。
+    body: "Nomios 引述 Ivanti 给出的日期。这是已知最早的观测时间，入侵途径仍不清楚。"
   - date: 12月18日 22:19 UTC
     title: "Ivanti 限制访问 WAZ"
     body: "区域状态公告称，出于正在进行的安全调查，Ivanti 采取了预防性锁定措施。"
