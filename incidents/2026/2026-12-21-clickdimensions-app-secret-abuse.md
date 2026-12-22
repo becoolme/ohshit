@@ -4,7 +4,7 @@ level: 4
 date: 2026-12-21
 updated: 2026-12-22
 tags: [ClickDimensions, Entra ID, SaaS, credential theft]
-summary: "Huntress observed abuse of ClickDimensions application secrets in 18 tenants it monitors. Click took its platform offline and advised online customers to remove their Entra application secret and on-premises customers to change the Click service account password."
+summary: "Huntress observed abuse of ClickDimensions application secrets in 18 tenants it monitors. Click took its platform offline and advised online customers to remove their Entra application secret and on-premises customers to change the Click service account password. Click later advised restoring CRM service-user permissions after service recovery."
 splash: "Dynamics 365 Online customers whose Click integration uses an Entra app secret. On-premises customers received precautionary guidance."
 wipe: "Online: remove the Click app secret and wait for clearance to replace it. On-premises: change the Click service account password. Audit access."
 inTheWild: 'yes'
