@@ -10,7 +10,7 @@ fixed:
   status: 经核实可回退的干净版本
 timeline:
 - date: '2026年12月22日 07:06 UTC'
-  title: 被篡改源代码进入发布分支
+  title: 被篡改源代码进入默认分支
   body: StepSecurity 将一个 TestPyPI 构建追溯到官方仓库中被篡改的提交。
 - date: '2026年12月22日 07:24 UTC'
   title: 官方工作流向 PyPI 发布 3.0.6
@@ -38,6 +38,8 @@ sources:
   says: 记录 PyPI 和 TestPyPI 受影响版本、仓库时间线、发送失败行为、指标及回退步骤。
 - name: PyPI 的 PyMilvus 官方发布记录
   says: 当前版本为 3.0.5，在线发布记录已无恶意的 3.0.6。
+- name: PyMilvus 官方发布工作流运行记录
+  says: 显示受影响提交于 07:24 UTC 触发 PyPI 发布工作流，并成功完成。
 ---
 
 Socket 在 Milvus 官方 Python SDK PyMilvus **3.0.6** 发现凭据收集代码。StepSecurity 将其追溯至项目自己的发布工作流，并确定 TestPyPI **3.1.0rc122** 同样受影响。导入受影响构建会启动恶意代码，目标包括环境变量及云、开发和自动化凭据。StepSecurity 发现已发布的代码在传输数据前会失败。研究人员尚未确认实际凭据盗取、受影响安装数或仓库权限如何失守。
