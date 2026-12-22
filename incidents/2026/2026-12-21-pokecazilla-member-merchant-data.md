@@ -35,3 +35,5 @@ sources:
 Kabuki says intruders accessed Pokecazilla servers from multiple external sources on November 11 and December 2–5, taking member email addresses, nicknames and transformed password values. It also confirmed retrieval of merchant portal login IDs and transformed password values. Older member passwords unchanged since December 2024 or earlier used weaker protection. Kabuki says it did not store members’ addresses, phone numbers, dates of birth or payment-card data.
 
 Kabuki closed the entry route, disabled an affected software feature and strengthened password storage. It has not named the software flaw, published an affected count or quantified subsequent misuse.
+
+Use the [official password reset form](https://pokecazilla.com/forgot) to regain access.
