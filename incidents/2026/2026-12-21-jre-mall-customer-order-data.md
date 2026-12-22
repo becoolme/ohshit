@@ -25,14 +25,14 @@ sources:
     url: https://www.jreast.co.jp/press/2026/20261221_ho02.pdf
     says: "Confirms both affected systems, released scope figures, data fields, temporary suspensions and official customer support."
     primary: true
-  - name: "JR East separate December 18 Ekinet update"
+  - name: "JR East separate December 18 Multi-Ecube update"
     url: https://www.jreast.co.jp/press/2026/20261218_ho02.pdf
-    says: "Describes an earlier Ekinet JRE ID disclosure separately from the JRE MALL investigation."
+    says: "Describes an earlier Multi-Ecube JRE ID disclosure separately from the JRE MALL investigation."
     primary: true
 ---
 
 JR East says unauthorized access to **JRE MALL Shopping** exposed member and order information, including login IDs, customer contact details, recipient names and addresses, purchased items and purchase times. Its current scope is **up to 150,268 members and 234,035 orders**, while the operator verifies how many were actually exposed. JR East had not confirmed credit-card or login password exposure.
 
-JR East also confirms that **423 JRE IDs**, which are email addresses or user-selected strings, were obtained after access from the JRE MALL server to the shared JRE ID server. It had not confirmed exposure of other identity-server fields such as names, payment cards or passwords. These figures describe separate datasets and cannot be added to estimate unique victims. JR East's Ekinet notice describes a separately reported event. The public record gives no confirmed link between its figures and the JRE MALL figures.
+JR East also confirms that **423 JRE IDs**, which are email addresses or user-selected strings, were obtained after access from the JRE MALL server to the shared JRE ID server. It had not confirmed exposure of other identity-server fields such as names, payment cards or passwords. These figures describe separate datasets and cannot be added to estimate unique victims. JR East's Multi-Ecube notice describes a separately reported event. The public record gives no confirmed link between its figures and the JRE MALL figures.
 
 Confirmed theft at this scale warrants L4. JR East blocked related access, suspended some services and plans to notify confirmed affected customers when ready. The initial entry method and the timing of full restoration remain undisclosed.
