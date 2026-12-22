@@ -36,9 +36,12 @@ timeline:
 - date: Dec 21, 2026
   title: bravesoft announces a preventive holiday shutdown
   body: It plans to pause eventos and Exhibitor Booster from December 27, 2026 at 20:00 to January 5, 2027 at 11:00 Japan time, including administration access.
+- date: Dec 21, 2026
+  title: Tokyo Disney Resort operators identify exposed field categories and open a hotline
+  body: The three operators will email affected applicants where possible. All their eventos-backed services remain suspended.
 checklist:
 - title: Confirm exposure with your event organizer
-  hint: Use your established organizer contact or https://eventos.tokyo/inquiry/ (the resort notice gives replies 10:00–19:00, weekdays excluding holidays). Ask which registration fields and events apply. Reject unexpected email/SMS/call links and requests for personal information, even if they contain real booking details.
+  hint: Use your established organizer contact or https://eventos.tokyo/inquiry/. For the listed Tokyo Disney Resort offerings, call the dedicated line in Japan at 0120-771-187 from December 21, 2026 through January 22, 2027, 10:00–17:00 Japan time including weekends and holidays. Ask which registration fields and events apply. Reject unexpected email/SMS/call links and requests for personal information, even if they contain real booking details.
 - title: Verify the vendor’s key replacement and check records
   hint: Client administrators should confirm their per-client integration key replacement with bravesoft and review registration, application/payment lists and settings for unexplained changes, preserving discrepancies for support. The vendor reports key replacement; it does not publish a universal customer-side rotation command or full final scope. Do not infer all planned hardening is complete.
 - title: Check the resort’s specific service list
@@ -70,6 +73,10 @@ sources:
   url: https://www.japan-mobility-show.com/en/press_release/2026/1218/index.html
   primary: true
   says: Confirms its app's email login ID count and excludes passwords and other contact fields.
+- name: Tokyo Disney Resort operators’ December 21 follow-up
+  url: https://www.olc.co.jp/ja/news/news_olc/20261221_1/main/0/link/20261221.pdf
+  primary: true
+  says: Identifies potentially exposed fields, continued suspension, individual notices and a time-limited dedicated hotline.
 ---
 
 bravesoft confirms password-guessing access to one eventos administrator account, followed by viewing integration keys and using them to obtain registration data at **74 client organizations**. About **1.98 million personal-information records may have leaked**; that is a provisional record count, not a unique-person total. Confirmed unauthorized access and large potential data exposure support L4. No CVE, software patch version or technical IoCs are published.
@@ -78,6 +85,6 @@ Staff information includes names, emails and phone numbers. Registrant fields va
 
 Containment includes account/settings removal, internal-only administration, password changes, per-client key replacement and log preservation. The original disclosure listed stricter login protections and hiding plaintext integration keys among its planned measures. The December 21 update says the access route has been closed and monitoring strengthened, with additional hardening under way. The December 21 status page says bravesoft filed an initial privacy-regulator report on December 14 and began sending customer-specific counts and fields on December 18. It requires two-step authentication for customer administrator accounts. The provider is still working toward a final report.
 
-Tokyo Disney Resort’s Oriental Land, Milial Resort Hotels and Maihama Resort Line separately report possible exposure and suspension of their eventos-backed offerings. Their own systems show no identified unauthorized access or secondary misuse at publication. Their specific shutdown can coexist with the vendor’s normal-operation statement; neither establishes final recovery or compensation.
+Tokyo Disney Resort’s Oriental Land, Milial Resort Hotels and Maihama Resort Line separately report possible exposure and suspension of their eventos-backed offerings. Their December 21 notice identifies names, dates of birth, gender, phone numbers, email addresses and postal addresses as examples of potentially exposed fields, depending on the offering. It excludes card numbers and passwords. The operators will email applicants in stages and use the public notice where individual contact is unavailable. They still report no evidence of unauthorized access to their own systems or harm from misuse of the information.
 
 KDDI reports up to **12,887** affected SUMMIT 2026 participant records, including names, contact and employer details. Survey responses and session viewing histories may also have been exposed. KDDI excludes passwords and says it collected no payment information for this event. JAMA confirms **54,221** email login IDs from the 2025 show app. Its notice excludes names, addresses, phone numbers, cards and passwords. These are organizer-specific figures within the broader incident, with no confirmed unique-person total.
