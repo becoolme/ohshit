@@ -26,15 +26,15 @@ checklist:
   hint: In Shopify admin, open Online Store → Themes → Edit code and search the active theme’s theme.liquid for widget.min.js. Save a copy of the theme and disable the affected script reference and its initializer. Check other injection points, including app-managed scripts and legacy Shopify ScriptTags. Confirm in the browser network log that the live storefront no longer loads the script. Removing a review block alone leaves the separate script reference in place.
 - title: Preserve evidence and check for unauthorized requests
   hint: >-
-    Preserve theme history, request timestamps and URLs, available network logs and customer reports. Search for
+    Preserve theme history, request timestamps and URLs, available network logs, browser telemetry, Content Security Policy (CSP) reports and customer reports. Search for
     cdn1.stamped.io/files/widget.min.js and cdn.stamped.io/files/widget.min.js and compare archived copies to
     SHA-256 a64f53e949a129332f12a51a4eb8c99dd0c52c4d5fb1fc20bfaeb8f62f297914. Hunt for
     klaviyocdn[.]com, cdnajax[.]com, trackstampedhub[.]com, mystampedtracking[.]com, gostampedtrack[.]com,
     orderstampedtracking[.]com, livestampedtrack[.]com, smartstampedtracking[.]com, stampedtracking[.]io
-    and alemdonormal[.]com/c.png. Reflectiz lists 10 file hashes plus other indicators in its full report.
+    and alemdonormal[.]com/c.png. Reflectiz’s full indicator list includes 10 file hashes.
     A network match alone does not establish compromise or a customer loss.
 - title: Verify recovery and handle suspected payments
-  hint: Keep the script disabled until Stamped.io confirms a clean release. Purge caches you control and verify the asset separately with a fresh browser profile and a controlled phone session. The altered response advertised a seven-day cache lifetime. If you paid after an unexpected redirect, save the receipt and URL, contact your card issuer or payment provider promptly, and reach the merchant through its known official address.
+  hint: Keep the script disabled until Stamped.io confirms a clean release. Purge caches you control and verify the asset separately with a fresh browser profile and a controlled phone session. A single visit without a redirect cannot confirm recovery. The altered response advertised a seven-day cache lifetime. If you paid after an unexpected redirect, save the receipt and URL, contact your card issuer or payment provider promptly, and reach the merchant through its known official address.
 sources:
 - name: Reflectiz original December 21 investigation
   url: https://www.reflectiz.com/blog/stamped-io-widget-compromised-shopify-shoppers-redirected/
