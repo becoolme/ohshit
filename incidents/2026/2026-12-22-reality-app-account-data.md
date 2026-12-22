@@ -29,8 +29,10 @@ sources:
     primary: true
 ---
 
-REALITY, an avatar live-streaming app operator, said it blocked unauthorized access on December 21. It detected a second intrusion beginning late that day and contained it around the start of December 22. Its investigation found additional personal-data leakage after the second intrusion. The notice gives no technical entry route. Users can contact the operator through the [official inquiry form](https://reality.app/inquiry.html).
+REALITY, an avatar live-streaming app operator, said it blocked unauthorized access on December 21. It detected a second intrusion beginning late that day and contained it around the start of December 22. Its investigation found additional personal-data leakage after the second intrusion. The notice gives no technical entry route.
 
-REALITY lists separate preliminary maximum counts of deduplicated accounts for data viewed or leaked. It lists **7,000,788** for user IDs, **136,517** for device identifiers, **44,818** for the number of in-app coins purchased and **11,155** for in-app user names. These categories may overlap. The operator reported no evidence that legal names, addresses, telephone numbers, bank account information or card details were viewed, and no known secondary harm at disclosure. The coin figures describe purchase-count data.
+REALITY lists separate preliminary maximum counts of deduplicated accounts for data viewed or leaked. It lists **7,000,788** for user IDs, **136,517** for device identifiers, **44,818** for the number of in-app coins purchased and **11,155** for in-app user names. These categories may overlap. The operator reported no evidence that legal names, addresses, telephone numbers, bank account information or credit card details were viewed, and no known secondary harm at disclosure. The coin figures describe purchase-count data.
 
 REALITY put the app into emergency maintenance and said it would share restoration progress through official channels. The estimated two to three days could change.
+
+Users can contact the operator through the [official inquiry form](https://reality.app/inquiry.html).
