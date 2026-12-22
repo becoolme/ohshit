@@ -24,7 +24,7 @@ timeline:
     body: "The company says it will contact affected organizers once scope is determined and discuss replacement or compensation."
 checklist:
   - title: "Verify gift balances and replacement instructions"
-    hint: "Check through the original campaign organizer or official gift channel. Preserve any unexpected redemption information. Keep the value code and redemption link private and ignore offers to replace it sent through unfamiliar channels."
+    hint: "Check through the original campaign organizer or official gift channel. Preserve any unexpected redemption information. Keep the value code and redemption link private and leave unfamiliar email, SMS and LINE links unopened. Alpha lists alpha-support@popalpha.co.jp for incident questions."
   - title: "Coordinate code containment and credential rotation"
     hint: "Organizers should identify affected campaigns with Alpha, ask the issuer to reconcile unauthorized redemptions and check whether outstanding codes can be invalidated. Confirm old integration credentials no longer work, including the LINE channel secret and access token where applicable."
 sources:
@@ -36,4 +36,4 @@ sources:
 
 Alpha says a vulnerability allowed unauthorized access to its campaign server on December 16. It disabled the electronic-gift integration key and shut down the affected server after initial measures failed to stop the attack. On December 18 a report of unauthorized use led it to confirm theft of previously issued, unused digital gift codes. The scope covers API-linked campaigns in the three years ending December 16, the codes’ validity period. Alpha found no unauthorized issuance in its initial check. Some existing codes taken before the key was blocked were redeemed without authorization.
 
-Alpha is investigating whether LINE channel secrets, channel access tokens or applicant information such as LINE IDs were also taken. It says the system did not collect or store payment-card data. The number of stolen codes, redeemed value and compensation details remain undisclosed. The incident concerns Alpha’s campaign system.
+Alpha is investigating whether LINE channel secrets, channel access tokens or applicant information such as LINE IDs were also taken. It says the system did not collect or store credit card information. The number of stolen codes, redeemed value and compensation details remain undisclosed.
