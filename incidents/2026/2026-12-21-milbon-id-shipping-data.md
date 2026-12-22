@@ -30,4 +30,4 @@ sources:
 
 Milbon says a third party accessed a server linking order and shipping data on December 10. It disconnected related servers from the network and engaged outside specialists. Milbon reports no impact on member login, purchases or dispatch.
 
-The investigation covers milbon:iD shipments made from January 6, 2023 through December 9, 2026. Potentially exposed fields include recipient name, purchased products, shipment date, salon name and shipment tracking number. Milbon excludes addresses, phone numbers, email addresses and card numbers from the potentially exposed fields. It has not verified an external transfer, determined a count or confirmed secondary misuse.
+The investigation covers milbon:iD shipments made from January 6, 2023 through December 9, 2026. Potentially exposed fields include recipient name, purchased products, shipment date, salon name and shipment tracking number. Milbon excludes addresses, phone numbers, email addresses and credit card numbers from the potentially exposed fields. It has not verified an external transfer, determined a count or confirmed secondary misuse.
