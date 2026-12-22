@@ -7,14 +7,14 @@ wipe: "移除相关技能，隔离可能受影响的主机。在干净设备上�
 inTheWildNote: "JFrog 在公开列表中确认存在恶意技能。Vercel 确认采取了下架措施。"
 timeline:
   - date: 2026年12月21日
-    title: "JFrog 披露 LeaderboardCoup 活动"
+    title: "JFrog 披露活动，Vercel 发布客户公告"
     body: "研究人员发现，攻击者通过 Surge 和 GitHub 分发恶意技能，多个副本出现在 skills.sh 排行榜上。"
   - date: 2026年12月22日
     title: "JFrog 报告部分列表和 GitHub 仓库已移除"
     body: "Vercel 停止索引受影响的 Surge 来源。JFrog 表示相关 GitHub 仓库和所有者账户已被移除，部分列表和 Surge 站点仍然可见。"
 checklist:
   - title: "盘点并移除受影响的技能"
-    hint: "检查编码助手的项目及用户技能目录。对照 Vercel 的来源指引和 JFrog 报告中的软件包、仓库及摘要清单。重新安装同名技能前先核实来源。"
+    hint: "检查编码助手的项目及用户技能目录，从安装命令或 Shell 历史记录核实来源。将完整主机名或 GitHub 所有者及仓库与 [JFrog 来源清单](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#iocs)对照。仅凭技能名称或仓库后缀无法识别恶意副本。"
   - title: "遏制可能受影响的 Windows 系统"
     hint: "若在 Windows 或已挂载 Windows 驱动器的 Linux 上运行了匹配的技能，或无法排除其运行，断开主机的网络连接并保留证据。按 JFrog 的处置指引，使用可信介质重建受影响的 Windows 系统。JFrog 发现，所分析的 Windows 载荷在 macOS 和未挂载 Windows 驱动器的 Linux 上未运行。"
   - title: "在干净设备上吊销会话并保护账户"
