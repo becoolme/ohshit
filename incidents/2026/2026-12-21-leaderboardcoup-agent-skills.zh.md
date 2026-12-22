@@ -14,7 +14,7 @@ timeline:
     body: "Vercel 停止索引受影响的 Surge 来源。JFrog 表示相关 GitHub 仓库和所有者账户已被移除，部分列表和 Surge 站点仍然可见。"
 checklist:
   - title: "盘点并移除受影响的技能"
-    hint: "检查编码助手的项目及用户技能目录，从安装命令或 Shell 历史记录核实来源。将完整主机名或 GitHub 所有者及仓库与 [JFrog 来源清单](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#iocs)对照。仅凭技能名称或仓库后缀无法识别恶意副本。"
+    hint: "检查编码助手的项目及用户技能目录，从安装命令或 Shell 历史记录核实来源。将完整主机名或 GitHub 所有者及仓库与 下方 JFrog 报告的受影响来源清单对照。仅凭技能名称或仓库后缀无法识别恶意副本。"
   - title: "遏制可能受影响的 Windows 系统"
     hint: "若在 Windows 或已挂载 Windows 驱动器的 Linux 上运行了匹配的技能，或无法排除其运行，断开主机的网络连接并保留证据。按 JFrog 的处置指引，使用可信介质重建受影响的 Windows 系统。JFrog 发现，所分析的 Windows 载荷在 macOS 和未挂载 Windows 驱动器的 Linux 上未运行。"
   - title: "在干净设备上吊销会话并保护账户"

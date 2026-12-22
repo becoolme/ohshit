@@ -17,14 +17,14 @@ timeline:
     body: "Vercel blocked affected Surge sources from indexing. JFrog says the GitHub repositories and their owner accounts were removed, while some listings and Surge sites remained online."
 checklist:
   - title: "Inventory and remove affected skills"
-    hint: "Check your agent's project and user skill directories. Recover the source from your install command or shell history. Compare the full hostname or GitHub owner and repository with [JFrog’s source inventories](https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#iocs). A familiar name or repository suffix alone cannot identify a malicious skill."
+    hint: "Check your agent's project and user skill directories. Recover the source from your install command or shell history. Compare the full hostname or GitHub owner and repository with JFrog’s inventory of affected sources in the report below. A familiar name or repository suffix alone cannot identify a malicious skill."
   - title: "Contain potentially affected Windows systems"
     hint: "If a matching skill ran or you cannot rule out execution on Windows or Linux with a mounted Windows drive, disconnect the host and preserve evidence. Follow JFrog's remediation and rebuild affected Windows installations from known-good media. JFrog found the analyzed Windows payload did not run on macOS or Linux without a mounted Windows drive."
   - title: "Revoke sessions and secure accounts from a clean device"
     hint: "Change exposed browser passwords, revoke active browser and gaming sessions, and rotate reachable API keys and tokens. For a potentially exposed wallet extension, move remaining funds to a new wallet and recovery phrase generated on a clean device."
 sources:
   - name: "JFrog original LeaderboardCoup analysis and indicator inventories"
-    url: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/
+    url: https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/#iocs
     says: "Documents malicious distribution, evolving counts, platform requirements, detection inventories and response actions."
     primary: true
   - name: "Vercel security bulletin on malicious skills.sh listings"
