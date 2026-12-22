@@ -35,6 +35,6 @@ sources:
 
 JFrog calls the campaign LeaderboardCoup. The malicious listings imitated popular coding-agent skills, then prompted agents to execute bundled code. When the analyzed code ran on Windows or on Linux with a mounted Windows drive, including WSL, it could deliver a Windows infostealer that targets browser credentials and session cookies, wallet extension data and gaming sessions. Merely seeing a listing or installing a skill does not establish execution.
 
-JFrog counted 3,778 entries across 33 Surge sites and 6,247 skills across 488 GitHub repositories. It verified the loader in 349 of those repositories covering 4,628 skills. Another 139 repositories matched the pattern but were deleted before researchers could verify the loader. JFrog considered the directory's reported install figures implausible. The number of devices that executed the malware is unknown.
+JFrog counted 3,778 entries across 33 Surge sites and 6,247 skills across 488 GitHub repositories. It verified the loader in 349 of those repositories covering 4,628 skills. Another 139 repositories matched the pattern but were removed or made private before researchers could verify the loader. JFrog considered the directory's reported install figures implausible. The number of devices that executed the malware is unknown.
 
 Vercel blocked the affected Surge sources from skills.sh search and leaderboards. JFrog reported the associated GitHub repositories had been removed and the Surge sites were still online on December 22. Removal from a directory leaves local copies installed.
