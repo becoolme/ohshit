@@ -35,7 +35,7 @@ timeline:
   body: KDDI reports up to 12,887 participant records. JAMA confirms 54,221 email login IDs from its Japan Mobility Show 2025 app.
 - date: Dec 21, 2026
   title: bravesoft announces a preventive holiday shutdown
-  body: It plans to pause eventos and Exhibitor Booster from December 27 at 20:00 to January 5 at 11:00 Japan time, including administration access.
+  body: It plans to pause eventos and Exhibitor Booster from December 27, 2026 at 20:00 to January 5, 2027 at 11:00 Japan time, including administration access.
 checklist:
 - title: Confirm exposure with your event organizer
   hint: Use your established organizer contact or https://eventos.tokyo/inquiry/ (the resort notice gives replies 10:00–19:00, weekdays excluding holidays). Ask which registration fields and events apply. Reject unexpected email/SMS/call links and requests for personal information, even if they contain real booking details.
