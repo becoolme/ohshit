@@ -6,7 +6,7 @@ updated: '2026-12-22'
 tags: [DexFi, DeFi, liquidity vaults]
 ecosystems: [base, arbitrum, robinhood-chain]
 summary: "DexFi says unauthorized use of two administrative signing accounts led to withdrawals across eight networks. Most of the approximately $1.62 million previously locked in affected infrastructure was impacted. Final losses are still being reconciled. Pause new deposits and vault approvals."
-splash: "Users with positions in affected DexFi vaults or liquidity pools, including those on Base, Arbitrum and Robinhood Chain, and integrations that rely on DexFi Bonds."
+splash: "Affected DexFi vault and pool users, including on Base, Arbitrum and Robinhood Chain, and integrations that rely on DexFi Bonds."
 wipe: "Avoid new deposits and vault approvals. Save transaction and position records, and follow instructions for your specific vault and network."
 inTheWild: 'yes'
 inTheWildNote: "DexFi confirms an exploit of its vault contracts caused losses."
