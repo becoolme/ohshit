@@ -45,6 +45,6 @@ sources:
 
 Click, formerly ClickDimensions, provides marketing automation integrated with Microsoft Dynamics 365. Click took its platform offline as a precaution while it investigated unusual activity. Its status report identifies service disruption in the US, Canada, Europe and Australia.
 
-Huntress observed unauthorized use of Click application secrets in 18 tenants it monitors. It saw access tokens issued for Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant, the intruder also took over an app owner's password-only account and added six new secrets across three apps. Exposure depends on the permissions already granted to the affected app identity.
+[Huntress’s original announcement](https://x.com/HuntressLabs/status/2135095973110235579) reports unauthorized use of Click application secrets in 18 monitored tenants. It saw access tokens issued for Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant, the intruder also took over an app owner's password-only account and added six new secrets across three apps. Exposure depends on the permissions already granted to the affected app identity.
 
 eSentire independently observed matching abuse and says files were downloaded from Dynamics 365 in some environments. Whether those environments overlap Huntress’s 18 is unknown. Click has yet to publish the overall scope or how the secrets were obtained. No public source reviewed establishes compromise of Click’s own systems.
