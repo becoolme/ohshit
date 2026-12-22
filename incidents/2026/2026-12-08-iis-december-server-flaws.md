@@ -8,7 +8,7 @@ tags:
 - HTTP.sys
 - RCE
 - secret exposure
-summary: NCSC-NL reports a NemesIIS worm. The flaw enables unauthenticated ASP.NET Framework RCE. Unit 42 reports Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers overall. CISA adds iis2bleed, a separate HTTP.sys leak and crash flaw, to KEV. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
+summary: NCSC-NL reports a NemesIIS worm, and JPCERT/CC confirms compromises in Japan. The flaw enables unauthenticated ASP.NET Framework RCE. Unit 42 reports Sorry ransomware on Exchange; Huntress counted at least 3,395 impacted servers overall. CISA adds iis2bleed, a separate HTTP.sys leak and crash flaw, to KEV. Patch, reboot, check persistence, rotate secrets, recover cloud identities and revoke sessions.
 splash: IIS with ASP.NET Framework; HTTP.sys HTTP/2 or HTTP/3 services, with additional conditions for web.config theft and RCE.
 wipe: Install both matching .NET Framework and Windows updates; reboot, investigate compromise, then replace exposed keys and credentials.
 inTheWild: 'yes'
@@ -96,6 +96,9 @@ timeline:
 - date: Dec 17, 2026
   title: Trend Micro clarifies the affected portal cohort
   body: Its revised notice identifies some registered users of the business Partner Portal as the affected group. It gives no total number of affected registrants.
+- date: Dec 22, 2026
+  title: JPCERT/CC reports NemesIIS compromises in Japan
+  body: The response team found confirmed intrusions in two sets of targeted systems and reports internal data theft in a December 10 case.
 checklist:
 - title: Investigate exposed IIS hosts before returning them to service
   hint: Follow NCSC-NL’s decision tree and linked hunting guide. Identify systems exposed before the patches took effect, including direct-origin access, and treat exposed unpatched hosts as suspected compromises. Preserve available memory and logs from at least December 8; correlate IIS, WAF, proxy, endpoint, firewall and directory evidence. Check for unexpected configuration or application-pool changes, persistence, anomalous outbound traffic and access to key stores. An indicator match needs corroboration, and clean logs alone do not rule out memory-only activity. Isolate suspected hosts, investigate connected systems, and follow the existing patch, full restart, credential replacement and trusted recovery steps before reconnecting.
@@ -135,6 +138,8 @@ checklist:
   hint: 'Keep suspected hosts isolated. Have responders preserve w3wp.exe memory and logs before a recycle/restart destroys volatile evidence; then complete applicable patches/restarts and recycle every application pool on every exposed back-end node. The global report’s loader lives only in memory, so file scans can miss it; recycling does not revoke stolen keys or credentials and is not proof of full recovery. Where domain credentials were taken, use coordinated AD recovery: reset privileged/service accounts, review and revoke affected certificates and tickets, and follow Microsoft’s krbtgt procedure for writable DCs (not RODCs): two resets, 10 hours apart under default ticket lifetimes; with changed maximum ticket lifetimes, wait longer than those configured maxima. Do not apply a blind double reset to every IIS incident. Rotate affected instance-role/application credentials, revoke affected users’ refresh tokens, and review Entra sign-ins and Graph mail/file access. Investigate vCenter /ui/resources/ JSP files, xp_cmdshell abuse, unknown SQL Agent jobs and exposed sa credentials where those systems were reached. The report describes mixed initial footholds, not proof every adjacent-system intrusion used NemesIIS. Complete trusted restoration and verify the full affected identity boundary before reconnecting.'
 - title: Change Trend Micro partner portal passwords reused elsewhere
   hint: Trend Micro reset the affected portal passwords. If you reused that password elsewhere, change it on each service. Watch for emails impersonating Trend Micro. Reach the Japan Partner Portal from a known bookmark, select the partner program and portal category, then the general partner program subcategory to contact support.
+- title: Check the indicators from JPCERT/CC’s Japanese cases
+  hint: Correlate IIS, endpoint, network and database evidence with connections involving 95.214.181[.]14 or 103.213.248[.]178 and unexpected numeric-named .aspx files in IIS content directories. Review credential use, access to network storage and database backups, and anomalous outbound transfers. Preserve evidence before remediation. A match alone is insufficient and absence of a match does not clear the host.
 sources:
 - name: Searchlight initial NemesIIS disclosure
   url: https://www.slcyber.io/research/nemesiis
@@ -240,7 +245,11 @@ sources:
   url: https://gouvernement.lu/fr/actualites/toutes_actualites/communiques/2026/12-decembre/15-reunion-cerc.html
   primary: true
   says: Confirms a December 9 NemesIIS compromise at the social security inspectorate and further access, with technical analysis continuing after containment measures.
-updated: '2026-12-17'
+- name: JPCERT/CC December 22 NemesIIS incident observations
+  url: https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html
+  primary: true
+  says: Reports observed compromises in Japan, data theft in one investigated case and two network indicators. The target inventories are distinct from the confirmed attack counts.
+updated: '2026-12-22'
 ---
 
 These are two distinct platform vulnerabilities in the December 8 Microsoft release, grouped under CERT-EU advisory 2026-024. **NemesIIS** is a pre-authentication code-execution chain in IIS and ASP.NET on .NET Framework. It can use ASPX files already present on Windows, so the absence of a custom ASP.NET application is not a safe boundary. ASP.NET must be enabled; this does not mean every Windows installation is exposed. **ASP.NET Core and .NET 5+ are outside that flaw.**
@@ -336,3 +345,5 @@ Luxembourg’s government confirmed on December 15 that NemesIIS was used on Dec
 **December 16 update:** Etherscan dates unauthorized access to December 9–11. It says it secured the affected web servers by applying Microsoft patches, rotating credentials and keys, hardening configurations and expanding monitoring. It reports no further sign of attacker activity as of December 14. Its review of involved files continues. Etherscan describes its explorer as read-only and says it does not hold user funds, private keys or seed phrases.
 
 CISA added **CVE-2026-145705** to KEV the same day, confirming in-the-wild exploitation. The U.S. federal civilian agency remediation deadline is **December 19**, the forensic triage flag is No and ransomware use is Unknown. Microsoft’s advisory API still shows Exploited No with a December 8 revision date. The two sources differ on exploitation status. The KEV entry does not change Microsoft’s affected-product or update mappings. It does not identify a victim or remove the need to investigate systems exposed before patching.
+
+**December 22 JPCERT/CC report.** JPCERT/CC found evidence of successful attacks against three systems in one recovered target inventory of 10,000 addresses and two in another inventory covering at least 145 systems. These are observations from separate investigations and do not establish a combined victim count. The affected servers had unexpected numeric-named ASPX files. In a December 10 case, the response team reports network credential theft and database data exfiltration within a period of less than five hours from reconnaissance to the end of the attack. It found automated tooling on an attacker server and could not establish whether every recovered file had been used. The report concerns CVE-2026-142748. It does not revise the separate HTTP.sys or December 10 IIS fixes.
