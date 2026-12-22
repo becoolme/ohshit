@@ -17,7 +17,7 @@ timeline:
     body: "The operator says new and existing applications remain available and that it will publish further findings."
 checklist:
   - title: "Confirm whether your organization’s documents are affected"
-    hint: "Contact OLTA through the number or support email in the official notice. Ask which application, files and counterparties are involved. Preserve your submission records for comparison."
+    hint: "Contact OLTA at 03-6387-3024 or support@olta.co.jp. Ask which application, files and counterparties are involved. Preserve your submission records for comparison."
   - title: "Verify document and payment instructions independently"
     hint: "Use a known OLTA or counterparty contact for any request to resend documents, disclose credentials or change payment details. Leave suspicious links unopened and report impersonation through official support."
 sources:
