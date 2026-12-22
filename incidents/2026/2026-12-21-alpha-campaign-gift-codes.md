@@ -1,10 +1,10 @@
 ---
-title: "Alpha confirms theft and unauthorized redemption of QUO Card Pay codes from its campaign system"
+title: "Alpha confirms theft and unauthorized redemption of digital gift codes from its campaign system"
 level: 3
 date: 2026-12-21
-tags: [Alpha, QUO Card Pay, LINE, data breach, gift cards]
+tags: [Alpha, LINE, data breach, gift cards]
 summary: "Alpha confirmed theft of unused digital gift codes issued through its campaign system and unauthorized use of some of them. It shut down the affected server and is investigating possible exposure of LINE integration credentials and applicant data."
-splash: "Winners with unused QUO Card Pay codes from Alpha’s API-linked campaigns in the three years ending December 16, and campaign operators."
+splash: "Winners with unused digital gift codes from Alpha’s API-linked campaigns in the three years ending December 16, and campaign operators."
 wipe: "Verify any replacement with the campaign organizer, preserve redemption evidence and confirm exposed integration credentials are revoked."
 inTheWild: 'yes'
 inTheWildNote: "Alpha confirmed intrusion, code theft and unauthorized redemptions."
@@ -34,6 +34,6 @@ sources:
     primary: true
 ---
 
-Alpha says a vulnerability allowed unauthorized access to its campaign server on December 16. It disabled the electronic-gift integration key and shut down the affected server after initial measures failed to stop the attack. On December 18 a report of unauthorized use led it to confirm theft of previously issued, unused QUO Card Pay value codes. The scope covers API-linked campaigns in the three years ending December 16, the codes’ validity period. Alpha found no unauthorized issuance in its initial check. Some existing codes taken before the key was blocked were redeemed without authorization.
+Alpha says a vulnerability allowed unauthorized access to its campaign server on December 16. It disabled the electronic-gift integration key and shut down the affected server after initial measures failed to stop the attack. On December 18 a report of unauthorized use led it to confirm theft of previously issued, unused digital gift codes. The scope covers API-linked campaigns in the three years ending December 16, the codes’ validity period. Alpha found no unauthorized issuance in its initial check. Some existing codes taken before the key was blocked were redeemed without authorization.
 
 Alpha is investigating whether LINE channel secrets, channel access tokens or applicant information such as LINE IDs were also taken. It says the system did not collect or store payment-card data. The number of stolen codes, redeemed value and compensation details remain undisclosed. The incident concerns Alpha’s campaign system.
