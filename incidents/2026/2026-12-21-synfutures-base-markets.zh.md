@@ -2,7 +2,7 @@
 title: "SynFutures 确认 Base 两个市场遭操纵、暂停合约并承诺赔付"
 summary: "SynFutures 称 Base 上两个市场遭操纵，损失低于 65 万美元。协议方已暂停合约并承诺全额承担损失，尚未公布恢复时间或赔付流程。"
 splash: "使用 Base 上 SynFutures V3 的 BTC 和 ETH 永续合约市场的交易者、流动性提供者和集成方。"
-wipe: "查看官方暂停、恢复及赔付指引。保留头寸和交易记录，拒绝陌生签名请求。"
+wipe: "在 SynFutures 确认恢复前停止新增敞口。保留记录，通过官方渠道核实赔付指引。"
 inTheWildNote: "SynFutures 确认 Base 两个市场遭操纵。"
 timeline:
   - date: 12月21日 17:07 UTC
