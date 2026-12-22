@@ -47,6 +47,6 @@ sources:
 
 Nomios 确认，与 Ivanti ITSM 集成关联的 Microsoft Entra 应用被成功用于身份验证，随后出现可疑的 Microsoft Graph 活动。如果集成凭据曾与 ITSM 共享，且仍能登录已连接的服务，该集成就可能受影响。有效的应用凭据可以在没有交互式用户登录的情况下通过身份验证。可访问的资源取决于应用已获授的权限。凭据已被成功滥用且托管服务已暂停，因此定为 L4。
 
-据 Nomios 和 The Hacker News 引述，Ivanti 的客户公告确认集成凭据数据库被访问，且少量客户环境可能受影响。本次查看的公开来源仍未核实受影响客户数、被取走的数据或入侵途径。另行发布的 [12 月 CVE-2026-126124 产品公告](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-181/)无法证明该漏洞导致了本次事件。本条目涉及托管服务及其连接的系统，包括由客户另行托管的集成。
+据 Nomios 和 The Hacker News 引述，Ivanti 的客户公告确认集成凭据数据库被访问，且少量客户环境可能受影响。本次查看的公开来源仍未核实受影响客户数、被取走的数据或入侵途径。另行发布的 [12 月 CVE-2026-126124 产品公告](https://www.csa.gov.sg/alerts-and-advisories/alerts/al-2026-181/)无法证明该漏洞导致了本次事件。本条目涉及托管服务及其连接的系统，包括由客户另行托管的集成。另一起 [Cegedim 工单系统入侵](/zh/incidents/cegedim-ivanti-ticketing/)于 12 月 12 日披露。公开公告尚未证实该事件与此次云端凭据事件有关。
 
 完整轮换清单可通过[官方事件页面](https://status.ivanticloud.com/incidents/7s1snlgcr914)登录查看。
