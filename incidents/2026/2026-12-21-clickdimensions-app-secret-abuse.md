@@ -4,7 +4,7 @@ level: 4
 date: 2026-12-21
 tags: [ClickDimensions, Entra ID, SaaS, credential theft]
 summary: "Huntress observed abuse of ClickDimensions application secrets in 18 tenants it monitors. Click took its platform offline and advised online customers to remove their Entra application secret and on-premises customers to change the Click service account password."
-splash: "Click integration customers. Huntress observed abuse in 18 monitored tenants. The wider scope is unknown."
+splash: "Dynamics 365 Online customers whose Click integration uses an Entra app secret. On-premises customers received precautionary guidance."
 wipe: "Online: remove the Click app secret and wait for clearance to replace it. On-premises: change the Click service account password. Audit access."
 inTheWild: 'yes'
 inTheWildNote: "Huntress observed unauthorized application-secret use in 18 monitored tenants."
@@ -14,14 +14,14 @@ timeline:
   - date: Dec 21, 2026
     title: "Click posts service disruption and credential guidance"
     body: "At 01:25 UTC, Click reported authentication and security errors across four regions. At 15:53 UTC, it reported a precautionary shutdown and published separate guidance for online and on-premises customers."
-  - date: Dec 22, 2026
-    title: "Huntress details the scope and containment in its public write-up"
-    body: "Huntress says it revoked the secrets where it detected unauthorized activity in customer tenants it protects."
+  - date: Dec 21, 19:32 UTC
+    title: "Huntress reports abuse and credential revocation"
+    body: "Huntress says it revoked the secrets where it detected unauthorized activity. In a separate December 21 advisory, eSentire reports Dynamics 365 file downloads in some environments."
 checklist:
   - title: "Follow the credential instructions for your deployment"
     hint: "Online customers should remove the secret from the Click app registration in Microsoft Entra ID. Create or enter a replacement only after Click confirms it is safe. On-premises customers should change the service account password associated with Click."
   - title: "Check tenant activity and contain unauthorized access"
-    hint: "Preserve service-principal sign-ins and Entra audit logs. Review the Click app and its owners for unfamiliar sign-ins, permissions, owners and new credentials. Remove unauthorized changes, secure affected owner accounts and require MFA. Review resource audit logs for activity under the affected identity."
+    hint: "Preserve Entra service-principal sign-ins and audit logs. Review activity from December 18, including Dynamics 365 downloads. Correlate suspicious sign-ins with 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24 and the user agents Python-urllib/3.12 and python-requests/2.34.2. A match alone does not prove compromise. Remove unauthorized credentials or grants, check other apps managed by affected owners and secure those accounts with MFA."
   - title: "Confirm restoration before reconnecting"
     hint: "Follow Click's status and support notices, verify that the app has only the permissions it needs, and monitor its sign-ins and activity after reconnecting."
 sources:
@@ -33,10 +33,18 @@ sources:
     url: https://www.reddit.com/r/msp/comments/1yqg1fr/clickdimensions_secret_abuse_across_multiple/
     says: "Reports direct observations from 18 monitored tenants, credential revocation and tenant review guidance."
     primary: true
+  - name: "Huntress December 21 first post (public copy)"
+    url: https://api.fxtwitter.com/HuntressLabs/status/2135095973110235579
+    says: "Dates Huntress’s first public report and gives the beginning and observed tenant count."
+    primary: true
+  - name: "eSentire independent observations"
+    url: https://www.esentire.com/security-advisories/clickdimensions-application-secrets-abused-to-access-microsoft-cloud-environments
+    says: "Confirms matching credential abuse and observed Dynamics 365 file downloads. Lists indicators and response guidance."
+    primary: true
 ---
 
 Click, formerly ClickDimensions, provides marketing automation integrated with Microsoft Dynamics 365. Click took its platform offline as a precaution while it investigated unusual activity. Its status report identifies service disruption in the US, Canada, Europe and Australia.
 
-Huntress observed unauthorized use of Click application secrets in 18 tenants it monitors. It saw access tokens issued for Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant, the intruder also took over an app owner's account and added six new secrets across three apps. Exposure depends on the permissions already granted to the affected app identity.
+Huntress observed unauthorized use of Click application secrets in 18 tenants it monitors. It saw access tokens issued for Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant, the intruder also took over an app owner's password-only account and added six new secrets across three apps. Exposure depends on the permissions already granted to the affected app identity.
 
-The 18 tenants represent Huntress's observations. Click has yet to publish a total, say how the secrets were obtained or confirm what customer data, if any, was taken. The token observations establish credential abuse, while the extent of downstream access remains under investigation.
+eSentire independently observed matching abuse and says files were downloaded from Dynamics 365 in some environments. Whether those environments overlap Huntress’s 18 is unknown. Click has yet to publish the overall scope or how the secrets were obtained. No public source reviewed establishes compromise of Click’s own systems.
