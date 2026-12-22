@@ -23,14 +23,14 @@ checklist:
   hint: 在 Shopify 后台打开在线商店 → 模板 → 编辑代码，在当前主题的 theme.liquid 搜索 widget.min.js。备份主题后停用受影响脚本引用及其初始化代码，并检查应用管理的脚本、旧版 Shopify ScriptTags 等其他注入点。在浏览器网络日志中确认正式店铺已停止加载该脚本。仅移除评论区块仍会保留独立的脚本引用。
 - title: 保全证据并排查未经授权的请求
   hint: >-
-    保留主题历史、请求时间和网址、可用网络日志及顾客报告。搜索
+    保留主题历史、请求时间和网址、可用网络日志、浏览器遥测、内容安全策略（CSP）报告及顾客反馈。搜索
     cdn1.stamped.io/files/widget.min.js 和 cdn.stamped.io/files/widget.min.js，将存档副本与
     SHA-256 a64f53e949a129332f12a51a4eb8c99dd0c52c4d5fb1fc20bfaeb8f62f297914 对比。排查
     klaviyocdn[.]com、cdnajax[.]com、trackstampedhub[.]com、mystampedtracking[.]com、gostampedtrack[.]com、
     orderstampedtracking[.]com、livestampedtrack[.]com、smartstampedtracking[.]com、stampedtracking[.]io
-    及 alemdonormal[.]com/c.png。Reflectiz 原始报告列出 10 个文件哈希和其他指标。单凭网络指标命中无法确认入侵或顾客损失。
+    及 alemdonormal[.]com/c.png。Reflectiz 报告的完整指标清单包括 10 个文件哈希。单凭网络指标命中无法确认入侵或顾客损失。
 - title: 验证恢复并处理可疑付款
-  hint: 等待 Stamped.io 确认已提供干净脚本，在此之前保持停用。清除己方可控缓存，用全新浏览器配置和受控的手机会话独立验证脚本。篡改响应声明了七天缓存期。若在意外跳转后付款，保存收据及网址，尽快联系发卡行或支付机构，并通过已知的官方地址联系商家。
+  hint: 等待 Stamped.io 确认已提供干净脚本，在此之前保持停用。清除己方可控缓存，用全新浏览器配置和受控的手机会话独立验证脚本。一次未发生重定向的访问不足以确认恢复。篡改响应声明了七天缓存期。若在意外跳转后付款，保存收据及网址，尽快联系发卡行或支付机构，并通过已知的官方地址联系商家。
 sources:
 - name: Reflectiz 12 月 21 日原始调查
   says: 记录被篡改的 CDN 文件、目标及重定向数量、仿冒店铺、缓存期、其他脚本投放线索及指标。
