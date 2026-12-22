@@ -1,7 +1,7 @@
 ---
 title: "ServiceNow 报告 AI Platform 漏洞 CVE-2026-138442 遭有限利用"
 summary: >-
-  CISA 确认 ServiceNow AI Platform 沙箱逃逸漏洞遭利用，美国联邦整改期限为 12 月 25 日。ServiceNow 称托管实例更新前出现有限利用。合作伙伴管理和自行托管的客户应核实完整修复构建版本。
+  CISA 确认 ServiceNow AI Platform 沙箱逃逸漏洞遭利用，美国联邦整改期限为 12 月 25 日。ServiceNow 报告修复前出现有限利用，并称已更新托管实例。合作伙伴管理和自行托管的客户应核实完整修复构建版本。
 splash: "可通过网络访问且运行受影响 Yokohama、Zurich、Australia 或 Brazil 版本的 ServiceNow AI Platform。利用无需登录。"
 wipe: "向 ServiceNow 核实每个实例是否已安装修复版本，并调查修复前的活动。"
 inTheWildNote: "ServiceNow 报告有限利用。CISA 于 12 月 22 日将该漏洞纳入 KEV。"
