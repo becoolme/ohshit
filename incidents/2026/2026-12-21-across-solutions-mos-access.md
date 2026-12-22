@@ -9,7 +9,7 @@ wipe: "Confirm orders and payment instructions with known contacts. Preserve sus
 inTheWild: 'yes'
 inTheWildNote: "ACROSS Solutions confirmed unauthorized access to some MOS servers."
 timeline:
-  - date: Dec 21, 2026
+  - date: Dec 21, 09:00 JST
     title: "ACROSS Solutions isolates servers and begins emergency maintenance"
     body: "Yamashiro confirms that its online ordering and login functions are affected and later warns of messages impersonating it."
   - date: Dec 22, 09:00 JST
@@ -36,6 +36,6 @@ sources:
     primary: true
 ---
 
-ACROSS Solutions confirmed unauthorized access to some servers of its B2B ordering system MOS on December 21. It isolated the servers and began emergency maintenance, which included checking servers, applying security fixes and hardening settings. The operator has not disclosed the access route, affected customer total or confirmed data theft.
+ACROSS Solutions confirmed unauthorized access to some servers of its B2B ordering system MOS on December 21. It isolated the servers and began emergency maintenance, which included checking servers, applying security fixes and hardening settings. It had yet to announce a completion time. The operator has not disclosed the access route, affected customer total or confirmed data theft.
 
 The operator reported suspicious emails demanding money while impersonating its service. Separately, MOS customer Yamashiro warned of emails impersonating its store and requesting changed payment instructions. The notices do not establish that the messages used data taken from MOS.
