@@ -1,5 +1,5 @@
 ---
-title: NEAR issues two urgent nearcore networking fixes after validator disruption report
+title: NEAR issues two urgent nearcore networking fixes for mainnet and testnet
 level: 3
 date: '2026-12-19'
 tags: [NEAR, nearcore, validators, availability]
@@ -29,9 +29,9 @@ timeline:
   body: Vadim says zavodil produced all 213 assigned blocks during a later 40-minute flood after applying both updates. The observation covers his pool.
 checklist:
 - title: Update the running nearcore node
-  hint: Identify the neard binary or container your service actually runs. Install the official 2.15.3 release for the affected 2.15 line through the usual deployment process and restart the node. The maintainers list no protocol or database upgrade for this release. If you run a different release line, verify its support and upgrade path with the maintainers.
+  hint: Identify the neard binary or container your service actually runs. Install the official 2.15.3 release for the 2.15 line through the usual deployment process and restart the node. The maintainers list no protocol or database upgrade for this release. If you run a different release line, verify its support and upgrade path with the maintainers.
 - title: Verify connectivity and assigned validator duties
-  hint: Check the restarted process or container reports the intended version. Compare its block height with a healthy peer or trusted RPC and watch peer connectivity, sync lag and missed blocks after restart. Keep network and node logs if disruptions recur and share relevant timestamps with the operator support channel.
+  hint: Confirm the restarted service uses the updated binary or container. Check the version in the node status response or in startup logs. Compare its block height with a healthy peer or trusted RPC and watch peer connectivity, sync lag and missed blocks after restart. Keep network and node logs if disruptions recur and share relevant timestamps with the operator support channel.
 sources:
 - name: nearcore 2.15.2 original release notes
   url: https://github.com/near/nearcore/releases/tag/2.15.2
