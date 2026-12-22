@@ -6,7 +6,7 @@ splash: "运行低于 27.3.1 版本的受支持 iPhone 和 iPad，在 MobileBack
 wipe: "安装 iOS 或 iPadOS 27.3.1 或更高版本。设备疑似失陷时，协调保全证据并开展响应。"
 inTheWildNote: "CISA 已将 CVE-2026-145459 纳入 KEV。苹果收到的报告涉及早于 iOS 27.3 的版本。"
 cves:
-  - name: MobileBackup 代码执行
+  - name: MobileBackup SQL 注入与代码执行
     description: 备份时处理特制 SQLite 数据库可能导致任意代码执行。CISA 给出的 CVSS 3.1 评分为 7.0。
   - name: BoringSSL 证书验证
     description: 位于特权网络位置的攻击者可能拦截流量。

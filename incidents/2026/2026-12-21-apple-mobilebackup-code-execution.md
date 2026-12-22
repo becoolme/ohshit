@@ -12,7 +12,7 @@ inTheWildNote: "CISA lists CVE-2026-145459 in KEV. Apple's report concerns pre-2
 cves:
   - id: CVE-2026-145459
     score: 7.0
-    name: MobileBackup code execution
+    name: MobileBackup SQL injection and code execution
     description: Processing a crafted SQLite database during backup can lead to arbitrary code execution. CISA rates it 7.0 in CVSS 3.1.
   - id: CVE-2026-114015
     name: BoringSSL certificate validation
