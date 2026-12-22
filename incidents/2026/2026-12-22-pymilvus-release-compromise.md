@@ -4,7 +4,7 @@ level: 4
 date: '2026-12-22'
 tags: [PyMilvus, PyPI, supply chain, credentials]
 ecosystems: [python]
-summary: Researchers found credential-stealing code in PyMilvus 3.0.6 on PyPI and 3.1.0rc122 on TestPyPI. Both releases were removed. StepSecurity found the published code could not transmit the collected data. Roll back to the verified clean 3.0.5 release.
+summary: Researchers found credential-stealing code in PyMilvus 3.0.6 on PyPI and 3.1.0rc122 on TestPyPI. Both releases were removed. StepSecurity found the published code failed before it could transmit data. Roll back to the verified clean 3.0.5 release.
 splash: Developers and CI, containers or services that installed PyMilvus 3.0.6 or TestPyPI 3.1.0rc122, especially if imported.
 wipe: Remove both affected builds, pin 3.0.5, purge caches and rebuild. Review and rotate credentials reachable by affected imports.
 inTheWild: 'yes'
@@ -15,7 +15,7 @@ fixed:
   status: Verified clean rollback
 timeline:
 - date: 'Dec 22, 2026, 07:06 UTC'
-  title: Altered source reaches the release branch
+  title: Altered source reaches the default branch
   body: StepSecurity traces a TestPyPI build to the altered commit in the official repository.
 - date: 'Dec 22, 2026, 07:24 UTC'
   title: Official workflow publishes 3.0.6 to PyPI
@@ -50,6 +50,10 @@ sources:
   url: https://pypi.org/project/pymilvus/#history
   primary: true
   says: Lists 3.0.5 as the current release. The malicious 3.0.6 release is absent from the live history.
+- name: PyMilvus official release workflow record
+  url: https://github.com/milvus-io/pymilvus/actions/runs/50999741587
+  primary: true
+  says: Shows the affected commit triggered a successful PyPI release workflow at 07:24 UTC.
 ---
 
 Socket found credential-harvesting code in PyMilvus **3.0.6**, the official Python SDK for Milvus. StepSecurity traced it to the project’s own publishing workflow and identifies TestPyPI **3.1.0rc122** as another affected build. Importing an affected build starts the malicious code. It targets environment variables and cloud, developer and automation credentials. StepSecurity found that the published code fails before transmitting data. The researchers did not establish confirmed credential theft, the number of affected installations or how the repository access was obtained.
