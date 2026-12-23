@@ -28,7 +28,7 @@ checklist:
 - title: 更换 W3C 及复用密码，核实财务请求
   hint: 独立打开 https://www.w3.org/account/recover/ 设置独有密码；在复用该密码的其他服务中同步更换。对意外付款或银行资料变更请求，通过已建立的语音／联系渠道核实，真实会话细节不能证明身份。W3C 不会通过邮件索取密码。
 - title: 升级或限制有漏洞的检查服务
-  hint: 盘点 nu.validator.servlet.Main、vnu.war、Docker，以及将不可信 schema URL 交给 CLI 或 SimpleDocumentValidator 的服务，升级至 26.12.22。暂不能升级时，移除不可信访问，或拒绝所有非空且不与 presets 文件值完全匹配的 schema／preset 值，覆盖查询字符串及 POST 请求体，包括 multipart 字段。普通独立 CLI 使用本身不受影响。Maven 使用声明的 Saxon-HE 时可避开 Java 命令执行路径，但仍可读取文件；其他受支持的 Saxon 版本会改变这一区别。
+  hint: 盘点 nu.validator.servlet.Main、vnu.war、Docker，以及将不可信 schema URL 交给 CLI 或 SimpleDocumentValidator 的服务，升级至 26.12.22。暂不能升级时，移除不可信访问，或拒绝所有非空且不与 presets 文件值完全匹配的 schema／preset 值，覆盖查询字符串及 POST 请求体，包括 multipart 字段。普通独立 CLI 使用本身不受影响。Maven 使用声明的 Saxon-HE 时可避开 Java 命令执行路径，但仍可读取文件；捆绑的 Saxon 9.1、Saxon-PE 和 Saxon-EE 可触发命令执行路径。
 - title: 调查暴露的主机，更换可读取的秘密
   hint: 将此前可访问的有漏洞服务视为可能失陷。保存并检查日志中不属于 presets 文件的 schema／preset 值，注意普通访问日志往往不记录 POST 请求体。轮换检查服务用户能够读取的所有凭据，调查相关账户及系统。单独命中参数不能证明失陷，URL 日志干净也不能排除入侵。限制检查服务访问内部服务；仅升级软件不会使已复制凭据失效。
 - title: 将 W3C 恢复进度与软件修复分开跟踪
