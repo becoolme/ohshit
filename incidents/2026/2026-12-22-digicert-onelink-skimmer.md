@@ -31,7 +31,7 @@ sources:
 - name: Visa official cardholder contact and fraud guidance
   url: https://usa.visa.com/contact-us.html
   primary: true
-  says: General guidance to contact the issuing bank using a statement/card number and reject requests for personal card information.
+  says: General guidance to contact the issuing bank using contact details printed on a statement/card and reject requests for personal card information.
 ---
 
 Sansec says attackers changed DigiCert’s customer-specific OneLink JavaScript in every language version. The loader came from `wxqzav[.]com` and contacted `digicert.selusogrowh[.]com`. It targets payment clicks and card number, expiry, CVV, name, address, phone and email. The 77 other OneLink customer files checked were clean at that check, not proof about every tenant.
