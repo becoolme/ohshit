@@ -7,7 +7,7 @@ tags: [PyMilvus, PyPI, supply chain, credentials]
 ecosystems: [python]
 summary: PyMilvus 3.0.6 and TestPyPI 3.1.0rc122 carried code that failed before sending data. The maintainer now recommends verified 3.0.7 for Milvus 3.0 on Python 3.9+. Earlier guidance used clean 3.0.5. Remove affected pins, direct URLs and cached builds.
 splash: Developers and CI, containers or services that installed PyMilvus 3.0.6 or TestPyPI 3.1.0rc122, especially if imported.
-wipe: Remove affected builds/URLs. For Milvus 3.0 on Python 3.9+, install 3.0.7, verify and rebuild; purge caches and review reachable credentials.
+wipe: Remove affected builds/URLs. For Milvus 3.0 on Python 3.9+, install 3.0.7, verify and rebuild; purge caches and review/rotate reachable credentials.
 inTheWild: 'yes'
 inTheWildNote: Two malicious builds were published. Credential theft has not been confirmed.
 fixed:
@@ -82,7 +82,7 @@ sources:
 
 Socket found credential-harvesting code in PyMilvus **3.0.6**, the official Python SDK for Milvus. StepSecurity traced it to the project’s own publishing workflow and identifies TestPyPI **3.1.0rc122** as another affected build. Importing an affected build starts the malicious code. It targets environment variables and cloud, developer and automation credentials. StepSecurity found that the published code fails before transmitting data. The researchers did not establish confirmed credential theft, the number of affected installations or how the repository access was obtained.
 
-PyPI no longer lists 3.0.6. Both researchers identify **3.0.5** as clean, and StepSecurity recommends reverting to it. Removing a registry listing leaves possible copies in private mirrors, caches and built environments. The confirmed distribution through an official package channel supports L4.
+PyPI no longer lists 3.0.6. At initial disclosure, both researchers identified **3.0.5** as clean and StepSecurity recommended that rollback. Removing a registry listing leaves possible copies in private mirrors, caches and built environments. The confirmed distribution through an official package channel supports L4.
 
 The maintainer confirms **sre-ci-robot credentials were rotated and PyPI publication now needs designated-maintainer approval**. The original reporter warns that direct artifact URLs can remain usable after delisting. Check URL-based lockfiles as well as version pins; retain the rollback, cache purge and rebuild steps above. How account access was obtained remains unresolved.
 
