@@ -40,6 +40,9 @@ timeline:
 - date: Dec 22, 2026
   title: Exalate releases Classic for Jira Cloud 5.39.2
   body: The release note confirms incident-related security fixes. It does not establish completed deployment to every node or connector restoration.
+- date: Dec 22, 2026, 20:15 UTC
+  title: Exalate reports Cloud deployment and calls for Docker upgrades
+  body: The incident notice says 5.39.2 is deployed to Exalate Cloud and other connectors run it. Jira Cloud, Salesforce and ServiceNow remain disabled with no restoration date; Zendesk still needs reauthorization.
 checklist:
 - title: Keep paused integrations installed
   hint: Leave the Exalate app installed for Jira Cloud, including Forge, and ServiceNow. Keep the Salesforce package installed. Exalate says the disabled integrations cannot be reinstalled. Wait for official reauthorization steps and verify sync after access returns.
@@ -56,7 +59,7 @@ checklist:
 - title: Audit and preserve integration activity
   hint: Review connected systems’ audit logs from December 16 at 18:27 UTC onward for activity by the Exalate integration user that you cannot account for. Preserve the records and report findings through the Exalate support portal. Replace credentials embedded in sync scripts and notify the relevant regulator if needed. Exalate makes its incident indicators available through its Trust Center under NDA. Request access through your organization’s authorized contact. Keep credentials and tokens out of email replies.
 - title: Verify Classic connector rollout and service status separately
-  hint: Classic for Jira Cloud 5.39.2 is released; check its release note and your node’s version through official support. Keep other connector rollout and recovery checks separate. Exalate handles the Cloud upgrade to 5.39.2, including pinned nodes. Upgrade your self-hosted installation when 5.39.2 becomes available. Check connector status before reauthorizing or testing sync.
+  hint: The December 22 incident notice says 5.39.2 is deployed to Exalate Cloud and asks Docker users to upgrade now. Verify your managed node through official support or update your self-hosted installation to 5.39.2. Jira Cloud, Salesforce and ServiceNow remain disabled without a restoration date. Check connector status before reauthorizing or testing sync; do not uninstall paused apps.
 sources:
 - name: Exalate Cloud security incident detail
   url: https://status.exalate.com/incidents/l5vdzxzzg0pr
@@ -102,4 +105,4 @@ Exalate’s public FAQ says weaknesses in hosting isolation gave the attacker ac
 
 The scope includes integration credentials, connection settings, sync rules and embedded secrets, the latest sent and received snapshots of synchronized items, attachment metadata and files that remained pending or failed, and failed sync records. Exalate says every Cloud node should be treated as affected, including pinned or custom nodes and nodes used with New Exalate. The accessed environment excluded self-hosted installations, although data those installations exchanged with Cloud nodes may have been exposed there. The FAQ says Exalate blocked the identified routes, deployed Classic 5.39.1 on December 18 and finished rebuilding affected clusters with new servers and keys on December 20. It says ServiceNow integration credentials for users with the admin role remain valid until changed.
 
-The December 22 release note now confirms **Exalate Classic for Jira Cloud 5.39.2** is released with incident-related security fixes. The FAQ still describes the broader rollout as planned. A published Jira Cloud hotfix does not confirm every Cloud or self-hosted node is upgraded, restore paused integrations, or invalidate copied credentials.
+The December 22 release note confirms **Exalate Classic for Jira Cloud 5.39.2** is released with incident-related security fixes. At **20:15 UTC**, the incident notice reports deployment to Exalate Cloud and asks Docker users to upgrade to 5.39.2 as soon as possible. This supersedes the FAQ’s planned-rollout wording. Jira Cloud, Salesforce and ServiceNow remain disabled with no restoration date; Zendesk needs reauthorization. Deployment does not invalidate copied integration or sync-script credentials, establish customer-side upgrades, or complete the investigation. The detailed report remains scheduled for December 30.
