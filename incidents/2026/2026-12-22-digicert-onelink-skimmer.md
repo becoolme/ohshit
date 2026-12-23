@@ -4,7 +4,7 @@ level: 4
 date: '2026-12-22'
 tags: [DigiCert, OneLink, skimmer, supply chain]
 summary: Sansec found malicious code in DigiCert’s OneLink translation settings that loads a checkout skimmer over WebRTC. Its code collects card and contact details on payment clicks. Shopper losses, exposure duration and cleanup are not established by the report.
-splash: Shoppers who entered payment details on DigiCert cart/checkout pages while the altered OneLink configuration ran.
+splash: Shoppers who entered card data and clicked to pay on DigiCert’s cart/checkout while altered OneLink code ran.
 wipe: Remove the injected configuration, secure provider access and verify checkout behavior. Shoppers should review card activity with their issuer.
 inTheWild: 'yes'
 inTheWildNote: Sansec observed the altered cart delivery and retrieved its card-skimming code.

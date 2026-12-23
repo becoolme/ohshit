@@ -2,7 +2,7 @@
 title: Sansec 发现 DigiCert 购物车经 OneLink 配置加载盗卡脚本
 tags: [DigiCert, OneLink, skimmer, 供应链]
 summary: Sansec 在 DigiCert 的 OneLink 翻译配置中发现恶意代码，经 WebRTC 加载结账 skimmer。代码在点击付款时收集卡及联系资料。报告未确立购物者损失、暴露时长或清理完成。
-splash: 在 OneLink 配置被篡改期间，向 DigiCert 购物车／结账页面输入支付资料的购物者。
+splash: 在被篡改的 OneLink 代码运行期间，向 DigiCert 购物车／结账页输入卡资料并点击付款的购物者。
 wipe: 移除注入配置，保护供应商账户访问并验证结账行为。购物者应与发卡机构核查卡片活动。
 inTheWildNote: Sansec 观察到被篡改的购物车投递路径，并取得盗卡代码。
 timeline:
