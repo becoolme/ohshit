@@ -2,7 +2,7 @@
 title: Exalate Cloud confirms node database access and urges ServiceNow credential rotation
 level: 4
 date: '2026-12-17'
-updated: '2026-12-21'
+updated: '2026-12-23'
 tags: [Exalate, SaaS, integrations, OAuth]
 summary: Exalate confirmed unauthorized access to Cloud node databases and creation of backups. It is treating customer data as copied while it investigates. ServiceNow administrators should rotate integration credentials immediately. Zendesk can be reauthorized.
 splash: Exalate Cloud customers and administrators of connected systems, including Jira Cloud, Salesforce, ServiceNow and Zendesk.
@@ -37,6 +37,9 @@ timeline:
 - date: Dec 21, 2026, 19:12 UTC
   title: Exalate urges immediate ServiceNow credential rotation
   body: The update dated 19:10 UTC says the old credentials could still work. It confirms ServiceNow remains paused and plans an additional Cloud security release.
+- date: Dec 22, 2026
+  title: Exalate releases Classic for Jira Cloud 5.39.2
+  body: The release note confirms incident-related security fixes. It does not establish completed deployment to every node or connector restoration.
 checklist:
 - title: Keep paused integrations installed
   hint: Leave the Exalate app installed for Jira Cloud, including Forge, and ServiceNow. Keep the Salesforce package installed. Exalate says the disabled integrations cannot be reinstalled. Wait for official reauthorization steps and verify sync after access returns.
@@ -53,7 +56,7 @@ checklist:
 - title: Audit and preserve integration activity
   hint: Review connected systems’ audit logs from December 16 at 18:27 UTC onward for activity by the Exalate integration user that you cannot account for. Preserve the records and report findings through the Exalate support portal. Replace credentials embedded in sync scripts and notify the relevant regulator if needed. Exalate makes its incident indicators available through its Trust Center under NDA. Request access through your organization’s authorized contact. Keep credentials and tokens out of email replies.
 - title: Verify Classic connector rollout and service status separately
-  hint: Check the applicable 5.39.1 release notes and incident notice. Exalate handles the Cloud upgrade to 5.39.2, including pinned nodes. Upgrade your self-hosted installation when 5.39.2 becomes available. Check connector status before reauthorizing or testing sync.
+  hint: Classic for Jira Cloud 5.39.2 is released; check its release note and your node’s version through official support. Keep other connector rollout and recovery checks separate. Exalate handles the Cloud upgrade to 5.39.2, including pinned nodes. Upgrade your self-hosted installation when 5.39.2 becomes available. Check connector status before reauthorizing or testing sync.
 sources:
 - name: Exalate Cloud security incident detail
   url: https://status.exalate.com/incidents/l5vdzxzzg0pr
@@ -79,6 +82,10 @@ sources:
   url: https://community.exalate.com/t/exalate-cloud-security-incident-frequently-asked-questions/8659
   primary: true
   says: Describes the database access and backup windows, affected fields, credential exposure, containment and self-hosted update guidance.
+- name: Exalate Classic for Jira Cloud 5.39.2 release note
+  url: https://community.exalate.com/t/jira-cloud-version-5-39-2/8670
+  primary: true
+  says: Confirms the December 22 release with incident-related security fixes, without a fleet-wide rollout or connector-recovery claim.
 ---
 
 Exalate says it detected the intrusion on December 17, after unauthorized access on December 16. The initial public notice described access to part of its hosting environment. Suspended syncs reflect containment measures. The later FAQ confirms that Atlassian, Salesforce and ServiceNow disabled the affected apps. Atlassian replaced Jira Cloud credentials, and Salesforce and Zendesk revoked their credentials. ServiceNow administrators still need to act.
@@ -94,3 +101,5 @@ In a December 21 update dated 19:10 UTC and posted at 19:12 UTC, Exalate confirm
 Exalate’s public FAQ says weaknesses in hosting isolation gave the attacker access to Cloud node databases between December 16 at 18:27 UTC and December 17 at 04:47 UTC. The attacker caused full node backups to be created inside Exalate between December 16 at 21:59 UTC and December 17 at 02:03 UTC. Exalate treats the customer data as copied while it investigates whether the backups left its environment. It has found no evidence of modifications or deletions in node databases. The number of affected people remains unknown. Exalate plans to contact customers whose synchronized content contains additional personal data before December 25.
 
 The scope includes integration credentials, connection settings, sync rules and embedded secrets, the latest sent and received snapshots of synchronized items, attachment metadata and files that remained pending or failed, and failed sync records. Exalate says every Cloud node should be treated as affected, including pinned or custom nodes and nodes used with New Exalate. The accessed environment excluded self-hosted installations, although data those installations exchanged with Cloud nodes may have been exposed there. The FAQ says Exalate blocked the identified routes, deployed Classic 5.39.1 on December 18 and finished rebuilding affected clusters with new servers and keys on December 20. It says ServiceNow integration credentials for users with the admin role remain valid until changed.
+
+The December 22 release note now confirms **Exalate Classic for Jira Cloud 5.39.2** is released with incident-related security fixes. The FAQ still describes the broader rollout as planned. A published Jira Cloud hotfix does not confirm every Cloud or self-hosted node is upgraded, restore paused integrations, or invalidate copied credentials.
