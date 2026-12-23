@@ -28,7 +28,7 @@ timeline:
   body: 版本适用于 Milvus 3.0 及 Python 3.9 或更高版本。维护者验证 wheel 和源码包、加强发布控制，并提醒保存的 URL／缓存仍可能存在。
 checklist:
 - title: 识别并替换受影响版本
-  hint: 用 pip show pymilvus 或环境元数据确认版本，避免导入软件包。检查锁文件、依赖清单、CI 安装日志、TestPyPI 任务和镜像清单中的 3.0.6 和 3.1.0rc122，也检查间接依赖。移除受影响的版本固定和直接下载 URL，重新生成锁文件，清理镜像源及缓存。Milvus 3.0／Python 3.9+ 用户应禁用缓存，从 https://pypi.org/simple 安装 pymilvus==3.0.7，用 pip show pymilvus 核实后重建镜像及环境。此前验证的 3.0.5 回退版本仍有记录，应遵循相应服务器／运行时兼容指引。
+  hint: 用 pip show pymilvus 或环境元数据确认版本，避免导入软件包。检查锁文件、依赖清单、CI 安装日志、TestPyPI 任务和镜像清单中的 3.0.6 和 3.1.0rc122，也检查间接依赖。移除受影响的版本固定和直接下载 URL，核实并固定文件哈希，重新生成锁文件，清理镜像源及缓存。Milvus 3.0／Python 3.9+ 用户应禁用缓存，从 https://pypi.org/simple 安装 pymilvus==3.0.7，用 pip show pymilvus 核实后重建镜像及环境。此前验证的 3.0.5 回退版本仍有记录，应遵循相应服务器／运行时兼容指引。
 - title: 排查已公布的指标
   hint: >-
     检查 12 月 22 日 07:00 UTC 起的 CI 和主机日志。阻断已知目的地址，并调查到

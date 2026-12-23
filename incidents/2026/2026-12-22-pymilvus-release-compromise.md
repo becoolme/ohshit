@@ -35,7 +35,7 @@ timeline:
   body: The release targets Milvus 3.0 with Python 3.9 or later. The maintainer verified wheel and source artifacts, tightened publication controls and warns saved URLs/caches may remain.
 checklist:
 - title: Identify and replace the affected releases
-  hint: Use pip show pymilvus or environment metadata without importing the package. Search lockfiles, dependency manifests, CI install logs, TestPyPI jobs and image inventories for 3.0.6 and 3.1.0rc122. Also check indirect dependencies. Remove affected version pins and direct download URLs, regenerate lockfiles and purge mirrors/caches. For Milvus 3.0 on Python 3.9+, install pymilvus==3.0.7 from https://pypi.org/simple without cache, verify with pip show pymilvus and rebuild images/environments. The previously verified 3.0.5 rollback remains recorded; follow the matching server/runtime compatibility guidance.
+  hint: Use pip show pymilvus or environment metadata without importing the package. Search lockfiles, dependency manifests, CI install logs, TestPyPI jobs and image inventories for 3.0.6 and 3.1.0rc122. Also check indirect dependencies. Remove affected version pins and direct download URLs, regenerate lockfiles with verified artifact hashes and purge mirrors/caches. For Milvus 3.0 on Python 3.9+, install pymilvus==3.0.7 from https://pypi.org/simple without cache, verify with pip show pymilvus and rebuild images/environments. The previously verified 3.0.5 rollback remains recorded; follow the matching server/runtime compatibility guidance.
 - title: Hunt for the published indicators
   hint: >-
     Review CI and host logs from December 22 at 07:00 UTC. Block the known destination and investigate any
