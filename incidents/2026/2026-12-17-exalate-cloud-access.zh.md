@@ -35,6 +35,9 @@ timeline:
 - date: 2026年12月22日
   title: Exalate 发布 Classic for Jira Cloud 5.39.2
   body: 发布说明确认包含本事件相关的安全修复，但不能证明所有节点已部署或连接器已恢复。
+- date: 2026年12月22日 20:15 UTC
+  title: Exalate 报告云端部署并要求 Docker 用户升级
+  body: 事件公告称 Exalate Cloud 已部署 5.39.2，其他连接器运行该版。Jira Cloud、Salesforce 和 ServiceNow 仍停用且恢复日期未定；Zendesk 仍须重新授权。
 checklist:
 - title: 保留已暂停的集成
   hint: 保留 Jira Cloud（含 Forge）、ServiceNow 的 Exalate 应用及 Salesforce 软件包。Exalate 称停用期间无法重新安装。等待官方重新授权指引，恢复访问后验证同步。
@@ -51,7 +54,7 @@ checklist:
 - title: 审计并保留集成活动证据
   hint: 查阅所连接系统自 12 月 16 日 18:27 UTC 起的审计日志，排查无法解释的 Exalate 集成用户活动。保存记录并经 Exalate 支持门户报告。更换写在同步脚本里的凭据，并在需要时通知相关监管机构。Exalate 通过 Trust Center 在保密协议下提供本事件的入侵指标。请由组织授权联系人申请访问。回复邮件时勿发送凭据或令牌。
 - title: 分别核实 Classic 连接器更新与服务状态
-  hint: Classic for Jira Cloud 5.39.2 已发布；核对发布说明并通过官方支持确认节点版本。其他连接器的部署及恢复仍须分别核实。Exalate 负责将云端节点升级至 5.39.2，包括固定版本的节点。自托管用户应在 5.39.2 可用后升级。重新授权或测试同步前先确认连接器状态。
+  hint: 12 月 22 日事件公告称 Exalate Cloud 已部署 5.39.2，并要求 Docker 用户立即升级。通过官方支持核实托管节点，或将自托管系统更新至 5.39.2。Jira Cloud、Salesforce 和 ServiceNow 仍停用，恢复日期未定。重新授权或测试同步前先确认连接器状态，不要卸载暂停的应用。
 sources:
 - name: Exalate Cloud 安全事件详情
   says: 记录首次公开通报、Zendesk 重新授权、ServiceNow 紧急轮换、连接器状态及计划中的热修复。
@@ -83,4 +86,4 @@ Exalate 的公开常见问题说明称，托管隔离存在缺陷，攻击者于
 
 涉及的数据包括集成凭据、连接设置、同步规则及其中保存的密钥、同步条目最近一次发送和接收的快照、附件元数据和仍处于待处理或失败状态的附件文件，以及同步失败的记录。Exalate 称应将所有云节点视为受影响，包括固定或定制版本以及新版 Exalate 使用的节点。遭访问的环境不包括自托管系统，但自托管系统与云节点交换的数据可能在云节点一侧暴露。厂商称已阻断查明的路径，于 12 月 18 日部署 Classic 5.39.1，并于 12 月 20 日完成使用新服务器和密钥重建受影响集群。常见问题说明指出，拥有管理员角色的 ServiceNow 集成用户的凭据在更换前仍有效。
 
-12 月 22 日发布说明现已确认 **Exalate Classic for Jira Cloud 5.39.2** 发布，包含本事件相关的安全修复。常见问题说明仍将更广泛的部署写作计划。Jira Cloud 热修复发布不能证明所有云端或自托管节点已升级、暂停集成已恢复，或被复制的凭据已失效。
+12 月 22 日发布说明确认 **Exalate Classic for Jira Cloud 5.39.2** 发布，包含本事件相关的安全修复。**20:15 UTC** 的事件公告称 Exalate Cloud 已部署该版，要求 Docker 用户尽快升级至 5.39.2；这取代常见问题说明中仍为计划的表述。Jira Cloud、Salesforce 和 ServiceNow 仍停用，恢复日期未定；Zendesk 须重新授权。部署不会使被复制的集成或同步脚本凭据失效，也不能证明客户侧升级或调查已完成。详细报告仍计划于 12 月 30 日发布。
