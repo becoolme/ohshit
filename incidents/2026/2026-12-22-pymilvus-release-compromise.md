@@ -5,15 +5,18 @@ date: '2026-12-22'
 updated: '2026-12-23'
 tags: [PyMilvus, PyPI, supply chain, credentials]
 ecosystems: [python]
-summary: Researchers found credential-stealing code in PyMilvus 3.0.6 on PyPI and 3.1.0rc122 on TestPyPI. Both releases were removed. StepSecurity found the published code failed before it could transmit data. Roll back to the verified clean 3.0.5 release.
+summary: PyMilvus 3.0.6 and TestPyPI 3.1.0rc122 carried code that failed before sending data. The maintainer now recommends verified 3.0.7 for Milvus 3.0 on Python 3.9+. Earlier guidance used clean 3.0.5. Remove affected pins, direct URLs and cached builds.
 splash: Developers and CI, containers or services that installed PyMilvus 3.0.6 or TestPyPI 3.1.0rc122, especially if imported.
-wipe: Remove both affected builds, pin 3.0.5, purge caches and rebuild. Review and rotate credentials reachable by affected imports.
+wipe: Remove affected builds/URLs. For Milvus 3.0 on Python 3.9+, install 3.0.7, verify and rebuild; purge caches and review reachable credentials.
 inTheWild: 'yes'
 inTheWildNote: Two malicious builds were published. Credential theft has not been confirmed.
 fixed:
+- product: PyMilvus for Milvus 3.0 (Python 3.9+)
+  version: 3.0.7
+  status: Maintainer-verified security replacement
 - product: PyMilvus
   version: 3.0.5
-  status: Verified clean rollback
+  status: Verified clean rollback in earlier guidance
 timeline:
 - date: 'Dec 22, 2026, 07:06 UTC'
   title: Altered source reaches the default branch
@@ -27,9 +30,12 @@ timeline:
 - date: 'Dec 22, 2026, 09:11 UTC'
   title: Maintainer confirms credential rotation and publication approval
   body: The project reports rotating sre-ci-robot credentials and requiring a designated maintainer to approve PyPI publication. This does not clean installed copies.
+- date: 'Dec 23, 2026, 04:17 UTC'
+  title: Maintainer publishes verified security replacement 3.0.7
+  body: The release targets Milvus 3.0 with Python 3.9 or later. The maintainer verified wheel and source artifacts, tightened publication controls and warns saved URLs/caches may remain.
 checklist:
 - title: Identify and replace the affected releases
-  hint: Use pip show pymilvus or environment metadata without importing the package. Search lockfiles, dependency manifests, CI install logs, TestPyPI jobs and image inventories for 3.0.6 and 3.1.0rc122. Also check indirect dependencies. Remove the builds, pin pymilvus==3.0.5 with verified hashes and rebuild virtual environments and images from a clean baseline. Purge affected artifacts from mirrors and caches.
+  hint: Use pip show pymilvus or environment metadata without importing the package. Search lockfiles, dependency manifests, CI install logs, TestPyPI jobs and image inventories for 3.0.6 and 3.1.0rc122. Also check indirect dependencies. Remove affected version pins and direct download URLs, regenerate lockfiles and purge mirrors/caches. For Milvus 3.0 on Python 3.9+, install pymilvus==3.0.7 from https://pypi.org/simple without cache, verify with pip show pymilvus and rebuild images/environments. The previously verified 3.0.5 rollback remains recorded; follow the matching server/runtime compatibility guidance.
 - title: Hunt for the published indicators
   hint: >-
     Review CI and host logs from December 22 at 07:00 UTC. Block the known destination and investigate any
@@ -55,7 +61,7 @@ sources:
 - name: Official PyMilvus release history on PyPI
   url: https://pypi.org/project/pymilvus/#history
   primary: true
-  says: Lists 3.0.5 as the current release. The malicious 3.0.6 release is absent from the live history.
+  says: Previously listed clean 3.0.5; the linked live history now lists security replacement 3.0.7. The malicious 3.0.6 release remains absent.
 - name: PyMilvus official release workflow record
   url: https://github.com/milvus-io/pymilvus/actions/runs/50999741587
   primary: true
@@ -64,6 +70,14 @@ sources:
   url: https://github.com/milvus-io/pymilvus/issues/4037
   primary: true
   says: Maintainer confirms credential rotation and release approval; reporter supplies TestPyPI hashes and warns about direct artifact URLs.
+- name: PyMilvus 3.0.7 official security release notes
+  url: https://github.com/milvus-io/pymilvus/releases/tag/v3.0.7
+  primary: true
+  says: Verified replacement artifacts, Milvus/Python compatibility, import-job and repository review, stronger publishing controls and cache/direct-URL cleanup.
+- name: PyPI official 3.0.7 release metadata
+  url: https://pypi.org/project/pymilvus/3.0.7/
+  primary: true
+  says: Confirms publication of the 3.0.7 distribution; upstream security notes define the upgrade scope.
 ---
 
 Socket found credential-harvesting code in PyMilvus **3.0.6**, the official Python SDK for Milvus. StepSecurity traced it to the project’s own publishing workflow and identifies TestPyPI **3.1.0rc122** as another affected build. Importing an affected build starts the malicious code. It targets environment variables and cloud, developer and automation credentials. StepSecurity found that the published code fails before transmitting data. The researchers did not establish confirmed credential theft, the number of affected installations or how the repository access was obtained.
@@ -71,3 +85,5 @@ Socket found credential-harvesting code in PyMilvus **3.0.6**, the official Pyth
 PyPI no longer lists 3.0.6. Both researchers identify **3.0.5** as clean, and StepSecurity recommends reverting to it. Removing a registry listing leaves possible copies in private mirrors, caches and built environments. The confirmed distribution through an official package channel supports L4.
 
 The maintainer confirms **sre-ci-robot credentials were rotated and PyPI publication now needs designated-maintainer approval**. The original reporter warns that direct artifact URLs can remain usable after delisting. Check URL-based lockfiles as well as version pins; retain the rollback, cache purge and rebuild steps above. How account access was obtained remains unresolved.
+
+On December 23 the maintainer released **3.0.7**, built from the unaffected 3.0 branch and verified against the source. This supersedes the earlier 3.0.5 rollback recommendation for **Milvus 3.0 with Python 3.9+**. The maintainer identified 16 CI jobs importing the SDK and reviewed seven days across 177 accessible repositories; these are internal review counts, not victim totals. It requested removal of remaining download URLs and Git objects, without claiming caches are gone.
