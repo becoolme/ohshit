@@ -1,5 +1,5 @@
 ---
-title: W3C resets account passwords after attackers enter through Nu HTML Checker
+title: W3C resets account passwords after intrusion through Nu HTML Checker
 level: 4
 date: '2026-12-21'
 tags: [W3C, Nu HTML Checker, RCE, credentials]
@@ -19,7 +19,7 @@ fixed:
   status: Upstream fixed release; patching does not remove an existing intrusion
 timeline:
 - date: Dec 19, 2026
-  title: Attackers enter the validator service
+  title: Attacker enters the validator service
   body: W3C reports subsequent internal movement using server credentials over about 32 hours.
 - date: 'Dec 20, 2026, 16:40 UTC'
   title: Last attacker activity observed
@@ -34,7 +34,7 @@ checklist:
 - title: Replace W3C and reused passwords, and verify financial requests
   hint: Independently open https://www.w3.org/account/recover/ and set a unique password. Change it at other services where it was reused. Verify unexpected payment or bank-detail changes through an established voice/contact channel; real conversation details do not authenticate a message. W3C will not ask for a password by email.
 - title: Upgrade or restrict vulnerable checker services
-  hint: Inventory nu.validator.servlet.Main, vnu.war, Docker and services passing untrusted schema URLs to the CLI or SimpleDocumentValidator. Upgrade to 26.12.22. Until then, remove untrusted access or reject every non-empty schema/preset value not exactly in the presets file, covering query strings and POST bodies, including multipart fields. Ordinary standalone CLI use is not affected by itself. Maven with its declared Saxon-HE avoids the Java-command path but remains exposed to file reading; other supported Saxon editions change that distinction.
+  hint: Inventory nu.validator.servlet.Main, vnu.war, Docker and services passing untrusted schema URLs to the CLI or SimpleDocumentValidator. Upgrade to 26.12.22. Until then, remove untrusted access or reject every non-empty schema/preset value not exactly in the presets file, covering query strings and POST bodies, including multipart fields. Ordinary standalone CLI use is not affected by itself. Maven with its declared Saxon-HE avoids the Java-command path but remains exposed to file reading; bundled Saxon 9.1, Saxon-PE and Saxon-EE permit the command-execution path.
 - title: Investigate exposed hosts and replace reachable secrets
   hint: Treat previously reachable vulnerable services as possibly compromised. Preserve and inspect logs for schema/preset values outside the presets file; ordinary access logs often omit POST bodies. Rotate every credential the checker user could read and investigate related accounts and systems. A parameter match alone does not prove compromise, and clean URL logs do not clear a host. Restrict the checker from internal services; upgrading alone does not revoke copied credentials.
 - title: Track W3C recovery separately from the software fix
