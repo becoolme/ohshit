@@ -7,7 +7,7 @@ tags:
 - OneLink
 - skimmer
 - supply chain
-summary: Sansec found a WebRTC card skimmer in DigiCert’s OneLink translation settings that collects card and contact details on payment clicks. Ohey reports checked DigiCert pages clean by December 23. Shopper losses, the exposure window and complete tenant-wide remediation remain unconfirmed.
+summary: Sansec found a WebRTC card skimmer in DigiCert’s OneLink translation settings that collects card and contact details on payment clicks. Ohey reports checked DigiCert pages clean by December 23. Shopper losses, the exposure window and complete remediation remain unconfirmed.
 splash: Shoppers who entered card data and clicked to pay on DigiCert’s cart/checkout while altered OneLink code ran.
 wipe: Remove the injected configuration, secure provider access and verify checkout behavior. Shoppers should review card activity with their issuer.
 inTheWild: 'yes'
@@ -18,7 +18,7 @@ timeline:
   body: The researcher finds altered translation settings and retrieves the checkout payload. No victim total, start date or completed cleanup is given.
 - date: Dec 23, 2026
   title: Ohey reports checked DigiCert pages clean
-  body: Its December24 report, updated December25, records clean results on the DigiCert pages it checked by December23. This is a bounded researcher observation, not vendor confirmation that every language, cached copy or tenant was remediated.
+  body: Its December 24 report, updated December 25, records clean results on the DigiCert pages it checked by December 23. This is a bounded researcher observation, not vendor confirmation that every language, cached copy or tenant was remediated.
 checklist:
 - title: Preserve and remove the altered provider configuration
   hint: Compare OneLink custom JavaScript and all language versions against trusted copies. Save configuration history and logs before cleanup. Review provider-account access, reset exposed passwords/API keys and enable MFA. Retest the actual cart with test data; a clean homepage or an empty loader response on another site does not clear checkout. Ohey’s clean-page observation is scoped to its checks. Record which cart, checkout and language variants were tested and inspect configuration history and cached copies; a later clean check does not establish when exposure began or ended for every shopper.
@@ -39,10 +39,10 @@ sources:
   url: https://usa.visa.com/contact-us.html
   primary: true
   says: General guidance to contact the issuing bank using contact details printed on a statement/card and reject requests for personal card information.
-- name: Ohey Christmas skimmer report, updated December25
+- name: Ohey Christmas skimmer report, updated December 25
   url: https://ohey.ca/research/christmas-2026-checkout-skimmers/
   primary: true
-  says: Reports DigiCert checked pages clean by December23, in a wider multi-family investigation. This is limited researcher follow-up, not a DigiCert postmortem, proof about every OneLink tenant, a stolen-card total or a CA compromise.
+  says: Reports DigiCert checked pages clean by December 23, in a wider multi-family investigation. This is limited researcher follow-up, not a DigiCert postmortem, proof about every OneLink tenant, a stolen-card total or a CA compromise.
 updated: '2026-12-26'
 ---
 
