@@ -3,7 +3,7 @@ title: 荷兰 NCSC 报告 NemesIIS 蠕虫活动，CISA 将 iis2bleed 纳入 KEV
 summary: NemesIIS 可导致 ASP.NET Framework 未认证远程代码执行。荷兰 NCSC 报告蠕虫，JPCERT/CC 确认日本出现入侵。Unit 42 在 Exchange 观察到 Sorry 勒索软件，Huntress 统计至少 3,395 台服务器受影响。CISA 将独立的 iis2bleed 纳入 KEV，该漏洞可导致 HTTP.sys 内存泄露或崩溃。须修补重启、排查持久化、轮换机密、恢复云身份并吊销会话。
 splash: 启用 ASP.NET Framework 的 IIS；使用 HTTP/2 或 HTTP/3 的 HTTP.sys 服务。窃取 web.config 及 RCE 还需额外前提。
 wipe: 安装匹配的 .NET Framework 和 Windows 两套更新，重启、调查入侵，再更换暴露密钥及凭据。
-inTheWildNote: CISA 收录两项漏洞；微软修订记录均确认利用，尽管 HTTP.sys 顶层标志仍不一致。
+inTheWildNote: CISA 和微软均确认两项漏洞遭利用；HTTP.sys API 仍存在不一致的 No 标志。
 cves:
 - name: NemesIIS ASP.NET 运行时编译代码注入
   description: 未认证请求可将代码注入 ASP.NET Framework 动态编译。研究人员在启用 ASP.NET 的默认 IIS 上展示 RCE，无需自定义 ASP.NET 网站。.NET Core 和 .NET 5+ 不受影响。

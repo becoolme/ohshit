@@ -12,7 +12,7 @@ summary: NemesIIS enables unauthenticated ASP.NET Framework RCE. NCSC-NL reports
 splash: IIS with ASP.NET Framework; HTTP.sys HTTP/2 or HTTP/3 services, with additional conditions for web.config theft and RCE.
 wipe: Install both matching .NET Framework and Windows updates; reboot, investigate compromise, then replace exposed keys and credentials.
 inTheWild: 'yes'
-inTheWildNote: CISA lists both CVEs; Microsoft confirms both in revision history despite an HTTP.sys flag.
+inTheWildNote: CISA and Microsoft confirm both CVEs; HTTP.sys API still has an inconsistent No flag.
 cves:
 - id: CVE-2026-142748
   score: 9.8
