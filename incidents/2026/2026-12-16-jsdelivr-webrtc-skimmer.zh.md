@@ -34,7 +34,7 @@ timeline:
   body: Guardio 记录超过 300 个支付页面及 11 月 10 日至 12 月 18 日 1,698,885 次 jsDelivr 请求。Ohey 映射 43 台服务器，包括三个第五波节点；其独立的 12 月 19 日 RenCommerce 扫描统计 310 家店铺。与先前报告存在重叠，不能相加作为受害者总数。
 - date: 2026年12月25日
   title: 仓库清空或节点下线不等于页面已清理
-  body: Ohey 发现 RenCommerce 仍提供篡改的 jQuery，但其硬编码节点不可达；40 个旧节点中有 31 个响应 TCP8443。08:19 UTC，maxjohnson953 清空三个仓库，危地马拉巴士站点移除标签。Ohey 检查时，PR Ticket 和 Cheers Travel 仍有端到端运行的窃密程序。
+  body: Ohey 发现 RenCommerce 仍提供篡改的 jQuery，但其硬编码节点不可达；40 个旧节点中有 31 个响应 TCP8443。08:19 UTC，maxjohnson953 清空三个仓库。危地马拉巴士站点在 12 月 25 日检查中也已干净，但具体移除时间未给出。Ohey 检查时，PR Ticket 和 Cheers Travel 仍有端到端运行的窃密程序。
 checklist:
 - title: 核查共享模板和支付页面
   hint: 将留存的 HTML、页面头部与页脚、脚本清单和浏览器遥测与可信副本比对。核实每个已批准 CDN URL 的仓库所有者及实际文件。
@@ -54,6 +54,8 @@ checklist:
   hint: 后续报告有超过十项 ChatSDK 指标：Ohey 映射 40 个旧节点及三个第五波节点。旧 IP（历史数据通道 UDP40000，管理端口 TCP8443）：187[.]52.42.25, 187[.]52.42.27, 107[.]149.55.159, 107[.]149.55.134, 89[.]117.172.130, 89[.]116.171.109, 89[.]117.134.66, 89[.]116.44.80, 89[.]116.44.81, 89[.]116.44.82, 89[.]116.171.223, 89[.]116.246.4, 89[.]116.246.100, 89[.]116.246.131, 89[.]116.246.132, 89[.]116.246.144, 89[.]116.246.161, 89[.]116.246.164, 89[.]116.246.176, 89[.]116.246.178, 89[.]117.172.15, 89[.]117.172.119, 187[.]52.42.14, 187[.]52.42.16, 187[.]52.42.17, 187[.]52.42.18, 187[.]52.42.20, 187[.]52.42.24, 187[.]52.42.26, 187[.]52.42.29, 80[.]78.19.173, 107[.]149.55.130, 107[.]149.55.136, 107[.]149.55.138, 107[.]149.55.160, 107[.]149.55.161, 107[.]149.55.162, 107[.]149.55.163, 50[.]115.46.54, 23[.]167.252.79。第五波：103.114.160[.]107:47254、82.29.67[.]68:26001、31.222.250[.]138:45179；最后一项在 Guardio 县级构建中使用 UDP45179。不要仅依赖 TCP8443、UDP40000 或 CN=WebRTC node management。保存 ChatSDK、a=ice-lite、hello2:、ctrl／chat 及 a=candidate 证据。只有相同指纹的主机不代表已确认受害部署；节点下线或未命中也不能排除残留注入。全部哈希、账户／文件映射及带日期的状态见 Guardio 和两篇 Ohey 表格。命中本身不能证明银行卡被盗。
 - title: 清理注入点，而非只处理已被阻断的投放链接
   hint: 检查模板、存储的联系文本、图片事件处理器、支付包，以及县级 S3 的 customforms/jquery-3.6.3.min.js 或 jquery-3.6.4.min.js。查找 cdn.jsdelivr[.]net/gh/<account>/，包括 maxjohnson953/{npm,react-18.3.2,ajax}；transport[.]bonto[.]page、cdnjs[.]bonto[.]page、cc2[.]bonto[.]page 和 vue[.]bonto[.]page（最后一项仅有 DNS 证据）；f5ucdj.pages[.]dev/init-39d2xr.js；dvtuw1sdeyetv.cloudfront[.]net/jquery-3.5.1.min.js；以及上文 RenCommerce 路径。保存本地 component_definitions.js 及 cheerstravel.com.au/js/intltelinput.js。查找 String.fromCodePoint.apply 与 .reverse()、createElement("script") 的组合。这些 CDN／存储服务商及受影响商户域名均为合法服务，应结合具体篡改文件和时间范围。审查存储权限及访问日志，移除未授权写入者，轮换暴露的管理凭据。恢复可信代码、清除可控缓存，以测试资料验证获授权的支付流程后再恢复；文件被阻断、仅剩许可证注释、HTTP403／404 或节点不可达都不足以证明清理完成。
+- title: 扩展归档存储桶与账户检索
+  hint: 针对 <county>.s3.amazonaws[.]com/customforms/jquery-3.6.3.min.js 和 jquery-3.6.4.min.js，Guardio 列出全部 14 个存储桶标签：autaugaal, barboural, bullockal, cleburneal, coosaal, elmoreal, henryal, jeffcoal, limestonecoal, maconal, morganal, russellal, shelbycountyalabama, wilcoxal。其 13 个历史 GitHub 账户为 caq586cxk2, wyuvlpnffm, h6xqyziicy, qvwx, mblzjjmvil, ynup6u7z, kfooorvwsx, falcon8639, ninimar123, fs82g9omml, l2913ppvb1, yjctdg5vy0, quiet-ledger28；另行纳入 Ohey 的 maxjohnson953。提交邮箱线索：ninimarrioo@proton[.]me, papaabuu@proton[.]me, test99887711@proton[.]me, zcmtb@proton[.]me。旧管理服务 JARM：40d40d40d00000000043d43d00043d6aff5ab0f4fc31897186312c9e639319。完整加载器哈希及各账户路径见来源表格。这些标签对应观察资源或归因线索，不证明每个政府站点、账户用户或服务商均遭入侵。结合文件内容、时间及来源核对并保全证据；不要访问活动窃密节点或提交真实银行卡数据。
 sources:
 - name: Reflectiz 原始调查
   says: 记录线上八个网站、观察到的文件及公开指标、下架情况和支付数据影响的证据边界。
@@ -89,4 +91,4 @@ Guardio **12 月 24 日 PartyLine 报告**通过共同加载器产物及基础�
 
 下架阻断了部分投放，却没有移除每个存储的注入点。Guardio 发现县级文件 12 月 21 日缩为许可证注释，随后在 **12 月 23 日 02:59–03:00 UTC** 于 **14 个阿拉巴马县 S3 存储桶**重新投放，改用 **31.222.250[.]138:45179**。Ohey 后续发现，12 月 24 日共 28 个脚本 URL 返回 HTTP403，所查四个县级门户已干净；这只更新了这些已查资源相对 Guardio 12 月 23 日的状态，并非全部商户。本地脚本副本及新托管路径也绕过了遭阻断的 GitHub 支持 URL。Guardio 的指纹调查并未将每台匹配服务器关联到已知加载器；推断的基础设施不等于已确认受害数量或人员归因。
 
-Ohey **12 月 25 日**检查区分了篡改文件与有效数据通道：RenCommerce 仍提供恶意 jQuery，但硬编码节点 **187.52.42[.]25** 已不可达。40 个旧节点中 **31 个**响应 TCP8443；三个第五波节点使 Ohey 映射的总数达到 **43 个**，使用变化的端口且没有旧管理指纹。**08:19 UTC**，`maxjohnson953` 清空三个仓库，危地马拉巴士站点移除了标签。Ohey 仍在 PR Ticket 的 **103.114.160[.]107:47254** 及 Cheers Travel 的 **187.52.42[.]18:40000** 观察到端到端窃密程序。这是带日期的研究观察，不能保证当前仍可达，也不是整体安全结论或量化的实际失窃总数。即使节点下线，仍应保存暴露证据、移除注入路径，并与收单机构核查支付影响。
+Ohey **12 月 25 日**检查区分了篡改文件与有效数据通道：RenCommerce 仍提供恶意 jQuery，但硬编码节点 **187.52.42[.]25** 已不可达。40 个旧节点中 **31 个**响应 TCP8443；三个第五波节点使 Ohey 映射的总数达到 **43 个**，使用变化的端口且没有旧管理指纹。**08:19 UTC**，`maxjohnson953` 清空三个仓库。危地马拉巴士站点在 12 月 25 日检查中也已干净，来源未给出确切移除时间。Ohey 仍在 PR Ticket 的 **103.114.160[.]107:47254** 及 Cheers Travel 的 **187.52.42[.]18:40000** 观察到端到端窃密程序。这是带日期的研究观察，不能保证当前仍可达，也不是整体安全结论或量化的实际失窃总数。即使节点下线，仍应保存暴露证据、移除注入路径，并与收单机构核查支付影响。
