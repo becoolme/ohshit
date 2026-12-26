@@ -1,6 +1,6 @@
 ---
 title: "Movable Type wizard under attack; PowerCMS adds correction files for the same RCE"
-updated: 2026-12-09
+updated: 2026-12-26
 level: 4
 date: 2026-12-01
 tags: [Movable Type, PowerCMS, RCE, active exploitation]
@@ -44,6 +44,9 @@ timeline:
   - date: Dec 9, 2026
     title: PowerCMS releases correction files and adds coordinated disclosure
     body: The public correction-file title lists 7.2, 6.84, 5.44 and 4.74 for customers unable to remove the wizard. Files and detailed instructions require licensed support login. Customers who deleted the wizard and cloud customers need no action. JVN#47533099 uses the same CVE, not a new vulnerability; these notices do not separately confirm attacks against PowerCMS.
+  - date: Dec 23, 2026
+    title: CISA adds the known exploited vulnerability to KEV
+    body: "CISA lists CVE-2026-125615 with a December 26 catalog due date. It flags forensic triage for the wizard entry."
 checklist:
   - title: "Remove the vulnerable wizard while arranging the correct update"
     hint: "Locate every Movable Type installation, including old copies and EOL versions, and delete mt-wizard.cgi if an immediate upgrade is not possible. Six Apart says it is needed only for initial installation. Check the actual deployed CGI directory and confirm the script is no longer publicly reachable; do not assume an already-installed site is safe or rely on Dynamic Publishing settings. Six Apart’s December 3 addition warns that server differences such as Windows file associations can defeat execution-permission assumptions; delete the file itself, rather than only changing permissions."
@@ -55,6 +58,8 @@ checklist:
     hint: "Six Apart says every managed cloud customer was updated, even where automatic updates were disabled, and customers need take no update action. Its Japanese correction rolls back only the additional application-configuration adjustment and reissues cloud builds as build 1; do not interpret that as an unfixed wizard. Check the applicable provider notice and report continuing malfunction through established support. Upgrading or deleting the wizard does not undo an earlier intrusion."
   - title: Use PowerCMS-specific remediation for PowerCMS deployments
     hint: Inventory PowerCMS 7.2, 6.84, 5.44 and earlier, including unsupported versions; delete the deployed mt-wizard.cgi after setup, including on PSGI. Before a new installation, restrict the unauthenticated wizard to authorized installers with HTTP authentication or equivalent access control. If deletion is impossible, an authorized operator should obtain the December 9 correction file and exact instructions matching the deployed version from vendor support; the public title also lists 4.74. These are affected version labels, not fixed releases. Already-deleted wizards need no additional file. PowerCMS Cloud disabled the function everywhere by December 4; do not apply Movable Type version numbers to PowerCMS, and plan migration for unsupported deployments.
+  - title: Check the KEV response and preserve investigation evidence
+    hint: "CISA added CVE-2026-125615 on December 23 and records December 26, 2026 as the catalog due date. The entry flags forensic triage: identify exposed systems, preserve volatile evidence and logs before altering or patching when feasible, document findings and escalate suspected compromise to incident response. Coordinate this with urgent vendor remediation; do not treat a patch as proof of cleanup. Covered federal agencies should use the linked BOD 26-04 guidance to determine risk/exposure-based obligations; the catalog date is not a universal deadline for every reader."
 sources:
   - name: "Six Apart Japanese security release and cloud correction"
     url: https://www.sixapart.jp/movabletype/news/2026/12/01-1100.html
@@ -84,6 +89,14 @@ sources:
     url: https://jvn.jp/en/jp/JVN47533099/
     primary: true
     says: PowerCMS scope under the same CVE-2026-125615, unauthenticated remote command execution, deletion workaround and cloud disablement by December 4; no independent PowerCMS exploitation confirmation.
+  - name: CISA original Known Exploited Vulnerabilities catalog
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    primary: true
+    says: "December 23 inclusion, December 26 catalog due date and the entry-specific forensic-triage designation for CVE-2026-125615."
+  - name: CISA BOD 26-04 implementation guidance
+    url: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk
+    primary: true
+    says: "Agency triage guidance: scope, preserve evidence before changes when feasible, patch, contain, analyze and escalate. Its step target times are recommendations, not separate mandatory deadlines."
 ---
 
 A remote unauthenticated attacker can send a crafted request to the remaining installation wizard, `mt-wizard.cgi`, and execute operating-system commands. Six Apart confirms it has observed attacks, supporting L4. This affects unpatched installations from Movable Type 3.3 onward, including unsupported lines; an installed site remains exposed if the wizard is reachable. It does not depend on Dynamic Publishing or an authenticated administrator.
