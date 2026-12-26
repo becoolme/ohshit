@@ -2,9 +2,9 @@
 title: Scylla Cloud control-plane intrusion exposes cluster credentials
 level: 4
 date: '2026-12-18'
-updated: '2026-12-22'
+updated: '2026-12-26'
 tags: [ScyllaDB, cloud, database, credentials]
-summary: ScyllaDB confirms cluster credential theft and data reads, with 11 customers notified. New registrations resumed December 21 and the status incident closed. NebuSec’s December 22 report identifies the build-monitor entry and second wave. Rotate credentials and review cloud access. Final copied-data scope remains unquantified.
+summary: ScyllaDB confirms credential theft and data reads, with 11 customers notified. Registrations resumed and the status incident closed December 21. NebuSec’s December 26 correction puts last access at December 19, 19:25 UTC and says credential rotation and node replacement continue. Rotate credentials and review access; final data scope remains unquantified.
 splash: Scylla Cloud customers, including clusters in customer-owned cloud accounts. The vendor excludes self-managed ScyllaDB.
 wipe: Rotate customer-owned CQL passwords, review network and cloud permissions, reset portal access and replace revoked personal API tokens.
 inTheWild: 'yes'
@@ -36,7 +36,13 @@ timeline:
   body: ScyllaDB reopened production registration. The closure notice did not establish final customer impact or confirm completion of the node replacements.
 - date: Dec 22, 2026
   title: NebuSec publishes its investigation
-  body: The report identifies an internal build-monitor flaw, credential theft and a second wave. Its last confirmed access was December 19 at 18:52 UTC.
+  body: The report identifies an internal build-monitor flaw, credential theft and a second wave. Its initial last-access time of December 19 at 18:52 UTC was corrected on December 26.
+- date: Dec 24, 2026
+  title: ScyllaDB corrects the attack window and confirms the entry point
+  body: The vendor expands its earlier December 16–18 window through December 19 and identifies SSRF in the internet-facing build monitor as the Jenkins-token theft mechanism.
+- date: Dec 26, 2026
+  title: NebuSec corrects the last-access time and remediation status
+  body: Last confirmed access was December 19 at 19:25 UTC through an attacker-created console account, locked seconds later. The revised report adds its source IP and says credential rotation and node replacement remain in progress; remediation information was last updated December 25.
 checklist:
 - title: Rotate database passwords and review privileges
   hint: Change passwords for all customer-owned CQL users, including any customer-owned superuser. Review unfamiliar users, roles and grants before removing unauthorized entries. Keep vendor-managed scylla_* roles, which ScyllaDB rotated. The FAQ separately directs customers to remove a scylla_user account they did not create. Review database authentication and audit logs from December 16 onward where available.
@@ -49,9 +55,11 @@ checklist:
 - title: Check your cluster-specific notice
   hint: ScyllaDB says it notified all Cloud customers and sent additional details for potentially impacted clusters. Use independently verified ScyllaDB support if no notice arrived or findings are unclear. Verify the expected host key through a trusted channel before updating a local trust record.
 - title: Correlate the complete responder indicator list with audit evidence
-  hint: Search available logs from December 14 onward for all twelve addresses, 43.250.54[.]169, 43.250.54[.]165, 84.201.5[.]230, 193.178.159[.]151, 35.150.207[.]230, 203.86.122[.]227, 47.85.161[.]37, 18.217.207[.]216, 178.104.223[.]220, 37.187.109[.]70, 187.172.50[.]220 and 116.80.96[.]95. Several addresses concern failed sign-ins. Correlate matches with role sessions, credential creation, network changes and private-repository cloning with git/2.53.0-Linux. The client version also has legitimate uses. An IP match alone does not establish compromise.
+  hint: Search available logs from December 14 onward for all thirteen addresses, 43.250.54[.]169, 43.250.54[.]165, 84.201.5[.]230, 193.178.159[.]151, 35.150.207[.]230, 185.209.199[.]103, 203.86.122[.]227, 47.85.161[.]37, 18.217.207[.]216, 178.104.223[.]220, 37.187.109[.]70, 187.172.50[.]220 and 116.80.96[.]95. The December 26 revision adds 185.209.199[.]103 for the attacker-created console account. Several other addresses concern failed sign-ins; the responder leaves some attribution unconfirmed. Correlate matches with role sessions, credential creation, network changes, console-account activity and private-repository cloning with git/2.53.0-Linux. The client version also has legitimate uses. An IP match alone does not establish compromise.
 - title: Revoke delegated cloud credentials at their issuer
   hint: Rotate cloud keys or delegated-role credentials configured in Scylla Cloud and review their use since December 16. Ask ScyllaDB to confirm cluster administrator password replacement. Follow cluster-specific notices when they differ from the general report.
+- title: Confirm outstanding credential rotation and node replacement
+  hint: Ask verified ScyllaDB support which credentials and database nodes remain to be replaced for your clusters, and coordinate completion and validation. NebuSec’s December 26 revision says rotation continues and some nodes are retained for evidence. Keep relevant audit exports and follow cluster-specific instructions; the closed status incident does not establish that all recovery work is complete.
 sources:
 - name: ScyllaDB official incident status history
   url: https://status.cloud.scylladb.com/incidents/8fs1nfq141x0
@@ -60,19 +68,19 @@ sources:
 - name: ScyllaDB CEO letter and incident FAQ
   url: https://www.scylladb.com/2026/12/19/scylla-cloud-security-incident/
   primary: true
-  says: Explains the credential-related intrusion, cloud-only scope, outbound traffic, the 11 customer notifications and the December 22 publication of the NebuSec report.
+  says: Explains cloud-only scope, outbound traffic and 11 customer notifications. Its December 24 update corrects the attack window and confirms SSRF, but still gives the earlier 18:52 UTC last-access time and broader completed-rotation claims.
 - name: NebuSec independent incident response report
   url: https://nebusec.ai/research/scylladb-security-incident/
   primary: true
-  says: Describes the entry point, second wave, exposure and containment, and supplies twelve IP indicators and customer actions.
+  says: Describes the entry point, second wave and customer actions. Its December 26 correction gives 19:25 UTC as last access, 22-minute security-group containment, thirteen IP indicators and continuing credential rotation and node replacement, with remediation information updated December 25.
 ---
 
-ScyllaDB says stolen credentials enabled access to an internal development and test environment before the Cloud control plane was reached. It attributes the breach to its hosted environment and excludes self-managed ScyllaDB Enterprise and open-source deployments. The provider removed unauthorized access and network changes, rotated credentials, and temporarily shut down the portal and API. It says database clusters continued serving traffic.
+ScyllaDB’s December 24 update confirms that an internet-facing build monitor had an SSRF flaw that disclosed its Jenkins administrator token. This replaces the original letter’s account of initial entry using stolen credentials. Credential theft then enabled access to development and test systems and the Cloud control plane. The vendor excludes self-managed ScyllaDB Enterprise and open-source deployments. It removed known unauthorized access and network changes, began credential rotation and temporarily shut down the portal and API. It says database clusters continued serving traffic. Cluster passwords alone were insufficient: the attacker also needed a permitted network path and opened firewall rules for targeted clusters.
 
 ScyllaDB describes a small number of affected customers and reports that network metrics show data left a small number of clusters. In its December 20 update, ScyllaDB confirms reads on some clusters and says it notified 11 customers about the breach. It separately reports contacting cluster owners with an opened network path or unusual read activity. Some firewall changes did not lead to access. The company has not published an inventory of the data copied out or evidence of data alteration. ScyllaDB reports that NebuSec’s preliminary review found no active persistence in the cloud control plane. Host-level analysis was still ongoing. The December 20 recovery posts restore specific functions for existing users while node replacement and the investigation continue.
 
 ScyllaDB restored new production account registrations at 17:58 UTC on December 21 and marked the status incident resolved at 18:08 UTC. The closure update did not confirm completion of customer node replacement, publish a final data inventory or provide a forensic postmortem. ScyllaDB linked the published NebuSec report on December 22. The database credential rotation and audit guidance still applies. Use a verified support channel or your Customer Success contact for cluster-specific findings.
 
-**December 22 report.** NebuSec attributes initial access to a previously unknown flaw in an internet-facing internal build monitor that exposed a Jenkins administrator token. The attacker reached private repositories, platform secrets and customer data. NebuSec reports a second wave using credentials still valid at their issuers. The last confirmed access in its reviewed logs was **December 19 at 18:52 UTC**.
+**Revised investigation.** NebuSec’s December 22 report describes private-repository, platform-secret and customer-data access, followed by a second wave using credentials still valid at their issuers. ScyllaDB corrected its attack window on December 24 to **December 16–19 UTC**, replacing December 16–18. NebuSec’s **December 26 correction** changes the last confirmed access from December 19 at 18:52 UTC to **19:25 UTC** that day: an attacker-created console account was used and then locked seconds later. It adds **185.209.199[.]103** for that account and corrects removal of all attacker-added production AWS security-group rules to within **22 minutes** of starting December 18 containment. The vendor FAQ still shows the earlier last-access and 21-minute figures; this entry follows the responder’s later correction.
 
-NebuSec verified that the original build monitor was no longer internet-accessible. ScyllaDB redeployed a fixed version internally. NebuSec found no persistence in the Jenkins host or build-monitor disk snapshot and confirmed the backdoor IAM key was inactive. ScyllaDB says it replaced nodes for clusters with modified firewalls, with remaining servers scheduled. The report’s investigation cutoff is **December 21 at 14:15 UTC**, with remediation last checked at **11:00 UTC**. It confirms no successful third-party SSO, CRM or support sign-in. Customer data-read findings remain attributed to ScyllaDB’s review.
+NebuSec verified that the original build monitor was no longer internet-accessible and that ScyllaDB redeployed a fixed version internally. It found no persistence in the Jenkins host or build-monitor disk snapshot and confirmed the backdoor IAM key was inactive on December 21. These bounded findings do not establish final recovery. The revised report says credential rotation is ongoing and database-node replacement remains in progress, with some nodes kept for evidence. This qualifies the vendor FAQ’s earlier claims that all database credentials and host keys had been rotated and affected-cluster VMs replaced. Findings retain a **December 21, 14:15 UTC** investigation cutoff, while remediation information was last updated **December 25**; the report was revised December 26. No successful third-party SSO, CRM or support sign-in is confirmed. Customer data-read findings remain attributed to ScyllaDB’s review, and the final copied-data inventory remains unpublished.
