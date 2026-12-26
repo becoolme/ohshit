@@ -71,7 +71,7 @@ Ohey 11 月 16 日统计累计匹配到 27 个站点，其中 18 个出现在过
 
 **12 月 24–26 日 RTCGnaw 跟进。** Ohey 在 shop.electrolux.com.au、shop.westinghouse.com.au、shop.aegaustralia.com.au、shop.beefeaterbbq.com.au、shop.uniluxaccessories.com.au，以及 battlefoam.com、directpetsuppliesperth.com.au、westkiss.com、thelane.com 发现内联 WebSocket／HTTP 混合加载器。该家族也有合约加载版本，但此内联变体无需区块链请求。WebSocket 超时三秒后可回退到 HTTP，在页面中执行返回内容，因此只拦截 WebSocket 不能证明防护成功。类似分析脚本的路径和真实结账网址也不能证明卡输入框属于合法支付处理方。
 
-Ohey 记录五个 Electrolux 商店于 **12 月 25 日 06:29 UTC** 进入维护，**13:16 UTC** 前全部恢复且已清理。其 12 月 25 日扩展快照统计 **七个控制端主机关联的 23 个站点携带 RTCGnaw 加载器**，不等于 23 次经验证的完整盗卡流程或全球总数。imgindexer[.]com 已被注册商暂停，wiciauth[.]com 返回 HTTP 521，但页面仍含相关标签。ssl.guardhub[.]info 的 18 个历史存档站点、先前九个商店的快照，不能与 23 相加；十一月历史统计的 27 个匹配站点和其他窃卡家族总数也不能相加。表中未逐一命名 ssl.guardhub 的新增八个站点。
+Ohey 记录五个 Electrolux 商店于 **12 月 25 日 06:29 UTC** 进入维护，**13:16 UTC** 前全部恢复且已清理。其 12 月 25 日扩展快照统计 **七个控制端主机关联的 23 个站点携带 RTCGnaw 加载器**，不等于 23 次经验证的完整盗卡流程或全球总数。imgindexer[.]com 已被注册商暂停，wiciauth[.]com 返回 HTTP 521，但页面仍含相关标签。ssl.guardhub[.]info 的 18 个历史存档站点、先前九个商店的快照，不能与 23 相加；11 月 16 日快照的 27 个匹配站点和其他窃卡家族总数也不能相加。表中未逐一命名 ssl.guardhub 的新增八个站点。
 
 **12 月 26 日媒体转述的公司更新：** ABC 与 AAP 引述 Electrolux 初步调查称，五个商店受影响时段为 **9 月 1 日至 12 月 25 日**，修复后结账和支付均恢复正常。公司报告未发现核心系统或数据库失陷的证据，不能排除在浏览器输入的卡字段被盗。这些报道未确认受影响客户数量、实际被盗卡总数或通知范围；调查继续。公开站点定向搜索未找到独立公司公告，因此公司说法仍明确归于引述它的媒体。Ohey 较早的存档日期是观察边界，并不否定公司报告的更广时段。初始入口和完整恢复仍待核实。
 
