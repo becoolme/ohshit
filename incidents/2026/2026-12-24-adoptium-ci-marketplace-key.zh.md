@@ -8,7 +8,7 @@ tags:
 summary: Adoptium 机器人工作流泄露 CI 凭据及市场元数据签名密钥。Temurin 17 Linux 下载链接遭改写并有效重签，随后回退。项目称 API 已恢复、受影响凭据已轮换；尚无已确认被篡改的 JDK 二进制。
 splash: Adoptium 发布基础设施，以及使用其市场清单、软件仓库和旧镜像的用户；各分发渠道的影响不同。
 wipe: 保存下载来源证据，验证压缩包 GPG 签名，隔离可疑缓存，并跟进 Adoptium 完整性及密钥公告。
-inTheWildNote: 研究人员观察到公开泄密及重新签名；提交中声称的渗透测试尚未获确认。
+inTheWildNote: 泄密及密钥使用已确认；这些活动是否获得授权仍未确认。
 cves: []
 fixed:
 - product: Adoptium 基础设施
