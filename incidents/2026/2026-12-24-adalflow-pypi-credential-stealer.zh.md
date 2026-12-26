@@ -6,7 +6,7 @@ tags:
 - Python
 - 供应链
 summary: StepSecurity 确认 AdalFlow 1.1.5–1.1.13 九个恶意版本。导入即启动窃密，持久化在卸载后仍可随 Python 启动运行。PyPI 下架不能清理缓存或主机；应隔离、重建，并从干净设备轮换可访问凭据。
-splash: 导入过 adalflow 1.1.5–1.1.13 的主机或 CI；启动钩子影响后续 Python／pip，以 root 运行还有额外持久化。
+splash: 导入过 adalflow 1.1.5–1.1.13 或 acme-internal 1.0.0 的主机／CI；持久化启动钩子可在卸载后再次运行。
 wipe: 先隔离再运行 Python／pip，重建并轮换暴露凭据；固定最后干净版本 1.1.4。
 inTheWildNote: StepSecurity 确认恶意 PyPI 发布，并在受监控运行器验证执行行为。
 cves:
@@ -44,7 +44,7 @@ timeline:
   body: StepSecurity 报告 adalflow、adalflow-runtime 和 adalflow-common 下架；缓存、镜像及持久化仍需处置。
 checklist:
 - title: 启动 Python 或 pip 前先隔离
-  hint: 通过可信文件系统、包元数据和 CI 日志清点 12 月 24 日 21:48 UTC 以来的安装及导入。隔离导入过 1.1.5–1.1.13 的主机或运行器。可疑环境不要启动 Python 或 pip：zzzz_adlrt.pth 可在解释器启动时执行。仅下载需继续核实是否执行，仓库下架或卸载不能证明已清理。
+  hint: 通过可信文件系统、包元数据和 CI 日志清点 12 月 24 日 21:48 UTC 以来的安装及导入。隔离导入过 adalflow 1.1.5–1.1.13 或 acme-internal 1.0.0 的主机或运行器。可疑环境不要启动 Python 或 pip：zzzz_adlrt.pth 可在解释器启动时执行。仅下载需继续核实是否执行，仓库下架或卸载不能证明已清理。
 - title: 保存持久化及网络证据
   hint: 原始报告有超过十项指标，完整表格及运行时发现见所链接来源。阻断并排查三个攻击者主机：holy-band-7e3d[.]absolutelynotmalwaresite[.]workers[.]dev、muddy-hat-d7ca[.]absolutelynotmalwaresite[.]workers[.]dev、actlynotmalwaresite[.]ddns[.]net:27418。PyPI 回退路径为 pypi.org/pypi/adalflow-runtime/json 和 pypi.org/pypi/adalflow-common/json，不要将整个 PyPI 当作攻击者基础设施。请求使用 pip/24.0 及 x-adl 或 x-cache-key 值 84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec。保存 /adalflow/<version>/boot.py、/pkg/<version>/boot.py、/adalflow/<version>/agent、/adalflow/<version>/hook.sh、/bin/<version>/windows-*.exe 和 /b 请求证据。命中本身不证明完整失陷，常见名称需结合上下文。
 - title: 排查全部持久化位置
