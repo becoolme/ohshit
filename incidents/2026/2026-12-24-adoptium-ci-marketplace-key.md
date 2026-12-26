@@ -10,8 +10,8 @@ tags:
 summary: Adoptium bot workflows exposed CI secrets and the key for marketplace metadata. A Temurin 17 Linux download link was changed and validly re-signed, then reverted. The project reports API restoration and affected-secret rotation; no changed JDK binary is confirmed.
 splash: Adoptium release infrastructure and consumers of its marketplace, package repositories and legacy images; exposure differs by channel.
 wipe: Preserve download provenance, verify archive GPG signatures, quarantine suspect caches, and follow Adoptium integrity and key notices.
-inTheWild: 'yes'
-inTheWildNote: Public secret leakage and metadata re-signing observed; pentest claim unconfirmed.
+inTheWild: disputed
+inTheWildNote: Exposure and key use confirmed; authorization of the activity remains unconfirmed.
 cves: []
 fixed:
 - product: Adoptium infrastructure
