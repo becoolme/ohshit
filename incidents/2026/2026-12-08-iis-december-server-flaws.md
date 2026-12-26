@@ -99,6 +99,9 @@ timeline:
 - date: Dec 22, 2026
   title: JPCERT/CC reports NemesIIS compromises in Japan
   body: The response team found confirmed intrusions in two sets of targeted systems and reports internal data theft in a December 10 case.
+- date: Dec 25, 2026
+  title: CVERC publishes captured NemesIIS worm indicators
+  body: The Chinese response centre reports self-propagation against exposed vulnerable IIS hosts, recurring scheduled tasks and HTTP/FTP payload retrieval. Its sample and indicator attachment add hunting evidence, not a new global victim or loss total.
 checklist:
 - title: Investigate exposed IIS hosts before returning them to service
   hint: Follow NCSC-NL’s decision tree and linked hunting guide. Identify systems exposed before the patches took effect, including direct-origin access, and treat exposed unpatched hosts as suspected compromises. Preserve available memory and logs from at least December 8; correlate IIS, WAF, proxy, endpoint, firewall and directory evidence. Check for unexpected configuration or application-pool changes, persistence, anomalous outbound traffic and access to key stores. An indicator match needs corroboration, and clean logs alone do not rule out memory-only activity. Isolate suspected hosts, investigate connected systems, and follow the existing patch, full restart, credential replacement and trusted recovery steps before reconnecting.
@@ -140,6 +143,8 @@ checklist:
   hint: Trend Micro reset the affected portal passwords. If you reused that password elsewhere, change it on each service. Watch for emails impersonating Trend Micro. Reach the Japan Partner Portal from a known bookmark, select the partner program and portal category, then the general partner program subcategory to contact support.
 - title: Check the indicators from JPCERT/CC’s Japanese cases
   hint: Correlate IIS, endpoint, network and database evidence with connections involving 95.214.181[.]14 or 103.213.248[.]178 and unexpected numeric-named .aspx files in IIS content directories. Review credential use, access to network storage and database backups, and anomalous outbound transfers. Preserve evidence before remediation. A match alone is insufficient and absence of a match does not clear the host.
+- title: Hunt the CVERC worm and recurring tasks
+  hint: 'Review Task Scheduler definitions and execution history for WinDefUpd, WinDefUpdBoot, .NET Framework NGEN v3.5.30729.5420 and MicrosoftEdgeUpdateTaskMachineCore, recurring every 30 minutes or one hour; correlate outbound TCP 80/443 scanning and HTTP/FTP downloads with endpoint evidence. Domains: i.jiancai008[.]com, ftp.jiancai008[.]com, i.zhzy999[.]net, x.trustx[.]cc, x.tustx[.]cc. URL paths: /sys/cba.txt, /sys/abc.txt, /iispost.php. Files: iis.exe, sihosts.exe, dllhost.exe, iisadmin.exe.exe. Paths: %TEMP%\iis.exe, %PUBLIC%\iis.exe, %PUBLIC%\Music\upd\dllhost.exe, %WINDIR%\Fonts\iisadmin.exe.exe, %TEMP%\MicrosoftEdgeUpdate\iisadmin.exe.exe. MD5: 30e636d528db7ee819b965beb69abee1, 02275371e8403e24b85e649e7539f46e, d9cde4d1c2ecfcbcddba3d89990ff5f3, 9995b7fb1adbe6be3a6447393df5b733, 61c2f22fc4e39d3a80c7b7a0b747ce20, 0376a28fdb56621cfc2220eaf9e2c26d, 4d4931c8e685ba04ce269fda31245bd3, 99a5ef47b664cf1d7cb64726aacdb11b, af51c466dd0943d52dbbedb2866b06ac. Figure 1 additionally identifies sample SHA-256 3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647. The attachment contains more than ten indicators; use its complete list and Figure 1 for additional sample fingerprints. Names, domains or hash matches alone do not prove compromise. Preserve evidence, isolate infected hosts and follow the existing patch, restart, secret/session replacement and trusted recovery steps; removing tasks alone is insufficient.'
 sources:
 - name: Searchlight initial NemesIIS disclosure
   url: https://www.slcyber.io/research/nemesiis
@@ -249,7 +254,15 @@ sources:
   url: https://blogs.jpcert.or.jp/en/2026/12/ai_using_nemesiis.html
   primary: true
   says: Reports observed compromises in Japan, data theft in one investigated case and two network indicators. The target inventories are distinct from the confirmed attack counts.
-updated: '2026-12-22'
+- name: CVERC December 25 NemesIIS worm warning
+  url: https://www.cverc.org.cn/head/zhaiyao/news20261225-NemesIIS.htm
+  primary: true
+  says: Captured self-propagating malware, recurring task names, scanning and payload retrieval; no victim or loss total. Original figures read directly; attachment decoded as GB18030.
+- name: CVERC complete worm indicator attachment
+  url: https://www.cverc.org.cn/head/zhaiyao/NemesIIS/iocs.txt
+  primary: true
+  says: Four filenames, five file paths, nine 32-hex file hashes, five domains and three URL path patterns. Figure 1 labels the first hash MD5 and supplies additional sample fingerprints.
+updated: '2026-12-26'
 ---
 
 These are two distinct platform vulnerabilities in the December 8 Microsoft release, grouped under CERT-EU advisory 2026-024. **NemesIIS** is a pre-authentication code-execution chain in IIS and ASP.NET on .NET Framework. It can use ASPX files already present on Windows, so the absence of a custom ASP.NET application is not a safe boundary. ASP.NET must be enabled; this does not mean every Windows installation is exposed. **ASP.NET Core and .NET 5+ are outside that flaw.**
@@ -347,3 +360,5 @@ Luxembourg’s government confirmed on December 15 that NemesIIS was used on Dec
 CISA added **CVE-2026-145705** to KEV the same day, confirming in-the-wild exploitation. The U.S. federal civilian agency remediation deadline is **December 19**, the forensic triage flag is No and ransomware use is Unknown. Microsoft’s advisory API still shows Exploited No with a December 8 revision date. The two sources differ on exploitation status. The KEV entry does not change Microsoft’s affected-product or update mappings. It does not identify a victim or remove the need to investigate systems exposed before patching.
 
 **December 22 JPCERT/CC report.** JPCERT/CC found evidence of successful attacks against three systems in one recovered target inventory of 10,000 addresses and two in another inventory covering at least 145 systems. These are observations from separate investigations and do not establish a combined victim count. The affected servers had unexpected numeric-named ASPX files. In a December 10 case, the response team reports network credential theft and database data exfiltration within a period of less than five hours from reconnaissance to the end of the attack. It found automated tooling on an attacker server and could not establish whether every recovered file had been used. The report concerns CVE-2026-142748. It does not revise the separate HTTP.sys or December 10 IIS fixes.
+
+**December 25 CVERC follow-up.** The response centre reports captured malware that propagates through NemesIIS, scans exposed vulnerable Windows/IIS servers and retrieves further payloads over HTTP or FTP. Recurring tasks distinguish this observation from the previously reported one-shot ransomware launcher. The notice supplies no confirmed victim count, loss total or attribution tying these samples to NCSC-NL’s Autohunt. We retain L4 for confirmed exploitation with unquantified propagation; this does not establish exploitation of the separate HTTP.sys flaw. The new hunting item supplements the existing remediation and complete vendor patch mappings.
