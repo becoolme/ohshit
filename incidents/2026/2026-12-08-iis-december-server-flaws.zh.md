@@ -128,7 +128,7 @@ checklist:
 - title: 核查 JPCERT/CC 在日本事件中公开的指标
   hint: 将 IIS、终端、网络及数据库证据与涉及 95.214.181[.]14 或 103.213.248[.]178 的连接、IIS 内容目录中异常的纯数字文件名 .aspx 文件关联分析。排查凭据使用、网络存储和数据库备份访问、异常外传。修复前保全证据。单一命中不足以证明入侵，未命中也不能排除。
 - title: 排查 CVERC 蠕虫及周期性任务
-  hint: '检查任务计划程序的定义和执行历史，关注 WinDefUpd、WinDefUpdBoot、.NET Framework NGEN v3.5.30729.5420、MicrosoftEdgeUpdateTaskMachineCore，以及每 30 分钟或每小时执行的情况；将对外 TCP 80/443 扫描、HTTP/FTP 下载与终端证据关联。域名： i.jiancai008[.]com, ftp.jiancai008[.]com, i.zhzy999[.]net, x.trustx[.]cc, x.tustx[.]cc. URL 路径： /sys/cba.txt, /sys/abc.txt, /iispost.php. 文件名： iis.exe, sihosts.exe, dllhost.exe, iisadmin.exe.exe. 文件路径： %TEMP%\iis.exe, %PUBLIC%\iis.exe, %PUBLIC%\Music\upd\dllhost.exe, %WINDIR%\Fonts\iisadmin.exe.exe, %TEMP%\MicrosoftEdgeUpdate\iisadmin.exe.exe. MD5: 30e636d528db7ee819b965beb69abee1, 02275371e8403e24b85e649e7539f46e, d9cde4d1c2ecfcbcddba3d89990ff5f3, 9995b7fb1adbe6be3a6447393df5b733, 61c2f22fc4e39d3a80c7b7a0b747ce20, 0376a28fdb56621cfc2220eaf9e2c26d, 4d4931c8e685ba04ce269fda31245bd3, 99a5ef47b664cf1d7cb64726aacdb11b, af51c466dd0943d52dbbedb2866b06ac. 图 1 另列出样本 SHA-256 3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647。附件包含超过十项指标；其他样本指纹请查阅完整附件和图 1。仅匹配名称、域名或哈希不能证明入侵。保全证据、隔离感染主机，并遵循现有补丁、完整重启、密钥与会话更换及可信恢复步骤；只删除任务并不足够。'
+  hint: '检查任务计划程序的定义和执行历史，关注 WinDefUpd、WinDefUpdBoot、.NET Framework NGEN v3.5.30729.5420、MicrosoftEdgeUpdateTaskMachineCore，以及每 30 分钟或每小时执行的情况；将对外 TCP 80/443 扫描、HTTP/FTP 下载与终端证据关联。域名： i.jiancai008[.]com, ftp.jiancai008[.]com, i.zhzy999[.]net, x.trustx[.]cc, x.tustx[.]cc. URL 路径： /sys/cba.txt, /sys/abc.txt, /iispost.php. 文件名： iis.exe, sihosts.exe, dllhost.exe, iisadmin.exe.exe. 文件路径： %TEMP%\iis.exe, %PUBLIC%\iis.exe, %PUBLIC%\Music\upd\dllhost.exe, %WINDIR%\Fonts\iisadmin.exe.exe, %TEMP%\MicrosoftEdgeUpdate\iisadmin.exe.exe. 文件哈希（32 位十六进制；图 1 确认首项为 MD5）：30e636d528db7ee819b965beb69abee1, 02275371e8403e24b85e649e7539f46e, d9cde4d1c2ecfcbcddba3d89990ff5f3, 9995b7fb1adbe6be3a6447393df5b733, 61c2f22fc4e39d3a80c7b7a0b747ce20, 0376a28fdb56621cfc2220eaf9e2c26d, 4d4931c8e685ba04ce269fda31245bd3, 99a5ef47b664cf1d7cb64726aacdb11b, af51c466dd0943d52dbbedb2866b06ac. 图 1 另列出样本 SHA-256 3915ffe2f8f9bf922b3c2932bc36567d3502eb3d4ea39c6227ebb178715e5647。附件包含超过十项指标；其他样本指纹请查阅完整附件和图 1。仅匹配名称、域名或哈希不能证明入侵。保全证据、隔离感染主机，并遵循现有补丁、完整重启、密钥与会话更换及可信恢复步骤；只删除任务并不足够。'
 sources:
 - name: Searchlight 初次 NemesIIS 披露
   says: 12 月 8 日披露：启用 ASP.NET 的默认 IIS 无需自定义应用即可被利用，影响 Server 2012–2025，12 月 2 日联合报告并暂缓技术细节。
@@ -185,7 +185,7 @@ sources:
 - name: JPCERT/CC 12 月 22 日 NemesIIS 事件观察
   says: 报告日本的实际入侵、一起事件中的数据外传及两项网络指标，并区分目标清单和确认的攻击数。
 - name: CVERC 12 月 25 日 NemesIIS 蠕虫预警
-  says: 捕获自传播恶意程序，公布周期性任务名称、扫描及载荷下载特征；未提供受害者或损失总数。已直接阅读原始图片，附件按 GB18030 解码。
+  says: 捕获自传播恶意程序，公布周期性任务名称、扫描及载荷下载特征；未提供受害者或损失总数。原始图片另提供样本指纹。
 - name: CVERC 蠕虫完整指标附件
   says: 列出四个文件名、五个文件路径、九个 32 位十六进制文件哈希、五个域名和三个 URL 路径模式。图 1 将首个哈希标为 MD5，并提供其他样本指纹。
 ---
