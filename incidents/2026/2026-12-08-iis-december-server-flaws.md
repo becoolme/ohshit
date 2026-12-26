@@ -92,7 +92,7 @@ timeline:
   body: Etherscan says the affected web servers have been secured with patches, credential and key rotation, hardening and expanded monitoring. It reports no further sign of attacker activity as of December 14. The file review remains open.
 - date: Dec 16, 2026
   title: CISA adds CVE-2026-145705 to KEV
-  body: The iis2bleed entry has a December 19 federal remediation deadline, a forensic triage flag of No and unknown ransomware use. Microsoft’s December 16 revision also confirms exploitation, although its top-level API flag remains No.
+  body: The iis2bleed entry has a December 19 U.S. federal remediation deadline, a forensic triage flag of No and unknown ransomware use. Microsoft’s December 16 revision also confirms exploitation, although its top-level API flag remains No.
 - date: Dec 17, 2026
   title: Trend Micro clarifies the affected portal cohort
   body: Its revised notice identifies some registered users of the business Partner Portal as the affected group. It gives no total number of affected registrants.
