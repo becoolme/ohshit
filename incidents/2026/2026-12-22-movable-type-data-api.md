@@ -3,29 +3,29 @@ title: "Movable Type RCE and Data API flaws are both under attack"
 updated: 2026-12-26
 level: 4
 date: 2026-12-22
-tags: [Movable Type, Six Apart, CMS, Data API, exploitation]
-summary: "Six Apart now confirms exploitation of CVE-2026-139968 RCE as well as CVE-2026-144980 Data API disclosure. The December 22 update also fixes two other flaws. Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9, or use the matching Premium fix. Six Apart says Cloud Edition is patched."
-splash: "Unpatched Movable Type/Premium (Advanced/AMI and affected EOL builds included); the RCE and Data API flaws need no login."
-wipe: "Apply the matching release now. If delayed, disable the Data API and restrict access to both CGI entry points. Review access logs."
+tags: [Movable Type, Six Apart, PowerCMS, Data API, exploitation]
+summary: "Six Apart confirms CVE-2026-139968 RCE and CVE-2026-144980 attacks. Upgrade Movable Type to 9.3.3, 9.0.13 or 8.8.9, or matching Premium fixes; Six Apart says its Cloud Edition is patched. PowerCMS has three related flaws, excludes this RCE, and has no announced fixed build."
+splash: "Unpatched Movable Type/Premium (Advanced/AMI/EOL) and affected PowerCMS; MT RCE/Data API need no login; PowerCMS SQL needs login."
+wipe: "Update Movable Type/Premium; restrict both CGI entry points if delayed. PowerCMS: restrict admin access and disable or restrict Data API."
 inTheWild: 'yes'
 inTheWildNote: "Six Apart confirms CVE-2026-139968 and CVE-2026-144980 attacks; others unconfirmed."
 cves:
   - id: CVE-2026-139968
     score: 9.8
     name: Listing framework code execution
-    description: "A remote unauthenticated attacker may execute arbitrary Perl code. JVN gives a CVSS 3.0 score of 9.8."
+    description: "A remote unauthenticated attacker may execute arbitrary Perl code in Movable Type (JVN CVSS 3.0: 9.8). PowerCMS says this RCE does not affect its product."
   - id: CVE-2026-144980
     score: 7.5
     name: Data API information disclosure
-    description: "A remote unauthenticated attacker may read hidden information. JVN gives a CVSS 3.0 score of 7.5."
+    description: "A remote unauthenticated attacker may read hidden information in Movable Type (JVN CVSS 3.0: 7.5). PowerCMS also confirms Data API impact."
   - id: CVE-2026-150519
     score: 5.3
     name: Password reset email content manipulation
-    description: "A remote unauthenticated attacker may tamper with password reset email content. JVN gives a CVSS 3.0 score of 5.3."
+    description: "A remote unauthenticated attacker may tamper with password reset email content in Movable Type (JVN CVSS 3.0: 5.3). PowerCMS also confirms Data API impact."
   - id: CVE-2026-154040
     score: 7.3
     name: Content field listing SQL injection
-    description: "A remote unauthenticated attacker may execute arbitrary SQL. JVN gives a CVSS 3.0 score of 7.3."
+    description: "A remote unauthenticated attacker may execute arbitrary SQL in Movable Type (JVN CVSS 3.0: 7.3). PowerCMS confirms its corresponding admin-screen issue requires login."
 fixed:
   - { product: Movable Type 9.3.x, version: 9.3.3 }
   - { product: Movable Type 9.0.x, version: 9.0.13 }
@@ -33,6 +33,8 @@ fixed:
   - { product: Movable Type Premium 9.3.x, version: 9.3.3 }
   - { product: Movable Type Premium 9.0.x, version: 9.0.13 }
   - { product: Movable Type Premium 2.x, version: '2.21' }
+  - { product: PowerCMS 7.2 / 6.84 / 5.44 and earlier including EOL, version: pending, status: Vendor plans a future fixed release; no date announced }
+  - { product: PowerCMS Cloud, version: planned suspension, status: Data API stop planned; completion and resumption not announced }
 timeline:
   - date: Dec 22, 2026
     title: "Six Apart ships fixes and confirms attacks against the information disclosure flaw"
@@ -43,8 +45,11 @@ timeline:
   - date: Dec 24, 2026
     title: Vendor also confirms attacks exploiting the listing-framework RCE
     body: "Six Apart adds CVE-2026-139968 exploitation confirmation. Fixes remain the same December 22 builds; no confirmed attacks on the other two flaws are stated."
+  - date: Dec 24, 2026
+    title: PowerCMS confirms three related flaws and temporary controls
+    body: "Alfasado excludes CVE-2026-139968 RCE, confirms three other CVEs, plans a later fix and a cloud Data API suspension. Neither fixed-release timing nor completed suspension is stated."
 checklist:
-  - title: "Apply the fixed release for your edition"
+  - title: "Apply the fixed Movable Type or Premium release"
     hint: "Identify the installed product and series in your deployment inventory. Back up the database. For the software edition, Six Apart strongly recommends installing in a separate directory instead of overwriting the current install. Follow the vendor’s AMI update manual for existing instances. Migrate unsupported systems to a fixed release or isolate them until you can."
   - title: "Restrict access while an update is pending"
     hint: "Disable the Data API in the administration settings and restrict access to mt.cgi and mt-data-api.cgi at the server or network boundary. Authenticated system administrators retain Data API access even when it is disabled. Verify the restrictions from an untrusted network and apply the fix as soon as possible."
@@ -52,6 +57,8 @@ checklist:
     hint: "For software and AMI editions, preserve web and application logs and review suspicious requests to mt-data-api.cgi and mt.cgi, the two entry points the vendor says to restrict. Correlate requests with application activity and host evidence, including unexpected processes, files, accounts or exposed credentials; do not assume disabling the Data API alone contains the RCE. One request alone is insufficient to establish compromise. Managed cloud customers should check for an official notice from Six Apart and verify it through their usual support channel."
   - title: Check the KEV response and preserve investigation evidence
     hint: "CISA added CVE-2026-144980 on December 23 and records December 26, 2026 as the catalog due date. The catalog does not flag triage for this Data API entry, but that is not a clean-host finding and does not cover the separately confirmed RCE. Preserve logs and investigate suspicious activity while applying the complete update. Covered federal agencies should use the linked BOD 26-04 guidance to determine risk/exposure-based obligations; the catalog date is not a universal deadline for every reader."
+  - title: Apply PowerCMS-specific interim controls
+    hint: "For PowerCMS 7.2, 6.84, 5.44 and earlier including EOL, restrict the admin screen to trusted sources using IP restrictions or HTTP authentication. Restrict mt-data-api.cgi similarly if it must remain in use; consider disabling it until the vendor fix. For CGI/FastCGI, delete the API script or remove execution permission so it cannot run; if DataAPIScript renamed it, act on that filename. For PSGI, add RestrictedPSGIApp data_api to mt-config.cgi without removing existing app restrictions, then restart the PSGI application server. PowerCMS Cloud plans an all-environment API stop that may interrupt integrations; verify the actual provider notice and later resumption. Movable Type version numbers are not PowerCMS fixes; no PowerCMS exploitation is independently confirmed here."
 sources:
   - name: "Six Apart Japanese security update"
     url: https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html
@@ -63,7 +70,7 @@ sources:
     primary: true
   - name: "JVN coordinated advisory"
     url: https://jvn.jp/en/jp/JVN87281170/
-    says: "Lists all four CVEs, unauthenticated impact, CVSS ratings and fixed edition versions."
+    says: "Lists the four Movable Type CVEs, unauthenticated impact, CVSS ratings and fixed Movable Type/Premium versions."
     primary: true
   - name: CISA original Known Exploited Vulnerabilities catalog
     url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
@@ -73,10 +80,16 @@ sources:
     url: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk
     primary: true
     says: "Agency triage guidance: scope, preserve evidence before changes when feasible, patch, contain, analyze and escalate. Its step target times are recommendations, not separate mandatory deadlines."
+  - name: Alfasado December 24 PowerCMS impact and mitigation notice
+    url: https://www.powercms.jp/news/jvn87281170_powercms.html
+    primary: true
+    says: "PowerCMS scope, RCE exclusion, authenticated SQL prerequisite, CGI/FastCGI/PSGI controls, pending fix and planned cloud API stop. Does not independently confirm PowerCMS attacks."
 ---
 
 Six Apart says it observed attacks exploiting **CVE-2026-144980**, which can expose hidden information through the Data API without authentication. On December 24, Six Apart also confirmed attacks exploiting **CVE-2026-139968**, the listing-framework Perl code execution flaw. The vendor has not published a victim total or what information attackers obtained. The same releases fix all four issues; attacks on CVE-2026-150519 and CVE-2026-154040 remain unconfirmed in the notice.
 
-Affected software branches run through **9.3.2**, **9.0.12** and **8.8.8**, and Premium branches through **9.3.2**, **9.0.12** and **2.20**. Advanced variants are included. Six Apart also identifies affected end-of-life branches dating back to Movable Type 5.1 and older Premium 1.x and 2.x releases. It reports that the December 22 Cloud Edition maintenance applied the fixes even where automatic updates were disabled. The vendor said it would publish new images to AWS Marketplace when ready. For existing instances follow its [AMI upgrade guide](https://www.movabletype.jp/documentation/mt9/installation/aws/update/).
+Affected software branches run through **9.3.2**, **9.0.12** and **8.8.8**, and Premium branches through **9.3.2**, **9.0.12** and **2.20**. Advanced variants are included. Six Apart also identifies affected end-of-life branches dating back to Movable Type 5.1 and older Premium 1.x and 2.x releases. It reports that the December 22 Cloud Edition maintenance applied the fixes even where automatic updates were disabled. The vendor said it would publish new images to AWS Marketplace when ready. For existing instances follow its [AMI upgrade guide](https://www.movabletype.jp/documentation/mt9/installation/aws/update/). Six Apart says the separate MovableType.net SaaS product is unaffected.
 
 This batch is separate from the December 1 [installation wizard vulnerability](/incidents/movable-type-install-wizard/). Removing the wizard addresses that earlier issue. The December 22 update and containment steps address the new Data API and listing framework flaws.
+
+**PowerCMS:** Alfasado confirms CVE-2026-154040, CVE-2026-144980 and CVE-2026-150519 affect its product, but excludes the RCE. Its SQL issue requires admin-screen login; the Data API issues have their own exposure. A fix is planned for a later release without a date. The announced cloud API suspension is a plan, not evidence it has happened. Do not apply Six Apart’s fixed version numbers or exploitation confirmation to PowerCMS.
