@@ -6,7 +6,7 @@ wipe: Review vendor notices and exposed data. Revoke and rotate credentials incl
 inTheWildNote: Fireworks and Notion confirmed unauthorized access to affected customer data.
 level: 4
 date: '2026-11-09'
-updated: 2026-12-02
+updated: '2026-12-26'
 tags:
 - AI
 - SaaS
@@ -58,6 +58,9 @@ timeline:
 - date: Dec 1, 2026
   title: Takuma confirms a downstream Notion AI data leak
   body: Some October 5–24 inputs and answers contained information about 41 business contacts and others, and 56 employees of Takuma or its group companies. Scope review continues; no secondary misuse is confirmed. It reports to the privacy regulator and plans individual notices where it knows contact details.
+- date: Dec 23, 2026
+  title: COVER identifies 784 potentially exposed personal-information entries
+  body: Its October 5–24 Notion AI business text contained 772 entries about company-related people or business partners and 12 about customers. Individual notices start where contact details are known; the company has reported to the privacy regulator. No secondary harm or intrusion into COVER-related services is confirmed.
 checklist:
 - title: Review the data named in Fireworks notices
   hint: Use your incident notice or the contact listed on the security bulletin. Identify affected datasets, model material, metadata or billing records. Revoke and rotate exposed secrets at their issuers and review associated activity.
@@ -75,6 +78,8 @@ checklist:
   hint: Use Eole’s official November 20 notice at https://www.eole.co.jp/news/release/2026/news_post908/ and your established company contact to confirm unexpected messages. Eole says it notified all affected parties by November 18. Its own review excludes authentication credentials and card data; that exclusion does not apply to other Notion workspaces, so retain the transcript review and issuer-side credential checks above.
 - title: Verify Takuma notices through its official contact
   hint: Takuma’s December 1 PDF lists its Corporate Services / General Affairs contact at 06-6483-2609, weekdays 09:00–17:00 excluding weekends and public holidays. Verify unexpected messages independently through that notice or your established company contact. The company plans individual notices to affected people whose contact details it knows; this does not confirm all notices are complete. Avoid unexpected email/SMS links or attachments and do not enter passwords through them. For any credentials found in your own affected chats, retain the issuer-side revocation and usage checks above; Takuma’s notice does not establish a credential leak.
+- title: Verify COVER notices and review the affected text
+  hint: COVER says individual notices begin December23 from @cover-corp.com where contact details are known. Independently verify unexpected messages through https://cover-corp.com/contact; a sender domain alone is not authentication. If contact details cannot be identified, the public notice may substitute for individual contact. Do not open unsolicited links or share passwords or verification codes. Review your own affected transcripts and revoke exposed credentials at their issuers; COVER does not confirm a credential leak or completed notification to everyone.
 sources:
 - name: LayerX downstream notice
   url: https://layerx.co.jp/news/202611161636/
@@ -132,6 +137,10 @@ sources:
   url: https://www.takuma.co.jp/news/2026/pdf/20261201.pdf
   says: Confirms leakage of some October5–24 Notion AI inputs and answers, 41 business contacts and others plus 56 company/group employees, variable personal-information fields, ongoing scope review, regulator reporting and planned individual notices where contact details are known. No secondary misuse confirmed.
   primary: true
+- name: COVER December 23 original downstream notice
+  url: https://cover-corp.com/news/detail/c2026122301
+  primary: true
+  says: Identifies 784 personal-information entries in October5–24 Notion AI business text (772 company-related/business-partner, 12 customer), variable fields, reported privacy-regulator notification and individual contacts beginning where details are known. Actual leakage remains possible; no secondary harm or intrusion into COVER-related services confirmed.
 ---
 
 Fireworks says an October 23 incident at its R&D cloud host enabled access to its development machines on October 24. Its investigation found affected resource metadata and billing details, including addresses, payment history, balances and credit usage. Fireworks says payment card numbers were outside scope. It temporarily disabled self-serve dataset uploads and downloads for Batch Inference and dataset-based training. It reports no detected impact to Inference, Training SDK or Nexus in its investigation to date.
@@ -167,3 +176,7 @@ Takuma’s **December 1** notice confirms that some conversations between its em
 Takuma says it has reported to Japan’s Personal Information Protection Commission and will individually contact affected people whose contact details it knows. It continues investigating scope and has not confirmed secondary misuse. That is a notification plan with a contact-information limit, not proof that all affected people were reached or that the wider investigation has finished. Its confirmed leakage should also be distinguished from customers that reported only possible exposure.
 
 LRM’s **November 18** update says its individual email notices to customers represented in personal-information records were completed **November 12**, with telephone contact where needed. It also relays Notion’s assessment, completed by November 12, of a claim that a large dataset containing Notion data was being sold: the public material, including posted samples, did not match Notion’s systems and provided no evidence of compromise of its customer data. That assessment concerns the separate sale claim; it does not negate the affected Insights transcripts described in Notion’s incident notice. LRM continues reviewing its records and possible disclosure, so completed notification does not establish final scope or completed investigation.
+
+COVER’s **December 23** downstream notice identifies **784 personal-information entries** in business text handled through Notion AI during **October 5–24**: **772** about people related to the company or its business partners, and **12** about customers. Depending on the entry, the text contains some or all of a name, email address, company information or affiliation, and content. These are potentially exposed information entries, not 784 confirmed unique victims or proof that every entry was stolen. They must not be added to other customers’ counts to produce an incident-wide total. COVER says the material was business input/output text rather than a structured contact database; comparing it with sensitive internal records through a limited review team delayed identification and disclosure.
+
+COVER reports to Japan’s Personal Information Protection Commission and starts individual notices on December23 for people whose contact details it can verify. It will keep trying to identify other contacts; the public notice substitutes where that is difficult. This is not completed notification to everyone. COVER reports no secondary harm and no confirmed unauthorized access to its related services at publication. It relays Notion’s disconnection and data deletion at Fireworks; that does not recover copied data or close the wider investigation. Its notice does not confirm theft of credentials, and the existing workspace-specific transcript and issuer-side secret checks still apply.
