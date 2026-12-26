@@ -25,7 +25,7 @@ timeline:
   body: 12 月 26 日的跟踪页列出六个当前 RTCGnaw 合约，Polygon 行最后变更于 12 月 22 日。这与十一月 16 个合约的历史快照不同，不能据此认为旧目标安全。
 - date: 2026年12月24日
   title: 五个 Electrolux 澳洲商店被发现内联 RTCGnaw 加载器
-  body: Ohey 报告五个品牌商店及另外四个商店包含 clarityws.org 加载器，使用 WebSocket 及伪装成分析脚本的 HTTP 回退。这属于已跟踪的同一家族，不另建重复事件。
+  body: Ohey 报告五个品牌商店及另外四个商店包含 clarityws.org 加载器，使用 WebSocket 及伪装成分析脚本的 HTTP 回退。
 - date: 2026年12月25日
   title: Electrolux 商店清理后，其他站点仍有 RTCGnaw 加载器
   body: Ohey 报告五个商店于 06:29 UTC 进入维护，13:16 UTC 前全部恢复且已清理。扩展快照统计七个控制端关联的 23 个站点仍携带该家族代码，包括控制端不可用但标签仍在的情况；不等于 23 次已验证盗卡会话。
@@ -40,7 +40,7 @@ checklist:
 - title: 恢复可信结账并处置用户暴露
   hint: 用可信代码重建，移除注入资源，调查入口及异常账户，轮换相关管理及部署凭据，核验外发请求后再开放。遵循支付服务商的事件指引。若在确认受影响的结账页输入过银行卡资料，请通过可信渠道联系发卡行。
 - title: 排查支付流量中的 RTCGnaw
-  hint: 查阅 Ohey 公布的完整浏览器指标和全部 16 个跟踪合约。网络指标包括 systmshield[.]com · threatblck[.]com · defendsstm[.]com · guardsstm[.]com · contentprotectiongate[.]com · cdn[.]api-middle-connect[.]com/metrics · tawoauth[.]com/chat · scomper[.]store/sslsocket · mouseflow[.]nexus/connection · woocompay[.]com/assets · wpguarding[.]com/system · api[.]cloudservicecon[.]com · cloud[.]protectionflare[.]com · 185[.]141[.]27[.]56:3479 · 103[.]141[.]13[.]26:3479 · app[.]dinkfoundry[.]com · authwic[.]com（历史） · blanautch[.]com（历史）。检查已部署 JavaScript 中的 0xe2179b8e、0xd62aa7b8、__S_INITED 和 __OWE_EARLY，并检查结账流量中的 WebRTC 数据通道及带 p 和 t 的图片请求，再结合报告列出的脚本特征和支付日志核对。信标载荷按敏感数据处理，确认失陷前需有其他证据印证。在已部署脚本中检查由 Blob 启动的 Worker 是否接收 nodes、contractAddress 和 functionSelector。检查 /api/bundle/ WebSocket 请求及发往 /api/events 的信标。 其中 16 个合约指十一月历史快照，当前清单见下方新增排查项。
+  hint: 查阅 Ohey 公布的完整浏览器指标和全部 16 个跟踪合约。网络指标包括 systmshield[.]com · threatblck[.]com · defendsstm[.]com · guardsstm[.]com · contentprotectiongate[.]com · cdn[.]api-middle-connect[.]com/metrics · tawoauth[.]com/chat · scomper[.]store/sslsocket · mouseflow[.]nexus/connection · woocompay[.]com/assets · wpguarding[.]com/system · api[.]cloudservicecon[.]com · cloud[.]protectionflare[.]com · 185[.]141[.]27[.]56:3479 · 103[.]141[.]13[.]26:3479 · app[.]dinkfoundry[.]com · authwic[.]com（历史） · blanautch[.]com（历史）。检查已部署 JavaScript 中的 0xe2179b8e、0xd62aa7b8、__S_INITED 和 __OWE_EARLY，并检查结账流量中的 WebRTC 数据通道及带 p 和 t 的图片请求，再结合报告列出的脚本特征和支付日志核对。信标载荷按敏感数据处理，确认失陷前需有其他证据印证。在已部署脚本中检查由 Blob 启动的 Worker 是否接收 nodes、contractAddress 和 functionSelector。检查 /api/bundle/ WebSocket 请求及发往 /api/events 的信标。 其中 16 个合约指十一月历史快照，当前清单见下方新增排查项。 同时检查 ak_bmsc_login、__ow、revslider6620n/rbtools.min.js、/media/cache/2026-10-29/pixel.gif、bdGo、bdGo2 和每月生成的 trn.<generated>.xyz 中继；检查 /gtag/js 参数 cd、_p、id，以及 GTM 自定义 HTML 标签中的 setup:passive 或 webrtc-datachannel。ss5(...) 包装及完整模式清单见家族页面。仅出现合法 Akamai Cookie 或共享 RPC 服务不能证明入侵。
 - title: 排查七个混合加载器控制端及回退路径
   hint: Ohey 的 12 月 25 日表列出七个控制端主机和十余项指标。将下列精确主机／路径与部署脚本及结账流量关联：clarityws[.]org (/meta?source=<path>, /meta/c<8>, /meta/tag/5a7313cdbf); rum-metrics[.]com (/shared, /shared/c<8>, /shared/cvzibwpa5); tawoauth[.]com (/chat/c<8>, /chat/tag/c6aa1d46fe, /chat/gtag/js); pogchatauth[.]com (/join, /join/tr); ssl.guardhub[.]info (/storage/c...); imgindexer[.]com; wiciauth[.]com (/i18n/pixel/events.js?sdkid=). 检查 window.__hybridWs、_clar_ng、_gtag_ng、_fbq_ng、_ttq_ng；关注指向非原厂主机的 GA4 /gtag/js?id=、Meta /tr?id=、Clarity /tag/ 请求，以及方括号属性访问、倒序字符码数组、缓存的 Beaver Builder 795570-layout.js。Electrolux HTML 与解码后加载器的 SHA-256 分别为 9c759ec23c44c05346f86870a1827ea86400fc76b3b1cd3870d8bbcf15da4555; 528cc98b21eaa91485f361ff7156891bfd6c02fe07ed001771f502989af88a16。完整内容见圣诞报告的 RTCGnaw 表和哈希章节；不要把其他家族指标或 Google／Meta／Microsoft／TikTok 的合法主机视为恶意。单一命中不能证明入侵。控制端不可达或首页响应为空不能排除已安装加载器；在隔离测试环境以退出登录的访客身份和合成资料检查结账流程。
 - title: 将当前合约目标纳入历史排查
@@ -67,7 +67,7 @@ Ohey 截至 11 月 12 日观测到自 9 月 4 日起共有 26 个站点提供 RT
 
 **11 月 15 日更新。** Ohey 的滚动观测从 16 个增至 17 个站点，累计仍为 26 个。该数字表示研究人员发现了脚本，未统计被窃卡片或确认损失。研究人员还在一个 PrestaShop 站点发现了两阶段加载器。脚本启动一个 Blob Worker 读取 BNB Smart Chain 测试网合约，再从 Sepolia 获取下一阶段代码。Ohey 将该路由记录标注为 11 月 14 日。BNB Smart Chain 测试网合约 `0x3596a5d8fdd13763482de91a4ca74b7dbcbd98f9` 指向 Sepolia 合约 `0xf7baf5d244086fb305588f1de192e3ae7203e70c`，后者列出的目的地是 app[.]dinkfoundry[.]com。
 
-Ohey 11 月 16 日统计累计匹配到 27 个站点，其中 18 个出现在过去 30 天。Ohey 继续每日读取 16 份相关合约。匹配次数无法确定支付资料或损失数量。
+Ohey 11 月 16 日统计累计匹配到 27 个站点，其中 18 个出现在过去 30 天。在该十一月快照中，Ohey 每日读取 16 份相关合约。匹配次数无法确定支付资料或损失数量。
 
 **12 月 24–26 日 RTCGnaw 跟进。** Ohey 在 shop.electrolux.com.au、shop.westinghouse.com.au、shop.aegaustralia.com.au、shop.beefeaterbbq.com.au、shop.uniluxaccessories.com.au，以及 battlefoam.com、directpetsuppliesperth.com.au、westkiss.com、thelane.com 发现内联 WebSocket／HTTP 混合加载器。该家族也有合约加载版本，但此内联变体无需区块链请求。WebSocket 超时三秒后可回退到 HTTP，在页面中执行返回内容，因此只拦截 WebSocket 不能证明防护成功。类似分析脚本的路径和真实结账网址也不能证明卡输入框属于合法支付处理方。
 
