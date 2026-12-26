@@ -6,7 +6,7 @@ tags:
 - NHK Culture Center
 - data breach
 - Japan
-summary: NHK Culture Center now estimates 1,214,586 leaked records, about 1.18 million after invalid/duplicate removal. The December 21 report includes protected password data and asks users to change reused passwords elsewhere. Notification is scheduled through January 2027; the website remains suspended.
+summary: NHK Culture Center now estimates 1,214,586 leaked records, about 1.18 million after invalid/duplicate removal. The December 21 report includes protected password data and asks users to change reused passwords elsewhere. Email notices are planned through January 8; postal notices from mid-January 2027; the website remains suspended.
 splash: Website registrants and course applicants from the January 2020 term onward, including former participants; fields differ by person.
 wipe: Change reused passwords elsewhere; verify individual notices through the dedicated contact. Use established classroom channels while the site is suspended.
 inTheWild: 'yes'
