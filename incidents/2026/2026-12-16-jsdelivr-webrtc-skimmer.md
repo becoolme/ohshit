@@ -1,12 +1,12 @@
 ---
-title: Reflectiz finds disguised WebRTC payment skimmer loaders on eight websites
-summary: Reflectiz found loaders on eight sites. Report URI counted 11 loaders across nine GitHub accounts, 1,061,562 CDN requests in 30 days and 285 RenCommerce stores using a linked script. On December 20, Sansec revised its count to 220 and said RenCommerce's CDN still served the modified script. The number of cards stolen remains unknown.
+title: ChatSDK payment skimmers persist after CDN takedowns and move to new servers
+summary: Reflectiz found eight sites; Report URI counted 11 loaders, nine accounts and 1,061,562 CDN requests in 30 days. RenCommerce surveys count 220, 285 and 310 sites with differing scopes. ChatSDK re-armed and changed ports; RenCommerce’s script stayed altered December25 while its old server was dark. Stolen-card totals are unknown.
 splash: Sites with the injected references in shared templates or page headers, and visitors to affected payment flows.
 wipe: Preserve and remove unauthorized scripts, review shared templates and payment pages, and enforce script authorization.
 inTheWildNote: Reflectiz observed malicious loaders on eight live sites. Card theft remains unknown.
 level: 4
 date: '2026-12-16'
-updated: '2026-12-21'
+updated: '2026-12-26'
 tags:
 - skimming
 - WebRTC
@@ -34,6 +34,15 @@ timeline:
 - date: Dec 20, 2026
   title: Sansec expands its count and confirms continued delivery
   body: Sansec identifies 220 stores loading the file on their own domains and reports the modified file is still available from RenCommerce's CDN.
+- date: Dec 23, 2026, 02:59–03:00 UTC
+  title: Alabama county files are armed again on a new port
+  body: Guardio observes the ChatSDK loader restored across 14 county S3 buckets after a December21 pause, now using 31.222.250[.]138 on UDP 45179. This bypasses a hunt restricted to the older fleet’s certificate or UDP40000.
+- date: Dec 24, 2026
+  title: Guardio and Ohey publish broader campaign follow-up
+  body: Guardio documents over 300 payment pages and 1,698,885 jsDelivr requests over November10–December18. Ohey maps 43 servers including three Wave5 peers and reports its separate December19 RenCommerce sweep counted 310 stores. These scopes overlap earlier reports and are not additive victim totals.
+- date: Dec 25, 2026
+  title: Repo removal and offline peers do not clear affected pages
+  body: Ohey finds RenCommerce’s modified jQuery still served while its hardcoded peer is unreachable; 31 of 40 legacy nodes answer on TCP8443. At 08:19 UTC maxjohnson953 empties three repos; the Guatemala bus site removes its tag. PR Ticket and Cheers Travel remain active end-to-end skimmers in Ohey’s checks.
 checklist:
 - title: Audit shared templates and payment pages
   hint: Compare retained HTML, headers, footers, script inventories and browser telemetry with trusted copies. Review the repository owner and exact file behind each approved CDN URL.
@@ -46,11 +55,13 @@ checklist:
 - title: Check the newer network indicators
   hint: Match possible UDP 40000 connections against the 11 published peers 187[.]52[.]42[.]16, 187[.]52[.]42[.]25, 187[.]52[.]42[.]27, 89[.]116[.]246[.]4, 89[.]116[.]246[.]100, 89[.]116[.]246[.]131, 89[.]116[.]246[.]178, 89[.]117[.]134[.]66, 50[.]115[.]46[.]54, 107[.]149[.]55[.]159, 89[.]116[.]171[.]109. Use the original indicator table for all 11 script origins and the hash. Pin and verify legitimate CDN assets and narrow script permissions. A match alone does not prove theft, and no match does not rule it out.
 - title: Check RenCommerce’s shared jQuery
-  hint: >-
-    Inspect the response for cdn[.]rencdn[.]com/assets/global/plugins/front/jquery.min.js. The malicious file, loader and skimmer have SHA-256 values e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038, d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0, ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2, respectively. The researchers' clean copy hashes to c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103.
-    Correlate 187[.]52[.]42[.]25 on UDP 40000, DTLS fingerprint 88:29:B6:45:B2:AF:A8:0B:F4:50:8F:DD:0E:9C:34:A7:2D:2C:EA:9A:EA:3A:2D:B9:16:08:2C:C9:41:2D:3E:98, object header x-amz-meta-rtk with value append-20261125, globals ChatSDK and window.__chatFormMessageTemplate, and the ctrl and chat data channels. The CDN is a legitimate host. A match alone does not establish card theft.
+  hint: Inspect the response for cdn[.]rencdn[.]com/assets/global/plugins/front/jquery.min.js. The malicious file, loader and skimmer have SHA-256 values e62495e1e7195c1dbcec684d15e62944d4986fb2d1d05e1523c3f723ec7f3038, d75cbe861f66224023c73af9d8173b02f554eee52b7979953869d99aa56c31d0, ead90362e3f9feb4fd6dbc186a2f7a4d79c84b63416b1140fba5a135c429ddd2, respectively. The researchers' clean copy hashes to c5aff4c33cfd63995781d8918e4c77753c1151bc3179efbd19f0ef0946d2a103. Correlate 187[.]52[.]42[.]25 on UDP 40000, DTLS fingerprint 88:29:B6:45:B2:AF:A8:0B:F4:50:8F:DD:0E:9C:34:A7:2D:2C:EA:9A:EA:3A:2D:B9:16:08:2C:C9:41:2D:3E:98, object header x-amz-meta-rtk with value append-20261125, globals ChatSDK and window.__chatFormMessageTemplate, and the ctrl and chat data channels. The CDN is a legitimate host. A match alone does not establish card theft.
 - title: Suspend affected card payments and contact your acquirer
   hint: Pause affected payments while the altered file is in use. Ask RenCommerce to confirm replacement and CDN cache clearing, then verify checkout. Contact your payment provider and investigate completed and abandoned checkouts since November 25.
+- title: Hunt the full expanded fleet and changing ports
+  hint: 'The follow-up has more than ten ChatSDK indicators: Ohey maps 40 legacy peers plus three Wave5 peers. Legacy IPs (historically UDP40000, management TCP8443): 187[.]52.42.25, 187[.]52.42.27, 107[.]149.55.159, 107[.]149.55.134, 89[.]117.172.130, 89[.]116.171.109, 89[.]117.134.66, 89[.]116.44.80, 89[.]116.44.81, 89[.]116.44.82, 89[.]116.171.223, 89[.]116.246.4, 89[.]116.246.100, 89[.]116.246.131, 89[.]116.246.132, 89[.]116.246.144, 89[.]116.246.161, 89[.]116.246.164, 89[.]116.246.176, 89[.]116.246.178, 89[.]117.172.15, 89[.]117.172.119, 187[.]52.42.14, 187[.]52.42.16, 187[.]52.42.17, 187[.]52.42.18, 187[.]52.42.20, 187[.]52.42.24, 187[.]52.42.26, 187[.]52.42.29, 80[.]78.19.173, 107[.]149.55.130, 107[.]149.55.136, 107[.]149.55.138, 107[.]149.55.160, 107[.]149.55.161, 107[.]149.55.162, 107[.]149.55.163, 50[.]115.46.54, 23[.]167.252.79. Wave5: 103.114.160[.]107:47254, 82.29.67[.]68:26001, 31.222.250[.]138:45179; the last is UDP45179 in Guardio’s county build. Do not rely on TCP8443, UDP40000 or CN=WebRTC node management alone. Preserve ChatSDK, a=ice-lite, hello2:, ctrl/chat and a=candidate evidence. A fingerprint-only host is not a confirmed victim deployment; offline peers and no matches do not clear stored injectors. See Guardio and both Ohey tables for all hashes, account/file mappings and dated status. A match alone does not prove card theft.'
+- title: Remove injectors as well as blocked delivery references
+  hint: 'Search templates, stored contact text, image event handlers, payment bundles and county S3 customforms/jquery-3.6.3.min.js or jquery-3.6.4.min.js. Hunt cdn.jsdelivr[.]net/gh/<account>/ including maxjohnson953/{npm,react-18.3.2,ajax}; transport[.]bonto[.]page, cdnjs[.]bonto[.]page, cc2[.]bonto[.]page and vue[.]bonto[.]page (DNS-only evidence for the last); f5ucdj.pages[.]dev/init-39d2xr.js; dvtuw1sdeyetv.cloudfront[.]net/jquery-3.5.1.min.js; and the RenCommerce path above. Preserve local component_definitions.js and cheerstravel.com.au/js/intltelinput.js. Look for String.fromCodePoint.apply with .reverse() and createElement("script"). These CDNs/storage providers and affected merchant domains are legitimate services: correlate exact altered assets and time windows. Inspect storage permissions and access logs, remove unauthorized writers and rotate exposed administrative credentials. Restore trusted code, purge controlled caches and retest authorized checkout with test data before resuming; a blocked file, licence-only stub, HTTP403/404 or unreachable peer is not sufficient cleanup.'
 sources:
 - name: Reflectiz original investigation
   says: Documents the eight live sites, the observed files and public indicators, removal, and what the research could establish about card-data impact.
@@ -72,6 +83,18 @@ sources:
   url: https://blog.report-uri.com/one-jquery-file-285-stores-the-rencommerce-card-skimmer/
   primary: true
   says: Documents 285 distinct storefronts loading the modified file and links its peer to a jsDelivr loader.
+- name: Guardio December24 PartyLine original follow-up
+  url: https://guard.io/labs/partyline---the-card-skimming-crew-behind-papercut-on-300-payment-pages
+  primary: true
+  says: Original telemetry and archived artifacts document cross-platform loader overlap, 14-county re-arming, 1,698,885 CDN requests, issuer advice and complete indicators; initial write access and stolen-card total remain unknown.
+- name: Ohey December19 original three-family research, updated December25
+  url: https://ohey.ca/research/three-holiday-checkout-skimmers-december-2026/
+  primary: true
+  says: Independent 310-store RenCommerce sweep, full 40-node legacy ChatSDK fleet and distinct-family boundaries; December25 update links the newer status report.
+- name: Ohey Christmas original research and December25 status update
+  url: https://ohey.ca/research/christmas-2026-checkout-skimmers/
+  primary: true
+  says: Original browser/artifact checks map 43 ChatSDK nodes, Wave5 ports, local/fallback delivery and December25 repository/storefront changes; script presence, peer availability and actual card theft remain distinct.
 ---
 
 Reflectiz found the loaders on eight websites. Six regional sites on one platform loaded the same fake Vue file from a modified shared footer. The other two used different placements or variants. The research found 11 variants associated with five GitHub accounts and identified nine distinct peer addresses. The genuine jsDelivr service delivered files uploaded to those repositories. Reflectiz found no evidence that GitHub, jsDelivr or the official library packages were compromised.
@@ -85,3 +108,9 @@ On December 18, Report URI reported a separate sample of 11 loaders across nine 
 Report URI initially found eight files still served on December 18. Its later update said the listed malicious accounts were suspended and their files were no longer served by the CDN. Check cached copies, site references and earlier exposure separately. The investigators found infrastructure overlapping with PaperCut and similarities in later-stage code across incidents. Those observations do not identify a single operator or show that the CDN itself was compromised.
 
 Sansec's December 18 disclosure found a modified shared jQuery file on RenCommerce's own CDN and 79 storefronts still loading it. On December 19, Report URI identified 285 distinct storefronts in its broader survey and verified that the file shared a WebRTC server with one jsDelivr loader. On December 20, Sansec revised its own count from 79 to 220 stores loading the file on their own domains and said RenCommerce's CDN still served it. Report URI's 285 includes about 273 shops on their own domains and other shops on RenCommerce subdomains. The investigators did not establish the overlap, so the counts cannot be added. Sansec says sites using RenCommerce's newer storefront do not load this file. The initial file modification route and the number of affected shoppers or cards stolen remain unknown. Exposure can include shoppers who entered card details and abandoned checkout. The jsDelivr takedown did not remove the separately hosted file.
+
+Guardio’s **December24 PartyLine report** links the fake-library and RenCommerce deployments through shared loader artifacts and infrastructure, while leaving operator identity and initial write access unknown. It documents **over 300 payment pages** and **1,698,885 jsDelivr requests during November10–December18**. Those are pages and requests, not unique shoppers or stolen cards, and overlap the earlier Reflectiz/Report URI surveys. Ohey independently counted **310 RenCommerce storefronts on December19**; Sansec’s **220** and Report URI’s **285** retain their own scopes and dates. Do not sum them or apply Ohey’s wider five-family totals to ChatSDK. The separate QuickFetch/KghRtc family is not merged merely because it also uses WebRTC.
+
+The takedowns interrupted delivery without removing every stored injector. Guardio found county files reduced to licence comments on December21, then re-armed in **14 Alabama county S3 buckets at 02:59–03:00 UTC on December23**, using **31.222.250[.]138:45179**. Ohey later found the 28 script URLs returning HTTP403 and four checked county portals clean on December24; that limited observation supersedes Guardio’s December23 live snapshot for those checked resources, not every merchant. Local script copies and new hosting paths also bypassed blocked GitHub-backed URLs. Guardio’s fingerprint survey did not tie every matching server to a known loader; inferred infrastructure is not a confirmed victim count or human attribution.
+
+Ohey’s **December25** checks distinguish an altered file from a working data channel: RenCommerce still served the modified jQuery, but its hardcoded peer **187.52.42[.]25** was unreachable. **31 of 40** legacy nodes answered on TCP8443; three Wave5 peers bring Ohey’s mapped fleet to **43** and use changing ports without the old management fingerprint. At **08:19 UTC**, `maxjohnson953` emptied three repositories and the Guatemala bus site removed its tag. Ohey still observed end-to-end skimmers at PR Ticket on **103.114.160[.]107:47254** and Cheers Travel on **187.52.42[.]18:40000**. These are dated research observations, not a guarantee of present availability, a universal all-clear or a quantified theft total. Preserve exposure evidence, remove injection paths and review payment impact with the acquirer even when a peer is offline.
