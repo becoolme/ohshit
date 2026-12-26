@@ -8,7 +8,7 @@ tags:
 - Python
 - supply chain
 summary: StepSecurity identified nine malicious AdalFlow releases, 1.1.5–1.1.13. Importing the package starts a credential stealer and persistence can rerun at Python startup after uninstall. PyPI removal does not clear caches or hosts; isolate, rebuild and rotate reachable credentials from a clean machine.
-splash: Hosts or CI jobs that imported adalflow 1.1.5–1.1.13; startup hooks can affect later Python/pip runs, with extra persistence as root.
+splash: Hosts/CI importing adalflow 1.1.5–1.1.13 or acme-internal 1.0.0; persistent startup hooks can rerun after uninstall.
 wipe: Isolate affected environments before Python/pip runs, rebuild and rotate exposed credentials; pin the last clean release 1.1.4.
 inTheWild: 'yes'
 inTheWildNote: StepSecurity confirmed malicious releases and demonstrated their execution.
@@ -56,7 +56,7 @@ timeline:
   body: StepSecurity reports removal of adalflow, adalflow-runtime and adalflow-common; cached copies, mirrors and persistence remain in scope.
 checklist:
 - title: Isolate before starting Python or pip
-  hint: 'Identify installs/imports from December24 21:48 UTC using trusted filesystem/package metadata and CI logs. Isolate hosts/runners that imported 1.1.5–1.1.13. Do not start Python or pip in a suspect environment: zzzz_adlrt.pth can execute at interpreter startup. Download-only exposure needs execution investigation; registry removal and uninstall do not establish cleanup.'
+  hint: 'Identify installs/imports from December24 21:48 UTC using trusted filesystem/package metadata and CI logs. Isolate hosts/runners that imported adalflow 1.1.5–1.1.13 or acme-internal 1.0.0. Do not start Python or pip in a suspect environment: zzzz_adlrt.pth can execute at interpreter startup. Download-only exposure needs execution investigation; registry removal and uninstall do not establish cleanup.'
 - title: Preserve persistence and network evidence
   hint: 'The original report lists more than ten indicators; use its complete table and runtime findings. Block and hunt all three attacker hosts: holy-band-7e3d[.]absolutelynotmalwaresite[.]workers[.]dev, muddy-hat-d7ca[.]absolutelynotmalwaresite[.]workers[.]dev, actlynotmalwaresite[.]ddns[.]net:27418. PyPI fallback paths are pypi.org/pypi/adalflow-runtime/json and pypi.org/pypi/adalflow-common/json; do not block all PyPI as attacker infrastructure. Requests use pip/24.0 and x-adl or x-cache-key value 84a29b45ebc406d280e89fb8332def3ee99efdec0094bdec. Preserve /adalflow/<version>/boot.py, /pkg/<version>/boot.py, /adalflow/<version>/agent, /adalflow/<version>/hook.sh, /bin/<version>/windows-*.exe and /b request evidence. A match alone does not prove full compromise; common names need context.'
 - title: Investigate every persistence location
