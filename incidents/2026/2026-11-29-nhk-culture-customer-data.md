@@ -7,7 +7,7 @@ tags:
 - data breach
 - Japan
 summary: NHK Culture Center now estimates 1,214,586 leaked records, about 1.18 million after invalid/duplicate removal. The December 21 report includes protected password data and asks users to change reused passwords elsewhere. Email notices are planned through January 8; postal notices from mid-January 2027; the website remains suspended.
-splash: Website registrants and course applicants from the January 2020 term onward, including former participants; fields differ by person.
+splash: Website registrants, plus course applicants from the January 2020 term onward, including former participants; fields vary by person.
 wipe: Change reused passwords elsewhere; verify individual notices through the dedicated contact. Use established classroom channels while the site is suspended.
 inTheWild: 'yes'
 inTheWildNote: The official account confirms unauthorized website access and a personal-data leak.
@@ -29,7 +29,7 @@ checklist:
 - title: Use the published interim service arrangement
   hint: The official maintenance post directs applications and enquiries to each classroom's counter or telephone channel while the homepage is suspended. Confirm the classroom details from your established records. The notice does not say every class is cancelled or every classroom has closed, and no website restoration date is announced.
 - title: Verify the updated scope and individual notice
-  hint: The December 21 report covers website registrants and course applicants from the January 2020 term onward, including former participants. Possible fields include customer number, names, gender, birth date, address, phone/daytime phone, email and passwords in a processed form not easily restored to the original string; fields differ by person. Bank-account and credit-card information are excluded. The 1,214,586 estimate counts records, not verified unique people; about 1.18 million remain after invalid/duplicate removal. Retain suspicious messages and enrolment records.
+  hint: The December 21 report covers website registrants, plus course applicants from the January 2020 term onward, including former participants. Possible fields include customer number, names, gender, birth date, address, phone/daytime phone, email and passwords in a processed form not easily restored to the original string; fields differ by person. Bank-account and credit-card information are excluded. The 1,214,586 estimate counts records, not verified unique people; about 1.18 million remain after invalid/duplicate removal. Retain suspicious messages and enrolment records.
 - title: Change reused passwords and verify notification details
   hint: Change passwords at other services where you reused the NHK Culture Center password. The company plans email from info.service@nhkcul.co.jp during December 22, 2026–January 8, 2027, including people notified December 2, and postal notices from mid-January for those unreachable by email. A sender address alone is not authentication; check spam folders and independently contact privacy@nhkcul.co.jp or 0120-415154, open 10:00–17:00 daily through February 21, 2027 (Japan local time). Notices will not ask you to enter passwords, bank-account or credit-card numbers. No completed notification, website restoration or compensation is announced.
 sources:
