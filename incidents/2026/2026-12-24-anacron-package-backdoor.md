@@ -73,6 +73,6 @@ sources:
   says: CVE-2026-159651, affected range, local/high-complexity prerequisite and CVSS 3.1 7.0.
 ---
 
-Google Security found malicious code added under the guise of script-integrity checking in December 2025. The accepted original payload has not been recovered. Its demonstration changed the embedded hash to accept a test payload; it does not show that any local user can run an arbitrary file against the unmodified backdoor. Local file creation and the exact accepted content are material prerequisites.
+Google Security found malicious code added under the guise of script-integrity checking in December 2025. The accepted original payload has not been recovered. Its demonstration changed the embedded hash to accept a test payload; it does not show that any local user can run an arbitrary file against the unmodified backdoor. Local file creation, the exact accepted content and the trigger timing while vulnerable Anacron runs as root are material prerequisites.
 
 The published sources do not establish real-world use, victim totals or attacker identity. This is rated L3 because a widely distributed system utility shipped malicious code and a working mechanism was demonstrated, while active exploitation remains unknown. Distribution revisions differ: use the appropriate vendor fix, not an upstream semantic-version checker.
