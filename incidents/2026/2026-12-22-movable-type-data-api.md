@@ -55,7 +55,7 @@ checklist:
 sources:
   - name: "Six Apart Japanese security update"
     url: https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html
-    says: "Confirms one exploited CVE, six fixed builds, affected legacy releases, mitigation and Cloud and AMI handling."
+    says: "Confirms two exploited CVEs after the December 24 addition, six fixed builds, legacy scope, mitigation and Cloud/AMI handling."
     primary: true
   - name: "JPCERT/CC December 22 alert"
     url: https://www.jpcert.or.jp/english/at/2026/at260042.html
