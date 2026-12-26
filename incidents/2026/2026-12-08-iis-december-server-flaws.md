@@ -1,6 +1,6 @@
 ---
 title: NCSC-NL reports a NemesIIS worm and CISA adds iis2bleed to KEV
-level: 4
+level: 5
 date: '2026-12-08'
 tags:
 - IIS
@@ -361,4 +361,4 @@ CISA added **CVE-2026-145705** to KEV the same day, confirming in-the-wild explo
 
 **December 22 JPCERT/CC report.** JPCERT/CC found evidence of successful attacks against three systems in one recovered target inventory of 10,000 addresses and two in another inventory covering at least 145 systems. These are observations from separate investigations and do not establish a combined victim count. The affected servers had unexpected numeric-named ASPX files. In a December 10 case, the response team reports network credential theft and database data exfiltration within a period of less than five hours from reconnaissance to the end of the attack. It found automated tooling on an attacker server and could not establish whether every recovered file had been used. The report concerns CVE-2026-142748. It does not revise the separate HTTP.sys or December 10 IIS fixes.
 
-**December 25 CVERC follow-up.** The response centre reports captured malware that propagates through NemesIIS, scans exposed vulnerable Windows/IIS servers and retrieves further payloads over HTTP or FTP. Recurring tasks distinguish this observation from the previously reported one-shot ransomware launcher. The notice supplies no confirmed victim count, loss total or attribution tying these samples to NCSC-NL’s Autohunt. We retain L4 for confirmed exploitation with unquantified propagation; this does not establish exploitation of the separate HTTP.sys flaw. The new hunting item supplements the existing remediation and complete vendor patch mappings.
+**December 25 CVERC follow-up.** The response centre reports captured malware that propagates through NemesIIS, scans exposed vulnerable Windows/IIS servers and retrieves further payloads over HTTP or FTP. Recurring tasks distinguish this observation from the previously reported one-shot ransomware launcher. The notice supplies no confirmed victim count, loss total or attribution tying these samples to NCSC-NL’s Autohunt. The captured self-propagating worm now warrants L5 despite its unquantified reach; this does not establish exploitation of the separate HTTP.sys flaw. The new hunting item supplements the existing remediation and complete vendor patch mappings.
