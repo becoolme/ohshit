@@ -19,7 +19,7 @@ checklist:
 - title: 排查已公布指标并保全证据
   hint: ExVul 列出 Sifi Diamond 0x65c49e9996a877d062085b71e1460ffbe3c4c5aa、WarpLink facet 0x7b7b90698be96283c31ed1484c549cbbcdeff6e0、攻击合约 0x000000000000e4735758ae082fcdcf4f84317e7c，以及观察到的受害钱包 0xcdd37ada79f589c15bd4f8fd2083dc88e34a2af2、0xa1e6f3313535205ea1f983b973d27c7bd4327229、0x497a67a20a09f00a25fd1e7073a71ee328b5db61。公开交易线索：Polygon 0x973462b989a998432f7d6e79c3f90d5641a051bde099e3db0359641d2f8d587b；Ethereum 0x7c7757d5c82090b6df83bcca2142e8a7fb778b5dd79c57839bddf7a2771aedce。同时关联 WarpLink.processWarpStatelessMulti、warpLinkEngage 和 moveTokensTo。保留授权历史、代币转账凭证、网络及 UTC 时间。地址匹配或使用同一合约不足以证明个人钱包被盗；所列钱包也不是完整受害者清单。
 - title: 分别核实损失、修复及追回声明
-  hint: 约 23.5 万美元和约 32 万美元是不同时间／范围的公开快照，不能相加。ExVul 的约 85,785 USDC仅指一笔 Ethereum 交易，不是全案总额。通过原始警报跟踪合约替换或赔付；所查来源未确认修复完成、追回总额或补偿计划。撤销可阻止该额度下进一步支出，但不能返还已被盗资产。拒绝预付追回费用或索取助记词的请求。
+  hint: 约 23.5 万美元和约 32 万美元是不同时间／范围的公开快照，不能相加。ExVul 的约 85,785 USDC 仅指一笔 Ethereum 交易，不是全案总额。通过原始警报跟踪合约替换或赔付；所查来源未确认修复完成、追回总额或补偿计划。撤销可阻止该额度下进一步支出，但不能返还已被盗资产。拒绝预付追回费用或索取助记词的请求。
 sources:
 - name: Blockaid 原始持续攻击警报公开副本
   says: 原帖 https://x.com/blockaid_/status/2136470859678179475 时间为 12 月 25 日 14:35:21 UTC，确认公共兑换入口滥用旧无限授权，Polygon、Optimism、Ethereum 三笔约 23.5 万美元；公开副本全文已读取。
@@ -33,4 +33,4 @@ Blockaid 于 12 月 25 日报告 **Sifi 授权盗币正在进行**。攻击通�
 
 ExVul 原始分析称，`WarpLink.processWarpStatelessMulti` 未校验调用方可控输入，导致路由器内存中的付款方被改变，攻击者得以利用既有授权非法提取代币。其分别列出 Diamond 与 facet；撤销时应核对实际被授权的 spender，不能默认 facet 地址就是授权对象。ExVul 所检查的 Ethereum 交易不需要受害者当时操作或闪电贷。
 
-Blockaid 初始警报统计**三笔约 23.5 万美元**，Revoke.cash 事件页估计**四链约 32 万美元**，并警告其他网络部署仍有风险。两者范围不同，不是最终审计总额或独立受害人数，不能相加。ExVul 另述约 85,785 USDC只是一笔 Ethereum 交易。Revoke.cash 称合约尚未修复；所查报告未确认安全替代合约或赔付完成。应先阻止授权导致的进一步支出，保全证据并跟踪经核实的更新。
+Blockaid 初始警报统计**三笔约 23.5 万美元**，Revoke.cash 事件页估计**四链约 32 万美元**，并警告其他网络部署仍有风险。两者范围不同，不是最终审计总额或独立受害人数，不能相加。ExVul 另述约 85,785 USDC 只是一笔 Ethereum 交易。Revoke.cash 称合约尚未修复；所查报告未确认安全替代合约或赔付完成。应先阻止授权导致的进一步支出，保全证据并跟踪经核实的更新。
