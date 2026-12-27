@@ -7,7 +7,7 @@ summary: Antarctic Wallet confirms its internal systems were hacked and says it 
 splash: Antarctic Wallet customers unable to use the service; the company has not specified which balances or personal data were affected.
 wipe: Pause new deposits, preserve balance and transfer records, and use official updates and in-app support to verify restoration and compensation.
 inTheWild: 'yes'
-inTheWildNote: Antarctic Wallet's CEO statement confirms an intrusion into the service's internal systems.
+inTheWildNote: The CEO statement confirms intrusion into Antarctic Wallet's internal systems.
 timeline:
 - date: Dec 26, 2026, 07:26 UTC
   title: Company initially describes a technical outage
@@ -19,7 +19,7 @@ checklist:
 - title: Pause new deposits and payment dependencies
   hint: As a precaution while the service is unavailable, stop new transfers to saved Antarctic Wallet deposit addresses and review recurring funding instructions at exchanges or with senders. Use another payment method for time-sensitive purchases. Do not treat an old saved address or a generic technical-outage banner as confirmation that deposits are safe again.
 - title: Preserve balance and transaction evidence
-  hint: Save your last known balance, account identifier, deposit or withdrawal receipts, transaction hashes, networks, amounts and UTC timestamps. Keep screenshots or statements already available; do not provide passwords, recovery phrases or one-time codes to anyone offering to collect evidence for you. These records can support later balance reconciliation and compensation questions.
+  hint: Save your last known balance, account identifier, deposit or withdrawal receipts, transaction hashes, networks, amounts and UTC timestamps. Preserve account access; the FAQ warns that deleting an account resets its settings and KYC data and results in loss of funds. Keep screenshots or statements already available; do not provide passwords, recovery phrases or one-time codes to anyone offering to collect evidence for you. These records can support later balance reconciliation and compensation questions.
 - title: Verify updates through the official channel
   hint: Open https://t.me/antarcticwallet/1519 or the news channel linked from the company's known website. The CEO statement promises investigation and restoration updates there. Require an explicit service-restoration notice and instructions before resuming funding; an accessible website or blockchain transfer alone does not establish that wallet operations have recovered.
 - title: Follow the FAQ's current support guidance
