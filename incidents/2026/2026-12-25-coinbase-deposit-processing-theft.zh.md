@@ -37,7 +37,7 @@ sources:
   - name: Coinbase 安全负责人原始声明的可读公开副本
     says: 副本将充值处理原因及当天早些时候发现的说明归于 Jeff Lunglhofer。两份声明来自同一公司，不是独立交叉印证。
   - name: Salus 调查人员原始冻结报告可读公开副本
-    says: 原帖 https://x.com/DarcyAri/status/2136702285522895154 于 12 月 26 日 05:54:57 UTC 发布。已读取全文及三张资金图的公开拼图副本：六个完整入金地址、约 604,095 USDC／17 笔交易、协调冻结说法及更早准备假设。这是调查方报告，并非 Bybit 或 Coinbase 另行确认。
+    says: 原帖 https://x.com/DarcyAri/status/2136702285522895154 于 12 月 26 日 05:54:57 UTC 发布。已读取全文并查看三张资金图的公开拼图副本：六个完整入金地址、约 604,095 USDC／17 笔交易、协调冻结说法及更早准备假设。这是调查方报告，并非 Bybit 或 Coinbase 另行确认。
 ---
 
 原帖分别为 [Coinbase Support](https://x.com/CoinbaseSupport/status/2136434487609184487) 和 [Jeff Lunglhofer](https://x.com/JLunglhofer/status/2136448524996812950)；原始 X 页面不可访问时，已读取其公开副本。Coinbase 描述平台业务流程遭利用，同时否认系统或账户遭访问。这些是归于公司的声明，不是更广平台入侵的证据。公司未给出技术前提或确认损失金额。此事件与 [AU10TIX 身份记录泄露](/zh/incidents/coinbase-au10tix-identity-records/)不同。
