@@ -44,18 +44,18 @@ sources:
   - name: ZeroTier original incident notice and subsequent FAQ
     url: https://status.zerotier.com/posts/details/PEAUZTB
     primary: true
-    says: "Full JavaScript-rendered original read: initial December25 01:00 UTC notice and December27 03:00 UTC FAQ, converted from explicit EST timestamps. Confirms system intrusion, potential but unconfirmed hosted-key access, actions, exclusions and preliminary patched Legacy Central cause."
+    says: "Full JavaScript-rendered original read: initial December 25 01:00 UTC notice and December 27 03:00 UTC FAQ, converted from explicit EST timestamps. Confirms system intrusion, potential but unconfirmed hosted-key access, actions, exclusions and preliminary patched Legacy Central cause."
   - name: ZeroTier official complete network recreation guide
     url: https://docs.zerotier.com/recreate-network/
     primary: true
-    says: "December26 updated documentation: inventory, private replacement, address changes, per-device join/authorization/leave, remote-access ordering, offline-device and irreversible-deletion caveats."
+    says: "December 26 updated documentation: inventory, private replacement, address changes, per-device join/authorization/leave, remote-access ordering, offline-device and irreversible-deletion caveats."
   - name: ZeroTier official MFA setup and reset guide
     url: https://docs.zerotier.com/mfa/
     primary: true
-    says: "December25 updated documentation: both Central account paths, shared MFA, remove recovery codes before authenticator, re-enrollment and SSO exception."
+    says: "December 25 updated documentation: both Central account paths, shared MFA, remove recovery codes before authenticator, re-enrollment and SSO exception."
 ---
 
-ZeroTier’s status notice confirms a breach of its hosted systems, with preliminary unauthorized access from December 18–22 and detection on December 21. The first status entry is **December 25 at 01:00 UTC**, despite its December24 evening EST display and the incident’s December21 name. Confirmed intrusion into a widely used network-management service and the mandatory precautionary migration support L4. No customer or stolen-record total is published.
+ZeroTier’s status notice confirms a breach of its hosted systems, with preliminary unauthorized access from December 18–22 and detection on December 21. The first status entry is **December 25 at 01:00 UTC**, despite its December 24 evening EST display and the incident’s December 21 name. Confirmed intrusion into a widely used network-management service and the vendor-recommended precautionary migration support L4. No customer or stolen-record total is published.
 
 Internal networks, databases and limited billing data were accessed; code repositories were initially listed as potentially affected. The later FAQ says **ZeroTier One source code, binaries and protocol are unaffected**, so this is not a confirmed client supply-chain compromise. It also excludes the separately operated root servers, self-hosted controller networks and ZeroTier Quantum. These are vendor findings during an ongoing investigation, not an independent final audit.
 
