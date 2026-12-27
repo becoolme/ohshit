@@ -6,7 +6,7 @@ tags:
   - Coinbase
   - exchange
   - deposit processing
-summary: Coinbase says a deposit-processing bug stole company cash, is patched and did not affect customer funds. Salus reports coordinating a freeze of about 604,095 USDC sent to six Bybit deposit addresses. This is a researcher-reported freeze, not returned funds; Coinbase has not confirmed its loss total.
+summary: Coinbase says attackers used a deposit-processing bug to steal company cash; the bug is patched and customer funds were unaffected. Salus reports coordinating a freeze of about 604,095 USDC sent to six Bybit deposit addresses. This is a researcher-reported freeze, not returned funds; Coinbase has not confirmed its loss total.
 splash: Coinbase corporate deposit processing; the company says customer funds and operations were not impacted.
 wipe: Follow official recovery updates, check account activity through the official app, and distrust incident-themed requests to move funds.
 inTheWild: yes
@@ -47,7 +47,7 @@ sources:
   - name: Salus investigator original freeze report, readable public copy
     url: https://api.fxtwitter.com/DarcyAri/status/2136702285522895154
     primary: true
-    says: "Original https://x.com/DarcyAri/status/2136702285522895154, December 26 05:54:57 UTC. Full text and public-copy mosaic of three flow graphs read: six full deposit addresses, approximately 604,095 USDC across17transactions, coordinated-freeze claim and tentative earlier preparation. This is the investigator’s report, not a separate Bybit or Coinbase confirmation."
+    says: "Original https://x.com/DarcyAri/status/2136702285522895154, December 26 05:54:57 UTC. Full text read and public-copy mosaic of three flow graphs inspected: six full deposit addresses, approximately 604,095 USDC across 17 transactions, coordinated-freeze claim and tentative earlier preparation. This is the investigator’s report, not a separate Bybit or Coinbase confirmation."
 updated: 2026-12-27
 ---
 
