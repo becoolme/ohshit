@@ -1,7 +1,7 @@
 ---
 title: Open Mercato 维护者账户遭入侵，CI 发布及签名材料暴露
 summary: StepSecurity 报告维护者账户遭入侵，涉及六个代码库。工作流在四个库暴露 32 项非空存储机密条目，另有部署 SSH 密钥泄露。三项 Cezar 预览版本已发布，但未确认包内恶意代码。应暂停更新，等待凭据轮换及发布审查。AWS 和 SSH 尝试均失败。
-splash: Open Mercato、Cezar、Loredesk 维护者及相关 npm 包、Cezar 桌面更新用户；下游恶意代码尚未确认。
+splash: Open Mercato、Cezar、Loredesk 相关维护者及这些项目的 npm 包、Cezar 桌面更新用户；包内恶意代码尚未确认。
 wipe: 暂停自动更新，避开指定预览版本，在签发方撤销暴露凭据，并将发布工作流置于独立审查及保护之下。
 inTheWildNote: StepSecurity 确认恶意工作流将 CI 存储条目暴露到公开日志。
 timeline:
@@ -34,7 +34,7 @@ checklist:
 - title: 核查全部六个代码库及八项提交指标
   hint: 核查 open-mercato/open-mercato PR 14416（fa3daa19c83d5359c19223accbb87f86b59ed761）、open-mercato/cezar PR 3162（de196e6108e187f6551861840a32bef6ab9b4fed）、loredesk/loredesk PR 223（ee238a749279082f750e27804a2e7a2df4335e9e）、open-mercato/official-modules PR 66（61cfed02a2b01847350234345cc44aee75904f75）、open-mercato/open-mercato-infra PR 4（b7ae1515edcbbc509781a1c5426466155665f29a），以及 open-mercato/open-mercato-evals PR 5 和直接推送（34897e40951f4de47146ee79b9ef5193b34258ba、6ef1c916d4638e1b534b5bf7b2010e8f1fbf6663、7def3dd496fbd2e04d16993d455e416979cff56c）。被盗维护者账户 pat-lewczuk 是受害身份，不能据此归因攻击者。单个匹配不足以确认下游失陷。
 - title: 检查已删除工作流、分支及行为标记
-  hint: 检查 .github/workflows/ci-metrics.yml（ci metrics、repo_metrics、collect）、ci-runner-check.yml、evals.yml、preview.yml，分支 ci/metrics-check、ci/evals-runner-env-check、ci/preview-runner-env-check，以及标签 ci-ref-check。搜索标记 S_<NAME>|len=、|b64=、|hex=、ZL R_<NAME> len=、enc=、DIAG_END、GZ=、HOSTDIAG_BEGIN、HOSTDIAG_END、CLAIMS、sts_rc=、assume_outcome=，以及 AWS 会话模式 ci-runner-check-<run_id>、ci-check-<run_id>-<job>。较晚任务使用 blacksmith-4vcpu-ubuntu-2404。应与获准活动对照，合法用途或未命中均不能作为全面排除依据。
+  hint: 检查 .github/workflows/ci-metrics.yml（ci metrics、repo_metrics、collect）、.github/workflows/ci-runner-check.yml、evals.yml、preview.yml，分支 ci/metrics-check、ci/evals-runner-env-check、ci/preview-runner-env-check，以及标签 ci-ref-check。搜索标记 S_<NAME>|len=、|b64=、|hex=、ZL R_<NAME> len=、enc=、DIAG_END、GZ=、HOSTDIAG_BEGIN、HOSTDIAG_END、CLAIMS、sts_rc=、assume_outcome=，以及 AWS 会话模式 ci-runner-check-<run_id>、ci-check-<run_id>-<job>。较晚任务使用 blacksmith-4vcpu-ubuntu-2404。应与获准活动对照，合法用途或未命中均不能作为全面排除依据。
 - title: 将全部已公布提交及 PR 文本纳入排查
   hint: '提交信息包括 Add ci metrics workflow、add ci metrics workflow；ci: log runner environment in evals workflow；ci: include workflow context and token diagnostics；ci: add secret metadata diagnostics；ci: log runner environment in preview workflow；ci: collect host diagnostics during preview run；ci: add temporary runner identity check；ci: temporary runner identity check (evals ref)。PR 标题包括 ci: add metrics workflow、ci: verify evals workflow environment configuration、ci: verify preview workflow environment configuration。这些字符串属于关联线索，不证明每项匹配任务均为恶意。'
 - title: 审查发布并收紧工作流信任边界
