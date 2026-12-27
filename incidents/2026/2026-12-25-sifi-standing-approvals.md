@@ -32,7 +32,7 @@ sources:
 - name: Blockaid original ongoing-exploit alert, public copy
   url: https://api.fxtwitter.com/blockaid_/status/2136470859678179475
   primary: true
-  says: Original https://x.com/blockaid_/status/2136470859678179475 at December 25 at 14:35:21 UTC; confirms public-swap abuse of standing unlimited approvals and approximately $235,000 across three transactions on Polygon, Optimism and Ethereum. Public copy read in full.
+  says: Original https://x.com/blockaid_/status/2136470859678179475 posted December 25 at 14:35:21 UTC; confirms public-swap abuse of standing unlimited approvals and approximately $235,000 across three transactions on Polygon, Optimism and Ethereum. Public copy read in full.
 - name: Revoke.cash original Sifi incident and revocation guidance
   url: https://revoke.cash/exploits/sifi
   primary: true
