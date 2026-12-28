@@ -1,6 +1,6 @@
 ---
 title: Open Mercato CI 入侵扩展至 GitHub App，凭据撤销仍未获确认
-summary: StepSecurity 将第二天的 GitHub App 攻击与 Open Mercato CI 事件关联，观察范围扩大至七个库。一项任务打印八项非空条目；请求的 114 个名称不能当作泄露数量。维护者已合并工作流调整，但旧钥撤销仍未确认。应暂停更新并停用相关 App 安装。
+summary: StepSecurity 将 App 活动关联至七个库。首日四库暴露 32 项非空条目，另有 SSH 密钥；AWS／SSH 尝试失败。三项 Cezar 预览已发布，恶意代码尚未确认。工作流修改不证明凭据已撤销，应暂停更新并停用相关 App 安装。
 splash: Open Mercato、Cezar、Loredesk 的维护者及用户，以及安装了 open-mercato-builder-stage 的代码库。
 wipe: 停用相关 App 安装，撤销旧 App 密钥及暴露凭据；在遏制及发布审查获确认前暂停更新。
 inTheWildNote: StepSecurity 确认恶意工作流将 CI 存储条目暴露到公开日志。
@@ -28,13 +28,13 @@ timeline:
     body: 证据截止时间为 00:55 UTC。00:52 时六个代码库的攻击运行日志仍可由已登录 GitHub 用户下载。凭据轮换及下游滥用尚未确认。
   - date: 2026年12月27日 04:21–04:26 UTC
     title: GitHub App 活动触及第七个代码库
-    body: open-mercato-builder-stage 向一个未公开名称的贡献者代码库推送工作流。读取完整机密上下文的尝试未启动任务；两项逐一指定名称的工作流在未受保护的 integration 和 production 环境运行。一项请求 114 个名称，另一项请求八个重叠名称，其 production 日志对八项均显示 HIT；不能算作 122 个独立凭据。
+    body: open-mercato-builder-stage 向一个未公开名称的贡献者代码库推送工作流。读取完整机密上下文的尝试未启动任务；两项逐一指定名称的运行各有三项任务：无环境、integration 和 production；后两者均未受保护。一项请求 114 个名称，另一项请求八个重叠名称，其 production 日志对八项均显示 HIT；不能算作 122 个独立凭据。
   - date: 2026年12月27日
     title: 维护者确认收到报告并合并工作流修改
     body: StepSecurity 报告已收到确认，open-mercato 和 cezar 合并了可信发布及环境调整。机密迁移、删除旧副本和 npm 配置尚未确认完成；Cezar 预览发布改为默认试运行，可由仓库设置开启，而该设置未获检查。
   - date: 2026年12月28日 00:20 UTC
     title: 研究更新区分部分清理与访问撤销
-    body: StepSecurity 补充 App 活动及维护者响应。open-mercato-infra 和 open-mercato-evals 返回 404，open-mercato 攻击运行已删除。凭据轮换和 App 访问方式仍未确认；资源消失不会撤销已复制的机密。
+    body: StepSecurity 补充 App 活动及维护者响应。open-mercato-infra 和 open-mercato-evals 返回 404，open-mercato 攻击运行已删除。cezar、loredesk、official-modules 及未命名 App 目标库的已登录日志检查仍返回下载重定向。凭据轮换和 App 访问方式仍未确认；资源消失不会撤销已复制的机密。
 checklist:
   - title: 暂停更新并盘点相关包渠道
     hint: 在项目锁文件、全局 CLI 安装及桌面版本中检查 @open-mercato/*、cezar-cli、cezar-run 和 loredesk。暂停自动更新，保留此前已审查并固定的版本。维护者审查完成前，避开 cezar-cli、cezar-run 和 @open-mercato/cezar 的 0.22.0-pr3162.8764（标签 pr-3162）。在发布及签名凭据得到遏制前，暂停经 open-mercato/homebrew-tap 更新 Cezar 桌面应用。Provenance 或签名本身不证明代码已审查或安全。
@@ -47,7 +47,7 @@ checklist:
   - title: 将全部已公布提交及 PR 文本纳入排查
     hint: "提交信息包括 Add ci metrics workflow、add ci metrics workflow；ci: log runner environment in evals workflow；ci: include workflow context and token diagnostics；ci: add secret metadata diagnostics；ci: log runner environment in preview workflow；ci: collect host diagnostics during preview run；ci: add temporary runner identity check；ci: temporary runner identity check (evals ref)。PR 标题包括 ci: add metrics workflow、ci: verify evals workflow environment configuration、ci: verify preview workflow environment configuration。这些字符串属于关联线索，不证明每项匹配任务均为恶意。"
   - title: 检查 open-mercato-builder-stage 安装及第二天的指标
-    hint: "在 Open Mercato 确认受损访问已撤销前，停用此 App 安装。检查自其 12 月 11 日创建后的分支及工作流运行，包括 integration 和 production 任务，并轮换这些任务可读取的凭据。排查 open-mercato-builder-stage[bot]（用户 ID 367844380）；diag-lite.yml、diag-lite2.yml、diag3.yml、diag-lite4.yml、diag-lite5.yml；分支 diag-lite、diag-lite2 至 diag-lite5、diag-lite-<digits>；PR 标题 diag-lite；提交信息 chore: diag workflow、chore: diag、chore: diag3。应对照获准活动；单次匹配不能证明失陷。研究者未公开第七个库的名称，也未确立其他安装被访问。"
+    hint: "在 Open Mercato 确认受损访问已撤销前，停用此 App 安装。检查自其 12 月 11 日创建后的分支及工作流运行，包括不使用环境及使用 integration 或 production 的任务，并轮换这些任务可读取的凭据。排查 open-mercato-builder-stage[bot]（用户 ID 367844380）；diag-lite.yml、diag-lite2.yml、diag3.yml、diag-lite4.yml、diag-lite5.yml；分支 diag-lite、diag-lite2 至 diag-lite5、diag-lite-<digits>；PR 标题 diag-lite；提交信息 chore: diag workflow、chore: diag、chore: diag3。应对照获准活动；单次匹配不能证明失陷。研究者未公开第七个库的名称，也未确立其他安装被访问。"
   - title: 审查发布并收紧工作流信任边界
     hint: 审查自 12 月 26 日起的 npm 预览、普通发布、签名请求、部署及 GitHub App 活动。不要为检查而安装可疑版本。在限制访问条件下保留证据，撤销凭据后再移除相关公开工作流运行；删除分支或日志无法撤回已有副本。将发布／签名材料放入限定分支及标签的受保护环境，要求独立批准并禁止自审。移除旧仓库／组织层副本，将预览发布与正式发布权限隔离。仅保护默认分支或将 GITHUB_TOKEN 设为只读，未能阻止这些同仓库 PR 工作流读取存储机密。 命名环境仍须配置保护规则和分支限制，第二天的环境两者均无。应审查已合并修改、迁移机密、删除旧副本并完成 npm 可信发布方配置，不能把工作流修改当作处置全部完成。
 sources:
@@ -65,8 +65,8 @@ Provenance 说明包从何处构建，不能证明已经审查。暴露的 App �
 
 最初报告于 12 月 27 日发布，证据截止 **00:55 UTC**。**00:52 UTC** 时，六个代码库攻击任务的日志仍对已登录 GitHub 用户开放，另有一次 official-modules 运行不可用。这是最初快照，不代表每项运行当前仍可访问。最初账户失陷方式、凭据轮换、完整访问范围及下游滥用仍未查清。与此前 Adoptium CI 手法相似，不代表同一攻击者；研究者未发现可将两者关联的共同账户、基础设施或标记。
 
-**12 月 28 日 00:20 UTC 的研究更新**补充第二天经 **open-mercato-builder-stage** 展开的路径，使已观察范围扩大至**七个代码库**。该 App 由 Open Mercato 所有，12 月 11 日创建，于 12 月 27 日在一个未公开名称的贡献者个人库运行工作流。读取完整机密上下文的尝试未启动任务；两项逐一指定名称的工作流确实运行：一项请求 **114 个独立名称**，另一项请求其中**八个重叠名称**，其 production 日志对八项均显示非空 HIT。这不是 122 个独立凭据，也不是替代先前 32 项条目的修订总数；部分条目可能是标识符。任务使用的 integration 和 production 环境未配置保护规则或分支限制，提交显示 Verified 也不能证明 App 的修改已获授权。
+**12 月 28 日 00:20 UTC 的研究更新**补充第二天经 **open-mercato-builder-stage** 展开的路径，使已观察范围扩大至**七个代码库**。该 App 由 Open Mercato 所有，12 月 11 日创建，于 12 月 27 日在一个未公开名称的贡献者个人库运行工作流。读取完整机密上下文的尝试未启动任务；两项逐一指定名称的工作流确实运行：一项请求 **114 个独立名称**，另一项请求其中**八个重叠名称**，其 production 日志对八项均显示非空 HIT。这不是 122 个独立凭据，也不是替代先前 32 项条目的修订总数；部分条目可能是标识符。每次运行有三项任务：不使用环境、使用 integration、使用 production。两个命名环境均未配置保护规则或分支限制，输出也不能确定各项值来自仓库、组织还是环境；提交显示 Verified 也不能证明 App 的修改已获授权。
 
 StepSecurity 根据时间、组织归属、重叠名称及手法，认为 App 活动很可能属于同一事件，但**没有确立相同攻击者或凭据**，也未确定此 App 是否就是先前私钥泄露的发布 App，或其访问来自私钥、安装令牌还是代 App 操作的系统。其他安装属于需调查的暴露面，并非已确认新增受害者。
 
-Open Mercato 确认收到私下报告，并于 12 月 27 日合并工作流修改，改用 npm 可信发布及命名部署环境。Cezar PR 3166 还将预览发布改为默认试运行，可由仓库设置开启；研究者未检查该设置。将机密迁入环境、删除旧副本和完成 npm 配置仍未确认。两个基础设施库返回 404、open-mercato 攻击运行被删除，属于观察到的清理，不能证明凭据已撤销或副本消失。更新仍未确认凭据轮换或下游包内恶意代码。
+Open Mercato 确认收到私下报告，并于 12 月 27 日合并工作流修改，改用 npm 可信发布及命名部署环境。Cezar PR 3166 还将预览发布改为默认试运行，可由仓库设置开启；研究者未检查该设置。将机密迁入环境、删除旧副本和完成 npm 配置仍未确认。更新中 00:20 UTC 的检查显示，cezar、loredesk、official-modules 和未命名 App 目标库的日志下载端点，仍对已登录请求返回下载重定向。这是研究者的观察，本文未重新获取或解码暴露值。两个基础设施库返回 404、open-mercato 攻击运行被删除，属于观察到的清理，不能证明凭据已撤销或副本消失。更新仍未确认凭据轮换或下游包内恶意代码。
