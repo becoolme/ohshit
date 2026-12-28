@@ -7,7 +7,7 @@ tags:
 - LINE
 - data breach
 - gift cards
-summary: Alpha now identifies 30,340 people across 249 campaigns and 31,759 leaked gift codes. LINE and other integration credentials also leaked. Some codes were misused; affected winners can contact its relief desk. The server remains isolated and will be rebuilt; final scope is due in January.
+summary: Alpha now identifies 30,340 people across 249 campaigns and 31,759 leaked gift codes. LINE and other integration credentials also leaked. Some codes were misused; affected winners can contact its relief desk. The server remains isolated and will be rebuilt; further scope confirmation is planned for January.
 splash: Entrants in affected Alpha-run campaigns, gift-code winners and operators using exposed LINE or other integration credentials.
 wipe: Use Alpha’s official relief forms, verify campaign exposure and invalidate leaked credentials; preserve evidence before rebuilding.
 inTheWild: 'yes'
@@ -44,11 +44,11 @@ checklist:
 - title: Check your campaign and personal-data scope
   hint: Use https://ma.popalpha.co.jp/consumer_inquiry or alpha-support@popalpha.co.jp with the organizer. Fields vary by person; ask about your campaign and any receipt-image or questionnaire exposure. Reject unexpected email, SMS or LINE links. Alpha and campaign desks say they will not request IDs, passwords, card/bank details or verification codes to handle this incident.
 - title: Reconcile stolen codes and invalidate integration credentials
-  hint: Organizers should coordinate with Alpha and the gift issuer on affected campaigns, outstanding codes and unauthorized use. Confirm leaked or potentially exposed LINE login/Messaging API secrets and access tokens, shared campaign settings, database/admin/OS passwords, external API keys and private keys are invalidated or replaced at their issuing systems. Update legitimate consumers and verify old credentials fail; rotation remains in progress.
+  hint: Organizers should coordinate with Alpha and the gift issuer on affected campaigns, outstanding codes and unauthorized use, including whether remaining codes can be invalidated. Confirm leaked or potentially exposed LINE login/Messaging API secrets and access tokens, shared campaign settings, database/admin/OS passwords, external API keys and private keys are invalidated or replaced at their issuing systems. Update legitimate consumers and verify old credentials fail; rotation remains in progress.
 - title: Preserve evidence and rebuild before reopening
   hint: System owners should preserve affected data and logs, keep the old server disconnected and coordinate Alpha’s rebuild in a new environment with vulnerability remediation and system-wide testing. The vendor will not republish the existing server as-is. Follow individual restart/cancellation decisions; no universal restored-service date or completed compensation total is established.
 - title: Use the published holiday support channels
-  hint: Alpha’s notice lists 0120-276-033 during December29–January4, then the same number on weekdays from January5; use the notice for hours because no timezone is stated. The ordinary desk is 086-277-4535 and closes December29–January4. Alpha prefers the inquiry form when lines are busy.
+  hint: Alpha’s notice lists 0120-276-033 during December 29–January 4, then the same number on weekdays from January 5; use the notice for hours because no timezone is stated. The ordinary desk is 086-277-4535 and closes December 29–January 4. Alpha prefers the inquiry form when lines are busy.
 sources:
 - name: Alpha first campaign-system incident report
   url: https://www.popalpha.co.jp/news/post-5324/
@@ -57,24 +57,26 @@ sources:
 - name: Alpha second campaign-system report
   url: https://www.popalpha.co.jp/news/post-5335/
   primary: true
-  says: December24 confirms form-log, overlapping campaign data, receipt-image, code and configuration exposure; distinguishes internal LINE identifiers from searchable LINE IDs, gives containment and relief plans.
+  says: December 24 confirms form-log, overlapping campaign data, receipt-image, code and configuration exposure; distinguishes internal LINE identifiers from searchable LINE IDs, gives containment and relief plans.
 - name: Alpha third campaign-system report
   url: https://www.popalpha.co.jp/news/post-5366/
   primary: true
-  says: December28 gives deduplicated30,340 people/249 campaigns,31,759 leaked codes, broader credential exposure, report receiptDecember27, rebuilding, relief contacts and remaining scope review planned forJanuary.
+  says: December 28 gives deduplicated 30,340 people/249 campaigns, 31,759 leaked codes, broader credential exposure, report receipt December 27, rebuilding, relief contacts and remaining scope review planned for January.
 - name: Alpha official incident contact directory
   url: https://www.popalpha.co.jp/news/post-5354/
   primary: true
-  says: December28 lists general and gift-code forms, ordinary and holiday phone support and January5 onward availability. Same company origin, not independent corroboration.
+  says: December 28 lists general and gift-code forms, ordinary and holiday phone support and January 5 onward availability. Same company origin, not independent corroboration.
 updated: '2026-12-28'
 ---
 
 Alpha’s December 28 third report replaces its earlier uncertainty about personal data with **30,340 affected people across 249 campaigns**, after deduplication and additional checks. The company also reports **31,759 leaked gift value codes**, some saved into apps by unauthorized third parties. These are different measures: leaked codes are not redeemed-code counts or a monetary loss total. Confirmed personal-data exposure at this scale now supports L4, alongside the previously confirmed intrusion and code misuse.
 
-The December 24 report identified 23,548 people in form logs plus an overlapping 10,000-record campaign dataset. Do not add those older figures to the revised total. Possible fields now include names/readings, postal codes, addresses, telephone numbers, emails, sex, age, LINE integration identifiers, questionnaire answers (sometimes membership numbers or birth dates), and receipt or other images. Fields differ by person. System-assigned LINE user identifiers are separate from user-chosen searchable LINE IDs. The server did not collect or retain payment data such as card or bank-account details. Additional unreviewed logs mean scope and counts may still change.
+The December 24 report identified 23,548 people in form logs submitted January 1–December 16, 2026 plus an overlapping 10,000-record campaign dataset. Do not add those older figures to the revised total. Possible fields now include names/readings, postal codes, addresses, telephone numbers, emails, sex, age, LINE integration identifiers, questionnaire answers (sometimes membership numbers or birth dates), and receipt or other images. Fields differ by person. Separately from that personal-data count, Alpha confirms exposure of system-assigned LINE user identifiers without a total. These differ from user-chosen searchable LINE IDs. The server did not collect or retain payment data such as card or bank-account details. Additional unreviewed logs mean scope and counts may still change.
+
+The 10,000-record dataset contained email, questionnaire answers and receipt-image filenames, not the image files, names, addresses or gift codes; actual receipt images were read in some other campaign records.
 
 The vendor says multiple vulnerabilities were exploited together. Its second report specifically describes abuse of an image-display function to read logs and receipt images. It confirms exposure of LINE integration credentials across multiple campaigns and related campaigns sharing settings, plus database/admin credentials and external-service API/private keys. Credential invalidation and replacement remain underway. No CVE, patched release or complete technical indicator set is supplied.
 
-The original December 16 gift API-key block and server shutdown remain relevant: stolen codes could be abused after the key was blocked. The first report’s three-year unused-code description is superseded by the later finding of codes in integration logs and databases across multiple campaigns. The old server stays completely disconnected; Alpha will preserve data, rebuild in a new environment and conduct vulnerability testing rather than reopen it unchanged.
+The original December 16 gift API-key block and server shutdown remain relevant: stolen codes could be abused after the key was blocked. Its initial check found no unauthorized issuance; that historic finding does not negate theft or misuse of existing codes. The first report’s three-year unused-code description is superseded by the later finding of codes in integration logs and databases across multiple campaigns. The old server stays completely disconnected; Alpha will preserve data, rebuild in a new environment and conduct vulnerability testing rather than reopen it unchanged.
 
-Alpha received the external investigation report on December 27, but final internal/specialist reconciliation is planned for January. Individual notices and regulator/police reporting continue; none should be assumed complete. Its gift-code relief form now accepts affected winners’ inquiries. This does not establish completed reimbursement, final loss or universal service restoration.
+Alpha received the external investigation report on December 27, but final internal/specialist reconciliation is planned for January. Other electronic-gift/coupon impacts remain under review. Individual notices and regulator/police reporting continue; none should be assumed complete. Its gift-code relief form now accepts affected winners’ inquiries. This does not establish completed reimbursement, final loss or universal service restoration.
