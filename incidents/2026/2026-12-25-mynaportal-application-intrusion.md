@@ -4,10 +4,10 @@ level: 4
 date: 2026-12-25
 tags: [Digital Agency, Mynaportal, personal data]
 summary: Japan's Digital Agency confirms unauthorized access to Mynaportal-linked application systems and possible personal-data exposure affecting about 300,000 people. The provisional scope includes 9,000 My Numbers and 11,000 account numbers. Applications remain suspended; early January recovery is a target, not a confirmed reopening.
-splash: Applicants whose data remained in the affected electronic-application or corporate-establishment systems, including interrupted applications.
+splash: Applicants in the affected electronic-application or corporate-establishment systems, including interrupted applications.
 wipe: Verify official notices, use municipal counters or post for urgent applications, and reject messages requesting passwords or card details.
 inTheWild: 'yes'
-inTheWildNote: The agency confirms intrusion; exfiltration and individual scope remain under investigation.
+inTheWildNote: The agency confirms intrusion; exfiltration and individual scope are unresolved.
 timeline:
   - date: Dec 19, 2026
     title: Errors lead to discovery and service shutdown
