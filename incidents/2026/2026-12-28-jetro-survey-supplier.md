@@ -36,6 +36,10 @@ sources:
   url: https://www.jetro.go.jp/news/announcement/2026/91f00e0185a5b19a.html
   primary: true
   says: Confirms December 20–21 access, 29,122 people and 6,358 companies' answers, exposed field categories including survey passwords, December 21 shutdown, ongoing notices and safety work, authority reports, no confirmed secondary misuse and impersonation guidance.
+- name: JETRO December 10 customer-registration-page notice
+  url: https://www.jetro.go.jp/news/announcement/2026/3e7313960ca231e7.html
+  primary: true
+  says: Earlier notice concerns November 15 unauthorized viewing of 16,215 people's records on JETRO's customer-registration page, rather than the December survey-contractor server; used only to distinguish the events.
 ---
 
 JETRO's December 28 disclosure concerns the contractor hosting its **fiscal-2026 survey of Japanese companies operating overseas**. Unauthorized access occurred between December 20 and 21. JETRO confirms leakage of **29,122 people's personal information** and **6,358 companies' survey answers**. These are different populations, not numbers to add into a victim total. Confirmed leakage at this scale supports L4.
