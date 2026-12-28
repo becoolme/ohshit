@@ -1,7 +1,7 @@
 ---
 title: 0chain CI 将机密交给新自托管 runner，是否遭入侵尚未确认
 summary: StepSecurity 发现 0chain 的 13 个仓库中有 17 个成功任务加载了 73 个不同名称的机密，并写入 runner 本地文件。账户接管、机器归属及第三方读取尚未证实；之后两次 SSH 持久化尝试没有运行。维护者应轮换机密，审计 runner 和账户。
-splash: 所列 13 个 0chain 仓库的维护者，以及被交给新 runner 的凭据所有者；下游失陷未确认。
+splash: 所列 13 个仓库中可经内部工作流推送及自托管 runner 获取的 CI 机密；下游失陷未确认。
 wipe: 轮换受影响 CI 机密，保护涉事账户，移除未知 runner，并重建自己拥有的受影响机器。
 inTheWildNote: 机密落盘任务已运行；账户接管及未授权读取输出尚未确认。
 timeline:
@@ -19,7 +19,7 @@ timeline:
     body: StepSecurity 描述成功的本地机密写入、被阻止的后续尝试及未决归因；尚未确认机密轮换或新 runner 移除。
 checklist:
   - title: 盘点并轮换受影响仓库的机密
-    hint: 维护者应检查 system_test、zs3server、zboxcli、0dns、gosdk、HelloWorld-iOS、0chain、zwalletcli、rclone_zus、dex_subgraph、s3-migration、HelloWorld-Android 和 blobber。把已交付的值按暴露处理，通过签发方更换／撤销云凭据、GIT_TOKEN、签名密钥、SSH 密钥、服务器密码、仓库／API 令牌及钱包／配置资料。更新合法使用方，核实旧凭据失效。73 统计不同名称，并非独立凭据值。四个项目的任务还曾有仓库内容写入权限的 GITHUB_TOKEN；临时令牌在任务结束时过期，但须检查有效期间的仓库修改。没有已确认的受污染版本或客户钱包损失。
+    hint: 维护者应检查 system_test、zs3server、zboxcli、0dns、gosdk、HelloWorld-iOS、0chain、zwalletcli、rclone_zus、dex_subgraph、s3-migration、HelloWorld-Android 和 blobber。把已交付的值按暴露处理，通过签发方更换／撤销云凭据、GIT_TOKEN、签名密钥、SSH 密钥、服务器密码、仓库／API 令牌及钱包／配置资料。更新合法使用方，核实旧凭据失效。73 统计不同名称，并非独立凭据值。gosdk、zboxcli、zwalletcli 和 rclone_zus 的任务还曾有仓库内容写入权限的 GITHUB_TOKEN；临时令牌在任务结束时过期，但须检查有效期间的仓库修改。没有已确认的受污染版本或客户钱包损失。
   - title: 审计账户和新 runner 注册
     hint: 检查组织／仓库审计记录中的 runner 注册、权限及 guruhubb、service-0chain、aslamovyura 活动。研究者认为接管可能性较高，但未证实，第三个账户的关联最弱。撤销可疑会话、令牌和 SSH 密钥，重置受影响密码，并要求管理员使用强 MFA。查明 zz runner 的注册人，以及 blobber6、blobber7、blobber10 的实际控制者；标签或主机名不能证明机器归属。
   - title: 将完整公布标记与授权活动关联
@@ -43,4 +43,4 @@ StepSecurity 在 12 月 28 日的分析中发现，12 月 21 日 **0chain 的 13
 
 研究者怀疑账户遭接管并注册了攻击者控制的新 runner，但明确表示两者均未证实。12 月 21 日的操作也可能得到仓库所有者授权，尽管研究者认为这种解释下的操作仍不安全。主机名不能确定机器是否属于 0chain。尚未确认第三方读取文件、发布版本被污染、客户钱包被盗或下游损失。本文以 L3 记录有文档证据的重要 CI 机密暴露，恶意归因仍有争议。
 
-之后两项 fork PR 尝试安装 SSH 持久化或查看 runner 机密；报告称任务均未启动，因此属于尝试，不是已确认持久化。**12 月 26 日的公开安全警告**支持本文的披露日期，完整技术报告于 12 月 28 日发布。向维护者披露不代表轮换、账户恢复或 runner 清理已经完成；运维人员须同时调查权限和接收 CI 机密的机器。
+之后两项 fork PR 尝试安装 SSH 持久化或查看 runner 机密；报告称任务均未启动，因此属于尝试，不是已确认持久化。**12 月 26 日的公开安全警告**支持本文的披露日期，完整技术报告于 12 月 28 日发布。向维护者披露不代表轮换、账户恢复或 runner 清理已经完成；已观察到的第一阶段使用仓库内部的分支，因此不受外部贡献者审批约束；工作流未指定 environment 也能请求机密。注册 runner 需要仓库或组织管理员权限，但实际注册这些机器的人仍未知。base64 不会加密写入的值。运维人员须同时调查权限和接收 CI 机密的机器。
