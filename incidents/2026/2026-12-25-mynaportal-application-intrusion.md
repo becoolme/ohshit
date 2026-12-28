@@ -6,7 +6,7 @@ tags:
 - Digital Agency
 - Mynaportal
 - personal data
-summary: Japan’s Digital Agency warns of possible exposure affecting about 300,000 people, including 9,000 My Numbers and 11,000 account numbers. Applications remain suspended. A separate December 29–January 4 portal-wide planned outage adds disruption; authorities are asked to handle deadlines flexibly, rather than granting a blanket extension.
+summary: Japan’s Digital Agency confirms intrusion and possible exposure of 300,000 people, including 9,000 My Numbers and 11,000 account numbers. Application recovery targets early January. Separate December 29–January 4 portal maintenance and flexible deadline handling do not guarantee application reopening or automatic extensions.
 splash: Applicants in the affected electronic-application or corporate-establishment systems, including interrupted applications.
 wipe: Use counter/postal alternatives, confirm deadlines with the receiving office, and plan for the separate December 29–January 4 portal-wide outage.
 inTheWild: 'yes'
@@ -30,6 +30,8 @@ checklist:
   hint: Avoid unexpected links and attachments and never submit passwords, authentication details or card information in response to a message or call. The agency says it does not request these by email or phone. Independently verify communications even if they contain your name, My Number or account number. The agency says a My Number alone cannot retrieve tax or pension information.
 - title: Plan for the separate portal-wide holiday outage
   hint: The official notice schedules general Mynaportal maintenance from December 29 to January 4. Portal functions, Mynaportal API, Digital PMO and first-time health-insurance-card registration are included. Existing health-insurance-card acceptance/online eligibility checks at medical facilities and pharmacies are excluded. The two incident-affected application services remain suspended after the planned window until separately restored; January 4 is not their reopening date. Use the official maintenance notice for the scheduled local clock times.
+- title: Use tax and pension alternatives without relying on portal delivery
+  hint: NTA directs affected national-tax procedures to e-Tax or tax-office counters; check its procedure list and confirm accepted filing with the receiving office. For employer pension filings, JPS permits e-Gov, electronic media or paper; Mynaportal-routed payroll software remains unavailable. JPS says e-Gov-account/G Biz ID routes remain possible while My Number card login/signing is restricted, subject to separate G Biz ID maintenance. Download paper forms from JPS or request them from a pension office. Delayed new insurance qualification filings can affect medical eligibility checks even though the checking system itself is not stopped. JPS plans January paper delivery of 2026 pension withholding slips even for paperless recipients; urgent reissue is available from January 4 at a pension office or by post. Already received applications are processed, but portal result delivery waits for recovery.
 sources:
 - name: Digital Agency original December 25 notice
   url: https://www.digital.go.jp/press/20261225_01
@@ -46,7 +48,19 @@ sources:
 - name: Mynaportal official planned-maintenance notice
   url: https://services.digital.go.jp/mynaportal/news/c5621388-33cd-4b25-9a81-9eeccc6774b1
   primary: true
-  says: Lists portal, API, Digital PMO and insurance-card first registration in December29–January4 planned suspension, while excluding existing medical/pharmacy online eligibility checks. Incident-affected services remain unavailable separately after January4.
+  says: Lists portal, API, Digital PMO and insurance-card first registration in December 29–January 4 planned suspension, while excluding existing medical/pharmacy online eligibility checks. Incident-affected services remain unavailable separately after January 4.
+- name: NTA procedure alternatives, updated December 28
+  url: https://www.nta.go.jp/files/000047979.pdf
+  primary: true
+  says: Lists e-Tax/counter alternatives, unavailable pension-document data linkage and corporate-number lookup outside Mynaportal.
+- name: Japan Pension Service individual FAQ, December 25
+  url: https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202612/1225.html
+  primary: true
+  says: Paper/postal alternatives, downloadable/requested forms, planned January paper withholding slips even for paperless users, urgent reissue from January4 and delayed portal result delivery.
+- name: Japan Pension Service employer FAQ, December 25
+  url: https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202612/1225.html
+  primary: true
+  says: e-Gov/electronic-media/paper alternatives, payroll-software and card-login/signature restrictions, separate G Biz ID maintenance and potential eligibility impact from delayed qualification filings.
 updated: '2026-12-28'
 ---
 
@@ -59,3 +73,5 @@ The FAQ says the portal itself, My Number card security and public personal auth
 On December 28 the agency asked ministries and municipalities to apply existing deadline-extension provisions flexibly when the outage prevents timely filing. **This is not a universal automatic deadline extension**: contact the receiving office about your procedure and use the applicable postal or counter route. The general inquiry line has separate weekday, weekend and year-end schedules; the December 28 notice explicitly provides opening hours for December 29–January 3. A separate incident desk is planned if affected people’s possible leakage is confirmed, not already operational.
 
 A **separate, previously planned portal-wide maintenance window runs December 29–January 4**. It includes all portal functions, Mynaportal API, Digital PMO and first-time insurance-card registration at card readers. Existing health-insurance-card acceptance and online eligibility verification at medical facilities/pharmacies are excluded. The incident-affected electronic-application and corporate-establishment services will remain suspended after this planned window until separately restored. The January 4 end of general maintenance is not a promise that those services reopen then.
+
+Linked tax and pension guidance provides additional routes: e-Tax or tax-office counters for listed national-tax procedures, and e-Gov, electronic media or paper for employer pension filings. Check each agency’s accepted authentication and maintenance conditions. JPS continues processing applications it already received, although portal decisions cannot be delivered until recovery. It plans paper 2026 pension withholding slips in January even for paperless recipients, with urgent reissue from January 4 at a pension office or by post. The excluded medical eligibility-checking system can still show consequences of delayed **new qualification filings**; use an alternative filing route promptly rather than treating system availability as a guarantee about every person’s enrollment record.
