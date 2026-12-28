@@ -23,7 +23,7 @@ timeline:
     body: GROWI publishes GHSA-fv4h-6phg-fmv2 and identifies 8.0.12 as fixed. JVN reports suspected, unconfirmed exploitation and warns that blocking the API does not reverse prior changes.
 checklist:
   - title: Upgrade and verify the running instance
-    hint: Check the deployed GROWI version and use the vendor-linked GitHub or Docker Hub release to move from 1.0.0–8.0.11 to a current release: 8.0.12 is the first fix, while 8.0.15 is already available in the official release list. Do not treat 8.0.12 as the latest release. The fix requires the account to be invited before activation. Updating the application does not undo earlier account changes; complete the account review below.
+    hint: Check the deployed GROWI version and use the vendor-linked GitHub or Docker Hub release to move from 1.0.0–8.0.11 to a current release. Version 8.0.12 is the first fix, while 8.0.15 is already available in the official release list. Do not treat 8.0.12 as the latest release. The fix requires the account to be invited before activation. Updating the application does not undo earlier account changes; complete the account review below.
   - title: Block invitation activation while an upgrade is pending
     hint: At the reverse proxy, block /_api/v3/invited, or /login/activateInvited before 6.0.0. Match case-insensitively, allow the optional trailing slash and account for any deployment prefix; put the rule before other regex locations. The vendor's nginx example returns 403 for the path. Its older-path example is untested. Blocking interrupts genuine invited-user registration and does not repair already altered accounts.
   - title: Reconcile active users and read-only settings with approval records
