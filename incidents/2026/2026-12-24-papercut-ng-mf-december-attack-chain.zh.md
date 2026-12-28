@@ -49,7 +49,7 @@ checklist:
 - title: 同时核实内网暴露
   hint: 与网络团队确认确实不对公网开放，限制可以访问 NG/MF 的内部系统，并优先处理与学生、访客或不受管设备共网的部署。未使用某项功能不构成保护。厂商明确表示 Hive、Pocket、Mobility Print 和 Print Deploy 不受此次公告影响。 如暂不能升级，检查 Options > Advanced > Security 及 Options > General > Hold/Release Queues > Allowed release station IP addresses，将内网访问限制为可信用户／设备并保持监控值守。
 - title: 为 Release Station 配置强制共享秘密认证
-  hint: PC／终端机 Release Station 按所链接加固指南操作；复印机释放及 Mobile Print Release 不受影响。尚未加固的站点升级后将无法连接。26.0.7／25.0.14 可先配置再升级，其他版本应在升级后立即配置。将 server/data/release-station-secret.dat 安全复制到各站点，限制文件访问，并让其 config.properties 中的 shared-secret-file 指向本地文件；删除临时分发副本。保持旧认证关闭，在 Allowed release station IP addresses 中仅允许真实站点地址，重启并逐个测试登录、释放及取消。升级会将通配地址改为本机地址，但保留既有自定义地址列表。
+  hint: PC／终端机 Release Station 按所链接加固指南操作；复印机释放及 Mobile Print Release 不受影响。尚未加固的站点升级后将无法连接。26.0.7／25.0.14 可先配置再升级，其他版本应在升级后立即配置。将 [app path]/server/data/release-station-secret.dat 安全复制到各站点，仅允许运行账户访问，并让 config.properties 中的 shared-secret-file 指向本地文件。共享分发模式要求每台 PC 使用相同本地目录；删除临时分发副本。如 [app path]/server/security.properties 的 security.release-station.legacy-authentication-enabled 为 Y，应改为 N 并重启 Application Server，保持旧模式关闭。在 Allowed release station IP addresses 中允许实际站点地址；升级会将通配地址改为本机地址，但保留既有自定义列表。重启各站点，逐个测试登录、释放及取消。
 - title: 检查 Config Editor 权限及自定义卡号转换脚本
   hint: '升级后，其他管理员可查看 Config Editor 设置，但只有在 security.properties 中专门授权后才能保存；内置 admin 保留编辑权。委派前阅读所链接清单及 Config Editor 指南。卡号转换方面，升级清除旧通配许可。仅批准本团队认识的脚本：在 server/security.properties 的 security.card-no-converter-script.path-allow-list 中填写精确路径，省略日志警告中的 javascript: 前缀，重启 Application Server 并测试刷卡。Logs > Application Log 警告会列出被阻止脚本。使用 class: 的转换器不再运行，也不能加入许可列表；升级前联系合作伙伴或 PaperCut Support，不要恢复通配许可。'
 sources:
@@ -63,7 +63,7 @@ sources:
   says: 共享秘密文件分发／配置、关闭旧模式、允许地址及自定义列表保留、测试、文件保护及秘密更换；排除复印机／移动释放。
 ---
 
-PaperCut 已于 **12 月 28 日 23:00 UTC** 发布 **26.0.8 和 25.0.15**，对应 12 月 29 日 10:00 AEDT。本文更新 12 月 24 日预警，不另建事件。Windows、Linux 及 macOS 上的各版 NG/MF 均需相应更新，包括仅内网部署。Hive、Pocket、Mobility Print 和 Print Deploy 不在范围内。24 及更早版本不回移修复。
+PaperCut 已于 **12 月 28 日 23:00 UTC** 发布 **26.0.8 和 25.0.15**，对应 12 月 29 日 10:00 AEDT。Windows、Linux 及 macOS 上的 NG/MF 26.x 至 26.0.7、25.x 至 25.0.14，以及 24.x 或更早版本均需相应更新，包括仅内网部署。Hive、Pocket、Mobility Print 和 Print Deploy 不在范围内。24 及更早版本不回移修复。
 
 厂商确认，针对少量公网服务器的攻击将最多四个漏洞与多个步骤串联，实现远程代码执行。公告列出七个问题及 **CVSS 4.0** 评分，涉及 MF 设备反序列化与扫描动作、NG/MF 用户名规范化、外部 API 设置、Release Station 授权及旧卡号转换配置。各漏洞前提见上文；公告**没有确认七个漏洞全部遭利用**。攻击者身份及受害者总数仍未公布，厂商确认的定向利用支持维持 L4。
 
