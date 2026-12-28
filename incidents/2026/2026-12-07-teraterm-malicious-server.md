@@ -14,27 +14,35 @@ inTheWild: unknown
 inTheWildNote: Developer and JVN publish vulnerabilities and fixes, without reporting active attacks.
 cves:
 - id: CVE-2026-137692
+  score: 8.7
   name: SCP receive integer underflow
   description: A zero-length server data packet during SCP reception can underflow the copy length and overflow a stack buffer; crashes or code execution depend on the environment.
 - id: CVE-2026-137693
+  score: 8.7
   name: Terminal tab-stop out-of-bounds write
   description: Host control sequences setting more than 256 tab stops can write beyond a fixed array; crashes or code execution depend on the environment.
 - id: CVE-2026-137694
+  score: 5.3
   name: SOCKS5 proxy off-by-one write
   description: A SOCKS5 CONNECT reply containing a 255-character domain can cause a receive-buffer off-by-one write and abnormal behaviour or a crash.
 - id: CVE-2026-137695
+  score: 5.3
   name: SSH2 packet-length integer overflow
   description: Improper validation of packet and padding lengths can corrupt internal information or crash the client when it connects to a malicious server.
 - id: CVE-2026-137696
+  score: 5.3
   name: SSH2 packet-length integer underflow
   description: A received-packet data-length calculation can underflow, causing internal-information corruption or a client crash.
 - id: CVE-2026-137697
+  score: 5.3
   name: SSH mpint and EC-point out-of-bounds read
   description: Unvalidated lengths in server-supplied mpint or EC-point data can cause out-of-bounds reads; JVN lists information disclosure or a crash.
 - id: CVE-2026-137698
+  score: 5.3
   name: B-Plus receive signedness error
   description: An abnormally short B-Plus packet can produce an invalid unsigned length, writing process memory to the received file or crashing the client.
 - id: CVE-2026-137699
+  score: 5.3
   name: HTTP proxy unchecked return value
   description: An HTTP proxy response whose first line has no space can pass NULL to atoi() and crash the client.
 fixed:
@@ -62,6 +70,9 @@ timeline:
 - date: Dec 8, 2026
   title: JVN publishes eight CVE identifiers
   body: JVN#95360045 assigns CVE-2026-137692 through CVE-2026-137699, splitting the SSH2 packet-length issue into two CVEs. The developer adds the JVN link; the original disclosure date remains December 7.
+- date: Dec 28, 2026
+  title: JVN clarifies code-execution impact and plugin versions
+  body: The revised coordinated notice lists CVSS 4.0 scores of 8.7 for CVE-2026-137692 and CVE-2026-137693, and 5.3 for the other six. It explicitly lists the three fixed component versions and removes the inconsistent bundled-plugin wording. The developer’s fixes and no-4.x-patch guidance remain applicable; no active exploitation is reported.
 checklist:
 - title: Update every installed and portable client and plugin
   hint: Get Tera Term 5.7.2 from the official TeraTermProject release linked below. Inventory installer, portable and separately copied plugin deployments; confirm Tera Term 5.7.2, TTSSH2 3.7.2 and TTProxy 1.0.0.28 in the deployed files/version information, then restart clients. Updating one executable does not establish that every old portable copy or plugin was replaced.
@@ -79,17 +90,18 @@ sources:
 - name: JVN#95360045 coordinated vulnerability notice
   url: https://jvn.jp/en/jp/JVN95360045/
   primary: true
-  says: December 8 notice lists eight CVEs and per-CVE effects. Its bundled TTProxy version text is inconsistent with the developer’s component numbering; use the original advisory’s TTProxy range and fixed version.
+  says: First published December 8; revised December 28 to clarify the title, affected components, impacts and fixes. Lists two code-execution CVEs at CVSS 4.0 8.7 and six others at 5.3, and now agrees with the developer’s TTProxy numbering and all three fixed component versions. Does not report active exploitation.
 - name: Official Tera Term 5.7.2 GitHub release
   url: https://github.com/TeraTermProject/teraterm/releases/tag/v5.7.2
   primary: true
   says: Release notes and assets confirm the fixed bundle and parsing changes; the public GitHub release API dates publication to December 7 at16:59 UTC.
+updated: 2026-12-28
 ---
 
 TeraTerm Project disclosed a batch of client-side parsing vulnerabilities on **December 7**, fixed in **Tera Term 5.7.2, TTSSH2 3.7.2 and TTProxy 1.0.0.28**. JVN published eight CVE identifiers the next day. This is L3 because a widely used terminal client can process attacker-controlled server data, with environment-dependent code execution in the SCP and tab-stop cases. The sources do not report active exploitation, a public exploit or a victim count.
 
 Exposure requires a connection to a malicious host or proxy; some paths additionally require SCP or B-Plus file reception. These are client-side flaws, not proof that any SSH server is itself vulnerable. Other paths can corrupt internal data, disclose process memory or crash the client. The developer groups the SSH2 packet-length problems together, while JVN lists separate overflow and underflow CVEs; seven advisory groups therefore correspond to eight identifiers, not eight confirmed code-execution bugs.
 
-The developer’s proxy range ends at **TTProxy 1.0.0.27**, fixed in **1.0.0.28**. JVN’s bundled-component text includes an inconsistent TTProxy number; the fixed plugin version here follows the original developer advisory. The developer plans **no 4.x fix** and directs users to the latest 5.x release. The bundle and independently deployed plugins have different version schemes; verify all three deployed component versions.
+The developer’s proxy range ends at **TTProxy 1.0.0.27**, fixed in **1.0.0.28**. JVN’s original bundled-component wording included an inconsistent TTProxy number. Its **December 28 revision** removes that wording and explicitly agrees on all three fixed versions. JVN now lists **CVSS 4.0 8.7** for CVE-2026-137692 and CVE-2026-137693, and **5.3** for each of the other six CVEs. These scores do not establish active exploitation or eight code-execution flaws; the incident remains L3. The developer plans **no 4.x fix** and directs users to the latest 5.x release. The bundle and independently deployed plugins have different version schemes; verify all three deployed component versions.
 
 Update installer and portable copies and verify deployed plugin versions. Avoid untrusted endpoints while doing so; disabling just one transfer path does not address all parsing paths. Preserve suspicious session and crash evidence for investigation, without treating a crash alone as proof of compromise.
