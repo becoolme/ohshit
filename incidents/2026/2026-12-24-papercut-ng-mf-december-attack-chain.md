@@ -1,52 +1,99 @@
 ---
-title: PaperCut confirms targeted NG/MF attack chains before scheduled security release
+title: PaperCut releases NG/MF fixes for exploited chains and seven disclosed vulnerabilities
 level: 4
 date: '2026-12-24'
 tags:
 - PaperCut
 - printing
 - active exploitation
-summary: PaperCut confirms targeted exploitation of internet-reachable NG/MF servers. Block public access and investigate now. Versions 26.0.8 and 25.0.15 are scheduled for December 28 at 23:00 UTC; 26.0.7 and 25.0.14 do not cover the new chain.
-splash: PaperCut NG/MF servers reachable from the internet; internal access also carries risk. Unused features do not remove exposure.
-wipe: Block internet access now, use VPN for remote access, investigate, and install 26.0.8 or 25.0.15 once released.
+summary: PaperCut released 26.0.8 and 25.0.15 for seven CVEs after targeted NG/MF attacks. Linux/macOS should use 26.0.8 or later for earlier Print Provider fixes too. Keep public access blocked through upgrade and verification; check every server for compromise and prepare Release Station and custom-script changes.
+splash: NG/MF on Windows, Linux or macOS; public servers first. Individual flaws need specific accounts, features or file access.
+wipe: Install 26.0.8 or 25.0.15; use 26.0.8+ on Linux/macOS. Keep public access blocked until verified, and investigate existing compromise.
 inTheWild: 'yes'
-inTheWildNote: PaperCut confirms targeted exploitation; the attack details and CVE IDs are pending.
-cves: []
+inTheWildNote: PaperCut confirms targeted attack chains, but not exploitation of every listed CVE.
+cves:
+- id: CVE-2026-160619
+  score: 9.2
+  name: MF device-integration deserialization
+  description: An unauthenticated attacker needs network access and the ability to write a crafted file into a sensitive location; execution runs as the Application Server account.
+- id: CVE-2026-160620
+  score: 9.2
+  name: NG/MF username normalization privilege escalation
+  description: An attacker able to register a user whose name normalizes to an administrator name can obtain that administrator’s access rights.
+- id: CVE-2026-160621
+  score: 7.5
+  name: MF legacy card-converter script restrictions
+  description: Deployments upgraded from before 22.1.1 may retain wildcard approval. An attacker able to supply and enable a script at an allowed location can run code; the update removes legacy wildcard configurations.
+- id: CVE-2026-160616
+  score: 7.1
+  name: NG/MF external API authorization
+  description: An authenticated non-privileged attacker with API network access can change restricted configuration and integration settings, including security controls.
+- id: CVE-2026-160617
+  score: 7.1
+  name: MF sensitive configuration exposure
+  description: An authenticated attacker reaching the API from an allowed address can retrieve sensitive values because its deny list is incomplete and applied before name normalization.
+- id: CVE-2026-150054
+  score: 6.3
+  name: NG/MF Release Station authorization
+  description: An unauthenticated remote attacker reaching Release Station initialization can obtain a token. With a valid token, station authorization can be bypassed to view, redirect or cancel held jobs; unauthorized internal-user registration additionally requires internal user management to be enabled.
+- id: CVE-2026-160618
+  score: 5.9
+  name: MF scan destination validation
+  description: With scan-to-folder configured, an attacker with privileged access and API network reachability can write attacker-controlled files to folders writable by the Application Server account.
 fixed:
 - product: PaperCut NG/MF 26.x
   version: 26.0.8
-  status: Scheduled; not yet available
+  status: Available; recommended on Linux/macOS for earlier Print Provider fixes too
 - product: PaperCut NG/MF 25.x
   version: 25.0.15
-  status: Scheduled; not yet available
+  status: Available for this bulletin; lacks December 10 Linux/macOS Print Provider fixes
 - product: PaperCut NG/MF 24 and earlier
   version: none
-  status: No backport; migrate to 26, then apply the release
+  status: No backport; migrate to 26.0.8 after checking upgrade requirements
 timeline:
 - date: Dec 24, 2026, 05:00 UTC
   title: PaperCut warns of targeted exploitation
   body: The vendor publishes advance notice at 16:00 AEDT, asks customers to cut public access, and withholds CVE IDs and technical details until release.
-- date: Dec 28, 2026, 23:00 UTC (scheduled)
-  title: NG/MF 26.0.8 and 25.0.15 security release
-  body: Equivalent to December 29 at 10:00 AEDT. Timing may change; verify availability and the bulletin before deploying.
+- date: Dec 28, 2026, 23:00 UTC
+  title: NG/MF fixes and full bulletin released
+  body: 'December 29 at 10:00 AEDT: 26.0.8 and 25.0.15 become available. The bulletin lists seven CVEs, additional hunting indicators and feature changes; it does not establish that every CVE was exploited.'
 checklist:
 - title: Cut every route from the internet
-  hint: Ask the network team to check firewall rules, port forwarding, reverse proxies, load balancers and published services. Block all inbound internet access to the server, including proxy paths, until patched. A reverse proxy alone, a hidden address or a different port is insufficient. Use VPN for required remote management; payment-gateway dependencies do not remove the recommendation.
+  hint: Ask the network team to check firewall rules, port forwarding, reverse proxies, load balancers and published services. Block all inbound internet access to the server, including proxy paths, until upgraded, the version is confirmed and compromise indicators are checked. A reverse proxy alone, a hidden address or a different port is insufficient. Use VPN for required remote management; payment-gateway dependencies do not remove the recommendation.
 - title: Hunt for every published warning sign
-  hint: Preserve evidence and review unknown administrators/users; account creation followed by deletion or unexpected administrator-right changes; unapproved scan actions, Site Servers or configuration changes; unfamiliar plugins in [install dir]/server/lib-ext/; missing, truncated or edited server.log; unexplained service restarts; unfamiliar outbound Application Server connections; and endpoint/WAF/SIEM/IDS/IPS alerts involving that server. Keep monitoring current and actively staffed. A match alone does not prove compromise, and no match does not prove safety.
-- title: Prepare the correct upgrade and verify release
-  hint: 'Reserve maintenance for December 28 at 23:00 UTC, follow the linked vendor page for timing changes and the in-product check for upgrades. Install 26.0.8 or 25.0.15 once available even if 26.0.7/25.0.14 was just installed. Keep existing security updates current. Version 24 or earlier cannot receive these fixes: plan migration to 26 and then apply the new release. Keep internet access blocked until upgraded.'
+  hint: 'Check every installation, including internal-only and already upgraded servers. Preserve evidence and inspect unfamiliar or administrator-lookalike accounts; creation then deletion or unexpected administrator-right changes; unapproved scan actions, Site Servers or settings; unexpected *.jar/plugin files in [install dir]/server/lib-ext/; missing, truncated or edited server.log; unexplained restarts; and endpoint/WAF/SIEM/IDS/IPS alerts. Review unfamiliar outbound Application Server traffic, including 89.124.117.240. Search logs for created a new scan action: "Scan to Archive", server "pcsite" (pcsite.local), and New internal user account created via card self-registration. Keep monitoring updated and staffed. A match alone does not prove compromise; no match does not establish safety.'
+- title: Install the correct release across the whole deployment
+  hint: 'Review the linked upgrade guide and keep a current backup. Obtain vendor installation files or use About > Version info > Check for updates. Upgrade the Application Server and all Site Servers together, update secondary print servers, keep the same release branch, and verify each About page. Install 26.0.8 even after 26.0.7, or 25.0.15 even after 25.0.14. On Linux/macOS use 26.0.8 or later: 25.0.15 lacks the December 10 Print Provider fixes. Version 24 and earlier has no backport; check upgrade requirements and move to 26.0.8. Keep public access blocked until verification.'
 - title: Rebuild when compromise is suspected
-  hint: Activate incident response and secure current backups and investigation evidence. PaperCut recommends wiping and rebuilding the Application Server and restoring a clean backup from before suspicious activity. Investigate the wider environment and exposed credentials through incident response; installing a future patch will not establish cleanup.
+  hint: Activate incident response and secure current backups and investigation evidence. PaperCut recommends wiping and rebuilding the Application Server and restoring a clean backup from before suspicious activity. Investigate the wider environment and exposed credentials through incident response; installing the update will not establish cleanup.
 - title: Check internal exposure too
-  hint: Verify non-public status with the network team, restrict which internal systems can reach NG/MF, and prioritize networks shared with students, guests or unmanaged devices. Not using a feature is not protection. PaperCut explicitly excludes Hive, Pocket, Mobility Print and Print Deploy from this notice.
+  hint: Verify non-public status with the network team, restrict which internal systems can reach NG/MF, and prioritize networks shared with students, guests or unmanaged devices. Not using a feature is not protection. PaperCut explicitly excludes Hive, Pocket, Mobility Print and Print Deploy from this notice. If upgrade is delayed, review Options > Advanced > Security and Options > General > Hold/Release Queues > Allowed release station IP addresses, limit internal access to trusted users/devices and maintain staffed monitoring.
+- title: Prepare Release Stations for mandatory shared-secret authentication
+  hint: Follow the linked hardening guide for PC/kiosk Release Stations; copier release and Mobile Print Release are unaffected. Stations not already hardened will stop connecting. On 26.0.7/25.0.14 prepare before upgrading; otherwise do it immediately afterward. Copy server/data/release-station-secret.dat securely to each station, restrict file access, and point shared-secret-file in its config.properties to that local file. Remove temporary distribution copies. Keep legacy authentication off, allow only actual station addresses under Allowed release station IP addresses, restart and test sign-in/release/cancel on every station. Upgrades replace wildcard addresses with localhost unless a custom list exists.
+- title: Check Config Editor access and custom card-converter scripts
+  hint: 'After upgrade, other administrators can view Config Editor settings but cannot save unless specifically authorized in security.properties; the built-in admin retains access. Review the linked checklist and Config Editor guide before delegating. For card converters, the upgrade clears legacy wildcard approval. Only approve scripts your team recognizes: set the exact path in server/security.properties using security.card-no-converter-script.path-allow-list, omit any javascript: prefix from the log warning, restart the Application Server and test a swipe. The warning in Logs > Application Log names a blocked script. Converters using class: no longer run and cannot be allowlisted; contact the partner or PaperCut Support before upgrading. Do not restore wildcard approval.'
 sources:
 - name: PaperCut original advance notice and FAQ
   url: https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/
   primary: true
-  says: Confirms targeted attacks, planned versions/time, exclusions, full warning-sign list, isolation and rebuild guidance; no victim count, CVE IDs or attacker identity yet.
+  says: December 24 advance warning and FAQ retain isolation, VPN and rebuild guidance; December 28 update confirms release at 23:00 UTC and points to the full bulletin.
+- name: PaperCut full December 29 security bulletin
+  url: https://www.papercut.com/kb/Main/papercut-ng-mf-security-bulletin-29-dec-2026/
+  primary: true
+  says: Seven CVEs and vendor CVSS4.0 scores, conditional prerequisites, released versions, platform caveat, all added indicators, server-wide upgrade and post-upgrade investigation guidance. Exploitation of every listed issue is not established.
+- name: PaperCut 26.0.8 / 25.0.15 upgrade checklist
+  url: https://www.papercut.com/kb/Main/26-0-8-upgrade-checklist/
+  primary: true
+  says: 'Release Station hardening becomes mandatory, Config Editor editing restrictions, cleared wildcard converter approval, exact script allowlisting and unsupported class: converters.'
+- name: PaperCut Release Station hardening guide
+  url: https://www.papercut.com/help/manuals/ng-mf/releasestation/securing-your-release-station-setup/
+  primary: true
+  says: Shared-secret file distribution/configuration, legacy mode off, allowed addresses, retained custom lists, testing, file protection and secret replacement; copier/mobile release exclusions.
+updated: '2026-12-28'
 ---
 
-PaperCut reports that security intelligence groups and Anthropic briefed it on multi-step attacks being used against NG/MF. The vendor describes AI assistance, but has not identified the attackers or disclosed authentication requirements, CVE IDs, a victim total or full technical impact. Internet reachability is the confirmed exposure condition; internal reachability still merits restrictions. Vendor-confirmed exploitation supports L4.
+PaperCut released **26.0.8 and 25.0.15 at December 28, 23:00 UTC**, equivalent to December 29 at 10:00 AEDT. This updates the December 24 warning, rather than creating another incident. All NG/MF versions on Windows, Linux and macOS need the relevant update, including internal-only deployments. Hive, Pocket, Mobility Print and Print Deploy are excluded. Version 24 and earlier has no backport.
 
-The December 10 updates are a different release and do not replace the upcoming fixes. The August attacks are background, not evidence that the same actor or victim total applies now. Planned patch availability is not a claim that a safe build is already downloadable.
+The vendor confirms remote code execution through multi-step chains using up to four vulnerabilities in a small number of attacks on public-facing servers. The bulletin lists seven issues with **CVSS 4.0** scores, spanning MF device deserialization and scan actions, NG/MF username normalization, external API settings, Release Station authorization and legacy card-converter configuration. Each has its own prerequisites as described above; the bulletin does **not** establish that all seven were exploited. The attacker identity and victim total remain undisclosed. Vendor-confirmed targeted exploitation keeps this event at L4.
+
+The December 10 releases do not substitute for this update. Conversely, **25.0.15 fixes this bulletin’s issues but lacks December 10 Linux/macOS Print Provider fixes**; PaperCut recommends 26.0.8 or later on those platforms. Upgrade all related servers and prepare the documented Release Station, Config Editor and card-converter changes. Keep internet access blocked through version verification and indicator checks; prioritize servers that are or were public. Installing the update cannot remove an existing compromise. Preserve evidence and activate incident response, with rebuild and a clean pre-intrusion backup when compromise is suspected. The August attacks remain separate background, without a demonstrated common actor or shared victim count.
