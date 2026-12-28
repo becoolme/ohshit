@@ -15,10 +15,10 @@ inTheWildNote: ITcrowd attributes the management-system intrusion to exploitatio
 timeline:
 - date: Dec 11, 2026
   title: Reported unauthorized access begins
-  body: ITcrowd later places the beginning at around 16:00; the source gives no timezone, so no UTC conversion is made.
+  body: ITcrowd later identifies December11 as the start of unauthorized access. The published operational hours have no explicit timezone.
 - date: Dec 12–14, 2026
   title: Malicious programs detected and access blocked
-  body: Programs were detected on December 12 and 14. All sites for services connected to the management system were blocked on December 14 at16:11, with no timezone stated.
+  body: Programs were detected on December12 and14. All sites for services connected to the management system were blocked on December14.
 - date: Dec 15, 2026
   title: Regulator and police informed
   body: ITcrowd reports to the Personal Information Protection Commission and police.
