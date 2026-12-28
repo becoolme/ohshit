@@ -7,7 +7,7 @@ tags:
 - UC Card
 - monitoring
 - data breach
-summary: Credit Saison confirms logs were taken from an internal monitoring system. Possible exposure includes identifiers and 5,919 service/system token records; key customer-authentication tokens were invalidated. UC separately reports15 customer-number records. The figures overlap and are not a confirmed victim total.
+summary: Credit Saison confirms monitoring-log theft and possible exposure of identifiers and 5,919 service/system token or identifier records. Key customer-authentication tokens were invalidated. UC separately reports 15 customer-number records. Per-field figures may overlap and are not a unique-person total.
 splash: Certain Saison-issued and UC card customers whose data appeared in monitoring logs; scope varies by issuer and field.
 wipe: Use your card issuer’s official app/site to review activity and sign in again if needed; verify notices and reject requests for codes.
 inTheWild: 'yes'
@@ -27,7 +27,7 @@ timeline:
   body: Saison discloses provisional per-field figures and token invalidation; UC Card separately reports15 internal-customer-number records. Notices for identified Saison-issued card customers are planned from December 28.
 checklist:
 - title: Identify the issuer and your individual exposure
-  hint: Use the issuer printed on your card or statement. Saison’s categories include one person’s email/Net Answer ID, encrypted emails for 172 people, encrypted addresses for 147, encrypted names/birth dates for 4 each, customer identifiers for 1,562 and 5,919 service/system token records. Two employees’ emails are also possibly exposed. Counts overlap; do not add them into a total or read footnote1/2 as leading digits. UC-group-issued cards have a separate15-record internal-customer-number scope, excluding names, addresses, phones, emails and card numbers.
+  hint: Use the issuer printed on your card or statement. Saison’s categories include one person’s email/Net Answer ID, encrypted emails for 172 people, encrypted addresses for 147, encrypted names/birth dates for 4 each, customer identifiers for 1,562 and 5,919 service/system token or identifier records. Two employees’ emails are also possibly exposed. Counts overlap; do not add them into a total. UC-group-issued cards have a separate15-record internal-customer-number scope, excluding names, addresses, phones, emails and card numbers.
 - title: Reauthenticate and review activity through official channels
   hint: Saison says Net Answer, SAISON ID and its official LINE authentication tokens were invalidated and cannot now be used; some services may require a new login. Other internal identifiers/tokens were not all invalidated because the company says they are not authentication identifiers or immediately reusable for access. Token records are not login passwords. The notice reports no confirmed leakage of card numbers, expiry dates, PINs or security codes. Do not infer all customer sessions, passwords or payment cards were stolen.
 - title: Verify notices and use the correct support route
@@ -51,6 +51,6 @@ sources:
 
 Credit Saison confirms that an intruder obtained log data from an internal monitoring system. It suspects initial access through an incompletely disabled built-in ID on November 28. A plugin added December 1 tried to collect cloud credentials, but the attempts identified so far **failed**. Confirmed log theft and possible customer authentication-data exposure support L4; the record does not establish a successful cloud-account takeover.
 
-Saison’s December 27 table describes **possible**, overlapping field exposure, not a final person or stolen-record total. Its customer-identifier row is **1,562 people**, and its service/system-token row is **5,919 records**; adjacent footnote numbers are not extra digits. Some personal fields were encrypted, without a claim they were decrypted. Net Answer, SAISON ID and official LINE authentication tokens have been invalidated. No leakage of card numbers, expiry dates, PINs or security codes is confirmed.
+Saison’s December 27 table describes **possible**, overlapping field exposure, not a final person or stolen-record total. Its customer-identifier row is **1,562 people**, and its service/system-token-or-identifier row is **5,919 records**; adjacent footnote numbers are not extra digits. Some personal fields were encrypted, without a claim they were decrypted. Net Answer, SAISON ID and official LINE authentication tokens have been invalidated. No leakage of card numbers, expiry dates, PINs or security codes is confirmed.
 
 UC Card’s separate notice for **UC-group-issued cards** identifies **15 internal-customer-number records**, not the Saison-issued-card field list. It excludes names, addresses, phones, emails and card numbers. The shared monitoring incident belongs in one entry, with these issuer-specific cohorts kept separate. Notification and final investigation are still in progress; absence of detected misuse does not establish final recovery.
