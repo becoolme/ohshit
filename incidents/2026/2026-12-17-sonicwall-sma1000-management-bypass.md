@@ -37,11 +37,11 @@ checklist:
 - title: Restrict management and SSH at an upstream device
   hint: Allow TCP 8443 only from trusted administration networks. Block TCP 22 unless needed, or restrict it to approved administrator addresses. Keep those restrictions while patching.
 - title: Review administrative activity and configuration
-  hint: Check management API successes without corresponding logins, unexpected configuration exports, unexplained SSH settings or allowed-host changes, unknown authorized keys, unusual SSH or root logins, and new accounts, schedules or startup scripts. For appliances whose management interface was reachable from untrusted networks, review centrally retained logs as well as local records. Compare with approved work. A match alone is not proof of compromise.
+  hint: Check management API requests from outside trusted administration networks, especially successes without corresponding logins, unexpected configuration exports, unexplained SSH settings or allowed-host changes, unknown authorized keys, SSH logins from unfamiliar addresses especially as root, and new or modified accounts, schedules or startup scripts. For appliances whose management interface was reachable from untrusted networks, review centrally retained logs as well as local records. Compare with approved work. A match alone is not proof of compromise.
 - title: Investigate unexplained changes
   hint: Preserve logs and appliance state before cleanup. Follow your incident response process, rotate potentially exposed credentials and keys, and review connected authentication and logging systems.
 - title: Apply the KEV response and forensic-triage guidance
-  hint: CISA added this CVE on December 28 with a December 31, 2026 catalog due date and forensicTriage Yes. Covered federal agencies should determine risk/exposure-based obligations under BOD 26-04. Scope affected assets, collect evidence, patch/stabilize, contain, analyze and escalate suspected or confirmed compromise. The guidance’s step target times are recommendations, not extra mandatory deadlines; the catalog date is not a universal deadline for all readers.
+  hint: CISA added this CVE on December 28 with a December 31, 2026 catalog due date and forensic triage flagged. Covered federal agencies should determine risk/exposure-based obligations under BOD 26-04. Scope affected assets, collect evidence, patch/stabilize, contain, analyze and escalate suspected or confirmed compromise. The guidance’s step target times are recommendations, not extra mandatory deadlines; the catalog date is not a universal deadline for all readers.
 sources:
 - name: SonicWall PSIRT SNWLID-2026-0024
   url: https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024
@@ -68,7 +68,7 @@ sources:
 - name: SonicWall original SMA 1000 product notice
   url: https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE
   primary: true
-  says: Readable December 17 vendor notice corroborates models, unaffected12.5 branch, fixed12.4.3-04052, upstream8443/22 restrictions and complete compromise checks when the PSIRT app returns only a shell.
+  says: Readable December 17 vendor notice corroborates models, unaffected 12.5 branch, fixed 12.4.3-04052, upstream 8443/22 restrictions and complete compromise checks when the PSIRT app returns only a shell.
 updated: '2026-12-28'
 ---
 
