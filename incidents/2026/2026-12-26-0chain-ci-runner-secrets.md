@@ -4,7 +4,7 @@ level: 3
 date: 2026-12-26
 tags: [0chain, GitHub Actions, CI, credentials]
 summary: StepSecurity found 17 successful jobs across 13 0chain repositories that loaded 73 distinct secret names and wrote values to runner-local files. Account takeover, runner ownership and third-party access remain unproved. Two later SSH-persistence attempts did not run. Maintainers should rotate secrets and audit runners and accounts.
-splash: CI secrets in the 13 named repositories, reachable through internal workflow pushes and self-hosted runners; downstream compromise unverified.
+splash: Secrets in 13 repositories accessible through internal workflow pushes and self-hosted runners; downstream compromise unverified.
 wipe: Rotate affected CI secrets, secure involved accounts, remove unknown runners and rebuild any affected machines you own.
 inTheWild: disputed
 inTheWildNote: Secret-dumping jobs ran; takeover and unauthorized access remain unconfirmed.
