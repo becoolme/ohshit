@@ -40,7 +40,7 @@ timeline:
   body: Alpha plans a further report after internal and specialist checks; counts may change. Receipt of the investigation report is not completed remediation or compensation.
 checklist:
 - title: Verify gift balances and use the official relief route
-  hint: Open Alpha’s company notice yourself, then https://ma.popalpha.co.jp/quocardpay for gift-code misuse. Preserve the original winning notice and unexpected redemption evidence; keep value codes and receipt URLs private. Alpha says some stolen codes were saved into apps by third parties. Relief is being accepted, not a promise that every claim has been reimbursed.
+  hint: Open Alpha’s company notice yourself, then https://ma.popalpha.co.jp/quocardpay for QUO Card Pay misuse; ask the general incident desk about other gift products. Prepare the campaign/desk name, winning date and amount, and inquiry number or original receipt URL. The form asks consent to check usage history and warns replies may take time. Provide details only through that verified form; never publish codes or send them to unsolicited contacts. Preserve the winning notice and misuse evidence; intake does not establish reimbursement.
 - title: Check your campaign and personal-data scope
   hint: Use https://ma.popalpha.co.jp/consumer_inquiry or alpha-support@popalpha.co.jp with the organizer. Fields vary by person; ask about your campaign and any receipt-image or questionnaire exposure. Reject unexpected email, SMS or LINE links. Alpha and campaign desks say they will not request IDs, passwords, card/bank details or verification codes to handle this incident.
 - title: Reconcile stolen codes and invalidate integration credentials
@@ -66,6 +66,10 @@ sources:
   url: https://www.popalpha.co.jp/news/post-5354/
   primary: true
   says: December 28 lists general and gift-code forms, ordinary and holiday phone support and January 5 onward availability. Same company origin, not independent corroboration.
+- name: Alpha official QUO Card Pay inquiry form
+  url: https://ma.popalpha.co.jp/quocardpay
+  primary: true
+  says: 'Read-only verification of the form: QUO Card Pay scope, campaign/date/amount and inquiry number or receipt URL, usage-history consent and possible reply delay; nothing submitted.'
 updated: '2026-12-28'
 ---
 
@@ -79,4 +83,4 @@ The vendor says multiple vulnerabilities were exploited together. Its second rep
 
 The original December 16 gift API-key block and server shutdown remain relevant: stolen codes could be abused after the key was blocked. Its initial check found no unauthorized issuance; that historic finding does not negate theft or misuse of existing codes. The first report’s three-year unused-code description is superseded by the later finding of codes in integration logs and databases across multiple campaigns. The old server stays completely disconnected; Alpha will preserve data, rebuild in a new environment and conduct vulnerability testing rather than reopen it unchanged.
 
-Alpha received the external investigation report on December 27, but final internal/specialist reconciliation is planned for January. Other electronic-gift/coupon impacts remain under review. Individual notices and regulator/police reporting continue; none should be assumed complete. Its gift-code relief form now accepts affected winners’ inquiries. This does not establish completed reimbursement, final loss or universal service restoration.
+Alpha received the external investigation report on December 27, but final internal/specialist reconciliation is planned for January. Other electronic-gift/coupon impacts remain under review. Individual notices and regulator/police reporting continue; none should be assumed complete. Its QUO Card Pay relief form now accepts affected winners’ inquiries; other gift-product cases should be checked with the general incident desk. This does not establish completed reimbursement, final loss or universal service restoration.
