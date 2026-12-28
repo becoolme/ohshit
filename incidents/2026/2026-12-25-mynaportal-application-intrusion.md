@@ -6,7 +6,7 @@ tags:
 - Digital Agency
 - Mynaportal
 - personal data
-summary: Japan’s Digital Agency confirms intrusion and possible exposure of 300,000 people, including 9,000 My Numbers and 11,000 account numbers. Application recovery targets early January. Separate December 29–January 4 portal maintenance and flexible deadline handling do not guarantee application reopening or automatic extensions.
+summary: Japan’s Digital Agency confirms intrusion and possible exposure of about 300,000 people, including 9,000 My Numbers and 11,000 account numbers. Application recovery targets early January. Separate December 29–January 4 portal maintenance and flexible deadline handling do not guarantee application reopening or automatic extensions.
 splash: Applicants in the affected electronic-application or corporate-establishment systems, including interrupted applications.
 wipe: Use counter/postal alternatives, confirm deadlines with the receiving office, and plan for the separate December 29–January 4 portal-wide outage.
 inTheWild: 'yes'
@@ -56,7 +56,7 @@ sources:
 - name: Japan Pension Service individual FAQ, December 25
   url: https://www.nenkin.go.jp/oshirase/taisetu/kojin/2026/202612/1225.html
   primary: true
-  says: Paper/postal alternatives, downloadable/requested forms, planned January paper withholding slips even for paperless users, urgent reissue from January4 and delayed portal result delivery.
+  says: Paper/postal alternatives, downloadable/requested forms, planned January paper withholding slips even for paperless users, urgent reissue from January 4 and delayed portal result delivery.
 - name: Japan Pension Service employer FAQ, December 25
   url: https://www.nenkin.go.jp/oshirase/taisetu/jigyosho/2026/202612/1225.html
   primary: true
