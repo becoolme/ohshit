@@ -6,7 +6,7 @@ tags:
 - 供应链
 - 签名凭据
 summary: HashiCorp 确认 CI 自动化凭据暴露，但未发现 HCP Terraform 客户数据因平台或加密系统失陷而被访问的证据；客户 API 令牌在已有权限内被使用。服务已恢复，仍应核查自动应用及令牌活动、导出现存日志；临时延长保留已于 12 月 28 日结束。
-splash: HashiCorp CI 用户及核查自有 API 令牌活动的 HCP Terraform 客户；最终评估未发现平台失陷证据。
+splash: HashiCorp CI 用户及核查自有 API 令牌活动的 HCP Terraform 客户；最终评估未发现平台失陷导致客户数据访问的证据。
 wipe: 核查客户 API 令牌活动及工作区自动应用，导出现存审计日志；保留依赖锁并核验官方发布。
 inTheWildNote: HashiCorp 确认恶意 CI 活动暴露了内部自动化凭据。
 cves: []
@@ -70,7 +70,7 @@ checklist:
 - title: 限制 CI 机密及云身份的可达范围
   hint: 对自己的流水线检查机器人写权限、短期且限定范围的应用凭据、受保护分支环境，以及 OIDC 对 ref 或 job_workflow_ref 的信任限制。检查非默认分支的工作流、复合 Action、测试及预览构建；关闭 PR 或写入跳过 CI 的文字，不会停止所有已启动或外部构建。仅控制出站网络也挡不住编码日志及产物外传。外部预览基础设施也需落实防护：next.config.ts 载荷在 Vercel 构建服务器执行，不受 GitHub 运行器的出站控制覆盖。这些是研究人员提出的预防措施，不证明你的组织已受影响或 HashiCorp 已完成这些改动。
 - title: 核查托管工作区后再选择恢复自动应用
-  hint: 通过既有 HCP Terraform 登录入口，与负责人检查依赖工作区、排队／失败运行及计划变更，再决定是否重新启用 auto-apply／auto approve。HashiCorp 称恢复时所有运行和工作区均关闭了此功能，不能假设旧自动化已恢复。通过 IBM Support 核实直接通知，并调查组织 API 令牌活动。最终评估取代早先平台遭入侵的暗示：潜在令牌滥用发生在已有权限内，未发现平台／加密系统失陷证据。这并不证明客户令牌每次使用都经过授权。保留依赖锁、可信渠道及软件升级预防措施：公告未明确撤回此前暂时避免软件自动升级的建议。该建议与新允许由客户控制恢复基础设施操作是两回事。
+  hint: 通过既有 HCP Terraform 登录入口，与负责人检查依赖工作区、排队／失败运行及计划变更，再决定是否重新启用 auto-apply／auto approve。HashiCorp 称恢复时所有运行和工作区均关闭了此功能，不能假设旧自动化已恢复。通过 IBM Support 核实直接通知，并调查组织 API 令牌活动。最终评估取代早先平台遭入侵的暗示：潜在令牌滥用发生在已有权限内，未发现客户数据因平台／加密系统失陷而被访问的证据。这并不证明客户令牌每次使用都经过授权。保留依赖锁、可信渠道及软件升级预防措施：公告未明确撤回此前暂时避免软件自动升级的建议。该建议与新允许由客户控制恢复基础设施操作是两回事。
 - title: 导出现存审计日志并保留已有导出
   hint: 已公布的 Standard／Premium 临时延长保留覆盖至 11 月 26 日，并于 12 月 28 日结束；厂商称之后恢复正常 14 天保留。通过 https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails 导出仍可用记录，并安全保留已有导出。GET /organization/audit-trail 需组织或审计日志令牌，不能用用户／团队令牌；使用 since 筛选并逐页导出。较早记录不可用或套餐范围不明确时，向既有 IBM Support 核实。其他套餐及 Terraform Enterprise 未获此延长承诺；不要公开令牌、状态或日志。
 sources:
@@ -97,7 +97,7 @@ sources:
 - name: HashiCorp 12 月 14／15 日恢复及扩大完整性核验
   says: 12 月 15 日 05:33 UTC 恢复服务，自动应用关闭；Standard／Premium 日志可追溯 11 月 26 日，延长至 12 月 28 日；HCP 范围内轮换／重建／移除机器人，12 月 4–12 日签名检查及所列软件、十六个官方渠道已核验。未公开客户资料范围，也未明确取消此前软件自动升级预防措施。
 - name: HCP Terraform 审计日志 API 文档
-  says: Standard／Premium 审计事件、organization/audit-trail 接口、组织／审计令牌要求、UTC since 筛选及分页；通用 14 天保留在本次事件中由厂商临时延长。
+  says: Standard／Premium 审计事件、organization/audit-trail 接口、组织／审计令牌要求、UTC since 筛选及分页；通用 14 天保留曾在本次事件中由厂商临时延长至 12 月 28 日。
 - name: HashiCorp 12 月 17 日 HCP Terraform 调查完成评估
   says: 明示20:22UTC更新修订早先托管平台影响暗示：未发现平台／加密系统失陷导致数据访问的证据，区分已确认 CI 凭据暴露与已有权限内的潜在客户令牌活动。同一厂商公告，并非独立佐证。
 - name: HashiCorp 原始 HCP Terraform 状态历史
@@ -190,9 +190,9 @@ hashicorp/packer | ci/awsex-17396 | e7a45062
 
 **HCP 运行状态澄清：** PR #1560 的两个单元测试执行了恶意 `init()`。修订还显示，独立的 TestAcc Platform 任务于 **12 月 5 日 14:39:42 至 14:45:31 UTC** 被取消前，对该包运行 `go test`，环境中含 HCP、AWS 和 Azure 凭据；初始化函数也高度可能在此执行。仅称工作流被取消，会遗漏这段暴露窗口。Aikido 对 HCP 外传的判断仍是**高度疑似**，并非新确认机密已送达。早期 Vault／Consul `probe-6518` 自托管任务在取得运行器前即被取消，未执行；后续托管变种及其他仓库另行报告的窃取应区分。
 
-**12 月 9／11 日厂商范围更新：** **12 月 9 日 16:13 UTC**，HashiCorp 确认 HCP Terraform 未授权访问并暂停服务；**12 月 11 日 18:25 UTC** 称**少数客户受影响且已直接通知**，为恢复开展安全加固期间仍暂停服务。未给出客户人数、资料字段或全面恢复时刻。公告未确立各早期 CI 载荷至托管客户影响的技术因果链。
+**12 月 9／11 日厂商范围更新：** **12 月 9 日 16:13 UTC**，HashiCorp 最初报告 HCP Terraform 未授权访问并暂停服务；**12 月 11 日 18:25 UTC** 称**少数客户受影响且已直接通知**，为恢复开展安全加固期间仍暂停服务。未给出客户人数、资料字段或全面恢复时刻。公告未确立各早期 CI 载荷至托管客户影响的技术因果链。
 
-就该托管访问而言，自管／本地 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在影响范围内。公司核验了这些产品在 releases.hashicorp.com 及 IBM Passport Advantage 的发布，以及 Registry 上由 HashiCorp 维护的 Terraform Provider 和 releases.hashicorp.com 上的 Vault 插件，包括 AWS／Azure／GCP Provider。这扩大了此前仅涵盖所查 Vault 二进制的范围，但不能排除托管客户资料影响，也不确认所有凭据已轮换。第三方／社区／合作伙伴 Provider 不参与 HashiCorp 的 CI／签名流程，属于范围之外，并非此次核验已证明安全。厂商修改前，应将此前预防措施作为仍待后续指引的历史建议保留。
+在最初的托管访问判断下，自管／本地 Vault、Terraform、Packer、Boundary、Consul、Nomad 不在影响范围内。公司核验了这些产品在 releases.hashicorp.com 及 IBM Passport Advantage 的发布，以及 Registry 上由 HashiCorp 维护的 Terraform Provider 和 releases.hashicorp.com 上的 Vault 插件，包括 AWS／Azure／GCP Provider。这扩大了此前仅涵盖所查 Vault 二进制的范围，但不能排除托管客户资料影响，也不确认所有凭据已轮换。第三方／社区／合作伙伴 Provider 不参与 HashiCorp 的 CI／签名流程，属于范围之外，并非此次核验已证明安全。厂商修改前，应将此前预防措施作为仍待后续指引的历史建议保留。
 
 **12 月 15 日恢复及客户操作：** HashiCorp 在 **05:33 UTC** 确认 HCP Terraform 全面恢复，但全部运行／工作区的 **auto-apply 已关闭**；客户须登录后决定何时重新启用。恢复前应检查待执行变更及依赖工作区。这取代上文 12 月 11 日仍暂停的状态，但在当时尚不能确立最终客户资料范围，或每个早期 CI 载荷的因果链。
 
