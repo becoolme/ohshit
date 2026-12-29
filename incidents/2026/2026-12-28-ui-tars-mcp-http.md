@@ -13,7 +13,7 @@ summary: Pluto discloses an unpatched UI-TARS MCP DNS-rebinding flaw as VulnChec
 splash: Self-run UI-TARS MCP servers in HTTP mode; even loopback-bound patched source retains the browser-mediated flaw.
 wipe: Stop HTTP listeners; use stdio without --port/--host or remove the servers. Investigate previously reachable hosts and rotate secrets.
 inTheWild: 'yes'
-inTheWildNote: VulnCheck lists CVE-2026-81735 as exploited; DNS-rebinding exploitation is not established.
+inTheWildNote: VulnCheck lists CVE-2026-81735 as exploited; rebinding attacks remain unconfirmed.
 cves:
 - id: CVE-2026-81735
   score: 10.0
