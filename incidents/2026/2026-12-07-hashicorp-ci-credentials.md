@@ -10,7 +10,7 @@ tags:
 - signing credentials
 ecosystems: []
 summary: HashiCorp confirms CI automation-credential exposure but found no evidence of HCP Terraform customer-data access through platform or cryptographic compromise. Customer API tokens were used within existing permissions. Service is restored; review auto-apply and export available logs. The temporary audit-retention extension ended December 28.
-splash: HashiCorp CI users and HCP Terraform customers reviewing their API-token activity; no platform-compromise evidence in the final assessment.
+splash: HashiCorp CI users and HCP Terraform customers; final review found no evidence of customer-data access through platform compromise.
 wipe: Review customer API-token activity and workspace auto-apply; export retained audit logs. Keep dependency locks and verify official releases.
 inTheWild: 'yes'
 inTheWildNote: HashiCorp confirms malicious CI activity exposed internal automation credentials.
@@ -75,7 +75,7 @@ checklist:
 - title: Restrict who can reach CI secrets and cloud identities
   hint: For your own pipelines, review bot write access, short-lived scoped app credentials, protected-branch environments and OIDC trust restrictions on ref or job_workflow_ref. Inspect non-default-branch workflows, composite actions, tests and preview builds; closing a PR or using skip-ci text does not stop all already-started or external builds. Egress controls alone miss encoded logs and artifacts. Apply protections to external preview infrastructure too; the next.config.ts payload ran on Vercel build servers, outside GitHub-runner egress controls. These are precautionary lessons from the researchers, not evidence your organization was affected or that HashiCorp has completed these changes.
 - title: Review hosted workspaces before selectively resuming auto-apply
-  hint: 'Through your established HCP Terraform login, review dependent workspaces, queued/failed runs and planned changes with their owners before choosing whether to re-enable auto-apply/auto approve. HashiCorp says it turned this off on all runs and workspaces at restoration; do not assume existing automation resumed. Confirm any direct notice through IBM Support and investigate your organization’s API-token activity. The final assessment supersedes the earlier platform-breach implication: potential token misuse was within existing permissions, and no evidence of platform/cryptographic compromise was found. This does not authenticate every use of a customer token. Keep the existing dependency locks, verified channels and software-upgrade precautions: the bulletin has not explicitly withdrawn the earlier temporary avoidance of automatic software upgrades. That differs from the newly permitted, customer-controlled resumption of infrastructure operations.'
+  hint: 'Through your established HCP Terraform login, review dependent workspaces, queued/failed runs and planned changes with their owners before choosing whether to re-enable auto-apply/auto approve. HashiCorp says it turned this off on all runs and workspaces at restoration; do not assume existing automation resumed. Confirm any direct notice through IBM Support and investigate your organization’s API-token activity. The final assessment supersedes the earlier platform-breach implication: potential token misuse was within existing permissions, and no evidence of customer-data access through platform/cryptographic compromise was found. This does not authenticate every use of a customer token. Keep the existing dependency locks, verified channels and software-upgrade precautions: the bulletin has not explicitly withdrawn the earlier temporary avoidance of automatic software upgrades. That differs from the newly permitted, customer-controlled resumption of infrastructure operations.'
 - title: Export retained audit logs and preserve earlier exports
   hint: The announced Standard/Premium extension covering November26 ended December28; the vendor said normal 14-day retention would resume. Export whatever records remain through https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails and preserve existing exports securely. GET /organization/audit-trail requires an organization token or audit trail token, not a user/team token; use the since filter and follow pagination. Ask established IBM Support about unavailable older records and your tier. Other tiers and Terraform Enterprise were not promised this extension. Do not post tokens, state or logs publicly.
 sources:
@@ -126,7 +126,7 @@ sources:
 - name: HCP Terraform Audit trails API documentation
   url: https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails
   primary: true
-  says: Standard/Premium audit events, organization/audit-trail endpoint, organization/audit-trail token requirement, UTC since filter and pagination. General14day retention is temporarily overridden by the incident-specific vendor notice.
+  says: Standard/Premium audit events, organization/audit-trail endpoint, organization/audit-trail token requirement, UTC since filter and pagination. General14day retention was temporarily extended by the incident-specific vendor notice through December28.
 - name: HashiCorp December17 completed HCP Terraform assessment
   url: https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844
   primary: true
