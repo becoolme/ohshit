@@ -26,7 +26,7 @@ checklist:
 - title: 隔离暴露并在升级前保全证据
   hint: 将未修补的自托管实例下线，包括测试及 UAT。Halo 还特别指出 12 月 28 日 08:00 UTC 后仍未修补且公开可访问的实例。修补前复制 IIS 日志及 SentItems 文件夹、代理／防火墙日志、Windows／终端日志并备份数据库，保留较早备份。疑似失陷时同时断开互联网和内网连接，删除证据前联系 Halo Support。
 - title: 安装对应渠道修复版本并维持预防设置
-  hint: 通过 Halo 正常渠道取得稳定版 2.250.115 或测试版 2.264.9，各渠道更早版本均受影响，本文不提供通用版本检查器。按厂商后续指引前继续禁用匿名／无需认证功能。Huntress 列出的门户设置要求访问门户、知识库及批准／拒绝审批和报价时登录。按 Halo 建议检查所用 SQL 登录账户，移除 sysadmin 角色并禁用 xp_cmdshell。补丁不会使攻击者创建的访问方式失效。
+  hint: 通过 Halo 正常渠道取得稳定版 2.250.115 或测试版 2.264.9，各渠道更早版本均受影响。按厂商后续指引前继续禁用匿名／无需认证功能。Huntress 列出的门户设置要求访问门户、知识库及批准／拒绝审批和报价时登录。按 Halo 建议检查所用 SQL 登录账户，移除 sysadmin 角色并禁用 xp_cmdshell。补丁不会使攻击者创建的访问方式失效。
 - title: 按厂商及响应方完整指标清单排查
   hint: 公开指标及痕迹超过十项，完整文件及数据库检查见两份原始指引。网络指标：213.218.161.200、95.139.171.96、69.8.133.250、103.77.192.145；出站 TCP 4444；User-Agent 为 Halo2Shell/1.0、Halo2Shell-probe/1.0、python-requests/2.28.1 和 curl/7.88.1, Mozilla/5.0 (halo-fp)；raven-<hex>@halopsa-lab.invalid 是合成地址记录线索。搜索全部保留的 IIS 日志，默认 C:\inetpub\logs\LogFiles，查找 /Attachments/SentItems/ 及相互关联的 POST /api/Tickets、/api/EmailStore、/api/EmailTemplate/preview，也检查 /api/kbarticle/vote 和 bulkresponse=true。检查报告目录与 API 站点的 Attachments\SentItems\<number> 下是否有 web.config（X-Raven-Child-Config）、t-<hex>.rxt、p-<hex>.rxt、w-<hex>.js、h-<hex>.exe、r-<hex>.ps1。检查全部 API 应用，不只匹配 HALOPSA-OP-*／HALOPSA operator temporary API key；另查 HALOPSA_OP_SQL、RAVEN-WKHTML-、===OUTER_PRIVESC_DONE=== 记录、密码重置及设置变更。检查 w3wp.exe → wkhtmltoimage.exe → cmd.exe → powershell.exe、新账户／服务／计划任务及陌生出站连接。匹配仅是线索，不是失陷证明；痕迹可被改名或删除，日志也可能缺失，干净结果不能排除入侵。
 - title: 处置确认的入侵并评估下游访问
