@@ -29,6 +29,10 @@ sources:
   url: https://endowus.com/important-notices/cybersecurity-incident-at-nightfall-a-third-party-vendor
   primary: true
   says: Confirms the December 24 downloads, key disabling, subsequent access revocation, regulatory notification, current account-access findings and direct client-contact guidance.
+- name: Endowus December 4 original UOBKH incident clarification
+  url: https://endowus.com/important-notices/cybersecurity-incident-at-uob-kay-hian-stay-alert-to-scams
+  primary: true
+  says: Excludes Endowus accounts, assets and technology systems from that separate broker incident; distinguishes direct UTRADE accounts.
 ---
 
 Endowus says an unauthorized party used the access of **Nightfall**, its security vendor for detecting and protecting sensitive internal information, to download documents from Endowus's internal storage. Some files contained client personal information. This confirmed unauthorized data access supports L4 for active compromise; the notice does not establish a mass victim count or financial loss.
