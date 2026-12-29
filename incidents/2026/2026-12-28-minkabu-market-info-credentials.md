@@ -6,7 +6,7 @@ tags:
 - Minkabu
 - credentials
 - data breach
-summary: Minkabu confirms a third party viewed about 280,000 ID/password records, 2,300 names and 120 email addresses in a corporate market-information service. Counts overlap and are not a user total. These are viewing-service credentials, not bank-account logins; users should change the affected and reused passwords.
+summary: Minkabu confirms a third party viewed about 280,000 ID/password records, 2,300 names and 120 email addresses in a corporate market-information service. Counts may overlap and are not a user total. These are viewing-service credentials, not bank-account logins; users should change the affected and reused passwords.
 splash: Users of the affected corporate FX and commodity-futures information-viewing service; bank-account credentials are not the listed logins.
 wipe: Use the usual official service website to change the affected password and any identical or similar passwords used elsewhere.
 inTheWild: 'yes'
@@ -22,7 +22,7 @@ timeline:
   body: The company says it reported to Japan’s Personal Information Protection Commission on this date.
 - date: Dec 28, 2026
   title: Company discloses record categories and password instructions
-  body: The notice gives overlapping counts, says access was blocked and necessary fixes at the affected point completed, and continues verification and scope/root-cause investigation. Notifications are being coordinated through business partners.
+  body: The notice gives potentially overlapping counts, says access was blocked and necessary fixes at the affected point completed, and continues verification and scope/root-cause investigation. Notifications are being coordinated through business partners.
 checklist:
 - title: Change exposed and reused passwords through known sites
   hint: Open the official viewing service through your usual bookmark or known provider, not a message link. Change its password and promptly change identical or similar passwords on other services. The notice does not disclose whether the affected passwords were hashed, so do not invent an encoding claim or use an assumed hash format to dismiss exposure.
@@ -34,7 +34,7 @@ sources:
 - name: Minkabu December 28 original TDnet disclosure
   url: https://www.release.tdnet.info/inbs/140120261228504603.pdf
   primary: true
-  says: Two-page company notice confirms December21 detection, viewed data categories and overlap, viewing-only service exclusions, blocked access and point fixes, December25 regulator report, ongoing scope checks and password/contact instructions.
+  says: Two-page company notice confirms December21 detection, viewed data categories and possible overlap, viewing-only service exclusions, blocked access and point fixes, December25 regulator report, ongoing scope checks and password/contact instructions.
 ---
 
 Minkabu confirms third-party viewing of login data in part of its corporate financial-information service. It lists **about 280,000 ID/password records**, **2,300 names** and **120 email addresses**. Those categories may overlap; there is no established unique-user total. Confirmed credential exposure at this scale supports L4.
