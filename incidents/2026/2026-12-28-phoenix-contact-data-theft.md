@@ -2,7 +2,7 @@
 title: Phoenix Contact confirms data theft and shuts down IT systems after cyberattack
 level: 4
 date: '2026-12-28'
-tags: [Phoenix Contact, data theft, business disruption, industrial supplier]
+tags: [Phoenix Contact, data theft, business disruption, IT systems]
 summary: Phoenix Contact confirms data theft and precautionary IT shutdowns affecting business operations. It says the attack pattern suggests ransomware preparation, without confirming encryption. Data scope remains under investigation; the company reports no indication that critical business data was stolen and gives no firm restoration date.
 splash: Phoenix Contact's affected IT services and counterparties experiencing disruption; stolen-data categories and customer scope remain unknown.
 wipe: Verify service and transaction instructions through established Phoenix Contact contacts; plan for disruption and track verified updates.
@@ -30,7 +30,7 @@ sources:
   says: German dated original and English translation confirm data theft, precautionary shutdowns, business restrictions, external incident response and ongoing scope investigation. Ransomware preparation is an assessment; encryption is not confirmed.
 ---
 
-Phoenix Contact, an industrial automation supplier, confirms that data was stolen during a cyberattack. It has taken IT systems offline as a precaution, affecting business operations, and is investigating with internal and external cybersecurity specialists. Confirmed intrusion and theft support L4 despite the unquantified scope.
+Phoenix Contact confirms that data was stolen during a cyberattack. It has taken IT systems offline as a precaution, affecting business operations, and is investigating with internal and external cybersecurity specialists. Confirmed intrusion and theft support L4 despite the unquantified scope.
 
 The company says the observed pattern suggests preparations for a ransomware attack. This is not confirmation that files were encrypted or that a named ransomware group was responsible. It has not identified the intrusion route, stolen data categories, affected individuals or customers, a CVE, a patch or compromised industrial products.
 
