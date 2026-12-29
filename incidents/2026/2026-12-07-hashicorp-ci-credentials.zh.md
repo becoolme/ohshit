@@ -72,7 +72,7 @@ checklist:
 - title: 核查托管工作区后再选择恢复自动应用
   hint: 通过既有 HCP Terraform 登录入口，与负责人检查依赖工作区、排队／失败运行及计划变更，再决定是否重新启用 auto-apply／auto approve。HashiCorp 称恢复时所有运行和工作区均关闭了此功能，不能假设旧自动化已恢复。通过 IBM Support 核实直接通知，并调查组织 API 令牌活动。最终评估取代早先平台遭入侵的暗示：潜在令牌滥用发生在已有权限内，未发现客户数据因平台／加密系统失陷而被访问的证据。这并不证明客户令牌每次使用都经过授权。保留依赖锁、可信渠道及软件升级预防措施：公告未明确撤回此前暂时避免软件自动升级的建议。该建议与新允许由客户控制恢复基础设施操作是两回事。
 - title: 导出现存审计日志并保留已有导出
-  hint: 已公布的 Standard／Premium 临时延长保留覆盖至 11 月 26 日，并于 12 月 28 日结束；厂商称之后恢复正常 14 天保留。通过 https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails 导出仍可用记录，并安全保留已有导出。GET /organization/audit-trail 需组织或审计日志令牌，不能用用户／团队令牌；使用 since 筛选并逐页导出。较早记录不可用或套餐范围不明确时，向既有 IBM Support 核实。其他套餐及 Terraform Enterprise 未获此延长承诺；不要公开令牌、状态或日志。
+  hint: 已公布的 Standard／Premium 临时延长保留可追溯至 11 月 26 日，并于 12 月 28 日结束；厂商称之后恢复正常 14 天保留。通过 https://developer.hashicorp.com/terraform/cloud-docs/api-docs/audit-trails 导出仍可用记录，并安全保留已有导出。GET /organization/audit-trail 需组织或审计日志令牌，不能用用户／团队令牌；使用 since 筛选并逐页导出。较早记录不可用或套餐范围不明确时，向既有 IBM Support 核实。其他套餐及 Terraform Enterprise 未获此延长承诺；不要公开令牌、状态或日志。
 sources:
 - name: Aikido 原始 HashiCorp CI 调查
   says: 12 月 7 日原始载荷及运行日志分析，报告 CI 外传、疑似发布／签名／分发机密、失败的云提权尝试、未见恶意正式发布，并给出版本固定建议及指标。
