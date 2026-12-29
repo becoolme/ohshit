@@ -59,6 +59,8 @@ sources:
   says: 元数据标明文件系统服务器1.2.29，依赖 mcp-http-server1.2.4。
 - name: CVEProject 中 VulnCheck 的 CNA 记录
   says: CVE 记录于 8 月 27 日发布，CNA 的 datePublic 为 7 月 1 日；确定源码提交界限及分数，两者均不是新的 DNS rebinding 披露日期。
+- name: CISA 原始已知利用漏洞目录数据
+  says: 12 月 28 日目录含1870条，未列 CVE-2026-81735；VulnCheck 收录是独立的利用情报来源。
 ---
 
 Pluto **12 月 28 日**报告公开此前私有的 **GHSA-h392-jwjc-v348**，同时提醒较早的 **CVE-2026-81735** 已进入 VulnCheck KEV。CVE 记录在 **8 月 27 日**发布，CNA 将更早公开日期列为 7 月 1 日；本条记录此次新的成对研究披露及利用警告，并非声称十二月才发现旧 CVE。研究者依据公开追踪将 KEV 加入日期列为 12 月 26 日；原始公告可直接确认当前已收录，但未给出该日期。12 月 28 日 CISA 目录不含此 CVE。

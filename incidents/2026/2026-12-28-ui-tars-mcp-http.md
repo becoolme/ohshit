@@ -83,6 +83,10 @@ sources:
   url: https://raw.githubusercontent.com/CVEProject/cvelistV5/main/cves/2026/81xxx/CVE-2026-81735.json
   primary: true
   says: CVE record publication is August 27; CNA datePublic is July 1. Defines the source-commit boundary and scores; neither date is the new DNS-rebinding disclosure date.
+- name: CISA original Known Exploited Vulnerabilities feed
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  primary: true
+  says: December28 catalog release contains1870entries and does not list CVE-2026-81735; VulnCheck listing is a separate source of exploitation intelligence.
 ---
 
 Pluto’s **December 28** report publicly describes the previously private **GHSA-h392-jwjc-v348** and warns that the older **CVE-2026-81735** is now listed in VulnCheck KEV. The CVE record was published on **August 27**; its CNA records July 1 as the earlier public date. This entry covers the new paired research disclosure and exploitation warning, not a newly discovered December CVE. The researcher attributes a December 26 KEV-addition date to public tracking; the original advisory directly confirms current listing, without supplying that date. The December 28 CISA feed does not contain this CVE.
