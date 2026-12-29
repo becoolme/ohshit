@@ -8,7 +8,7 @@ tags:
 summary: Pluto 披露尚未修复的 UI-TARS MCP DNS rebinding 问题，同时 VulnCheck 已将旧的未认证 HTTP 漏洞列为已利用。GitHub 的回环地址默认值修复未发布到 npm；改用 stdio 或移除可避开这两条网络路径。仅看版本号或绑定 localhost 均不够。
 splash: 自行以 HTTP 模式运行 UI-TARS MCP 服务器者；绑定回环地址的已修正源码仍存在浏览器介入问题。
 wipe: 停止 HTTP 监听；移除 --port／--host 后使用 stdio，或移除服务器。调查曾可被访问的主机并轮换机密。
-inTheWildNote: VulnCheck 将 CVE-2026-81735 列为已利用；未确立 DNS rebinding 问题遭实际利用。
+inTheWildNote: VulnCheck 将 CVE-2026-81735 列为已利用；重绑定攻击仍未获确认。
 cves:
 - name: 未认证 HTTP 命令执行及文件访问
   description: 命令与文件系统入口未提供认证中间件；网络可达客户端可使用服务器用户权限。源码界限是 c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 提交，不是软件包版本升级。
