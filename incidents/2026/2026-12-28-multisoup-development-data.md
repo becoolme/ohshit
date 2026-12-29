@@ -5,7 +5,7 @@ date: '2026-12-28'
 tags: [Multisoup, Obayashi, data breach, development servers]
 summary: Multisoup confirms a December 11 intrusion spread from a public server to some customer production servers and internal development servers, with data leakage. Obayashi confirms names and construction-site addresses in development material supplied around 2013 and 2021 leaked. Scope remains under investigation; Multisoup says iField is outside this incident.
 splash: Some Multisoup customers and people in Obayashi development records; Multisoup says the iField environment is outside scope.
-wipe: Verify exposure with the supplier, preserve evidence, confirm containment before reconnection, and watch for impersonation messages.
+wipe: Verify exposure with the supplier, preserve evidence, confirm containment and remediation before reconnecting, and watch for impersonation messages.
 inTheWild: 'yes'
 inTheWildNote: Multisoup confirms intrusion and leakage; Obayashi confirms personal data leaked.
 cves: []
