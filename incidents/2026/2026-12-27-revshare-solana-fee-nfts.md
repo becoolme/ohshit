@@ -11,7 +11,7 @@ summary: RevShare confirms its Solana vault was exploited and patched. Stolen fe
 splash: Projects with tokens, fee positions or withdrawal authority tied to the affected RevShare Solana vault; mixed setups need both checks.
 wipe: Verify vault assets and Token-2022 authority; affected 50/50 fee-position projects should assess migration with official support.
 inTheWild: 'yes'
-inTheWildNote: RevShare confirms exploitation and stolen positions; reviewed transactions are not victims.
+inTheWildNote: RevShare confirms exploitation and position theft; transactions are not victim counts.
 cves: []
 fixed: []
 timeline:

@@ -3,7 +3,7 @@ title: RevShare 修复 Solana 金库漏洞，但被盗费用 NFT 仍可领取未
 summary: RevShare 确认 Solana 金库遭利用并已修补。被盗费用 NFT 仍可分走相关项目费用，补丁无法收回已转出头寸。项目核查了 599 笔攻击交易及 104 个转出 Meteora 头寸。永久锁定流动性与未来 Token-2022 提取权属于不同影响范围。
 splash: 在受影响 RevShare Solana 金库中持有代币、费用头寸或关联提取权限的项目；混合机制须分别检查。
 wipe: 核实金库资产及 Token-2022 权限；费用头寸被盗的 50/50 分成项目应与官方支持评估迁移。
-inTheWildNote: RevShare 确认漏洞遭利用及头寸被盗；核查交易数量不是受害者人数。
+inTheWildNote: RevShare 确认漏洞遭利用及头寸被盗；交易数量不是受害者人数。
 timeline:
 - date: 2026 年 12 月 27 日 20:43 UTC
   title: RevShare 披露金库利用及已完成的紧急升级
