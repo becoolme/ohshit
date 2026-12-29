@@ -2,6 +2,7 @@
 title: Ansible Galaxy confirms security incident; researchers trace registry credential theft
 level: 4
 date: '2026-12-28'
+updated: '2026-12-29'
 tags:
 - Ansible Galaxy
 - supply chain
@@ -30,13 +31,16 @@ timeline:
 - date: Dec 28, 2026
   title: Researchers publish scope checks and remaining gaps
   body: Lava warns about download integrity. StepSecurity reviews 1,026 recovered versions across 318 collections and finds no malicious user-installable change, while retaining missing-replacement, role-metadata, late-window and client-specific gaps.
+- date: Dec 29, 2026
+  title: Lava publishes credential exposure and precise upload times
+  body: Researchers place six collections and 14 versions at December 7, 09:02–09:18 UTC. Logs exposed 31 Galaxy API tokens, including tokens for 12 administrators, and 62 GitHub user tokens; database population counts are not confirmed victims.
 checklist:
 - title: Preserve what your jobs actually downloaded
   hint: Inventory collections and roles downloaded since December 7, including re-downloads of pinned old versions, ephemeral CI jobs, mirrors/proxies, private Automation Hub and Artifactory/Nexus caches. Preserve job logs, original archives and installed files; do not purge or re-sync caches. StepSecurity recommends keeping existing copies and avoiding fresh Galaxy downloads until Red Hat identifies affected versions, if any. An existing copy still needs verification; it is not automatically trusted.
 - title: Verify archives, dependencies and role origins outside Galaxy
   hint: 'List installed collections with ansible-galaxy collection list --format json and inspect their .info/GALAXY.yml source/version metadata. Compare original archives with previously approved SHA-256 values or compare files with trusted maintainer release tags/assets or an approved build. Review MANIFEST.json dependencies and requirements.txt changes too. Check each role’s expected GitHub repository: its Galaxy pointer could differ even when repository content is unchanged. A fresh download or matching version label is insufficient. StepSecurity says community artifacts it inspected were unsigned, and collection verify --offline only checks against the archive’s own manifest. An unexplained mismatch warrants investigation; repackaging can also change an archive checksum.'
 - title: Revoke the Galaxy OAuth grant and replace publishing tokens
-  hint: If you ever signed into Galaxy through GitHub, open GitHub Settings > Applications > Authorized OAuth Apps and revoke Ansible Galaxy. Rotate Galaxy API tokens used by publishers, including CI publishing actions, through the official service once available; do not assume global session invalidation revoked external GitHub grants or every copied token. StepSecurity reports targeted GitHub OAuth tokens but says production scopes and their later use remain unknown. Preserve GitHub/CI access evidence and investigate unauthorized activity through your normal response process.
+  hint: If you ever signed into Galaxy through GitHub, open GitHub Settings > Applications > Authorized OAuth Apps and revoke Ansible Galaxy. Rotate Galaxy API tokens used by publishers, including CI publishing actions, through the official service once available; do not assume global session invalidation revoked external GitHub grants or every copied token. Lava’s December 29 report identifies configured permissions to read email addresses and organization membership; actual token permissions and subsequent use still require investigation. Preserve GitHub/CI access evidence and investigate unauthorized activity through your normal response process.
 - title: Hunt for the published attacker-upload indicators
   hint: 'StepSecurity lists 14 archive hashes: exfilpoc 1.0.1 and 1.0.3–1.0.9; exfilprobe 1.0.1; exfilprobe2 1.0.1–1.0.2; and exfilprobe3, exfilprobe4 and exfilprobe5 1.0.1. Use its full SHA-256 table, and search for pwnfrag.py, module pwn and pwnfrag-db9-done in import logs. It publishes no C2 IP/domain; the reported output path was Galaxy’s own import-error interface. For exposure inventory, galaxy.ansible.com and ansible-galaxy-ng.s3.dualstack.us-east-1.amazonaws.com are legitimate download hosts, not malicious infrastructure. A name/hash/log match alone does not establish the full scope, and no match does not clear an environment.'
 - title: Respond to suspect execution and review private import workers
@@ -49,16 +53,22 @@ sources:
 - name: Lava original coordinated disclosure
   url: https://lava.security/blog/ansible-galaxy-compromise
   primary: true
-  says: December28 research disclosure dates discovery/report to December26 and attack to December7; warns about collection integrity and privileged automation, gives evidence-preservation and conditional credential-rotation guidance. Technical details withheld.
+  says: December28 research disclosure dates discovery/report to December26 and attack to December7; warns about collection integrity and privileged automation, gives evidence-preservation and conditional credential-rotation guidance. Originally withheld technical details; the December 29 follow-up is listed separately.
 - name: StepSecurity original reconstruction and artifact review
   url: https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure
   primary: true
   says: Reconstructs 14 worker-targeting uploads, OAuth/registry-credential targeting and importer mitigation; reviews 1,026 versions/318 collections without finding malicious user-installable changes. Documents incomplete coverage, all hashes/search terms, OAuth/publishing-token actions and self-hosted precautions.
+- name: Lava full technical follow-up, December 29
+  url: https://lava.security/blog/ansible-galaxy-zero-day-breach
+  primary: true
+  says: Reports server-side documentation-fragment execution, exposed production secrets and administrator tokens, exact upload times, database population counts and precautionary OAuth/token/import-worker actions. Does not establish downstream poisoning or later token use.
 ---
 
 The Ansible Community’s **December 28, 14:20 UTC** notice confirms a security incident affecting the public Galaxy registry. It says the site is offline, credentials have been rotated and all Galaxy sessions invalidated while investigation, remediation and validation continue. The forum post originated as a December 26 maintenance notice; its creation timestamp is not the date of the later security confirmation.
 
-Lava reports finding the compromise and privately reporting it to Red Hat on December 26, with attack activity beginning December 7. StepSecurity independently reconstructs **14 uploads** targeting Galaxy’s import worker, including its infrastructure credentials and users’ GitHub OAuth tokens. Its root-cause account concerns server-side documentation import, not code automatically executing on consumers merely because they downloaded a collection. These are researcher findings; the community notice has not established the precise weakness, stolen-token population or subsequent use. Confirmed compromise of widely used automation-registry infrastructure supports L4, without claiming confirmed downstream package poisoning.
+Lava reports finding the compromise and privately reporting it to Red Hat on December 26, with attack activity beginning December 7. StepSecurity independently reconstructs **14 uploads** targeting Galaxy’s import worker, including its infrastructure credentials and users’ GitHub OAuth tokens. Its root-cause account concerns server-side documentation import, not code automatically executing on consumers merely because they downloaded a collection. These are researcher findings; the community notice has not established the precise weakness, total stolen-token population or subsequent use. Confirmed compromise of widely used automation-registry infrastructure supports L4, without claiming confirmed downstream package poisoning.
+
+Lava’s **December 29** technical report narrows the uploads to **December 7, 09:02–09:18 UTC**. Its import-log evidence exposed **31 Galaxy API tokens**, including tokens for **12 administrators**, and **62 GitHub user tokens**. It also reports a production database password, AWS key pair, OAuth application client secret, Django secret, Redis password and four administrator password hashes. Database totals of **38,215 user accounts, 6,686 API tokens and 20,432 linked GitHub accounts** describe stored populations, not proof that every record was stolen. Administrator publishing rights create a registry-wide risk; they do not prove malicious collection replacement or subsequent token use.
 
 StepSecurity recovered **1,026 versions across 318 collections** published December 7–26. Of these, 374 were compared with maintainer tags and 652 with prior versions and reviewed changes; it reports no malicious user-installable change. Its separate 150-popular-collection mirror comparison found 487 byte-identical versions. These are review populations, not infected packages, organizations or victim counts. The study cannot clear nine unrecovered replacement archives, historical role pointers, downloads after its mirror’s December 26 12:49 UTC cutoff, or client-specific content. Red Hat’s hosted Automation Hub impact and later credential use remain unconfirmed.
 
