@@ -1,9 +1,9 @@
 ---
 title: VMware 修复 ESX、vCenter 及桌面虚拟化的 13 个漏洞，包括三个虚拟机逃逸漏洞
-summary: Broadcom 在 VMSA-2026-0012 中修复 13 个漏洞。三处漏洞可让具备虚拟机内管理员权限的攻击者，在存在对应虚拟设备时于宿主机执行代码。12 月 18 日修订了公告，补充 vCenter 9.0.x 修复版本。
-splash: "攻击者需具备虚拟机内管理员权限。ESX、Workstation 或 Fusion 需启用 3D 加速；Workstation 或 Fusion 也可能因启用共享文件夹或 VMXNET3 受影响。"
+summary: CISA 确认 vCenter 命令注入 CVE-2026-149566 已遭利用，攻击需管理员权限及网络访问。应单独安装 vCenter 修复并调查历史暴露。该批次共 13 个漏洞，另有三个依赖虚拟设备配置的虚拟机逃逸漏洞；本次来源未确认其遭利用。
+splash: "拥有网络访问的 vCenter 管理员；按各产品要求具备 3D、共享文件夹或 VMXNET3 暴露条件的虚拟机内管理员。"
 wipe: "按 VMSA-2026-0012.1 分别核对 ESX 和 vCenter，并更新 Workstation、Fusion 和 Remote Console。"
-inTheWildNote: Broadcom 称漏洞通过私下渠道报告，公告未报告实际利用。
+inTheWildNote: CISA 确认 CVE-2026-149566 遭利用，不代表其余 12 项均遭利用。
 cves:
   - name: "SVGA 虚拟机逃逸"
     description: "在 ESX、Workstation 或 Fusion 上，启用 3D 加速的虚拟机内管理员可能在宿主机执行代码。"
@@ -53,7 +53,12 @@ timeline:
   - date: 2026 年 12 月 18 日
     title: 0012.1 修订版补充 vCenter 9.0.x 修复
     body: Broadcom 为 9.0.x 分支列出 vCenter 9.0.2.0400。
+  - date: 2026年12月30日
+    title: CISA 确认 vCenter 管理员命令注入遭利用
+    body: CVE-2026-149566 进入 KEV，FCEB 期限为 1 月 2 日并须取证排查；该条目未确认批次内所有漏洞均遭利用。
 checklist:
+  - title: 优先处置受影响 vCenter，核实无异常前先排查
+    hint: 核查 CVE-2026-149566 所需的管理员访问及管理网络暴露。按适用分支部署 vCenter 9.1.2.0100、9.0.2.0400 或 8.0 U3n，VCF／电信产品沿用下文路径。保全管理及认证证据，调查异常管理员活动；安装补丁不能证明清理完成。CISA 要求取证排查，为 FCEB 设定 2027 年 1 月 2 日期限，其他组织也应优先处理已确认利用。
   - title: 盘点构建版本及虚拟设备
     hint: 分别记录 ESX 和 vCenter 构建版本。检查哪些虚拟机使用 3D 加速、共享文件夹或 VMXNET3，以及哪些操作人员或租户拥有虚拟机内管理员权限。
   - title: 依据厂商最新修复矩阵更新
@@ -67,6 +72,8 @@ sources:
     says: 列出 13 个 CVE、利用前提、构建矩阵及 12 月 18 日的 vCenter 修订。
   - name: VMware 12 月公告常见问题
     says: 说明更新顺序、累积补丁、停止支持的版本及降低暴露面的措施。该文对应初版，vCenter 9.0.x 请以当前公告为准。
+  - name: CISA 已知遭利用漏洞目录
+    says: 12 月 30 日确认 vCenter CVE-2026-149566 遭利用、管理员及网络前提、FCEB 1 月 2 日期限和取证要求。
 ---
 
 三个评分 9.3 的虚拟机逃逸漏洞条件各异。CVE-2026-149556 是 ESX、Workstation 和 Fusion 的 SVGA 漏洞，需要虚拟机内管理员权限且启用了 3D 图形加速。CVE-2026-149557 需要在 Workstation 或 Fusion 中启用 9PFS 共享文件夹。CVE-2026-149558 需要在 Workstation 或 Fusion 中使用 VMXNET3 虚拟适配器。后两项仅影响桌面产品，也需要虚拟机内管理员权限。
@@ -74,3 +81,5 @@ sources:
 vCenter 漏洞视具体 CVE 涉及备份写入权限、已认证的命令执行或访问 API Gateway 的网络权限。Remote Console 需要单独更新以修复 CVE-2026-149568。Broadcom 称 Workstation 和 Fusion 的 26H1u1 修复了该链接处理漏洞，当前修复矩阵列出的 26H2 涵盖整个桌面批次。
 
 ESX 的修复构建与较早的 [11 月公告](/zh/incidents/vmware-november-platform-batch/) 相同。已安装该批次补丁的用户应核对实际构建版本。12 月的 vCenter 修复独立提供，包括 0012.1 新增的 9.0.2.0400。12 月公告未提供 vSphere 7.0 的公开补丁。Broadcom 建议将停止支持的构建视为可能受影响，符合条件的用户可联系延长支持。FAQ 称，此前通过延长支持提供的 ESX 补丁也可修复 CVE-2026-149556。
+
+**利用情况更新。** Broadcom 十二月公告称漏洞通过私下渠道报告；CISA 的 12 月 30 日 KEV 条目现确认 **CVE-2026-149566** 已遭利用，该 sendmail 流程问题需要网络访问及管理员权限，支持将事件升为 L4。这不代表虚拟机逃逸也已确认遭利用，不消除其设备／虚拟机内管理员前提，也未给出受害数量或攻击活动归因。原有各分支修复继续适用。
