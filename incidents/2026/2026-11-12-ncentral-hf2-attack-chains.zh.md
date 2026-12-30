@@ -1,7 +1,7 @@
 ---
 title: Apache Axis 攻击波及 N-central、Confluence 和 Citrix Endpoint Management
 summary: Apache Axis 利用已波及 N-central 和 Confluence。Citrix 现确认 CEM 云客户数据遭复制，未缓解的 XenMobile Server 也已遭利用。所有 CEM 云客户都应轮换配置的密钥；自管客户须部署指定 Hotfix。此前 N-central 和 Confluence 的修复仍适用。
-splash: CEM 云、未缓解的 XenMobile、启用 Legacy API 的 N-central、启用 Remote API 的 Confluence，以及满足条件的 Windows 端点。
+splash: CEM 云、可访问且未缓解的 XenMobile、启用 Legacy API 的 N-central、启用 Remote API 的 Confluence，以及满足条件的 Windows 端点。
 wipe: 为 XenMobile 部署指定 Hotfix，轮换 CEM 云密钥；部署 N-central HF5 和 Confluence 修复，限制暴露并调查入侵。
 inTheWildNote: Citrix 也确认了云数据被盗及 XenMobile 利用；Windows 路径仍待确认。
 timeline:
@@ -66,7 +66,7 @@ checklist:
 - title: 排查 CEM 活动与联系信息暴露
   hint: 检查经 CEM 注册的设备和创建的账户自 2026 年 12 月 24 日以来是否有陌生活动。提醒用户防范利用其姓名、邮箱、手机号的钓鱼。评估个人数据暴露及适用的通知义务。有事件相关问题时联系 Citrix 客户团队或提交支持工单。
 - title: 立即关闭 Legacy API 并限制暴露
-  hint: 在系统级打开 Administration → Mail and Network Settings → Network Security → Legacy APIs，确认已停用旧版 API。限制不可信网络访问设备，通过受控路径保留 Agent 和 Probe 所需的连接，并确认受管设备仍能报到。
+  hint: HF3 之前，在系统级打开 Administration → Mail and Network Settings → Network Security → Legacy APIs，确认已停用旧版 API。HF3 及后续版本移除此设置并永久封锁这些 API。限制不可信网络访问设备，通过受控路径保留 Agent 和 Probe 所需的连接，并确认受管设备仍能报到。
 - title: 排查服务器和下游 Windows 活动
   hint: 保全代理、设备、任务和终端日志。排查 157.20.241[.]16（TCP 8080 和 19202–19418）、139.99.69[.]109:10128、79.76.51[.]56:39100，并关联 /dms/services/ServerUI 请求、异常进程及 Windows Agent 或 Probe 任务。Huntback 的报告末尾列出 12 组指标和主机痕迹，包括 /tmp/.xvd、/var/tmp/.xvd、xvd.service 和 SOAP 类 jline.internal.TerminalLineSettings。单条命中无法证明失陷。
 - title: 分别跟踪设备和 Windows 攻击链的修复
@@ -130,9 +130,9 @@ Agent2Shell 报告另行记录了 Windows 攻击路径。Reactive 路径需要�
 
 Previdian 在传感器上记录了两次利用尝试。Huntback 随后在诱捕系统上记录了完整攻击链，其最后一步是安装 XMRig。研究人员按矿工名称中的 IP，将 21 个刚提交份额的矿工与可访问的 N-central 生产服务器关联，其中 19 台报告的构建是 2026.4.1.26。这是 Huntback 根据矿池遥测和服务器响应得出的结论，支持将服务器链的在野利用定为 L4。它既未给出受影响组织或下游设备的数量，也未证实 Windows 链已在野利用。
 
-服务器链首先利用 Apache Axis 的 CVE-2026-90436，以 N-central 服务账户执行命令，再利用特权辅助程序提权。Apache 的公告说明 Axis 1.x 已停止维护。N-central 的完整受影响版本范围仍待确认。HF3 封锁 Legacy API 路径；Windows 路径需另行更新 Agent 和 Probe。升级至 HF3，并继续实施网络和配置控制。若证据显示攻击者取得 root，应将设备视为完全失陷，调查其管理的终端是否有未授权活动，并从可信系统恢复。
+服务器链首先利用 Apache Axis 的 CVE-2026-90436，以 N-central 服务账户执行命令，再利用特权辅助程序提权。Apache 的公告说明 Axis 1.x 已停止维护。N-central 的完整受影响版本范围仍待确认。HF3 封锁 Legacy API 路径；Windows 路径需另行更新 Agent 和 Probe。HF3 已移除这条路径；当前应采用下文替代它的 HF5 服务端更新及端点指引，并继续实施网络和配置控制。若证据显示攻击者取得 root，应将设备视为完全失陷，调查其管理的终端是否有未授权活动，并从可信系统恢复。
 
-**厂商处置更新。** N-able 已在托管环境部署临时防护，并要求自管客户确认 Legacy API 已禁用。11 月 13 日的下载和回连指标适用于未禁用 Legacy API 的客户。应同时核查历史暴露。厂商仍在评估和处置，尚未在这份更新中公布新攻击链的修复版本。
+**厂商处置更新。** N-able 已在托管环境部署临时防护，并要求自管客户确认 Legacy API 已禁用。11 月 13 日的下载和回连指标适用于未禁用 Legacy API 的客户。应同时核查历史暴露。这份 11 月 13 日更新仍处于评估和处置阶段，尚未公布修复构建；后续 HF3、HF4 和 HF5 指引见下文。
 
 11 月 13 日，N-able 公布了 HF3 计划。厂商拟永久移除 Legacy API，并加强 Agent、Probe 和设备的认证与通信，以降低 Agent 冒用风险。N-able 表示，其描述的 Agent 冒用需要攻击者已在终端上取得立足点。11 月 16 日的发布说明确认了构建号及修复范围。
 
@@ -140,9 +140,9 @@ Previdian 在传感器上记录了两次利用尝试。Huntback 随后在诱捕�
 
 Atlassian 将修复前启用了 Remote API (XML-RPC & SOAP) 的 Confluence Data Center 1.x 至 9.x 列为受影响版本。从 3.0 起，新安装实例默认关闭 Remote API。9.2.28 已修复该问题，10.0 移除了该功能，Atlassian Cloud 不受影响。Rapid7 在 11 月 16 日的报告中披露，11 月 13 日在一个客户环境中发现了对 Confluence Data Center 的实际利用。其报告未给出更广泛的受害数量或影响。
 
-N-able 于 11 月 16 日发布 HF3，永久禁用 Legacy API，并列出 CVE-2026-129271 至 CVE-2026-129287 共 17 项修复。发布说明仍将除 Take Control 外的远程控制列为停用。服务器升级后也要更新所有 Agent 和 Probe，较旧端点仍可能遭冒用。
+N-able 于 11 月 16 日发布 HF3，永久禁用 Legacy API，并列出 CVE-2026-129271 至 CVE-2026-129287 共 17 项修复。当时 HF3 的说明将除 Take Control 外的远控列为停用，HF4 后来恢复了该功能。较旧端点仍可能遭冒用；服务器升级后也应采用下文当前 HF4/HF5 的端点指引。
 
-**Citrix 云与 XenMobile 更新。** Citrix 表示，攻击者在 12 月 24 日利用已知 Axis 1.4 漏洞控制一台 CEM 云服务器，触及服务凭据、数据库和备份后复制客户数据。部分云客户受影响，未公布客户数量或攻击归因。数据因客户而异，可能包含姓名、邮箱和手机号、设备信息与位置历史、目录和网关配置，以及所配置的凭据、令牌、证书和密钥。Citrix 将受影响客户存储的凭据和密钥均视为泄露，即使已加密。厂商称未发现其他 Citrix 或 Cloud Software Group 服务被访问的证据。
+**Citrix 云与 XenMobile 更新。** Citrix 表示，攻击者在 12 月 24 日利用已知 Axis 1.4 漏洞控制一台 CEM 云服务器，触及服务凭据、数据库和备份后复制客户数据。部分云客户受影响，未公布客户数量或攻击归因。数据因客户而异，可能包含用户名、邮箱和手机号、设备信息与位置历史、目录和网关配置，以及所配置的凭据、令牌、证书和密钥。Citrix 将受影响客户存储的凭据和密钥均视为泄露，即使已加密。厂商称未发现其他 Citrix 或 Cloud Software Group 服务被访问的证据。
 
 Citrix 称，遏制措施包括移除攻击者访问、阻断攻击者网络地址、隔离并保留服务器以供取证、为每个云客户重建服务器、替换 Citrix 管理的凭据、密钥和证书，并加固入口。这些通报未公开攻击地址。厂商遏制不能替代上述客户操作：七项云响应建议适用于**每个 CEM 云客户**，无论是否收到直接通知。公告所说云客户无需自行修复此漏洞，不代表可以跳过密钥轮换或事件响应。
 
