@@ -8,7 +8,7 @@ tags:
 summary: 12 月 30 日 npm 版本将 HTTP 默认地址改为回环地址，但 DNS rebinding 仍存在。StepSecurity 还在文件系统服务器 1.2.30 中发现目录逃逸，包括 stdio 模式。应移除或替换该服务器；更新后的命令／浏览器服务器使用 stdio。调查暴露主机和机密。
 splash: 自行运行 UI-TARS MCP HTTP 服务器者，以及处理不可信仓库的文件系统服务器用户，包括 stdio 模式。
 wipe: 移除或替换文件系统服务器；其他服务器移除或升级至 1.2.30 并使用 stdio。重启、调查逃逸并轮换暴露机密。
-inTheWildNote: 仅 CVE-2026-81735 确认已利用；新增文件系统／重绑定缺陷为实验验证。
+inTheWildNote: 仅 CVE-2026-81735 确认已利用；文件系统／重绑定缺陷仍属实验验证。
 cves:
 - name: 未认证 HTTP 命令执行及文件访问
   description: 网络可达客户端无需认证即可使用服务器用户权限。源码修复 c2ad42e3eb9b27830db41a3e6f51ca7179d9b168 将默认地址设为回环地址，现终于随 mcp-http-server 1.2.5 及命令／文件系统／浏览器服务器 1.2.30 发布；未修复 DNS rebinding 或文件系统逃逸。
