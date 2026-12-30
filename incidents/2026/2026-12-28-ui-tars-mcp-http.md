@@ -14,7 +14,7 @@ summary: December 30 npm releases default HTTP to loopback, but DNS rebinding re
 splash: Self-run UI-TARS MCP HTTP servers, plus filesystem-server users processing untrusted repositories even over stdio.
 wipe: Remove or replace the filesystem server; remove others or update to 1.2.30 with stdio. Restart, investigate escapes and rotate exposed secrets.
 inTheWild: 'yes'
-inTheWildNote: VulnCheck lists CVE-2026-81735 as exploited; rebinding attacks remain unconfirmed.
+inTheWildNote: Only CVE-2026-81735 is confirmed exploited; newer filesystem/rebinding flaws are lab-tested.
 cves:
 - id: CVE-2026-81735
   score: 10.0
@@ -66,7 +66,7 @@ checklist:
   hint: Explicitly set --host 127.0.0.1, isolate access, reject unrecognized Host headers, reject requests carrying Origin unless an exact approved browser origin is required, and require an authentication token through custom middleware or a wrapper. These servers have no built-in token flag; this is an engineering mitigation, not an existing switch. Pluto found Host checking alone did not block a permitted malicious extension. Updating the MCP SDK alone, including 1.24.0 or 1.32.3, does not enable the missing checks in this server. No released complete fix is established.
 - title: Account for browser and extension access to local servers
   hint: Pluto’s tested Chrome 159 and Firefox 162/153 ESR blocked rebinding from public pages but allowed it from private-network pages. Firefox 152 and WebKitGTK 2.52 allowed both. An extension permitted to access loopback also succeeded in Chrome 159. Treat this as a laboratory matrix, not universal browser clearance; loopback binding does not resolve the private-network or extension cases.
-- title: Investigate hosts whose servers were reachable
+- title: Investigate prior HTTP exposure and untrusted filesystem activity
   hint: Preserve launch configuration, package/source copies, listening ports, process trees and available MCP logs before cleanup. Inspect untrusted repositories for symlinks outside allowed folders and sibling directories sharing the allowed prefix; inspect ~/.zshrc, ~/.bashrc and ~/.ssh/authorized_keys for unauthorized changes and logs for symlink target outside allowed directories. That error can accompany a successful escape, not a blocked request. Investigate unexpected child processes of the MCP server. Filesystem escapes reach files its OS user can read or write, beyond configured folders. Rotate readable SSH keys, cloud credentials and tokens through their issuing services from a clean machine. No attacker IP/domain/hash set or victim count is published. A match alone is not proof; clean snapshots do not clear past exposure.
 sources:
 - name: Pluto original December 28 research disclosure
