@@ -44,7 +44,7 @@ sources:
 
 Two exchanges document operational restrictions during a suspected Bittensor security incident. Bitvavo says the network is halted, while Coinbase’s current TAO notice is still investigating. L3 reflects the disruption to a widely used crypto network’s exchange and staking workflows, with the security cause still unresolved. It does not mean a confirmed exploit or a verified mass theft.
 
-**The platforms’ statements differ in scope.** Bitvavo says its TAO balance accounting is unaffected and its trading market remains open. Coinbase’s current notice disables TAO trading and staking, with sends and receives delayed; its fiat deposit and withdrawal services remain unaffected. Bitvavo’s balance statement is not a guarantee about every wallet or platform. Neither notice establishes how many accounts were affected or a reconciled loss total.
+**The platforms’ statements differ in scope.** Bitvavo says its customers’ TAO balances are unaffected and its trading market remains open. Coinbase’s current notice disables TAO trading and staking, with sends and receives delayed; its fiat deposit and withdrawal services remain unaffected. Bitvavo’s balance statement is not a guarantee about every wallet or platform. Neither notice establishes how many accounts were affected or a reconciled loss total.
 
 Coinbase’s API records the incident opening at **07:20 UTC on December 30**, and the current update’s edit at **08:26 UTC**. The displayed post time is not proof that every restriction began at the opening timestamp. Bitvavo’s visible clock has no timezone, so only its December 30 date is used. No restart deadline or confirmed recovery is supplied in these notices.
 
