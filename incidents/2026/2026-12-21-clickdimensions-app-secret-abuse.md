@@ -25,7 +25,7 @@ timeline:
     title: "Click expands the credential response to fourteen connectors"
     body: "The vendor says the credentials involved may extend beyond Dynamics and gives provider-specific revocation steps, two connector exclusions and broader log-review instructions. This is a precautionary response scope, not proof that every connector was compromised."
 checklist:
-  - title: "Revoke the Dynamics credential and keep replacement access gated"
+  - title: "Revoke the Dynamics secret and await clearance for replacements"
     hint: "Delete the existing Click application-registration client secret in Microsoft Entra ID. The December 21 instruction forbids creating or entering a replacement pending safety confirmation. December 23 requests rotation, including deletion, without explicitly lifting that restriction. Revoke the old secret now; obtain vendor clarification/clearance before creating a replacement or entering it into Click. On-premises customers must change the Click service account password."
   - title: "Delete the affected SMS and Twilio API credentials"
     hint: "BulkSMS: Settings > Developer Settings > API Tokens, delete the Click token. MessageMedia (Sinch Engage): an account administrator opens Settings > API Settings, selects the key, then Delete selected > Delete keys. Twilio: Settings > Account settings > API keys & auth tokens > API keys, select the Click key and confirm Delete this key."
@@ -70,7 +70,7 @@ sources:
     primary: true
 ---
 
-Click, formerly ClickDimensions, provides marketing automation integrated with Microsoft Dynamics 365. Click took its platform offline as a precaution while it investigated unusual activity. Its status report identifies service disruption in the US, Canada, Europe and Australia. On December 22, Click said it was attempting to remove CRM service-user permissions and would require customers to restore them when services returned.
+Click, formerly ClickDimensions, provides marketing automation integrated with Microsoft Dynamics 365. Click took its platform offline as a precaution while it investigated unusual activity. Its status report identifies service disruption in the US, Canada, Europe and Australia. On December 22, Click said it was attempting to remove CRM service-user permissions and would require customers to restore them when services returned. The on-premises password change remains precautionary guidance.
 
 [Huntress’s original announcement](https://x.com/HuntressLabs/status/2135095973110235579) reports unauthorized use of Click application secrets in 18 monitored tenants. It saw access tokens issued for Dataverse, Azure Resource Manager and Microsoft Graph. In one tenant, the intruder also took over an app owner's password-only account and added six new secrets across three apps. Exposure depends on the permissions already granted to the affected app identity.
 
