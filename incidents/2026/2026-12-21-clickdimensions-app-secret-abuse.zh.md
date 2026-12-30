@@ -56,7 +56,7 @@ sources:
     says: "含 UTC 时间的完整厂商公告：十四类指定连接器、两类排除项、各供应商撤销步骤、扩大的 12 月 18 日起日志检查，以及 12 月 29 日仍停服。"
 ---
 
-Click 原名 ClickDimensions，提供集成至 Microsoft Dynamics 365 的营销自动化服务。Click 为调查异常活动预防性暂停平台服务。状态公告列出美国、加拿大、欧洲和澳大利亚的服务中断。12 月 22 日，Click 表示正尝试移除 CRM 服务用户的权限，客户需在服务恢复后重新授权。
+Click 原名 ClickDimensions，提供集成至 Microsoft Dynamics 365 的营销自动化服务。Click 为调查异常活动预防性暂停平台服务。状态公告列出美国、加拿大、欧洲和澳大利亚的服务中断。12 月 22 日，Click 表示正尝试移除 CRM 服务用户的权限，客户需在服务恢复后重新授权。本地部署修改密码仍属预防性指引。
 
 [Huntress 原始公告](https://x.com/HuntressLabs/status/2135095973110235579)称，其在监控的 18 个租户中观察到 Click 应用密钥被未经授权地使用，并看到 Dataverse、Azure Resource Manager 和 Microsoft Graph 的访问令牌被签发。攻击者还在一个租户中接管了一名应用所有者仅使用密码保护的账户，在三个应用中新增了六个密钥。潜在影响取决于受影响应用身份此前获授的权限。
 
