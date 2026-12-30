@@ -11,17 +11,17 @@ ecosystems:
   - network
 summary: Ten UniFi OS flaws include conditional authentication bypass, low-privilege account/Directory abuse and local persistence across reset. Update listed hardware to 6.1.13, Express 7 to 5.2.18 or UniFi OS Server to 6.0.27; rollout is staged. The sources do not report active exploitation.
 splash: "Listed UniFi OS hosts: network access is needed for most flaws; two require local access and existing low/high privileges."
-wipe: Install model-specific6.1.13 / Express 7 5.2.18 / OS Server 6.0.27 or later; restrict management access while awaiting staged rollout.
+wipe: Install model-specific 6.1.13 / Express 7 5.2.18 / OS Server 6.0.27 or later; restrict management access while awaiting staged rollout.
 inTheWild: unknown
 inTheWildNote: Ubiquiti’s bulletin and CNA records do not report confirmed exploitation.
 cves:
   - id: CVE-2026-162355
     score: 9.6
     name: Path control exposes information usable against external-directory accounts
-    description: A network-reachable, low-privilege user can obtain sensitive information through a filename/path-control flaw; it may enable unauthorized external-directory account changes.
+    description: A low-privilege user with network access can obtain sensitive information through a filename/path-control flaw; it may enable unauthorized external-directory account changes.
   - id: CVE-2026-162356
     score: 9.6
-    name: Missing authorization exposes external-directory account information
+    name: Missing authorization exposes information usable for directory changes
     description: A low-privilege user with network access can obtain sensitive information that may enable unauthorized changes to accounts in an external directory.
   - id: CVE-2026-162357
     score: 9
@@ -67,8 +67,8 @@ fixed:
     status: Bulletin lists 6.0.24 and earlier; CNA records use before 6.0.27; excludes reset-persistence CVE
 timeline:
   - date: Dec 29, 2026
-    title: Fixed-version release records are dated December29
-    body: The vendor release records were created on December29; their current December30 revisions link Bulletin 075. Patch posting is distinct from the bulletin’s public vulnerability disclosure.
+    title: Fixed-version release records are dated December 29
+    body: The vendor release records were created on December 29; their current December 30 revisions link Bulletin 075. Patch posting is distinct from the bulletin’s public vulnerability disclosure.
   - date: Dec 30, 2026
     title: Bulletin 075 discloses ten vulnerabilities
     body: Ubiquiti publishes CVE-2026-162355 through CVE-2026-162364, three model-specific fixed-version groups and the staged-rollout caveat. The sources do not report a victim count or active attacks.
@@ -121,12 +121,12 @@ sources:
     primary: true
 ---
 
-Ubiquiti’s December30 Bulletin 075 contains **ten** vulnerabilities, CVE-2026-162355 through CVE-2026-162364. L3 reflects a mainstream management/edge platform with critical authentication and account-control issues; the vendor’s scores do not establish active exploitation. No confirmed victim count, campaign indicators or attack losses are reported.
+Ubiquiti’s December 30 Bulletin 075 contains **ten** vulnerabilities, CVE-2026-162355 through CVE-2026-162364. L3 reflects a mainstream management/edge platform with critical authentication and account-control issues; the vendor’s scores do not establish active exploitation. No confirmed victim count, campaign indicators or attack losses are reported.
 
 The three highest-scored issues are different: CVE-2026-162355 and CVE-2026-162356 need network access and low privileges, and can expose information usable for external-directory account changes. CVE-2026-162357 permits authentication bypass under conditions the public notice does not specify; its CVSS 3.1 vector has high complexity, no prior privileges and no user interaction. Do not describe all ten issues as unauthenticated remote code execution.
 
 Most other account, Directory, restore and SQL-injection flaws also require low-privilege network access. CVE-2026-162358 instead requires local low privileges; CVE-2026-162362 requires local high privileges and can preserve access after reset or firmware recovery on the listed hardware. **UniFi OS Server is not listed for that reset-persistence issue**, although it is listed for the other nine. Revocation failure and persistence mean an upgrade is not proof of a completed incident cleanup.
 
-For **6.1.13**, the bulletin lists these ten hardware families: Cloud Keys; Network Video Recorders; Enterprise Network Video Recorders; Network Attached Storage; Enterprise Network Attached Storage; Dream Machines; Dream Routers; Dream Wall; Cloud Gateways; Enterprise Firewalls. **Express 7 uses5.2.18**; **UniFi OS Server uses6.0.27**. These are UniFi OS fixes, distinct from bundled application versions. For Server, the bulletin’s affected range ends at 6.0.24, while the CNA records mark versions below 6.0.27 affected. Both recommend 6.0.27; do not infer that intermediate builds are safe from that range difference.
+For **6.1.13**, the bulletin lists these ten hardware families: Cloud Keys; Network Video Recorders; Enterprise Network Video Recorders; Network Attached Storage; Enterprise Network Attached Storage; Dream Machines; Dream Routers; Dream Wall; Cloud Gateways; Enterprise Firewalls. **Express 7 uses 5.2.18**; **UniFi OS Server uses 6.0.27**. These are UniFi OS fixes, distinct from bundled application versions. For Server, the bulletin’s affected range ends at 6.0.24, while the CNA records mark versions below 6.0.27 affected. Both recommend 6.0.27; do not infer that intermediate builds are safe from that range difference.
 
-The linked model release records were created December29; their current December30 revisions reference this bulletin. The initial release text was not preserved in the sources read here. The bulletin and CNA publication dates are December30. All model releases warn that updates arrive in stages. There is no universal configuration-only workaround in these sources; limiting management reachability reduces network exposure while waiting but does not cover local or already-authorized misuse. The checklist’s log review, conditional credential rotation and recovery escalation are defensive recommendations derived from the reported impacts, not a vendor claim that all users must reset every credential.
+The linked model release records were created December 29; their current December 30 revisions reference this bulletin. The initial release text was not preserved in the sources read here. The bulletin and CNA publication dates are December 30. All model releases warn that updates arrive in stages. There is no universal configuration-only workaround in these sources; limiting management reachability reduces network exposure while waiting but does not cover local or already-authorized misuse. The checklist’s log review, conditional credential rotation and recovery escalation are defensive recommendations derived from the reported impacts, not a vendor claim that all users must reset every credential.
