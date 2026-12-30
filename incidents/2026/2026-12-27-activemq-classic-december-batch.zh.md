@@ -31,7 +31,7 @@ cves:
 - name: 客户端反序列化许可列表绕过
   description: 应用反序列化恶意 ObjectMessage 或 ObjectStreamWireFormat 数据时，可能接受原本不允许的代理接口；影响取决于接收应用的类路径及初始化代码。
 - name: KahaDB 持久订阅身份冲突
-  description: 具备创建持久订阅权限的客户端，可借身份冲突删除其他订阅，或在公告所述主题访问条件下接收其他订阅的待处理消息。
+  description: 具备创建持久订阅权限的已认证客户端，可借身份冲突删除其他订阅，即使无权访问其主题。接收其他订阅的待处理消息则需该主题的读权限，但不需获准使用对方 client ID。
 - name: KahaDB 多字节标识符拒绝服务
   description: 具备创建持久主题订阅权限的客户端，可用多字节标识符超出持久化字节限制；默认 I/O 错误处理可能关闭整个 broker。
 - name: 认证前 OpenWire 递归问题
