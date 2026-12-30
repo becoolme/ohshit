@@ -1,0 +1,51 @@
+---
+title: Bittensor security investigation prompts TAO service restrictions at exchanges
+level: 3
+date: 2026-12-30
+tags:
+  - Bittensor
+  - TAO
+  - exchange
+  - investigation
+ecosystems:
+  - crypto
+summary: Bitvavo pauses TAO deposits and withdrawals over a suspected Bittensor security incident and reports a network halt. Coinbase disables TAO trading and staking and reports transfer delays. These service notices do not confirm an attack cause, victim count or loss total.
+splash: TAO transfer and staking workflows; exchange restrictions differ. No confirmed affected-wallet population is established.
+wipe: Hold affected transfer automation, reconcile pending requests and follow your exchange’s incident notice before resuming.
+inTheWild: unknown
+inTheWildNote: Bitvavo reports a suspected incident; confirmed exploitation remains unestablished.
+timeline:
+  - date: Dec 30, 2026
+    title: Exchanges publish TAO service restrictions
+    body: Bitvavo reports a precautionary transfer pause and a Bittensor network halt; its notice says balances are unaffected and trading remains available. Coinbase’s current notice disables trading and staking, delays TAO sends/receives and excludes fiat deposits/withdrawals.
+checklist:
+  - title: Identify TAO dependencies and suspend automatic transfer retries
+    hint: Inventory TAO deposits, withdrawals, staking jobs and treasury workflows. Check your provider’s incident detail before submitting another transfer. Hold new automated sends and retry jobs while its service is paused or delayed; preserve request IDs, timestamps, network and transaction hashes for reconciliation. These are precautionary operational steps, not evidence your account was breached.
+  - title: Check restrictions on the platform you actually use
+    hint: Read the linked Bitvavo and Coinbase incident pages separately. An available balance, an open trading market and an enabled withdrawal route are different checks. Match each platform’s current notice with the operation you need; do not assume another exchange’s open market means TAO transfers or staking have resumed.
+  - title: Reconcile pending operations before restarting automation
+    hint: Compare local requests with exchange receipts and the latest transaction status. Keep pending, failed and completed operations separate, investigate unexpected debits through the provider’s support channel, and avoid duplicate sends while status is unresolved. Resume each workflow only after an explicit applicable recovery notice and reconciliation; neither source gives a restart deadline.
+  - title: Keep exposure evidence distinct from loss claims
+    hint: For incident response, retain affected account and operation records. A transfer, sale, displayed balance or temporary service halt alone does not establish unauthorized access, ownership or a reconciled loss. Wait for the affected service’s investigation before asserting a cause or total; this source set supplies no forensic indicators, patch version or recovery procedure for compromised wallets.
+sources:
+  - name: Bitvavo TAO incident detail
+    url: https://status.bitvavo.com/incidents/01MB31AN287BY654P3SYS9Y7PW
+    primary: true
+    says: First-party December 30 precautionary transfer pause, suspected network security incident, reported halt and platform-specific balance/trading statement; no restart deadline.
+  - name: Coinbase TAO incident detail
+    url: https://status.coinbase.com/incidents/s6h7wngjbs7h
+    primary: true
+    says: Current first-party TAO trading/staking restrictions and send/receive delays; fiat deposits/withdrawals unaffected. Still investigating.
+  - name: Coinbase incident detail API
+    url: https://status.coinbase.com/api/v2/incidents/s6h7wngjbs7h.json
+    primary: true
+    says: "The same Coinbase notice and its timestamp metadata, not independent corroboration: opened December 30 at 07:20 UTC, current update edited at 08:26 UTC."
+---
+
+Two exchanges document operational restrictions during a suspected Bittensor security incident. Bitvavo says the network is halted, while Coinbase’s current TAO notice is still investigating. L3 reflects the disruption to a widely used crypto network’s exchange and staking workflows, with the security cause still unresolved. It does not mean a confirmed exploit or a verified mass theft.
+
+**The platforms’ statements differ in scope.** Bitvavo says its TAO balance accounting is unaffected and its trading market remains open. Coinbase’s current notice disables TAO trading and staking, with sends and receives delayed; its fiat deposit and withdrawal services remain unaffected. Bitvavo’s balance statement is not a guarantee about every wallet or platform. Neither notice establishes how many accounts were affected or a reconciled loss total.
+
+Coinbase’s API records the incident opening at **07:20 UTC on December 30**, and the current update’s edit at **08:26 UTC**. The displayed post time is not proof that every restriction began at the opening timestamp. Bitvavo’s visible clock has no timezone, so only its December 30 date is used. No restart deadline or confirmed recovery is supplied in these notices.
+
+This event is separate from [Coinbase’s December 25 deposit-processing theft](/incidents/coinbase-deposit-processing-theft/). These status notices do not link the causes or establish that either exchange’s own systems were compromised. The immediate task for operators is to preserve and reconcile pending TAO operations, rather than infer a cause from transfers or treat a resumed trading market as network recovery. The checklist gives precautionary operational guidance; it does not assert a vendor-mandated universal credential reset or wallet migration.
