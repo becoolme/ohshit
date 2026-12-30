@@ -68,7 +68,7 @@ fixed:
 timeline:
   - date: Dec 29, 2026
     title: Fixed-version release records are dated December 29
-    body: The vendor release records were created on December 29; their current December 30 revisions link Bulletin 075. Patch posting is distinct from the bulletin’s public vulnerability disclosure.
+    body: The vendor release records were created on December 29; their current December 30 revisions link Bulletin 075. The release-record date is distinct from the bulletin’s public vulnerability disclosure.
   - date: Dec 30, 2026
     title: Bulletin 075 discloses ten vulnerabilities
     body: Ubiquiti publishes CVE-2026-162355 through CVE-2026-162364, three model-specific fixed-version groups and the staged-rollout caveat. The sources do not report a victim count or active attacks.
