@@ -90,7 +90,7 @@ checklist:
 - title: Check the effective configuration and stop unneeded WS/WSS access
   hint: Find the configuration actually loaded by each broker, including conf/activemq.xml, imported files and container-mounted copies. Inspect every ws:// or wss:// transportConnector, bound address, firewall, reverse proxy and load balancer path. Disable unused connectors, restart/apply the supported change and verify the listener is gone with ss -ltnp or lsof -nP -iTCP -sTCP:LISTEN. Port 61614 is an old shipped example, not the only possible port. Broker login and destination ACLs do not stop this pre-authentication path. Restrict necessary connectors to trusted clients while upgrading; this does not mitigate the other sixteen issues.
 - title: Upgrade brokers and affected application libraries, checking Java/JMS
-  hint: Use Apache’s official downloads and verify ASC signatures or SHA512 checksums. Back up persistent data and configuration using your recovery procedure, and validate the upgrade before production. Target 5.19.13 or 6.4.1 across all broker instances; inspect embedded org.apache.activemq dependencies and upgrade affected client libraries too, especially ObjectMessage/deserialization consumers. Apache lists Java 11/17/21 for 5.19.13 and 17/21/25 for 6.4.1; 5.19 uses Javax JMS 1.1 whereas 6.4 uses Jakarta JMS, so test API compatibility before crossing major versions. Active 6.3.3 remains within the affected 6.x range; no fixed 6.3 patch is listed. Verify the running version, not only the downloaded archive.
+  hint: Use Apache’s official downloads and verify ASC signatures or SHA512 checksums. Back up persistent data and configuration using your recovery procedure, and validate the upgrade before production. Target 5.19.13 or 6.4.1 across all broker instances; inspect embedded org.apache.activemq dependencies and upgrade affected client libraries too, especially ObjectMessage/deserialization consumers. Apache lists Java 11/17/21 for 5.19.13 and 17/21/25 for 6.4.1; The 5.19 broker supports Javax JMS 1.1, while its clients have Javax JMS 1.1/Jakarta JMS 2 variants. The 6.4 broker lists Jakarta JMS 2/3.1 (partial), and its clients Jakarta JMS 2/3.1; test the actual client and broker API combination before migrating. Active 6.3.3 remains within the affected 6.x range; no fixed 6.3 patch is listed. Verify the running version, not only the downloaded archive.
 - title: Enable the additional wildcard-subscription control
   hint: For CVE-2026-149146, the upgrade checks new-topic attachment but reactivation also needs WildcardAuthorizationPlugin. In the broker plugin configuration, enable wildcardAuthorizationPlugin with its required map, alongside the existing AuthorizationPlugin; it is not installed automatically by upgrading. Deny wildcard subscriptions where unnecessary. Where required, allow only patterns for which the role may read every matching topic, including future topics. Test denied-topic access and durable-subscription reconnects with representative low-privilege test accounts in staging; do not replace destination ACLs with the new plugin.
 - title: Configure open-transaction limits rather than leaving them disabled
@@ -102,7 +102,7 @@ checklist:
 sources:
 - name: Apache WebSocket RCE announcement
   url: https://activemq.apache.org/security-advisories.data/CVE-2026-149118-announcement.txt
-  says: Affected ranges, WS/WSS reachability and pre-authentication requirements; upgrade5.19.13/6.4.1.
+  says: Affected ranges, WS/WSS reachability and pre-authentication requirements; upgrade 5.19.13/6.4.1.
   primary: true
 - name: Apache Classic security index
   url: https://activemq.apache.org/components/classic/security
@@ -126,23 +126,23 @@ sources:
   primary: true
 - name: Apache official download and support matrix
   url: https://activemq.apache.org/components/classic/download/
-  says: December 25 releases; Java/JMS compatibility;6.3.x remains active at6.3.3 but is not a fixed target.
+  says: December 25 releases; Java/JMS compatibility; 6.3.x remains active at 6.3.3 but is not a fixed target.
   primary: true
 - name: Apache 5.19.6 shipped connector configuration
   url: https://raw.githubusercontent.com/apache/activemq/activemq-5.19.6/assembly/src/release/conf/activemq.xml
-  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614;5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
+  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614; 5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
   primary: true
 - name: Apache 5.19.7 shipped connector configuration
   url: https://raw.githubusercontent.com/apache/activemq/activemq-5.19.7/assembly/src/release/conf/activemq.xml
-  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614;5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
+  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614; 5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
   primary: true
 - name: Apache 6.2.5 shipped connector configuration
   url: https://raw.githubusercontent.com/apache/activemq/activemq-6.2.5/assembly/src/release/conf/activemq.xml
-  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614;5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
+  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614; 5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
   primary: true
 - name: Apache 6.2.6 shipped connector configuration
   url: https://raw.githubusercontent.com/apache/activemq/activemq-6.2.6/assembly/src/release/conf/activemq.xml
-  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614;5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
+  says: Old 5.19.6/6.2.5 examples enable WS on 0.0.0.0:61614; 5.19.7/6.2.6 comment it out. Retained deployment configuration still needs checking.
   primary: true
 - name: Apache 5.19.13 BrokerService limit definitions
   url: https://raw.githubusercontent.com/apache/activemq/activemq-5.19.13/activemq-broker/src/main/java/org/apache/activemq/broker/BrokerService.java
@@ -154,11 +154,11 @@ sources:
   primary: true
 - name: Apache fixed-release wildcard plugin definition
   url: https://raw.githubusercontent.com/apache/activemq/activemq-6.4.1/activemq-broker/src/main/java/org/apache/activemq/security/WildcardAuthorizationPlugin.java
-  says: Plugin XBean name, required map and additive use beside AuthorizationPlugin;5.19.13 implementation independently checked.
+  says: Plugin XBean name, required map and additive use beside AuthorizationPlugin; 5.19.13 implementation independently checked.
   primary: true
 ---
 
-Apache publicly disclosed **17 ActiveMQ Classic CVEs on December 27**, after releasing **5.19.13 and 6.4.1 on December 25**. The most urgent is the vendor-rated critical WebSocket issue: a reachable, enabled **WS or WSS connector** can process attacker-selected transport configuration before broker login or destination authorization. Its affected range is **5.14.0 through 5.19.12 and 6.0.0 through6.4.0**. This entry covers the batch together; it does not assert that all seventeen issues permit unauthenticated code execution or affect every broker.
+Apache publicly disclosed **17 ActiveMQ Classic CVEs on December 27**, after releasing **5.19.13 and 6.4.1 on December 25**. The most urgent is the vendor-rated critical WebSocket issue: a reachable, enabled **WS or WSS connector** can process attacker-selected transport configuration before broker login or destination authorization. Its affected range is **5.14.0 through 5.19.12 and 6.0.0 through 6.4.0**. This entry covers the batch together; it does not assert that all seventeen issues permit unauthenticated code execution or affect every broker.
 
 Apache describes WebSocket as disabled in its standard configuration. That is insufficient to clear an existing installation: the official **5.19.6 and 6.2.5** example files enable WS on **0.0.0.0:61614**, while the **5.19.7 and 6.2.6** examples comment it out. A deployment retaining its old activemq.xml can retain the listener. Inspect the effective configuration and actual network paths, including WSS, proxies and custom ports. Restricting WebSocket does not address the batch’s separate LDAP, TLS, message authorization, transaction or client-deserialization issues.
 

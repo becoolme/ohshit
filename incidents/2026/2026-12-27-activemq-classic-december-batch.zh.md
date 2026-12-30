@@ -64,7 +64,7 @@ checklist:
 - title: 检查实际配置，停止不需要的 WS／WSS 访问
   hint: 确定每个 broker 实际加载的配置，包括 conf/activemq.xml、导入文件及容器挂载副本。检查所有 ws://／wss:// transportConnector、绑定地址、防火墙、反向代理与负载均衡路径。禁用不需要的 connector，重启或按支持方式应用变更，并以 ss -ltnp 或 lsof -nP -iTCP -sTCP:LISTEN 核实监听已关闭。61614 只是旧版附带示例，并非唯一端口。Broker 登录及目标 ACL 挡不住此认证前路径。升级期间将必要 connector 限制为可信客户端；此举不能缓解其他十六项问题。
 - title: 升级 broker 及受影响应用库，核对 Java／JMS
-  hint: 使用 Apache 官方下载，并验证 ASC 签名或 SHA512 校验值。按恢复流程备份持久数据及配置，先验证升级再用于生产。所有 broker 实例升级至 5.19.13 或 6.4.1；同时盘点内嵌 org.apache.activemq 依赖并升级受影响客户端库，尤其是 ObjectMessage／反序列化消费应用。Apache 为 5.19.13 列出 Java 11／17／21，为 6.4.1 列出 17／21／25；5.19 使用 Javax JMS 1.1，6.4 使用 Jakarta JMS，跨大版本前须测试 API 兼容性。仍为 active 的 6.3.3 位于受影响 6.x 范围内，尚未列出 6.3 修复版。核实运行中版本，而非只看下载包。
+  hint: 使用 Apache 官方下载，并验证 ASC 签名或 SHA512 校验值。按恢复流程备份持久数据及配置，先验证升级再用于生产。所有 broker 实例升级至 5.19.13 或 6.4.1；同时盘点内嵌 org.apache.activemq 依赖并升级受影响客户端库，尤其是 ObjectMessage／反序列化消费应用。Apache 为 5.19.13 列出 Java 11／17／21，为 6.4.1 列出 17／21／25；5.19 broker 支持 Javax JMS 1.1，客户端另有 Javax JMS 1.1／Jakarta JMS 2 变体；6.4 broker 列为 Jakarta JMS 2／3.1（部分支持），客户端为 Jakarta JMS 2／3.1，迁移前须测试实际客户端与 broker 的 API 组合。仍为 active 的 6.3.3 位于受影响 6.x 范围内，尚未列出 6.3 修复版。核实运行中版本，而非只看下载包。
 - title: 启用额外的通配订阅控制
   hint: CVE-2026-149146 的升级会检查新主题挂接，但重新激活还需 WildcardAuthorizationPlugin。在 broker 插件配置中启用 wildcardAuthorizationPlugin，并提供必需的 map，与既有 AuthorizationPlugin 一起使用；升级不会自动安装该插件。不需要通配订阅时应拒绝，需要时只允许该角色可读取全部匹配主题、包括未来主题的模式。在预发布环境用代表性低权限测试账户核验拒绝主题访问及持久订阅重连；不要用新插件替代目标 ACL。
 - title: 配置开放事务限制，不要保持禁用
