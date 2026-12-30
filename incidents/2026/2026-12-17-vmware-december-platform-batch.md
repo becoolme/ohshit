@@ -1,13 +1,14 @@
 ---
 title: VMware fixes 13 flaws in ESX, vCenter and desktop virtualization, including three guest escapes
-level: 3
+level: 4
 date: 2026-12-17
+updated: 2026-12-30
 tags: [VMware, virtualization, ESX, vCenter]
-summary: Broadcom fixed 13 vulnerabilities in VMSA-2026-0012. Three can let an administrator inside a VM execute code on the host when the relevant virtual device is present. The December 18 advisory revision added the vCenter 9.0.x fix.
-splash: "Guest admins on ESX, Workstation or Fusion with 3D enabled, or on Workstation/Fusion with shared folders or VMXNET3 enabled."
+summary: CISA confirms exploitation of vCenter command injection CVE-2026-149566, which requires administrative privileges and network access. Apply the separate vCenter fixes and investigate prior exposure. The 13-flaw batch also includes three guest escapes with virtual-device prerequisites; their exploitation is not established here.
+splash: "vCenter admins with network access; guest admins with 3D, shared-folder or VMXNET3 exposure as specified for each product."
 wipe: "Match ESX and vCenter separately to VMSA-2026-0012.1, and patch Workstation, Fusion and Remote Console."
-inTheWild: unknown
-inTheWildNote: Broadcom says the issues were privately reported and does not report exploitation.
+inTheWild: yes
+inTheWildNote: CISA confirms CVE-2026-149566 exploitation; no blanket claim for the other 12.
 cves:
   - id: CVE-2026-149556
     score: 9.3
@@ -97,7 +98,12 @@ timeline:
   - date: Dec 18, 2026
     title: Revision 0012.1 adds the vCenter 9.0.x fix
     body: Broadcom lists vCenter 9.0.2.0400 for the 9.0.x line.
+  - date: Dec 30, 2026
+    title: CISA confirms exploitation of the vCenter admin command-injection flaw
+    body: CVE-2026-149566 enters KEV with a January 2 FCEB deadline and forensic-triage requirement; the entry does not confirm exploitation of every CVE in this batch.
 checklist:
+  - title: Prioritize affected vCenter and investigate before declaring it clean
+    hint: Confirm administrative access and management-network exposure for CVE-2026-149566. Apply vCenter 9.1.2.0100, 9.0.2.0400 or 8.0 U3n as applicable, using the existing VCF/Telco paths below. Preserve management/authentication evidence and investigate unexpected administrative activity; patching alone does not establish cleanup. CISA requires forensic triage and gives FCEB agencies January 2, 2027; other organizations should prioritize the confirmed exploitation.
   - title: Inventory builds and virtual devices
     hint: Record ESX and vCenter builds separately. Check which VMs use 3D acceleration, shared folders or VMXNET3 and which operators or tenants have guest administrator access.
   - title: Apply the current vendor response matrix
@@ -115,6 +121,10 @@ sources:
     url: https://github.com/vmware/vcf-security-and-compliance-guidelines/blob/main/security-advisories/vmsa-2026-0012/README.md
     primary: true
     says: Explains patch sequencing, cumulative updates, unsupported releases and exposure-reduction options. It describes the initial revision, so use the current advisory for vCenter 9.0.x.
+  - name: CISA Known Exploited Vulnerabilities catalog
+    url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+    primary: true
+    says: December 30 addition confirms vCenter CVE-2026-149566 exploitation, admin/network prerequisites, January 2 FCEB deadline and forensic triage.
 ---
 
 The three 9.3 guest escapes have different prerequisites. CVE-2026-149556 is the ESX, Workstation and Fusion SVGA issue and requires a guest administrator and enabled 3D graphics. CVE-2026-149557 requires enabled 9PFS shared folders on Workstation or Fusion. CVE-2026-149558 requires a VMXNET3 virtual adapter on Workstation or Fusion. Both desktop-only issues also require administration rights inside the guest.
@@ -122,3 +132,5 @@ The three 9.3 guest escapes have different prerequisites. CVE-2026-149556 is the
 The vCenter issues involve backup write access, authenticated command execution or network access to the API Gateway, depending on the CVE. Remote Console requires a separate update for CVE-2026-149568. Broadcom says the Workstation and Fusion 26H1u1 release addressed that link-handling issue alone. The current matrix lists 26H2 for the complete desktop batch.
 
 The ESX builds are the same as in the earlier [November advisory](/incidents/vmware-november-platform-batch/). Check the build if you already applied it. The December vCenter fixes are separate, including 9.0.2.0400 in revision 0012.1. The December advisory gives no public vSphere 7.0 patch. Broadcom advises treating unsupported builds as potentially affected and directs eligible users to extended support. A previously provided extended-support ESX patch also addresses CVE-2026-149556, according to the FAQ.
+
+**Exploitation update.** Broadcom’s December advisory says the flaws were privately reported. CISA’s December 30 KEV entry now confirms exploitation of **CVE-2026-149566**, the sendmail workflow issue requiring network access and administrative privileges. This supports raising the incident to L4. It does not turn the guest escapes into confirmed exploited issues, remove their device/guest-admin prerequisites, or establish victim numbers or an attack campaign. All existing branch-specific fixes remain applicable.
