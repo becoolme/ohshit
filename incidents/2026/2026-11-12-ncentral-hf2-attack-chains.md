@@ -1,5 +1,5 @@
 ---
-title: Apache Axis attacks reach N-central and Confluence Data Center
+title: Apache Axis attacks reach N-central, Confluence and Citrix Endpoint Management
 date: '2026-11-12'
 level: 4
 tags:
@@ -7,11 +7,11 @@ tags:
 - N-central
 - RMM
 - Windows
-summary: Huntback reports 21 N-central servers mining after 4EverAble2Shell exploitation, including 19 on 2026.4.1.26 HF2. The server chain requires Legacy API. Separately disclosed Windows Agent and Probe paths have their own prerequisites. Rapid7 detected exploitation of the same Axis flaw in Confluence Data Center.
-splash: Reachable N-central HF2 with Legacy API, affected Confluence with Remote API, and certain Windows Agents or Probes
-wipe: Apply N-central HF3 and the Confluence fix, restrict appliance access and investigate previously exposed servers and endpoints.
+summary: Apache Axis exploitation spans N-central and Confluence. Citrix now confirms customer data copied from its CEM cloud service and exploitation of unmitigated XenMobile Server. All CEM cloud customers should rotate configured secrets; self-hosted customers need the specified Hotfix. Earlier N-central and Confluence fixes still apply.
+splash: CEM cloud, unmitigated XenMobile, N-central with Legacy API, Confluence with Remote API, and conditional Windows endpoint paths
+wipe: Patch XenMobile with the specified Hotfix; rotate CEM cloud secrets. Use N-central HF5 and Confluence fixes, restrict exposure and investigate.
 inTheWild: 'yes'
-inTheWildNote: Huntback and Rapid7 report server attacks. Windows paths remain unconfirmed.
+inTheWildNote: Citrix confirms cloud theft and XenMobile attacks; Windows paths remain unconfirmed.
 timeline:
 - date: Nov 12, 2026
   title: Researcher posts new server and Windows endpoint chains
@@ -52,7 +52,27 @@ timeline:
 - date: Nov 18, 2026
   title: CISA adds Apache Axis to KEV
   body: CVE-2026-90436 is listed as exploited, with forensic triage required and a November 21 remediation deadline for FCEB agencies.
+- date: Nov 21, 2026
+  title: N-central HF4 restores Intune and remote control
+  body: Build 2026.4.1.40 supersedes HF3, retains its fixes and requires Agent and Probe upgrades for both deployment types.
+- date: Dec 7, 2026
+  title: N-central HF5 supersedes HF4
+  body: Server build 2026.4.1.57 is required before future upgrades. Agents and Probes already upgraded to HF4 need no further HF5 upgrade; other endpoints still need updates.
+- date: Dec 24, 2026
+  title: Citrix CEM cloud customer data copied
+  body: Citrix later attributes server access to the known Axis flaw, followed by access to service credentials, customer databases and backups.
+- date: Dec 28, 2026
+  title: Citrix publishes XenMobile fixes and confirms exploitation
+  body: CTX697472 requires the specified Hotfix for both branches. Its linked cloud incident notice recommends secret rotation and review for every CEM cloud customer, even without direct notification.
 checklist:
+- title: Install the XenMobile Hotfix and investigate prior exposure
+  hint: Follow CTX697472 for 10.15 Rolling Patch 15 Hotfix or later 10.15 releases, or 10.16 Rolling Patch 10 Hotfix or later 10.16 releases. Confirm the Hotfix, not only the base rolling-patch number. Updated NetScaler Web App Firewall signatures can help mitigate; they do not replace patching. Preserve evidence and investigate previously exposed servers under the Axis forensic-triage guidance.
+- title: Rotate CEM cloud tokens and certificates now
+  hint: Every CEM cloud customer should act, whether notified or not. Replace API keys and access tokens configured in CEM, including Apple VPP and DEP tokens; renew or replace associated certificates such as APNs. For affected customers, Citrix treats every stored credential and key as exposed, including encrypted values.
+- title: Reset CEM-linked directory and device-policy passwords
+  hint: Reset Active Directory and Microsoft Entra ID credentials provisioned to or through CEM, including the LDAP bind service-account password in CEM LDAP settings. Change passwords in device policies, including Wi-Fi and VPN. Citrix-managed secret rotation does not replace these customer actions.
+- title: Review CEM activity and contact-data exposure
+  hint: Check enrolled devices and provisioned accounts for unfamiliar activity since December 24, 2026. Warn users about phishing using their name, email or mobile number. Assess personal-data exposure and applicable notification duties. Ask the Citrix account team or open a support case for incident-specific guidance.
 - title: Disable Legacy API and restrict exposure now
   hint: At the system level, open Administration → Mail and Network Settings → Network Security → Legacy APIs and verify that the deprecated APIs are disabled. Restrict appliance access from untrusted networks. Preserve required Agent and Probe access through controlled paths and verify managed devices
     still check in.
@@ -60,9 +80,9 @@ checklist:
   hint: Preserve proxy, appliance, task and endpoint logs. Hunt 157.20.241[.]16 (TCP 8080 and 19202–19418), 139.99.69[.]109:10128 and 79.76.51[.]56:39100. Correlate /dms/services/ServerUI requests, unexpected processes and Windows Agent or Probe tasks. Huntback lists 12 indicator groups and host artifacts
     at the end of its report, including /tmp/.xvd, /var/tmp/.xvd, xvd.service and the jline.internal.TerminalLineSettings SOAP class. A match alone does not establish compromise.
 - title: Track separate fixes for the appliance and Windows chains
-  hint: Upgrade on-premises servers to 2026.4.1.39. N-able upgrades hosted servers. All customers must upgrade Agents and Probes to 2026.4.1 HF3. Once they reconnect, review Inactive Assets for unexpected agents. Use the incident response steps below for confirmed compromise and downstream exposure.
+  hint: HF3 build 2026.4.1.39 first blocked Legacy API, but HF5 build 2026.4.1.57 supersedes it and is required before later server releases. Follow the documented upgrade path; older versions may need an intermediate supported build. N-able updates hosted servers. Both deployment types need Agent/Probe updates unless already on HF4 (2026.4.1.40). After reconnection, review Inactive Assets for unexpected agents and investigate downstream exposure.
 - title: Check temporary protections and Intune status for your deployment
-  hint: Hosted customers should update Agents and Probes per N-able guidance. The vendor applied temporary server-side protections. For HF3 rollout, verify Legacy API access has been removed from dependent integrations. N-able disabled the hosted Intune integration and attempted to deactivate it for on-premises customers using it. N-able says support will contact customers where it could not deactivate the integration. Check restoration guidance with support.
+  hint: N-able initially disabled hosted Intune and attempted to deactivate on-premises integrations; HF4 later fixed and re-enabled Intune and remote control. Verify endpoint updates before relying on restored features. Keep Legacy API removed from dependent integrations; use the vendor support team for deployment-specific restoration issues.
 - title: Hunt using the vendor’s Legacy API indicators
   hint: 'Review outbound traffic to 157.20.241[.]16 (TCP 8080 and 19202–19418), 139.99.69[.]109:10128 and 79.76.51[.]56:39100. On 157.20.241[.]16:8080, look for /jup.sh, /xvgz, /xmrig.tgz, /ob/cronhit?h=jup_start_<rig>&persist=<method> and /ob/fcheck. Correlate matches with past configuration and host activity. A match alone does not establish compromise.'
 - title: Inventory other Axis 1.x deployments and apply product-specific fixes
@@ -71,6 +91,11 @@ checklist:
   hint: Preserve reverse proxy and Confluence access logs and correlate unexpected SOAP endpoint requests with unusual child processes from the application. Check 192.238.253[.]176, 5.133.47[.]243, 163.182.68[.]109 and 104.13.106[.]166. A match alone does not prove compromise, and no match does not rule it out.
 - title: Include forensic triage in the Axis response
   hint: CISA marks CVE-2026-90436 for forensic triage. Preserve and examine evidence from previously exposed deployments alongside product-specific remediation. The November 21 KEV deadline applies to FCEB agencies; other organizations should prioritize the confirmed exploitation.
+fixed:
+- product: Citrix XenMobile Server 10.15
+  version: 10.15 Rolling Patch 15 Hotfix
+- product: Citrix XenMobile Server 10.16
+  version: 10.16 Rolling Patch 10 Hotfix
 sources:
 - name: N-able HF3 release notes
   url: https://status.n-able.com/2026/11/16/n-central-2026-4-hf3-release-notes/
@@ -140,7 +165,23 @@ sources:
   url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
   primary: true
   says: November 18 Axis addition requires forensic triage and sets a November 21 FCEB remediation deadline.
-updated: 2026-11-18
+- name: Citrix XenMobile security bulletin CTX697472
+  url: https://support.citrix.com/external/article/CTX697472/citrix-security-advisory-for-impact-of-c.html
+  primary: true
+  says: Published December 28; confirms exploitation, specifies two Hotfix branches and distinguishes vendor-managed cloud patching from on-premises updates.
+- name: Citrix CEM cloud incident notice
+  url: https://community.citrix.com/techzone-blogs/110_security-updates/notice-of-security-incident-citrix-endpoint-management-cloud-service-r1675/
+  primary: true
+  says: Confirms December 24 customer-data copying, scope and vendor containment; recommends seven response steps for all CEM cloud customers.
+- name: N-able HF4 release notes
+  url: https://status.n-able.com/2026/11/21/n-central-2026-4-hf4-release-notes/
+  primary: true
+  says: Supersedes HF3, restores Intune and remote control and requires Agent/Probe 2026.4.1.40 updates.
+- name: N-able HF5 release notes
+  url: https://status.n-able.com/2026/12/07/n-central-2026-4-hf5-release-notes/
+  primary: true
+  says: December 7 release, revised December 9; requires server 2026.4.1.57 before future releases and exempts endpoints already upgraded to HF4 from another HF5 update.
+updated: 2026-12-30
 cves:
 - id: CVE-2026-90436
   name: Apache Axis SOAP class instantiation
@@ -164,3 +205,11 @@ On November 13, N-able outlined plans for HF3. The vendor intends to remove Lega
 Atlassian lists Confluence Data Center versions 1.x through 9.x as affected before the fix when Remote API (XML-RPC & SOAP) is enabled. The Remote API setting has been off by default on new installations since 3.0. Confluence 9.2.28 fixes the issue. Confluence 10.0 removed the feature, and Atlassian Cloud is unaffected. Rapid7 reported on November 16 that it detected exploitation against Confluence Data Center in a customer environment on November 13. Its report does not establish a broader victim count or impact.
 
 The November 16 HF3 release permanently disables the legacy APIs and lists 17 fixes, CVE-2026-129271 through CVE-2026-129287. The release notes still list remote control other than Take Control as disabled. Update all Agents and Probes even after the server upgrade because older endpoints remain susceptible to impersonation.
+
+**Citrix cloud and XenMobile update.** Citrix says an attacker exploited the known Axis 1.4 flaw on December 24, took over a CEM cloud server and copied customer data after reaching service credentials, databases and backups. Some cloud customers are affected; no customer count or attribution is given. Depending on the customer, the data includes names, email/mobile contact details, device information and location history, directory/gateway configuration, and configured credentials, tokens, certificates and keys. Citrix treats affected customers’ stored credentials and keys as exposed even when encrypted. It reports no evidence of access to other Citrix or Cloud Software Group services.
+
+Citrix says containment includes access removal, blocking attacker network addresses, preserving isolated servers for forensics, rebuilding onto new servers for every cloud customer, replacing Citrix-managed credentials/keys/certificates and hardening the entry route. No public attack addresses are supplied in these notices. Vendor containment does not complete the customer actions above: the seven cloud recommendations apply to **every CEM cloud customer**, regardless of direct notification. The bulletin’s statement that cloud customers need no action to patch this vulnerability is not an instruction to skip secret rotation or incident response.
+
+Self-hosted XenMobile was outside this particular cloud data theft, but **CTX697472 separately confirms exploitation of unmitigated XenMobile instances**. Its affected-version list says before 10.15 Rolling Patch 15 or 10.16 Rolling Patch 10; its action section explicitly specifies the respective **Hotfix** releases. Verify the Hotfix rather than assuming a base rolling patch is sufficient. The notice does not establish a XenMobile victim count or a universal no-risk conclusion for on-premises deployments. Existing N-central and Confluence prerequisites and remediation above remain product-specific.
+
+**Later N-central remediation.** HF3’s Legacy API removal remains the historical containment step. HF4 (2026.4.1.40, November 21) superseded it and restored Intune and remote control; HF5 (2026.4.1.57, December 7, notes revised December 9) includes those fixes and is a required server upgrade before future releases. The earlier statements about disabled features and an unnamed forthcoming fix describe the November response, not current guidance. HF5 says endpoints already upgraded to HF4 do not need another Agent/Probe upgrade; all others must update. Use the vendor’s supported server upgrade path rather than assuming every legacy version can jump directly to HF5.
