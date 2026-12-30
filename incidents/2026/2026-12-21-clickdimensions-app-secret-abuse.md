@@ -1,12 +1,12 @@
 ---
-title: "Click expands credential-abuse response to 14 connectors while its platform remains offline"
+title: "Click moves customer credential-abuse investigations back to December 16"
 level: 4
 date: 2026-12-21
 updated: 2026-12-30
 tags: [ClickDimensions, Entra ID, SaaS, credential theft]
-summary: "Huntress observed app-secret abuse in 18 monitored tenants. Click expanded credential-revocation guidance to 14 connectors and reviews to related identities and providers from December 18. Its platform remained offline on December 29; replacing the Dynamics secret alone may leave other access active."
+summary: "Click asks customers to investigate from December 16, verify its identity’s actual privileges and review CRM, Entra and connected applications. Its visibility into customer environments is limited. The 14-connector credential response remains in force; Huntress’s 18 monitored tenants are not a vendor-wide victim total."
 splash: "Click Dynamics customers and users of 14 named connectors asked to review credentials; actual exposure depends on granted permissions."
-wipe: "Revoke Click and named connector credentials at each provider; change on-premises passwords, audit from Dec 18 and await clearance before reconnecting."
+wipe: "Revoke Click and named connector credentials at each provider; change on-premises passwords, audit from Dec 16 and await clearance before reconnecting."
 inTheWild: 'yes'
 inTheWildNote: "Huntress observed unauthorized application-secret use in 18 monitored tenants."
 timeline:
@@ -24,6 +24,9 @@ timeline:
   - date: Dec 23, 18:12 UTC
     title: "Click expands the credential response to fourteen connectors"
     body: "The vendor says the credentials involved may extend beyond Dynamics and gives provider-specific revocation steps, two connector exclusions and broader log-review instructions. This is a precautionary response scope, not proof that every connector was compromised."
+  - date: Dec 30, 19:24 UTC
+    title: Click widens customer investigation to December 16 and actual granted privileges
+    body: The vendor cannot determine full activity or information accessed within customer environments. It asks customers to preserve CRM, Entra and connector logs, check actual identity roles and investigate access, viewing, changes and extraction. Prior credential measures remain required.
 checklist:
   - title: "Revoke the Dynamics secret and await clearance for replacements"
     hint: "Delete the existing Click application-registration client secret in Microsoft Entra ID. The December 21 instruction forbids creating or entering a replacement pending safety confirmation. December 23 requests rotation, including deletion, without explicitly lifting that restriction. Revoke the old secret now; obtain vendor clarification/clearance before creating a replacement or entering it into Click. On-premises customers must change the Click service account password."
@@ -43,8 +46,8 @@ checklist:
     hint: "A Webex administrator opens Control Hub > Management > Apps > Integrations and selects Revoke Access for the integration. This revocation affects all users of that integration."
   - title: "Keep the stated connector exclusions narrow"
     hint: "The December 23 vendor guidance requires no action at that time for Oktopost Social Marketing, including LinkedIn/Facebook, and GoToWebinar. This does not clear other credentials or prove the tenant is uncompromised. Check the current official guidance before reconnecting."
-  - title: "Audit every related identity and connector from December 18"
-    hint: "Export Entra service-principal sign-ins and audit logs now, and preserve Dynamics 365 download records and each connector provider’s activity/audit logs from December 18. Look for 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24 with Python-urllib/3.12 or python-requests/2.34.2. These user agents also occur in legitimate automation; a match alone is not proof, and no match does not clear exposure. Review added secrets/certificates, app registrations, owners, permissions/consents and provider users/integrations/keys/settings. Remove unauthorized changes, check other apps managed by affected owners, enforce MFA and reset owner passwords if sign-ins are unrecognized. Deleting the original Click secret alone does not remove separately added access."
+  - title: "Audit every related identity and connector from December 16"
+    hint: "Export Entra service-principal sign-ins and audit logs now, and preserve Dynamics 365 download records and each connector provider’s activity/audit logs from December 16. Look for 38.179.74.0/24, 149.126.93.0/24 and 154.64.155.0/24 with Python-urllib/3.12 or python-requests/2.34.2. These user agents also occur in legitimate automation; a match alone is not proof, and no match does not clear exposure. Review added secrets/certificates, app registrations, owners, permissions/consents and provider users/integrations/keys/settings. Remove unauthorized changes, check other apps managed by affected owners, enforce MFA and reset owner passwords if sign-ins are unrecognized. Deleting the original Click secret alone does not remove separately added access. The December 30 vendor update moves the review start from December 18 to December 16; it does not establish that intrusion began on the earlier date. Check access, viewing, modification and extraction, not only downloads. Verify actual app-registration and service-account roles: Click says its setup asks only for Dynamics 365 System Administrator. If Entra administrator roles or broader Microsoft 365 access were also granted, extend review to those logs for the same period and consider reducing access. This audits existing assignments, not a request to grant new privileges."
   - title: "Confirm restoration before reconnecting"
     hint: "The December 29 update still says services are offline and prior actions remain in force. Wait for Click to confirm safe restoration and credential entry. If the CRM service user permissions were removed, restore only the required permissions once services are back online. Verify least privilege and monitor sign-ins and provider activity after reconnecting."
 sources:
@@ -66,7 +69,7 @@ sources:
     primary: true
   - name: "Click incident-update API and December 23 connector actions"
     url: https://status.clickdimensions.com/api/v2/incidents/ssjkfrq1f1h4.json
-    says: "Full vendor updates with UTC timestamps: fourteen named connectors, two exclusions, provider-specific revocation, expanded December 18 log review and continuing offline status on December 29."
+    says: "Full vendor updates with UTC timestamps: fourteen named connectors, two exclusions, provider-specific revocation, expanded December 18 log review and continuing offline status on December 29. The December 30 19:24 UTC update moves customer review to December 16, explains visibility limits and asks for actual-role and broader access checks."
     primary: true
 ---
 
@@ -79,3 +82,5 @@ eSentire independently observed matching abuse and says files were downloaded fr
 On December 23, Click broadened its precautionary response: credentials involved may also include connectors configured in Click. It named fourteen connectors and gave provider-specific revocation or replacement actions, while excluding Oktopost and GoToWebinar from those connector actions at that time. This is not confirmation that every named connector or customer was compromised. Audit each provider as well as Entra; old secrets and separately added access require separate containment.
 
 The December 21 instruction forbids creating or entering replacement secrets before safety confirmation. The December 23 rotation request does not explicitly lift that restriction; obtain clarification before creating a replacement or giving it back to Click. Its December 29 update still keeps services offline with prior guidance unchanged. Retain that reconnection gate and the CRM service-user permission-restoration step. Huntress’s 18 monitored tenants remain an observed subset, not a vendor-wide victim total.
+
+**December 30 investigation update.** At **19:24 UTC**, Click asks customers to review activity from **December 16**, earlier than its previous December 18 starting point. This is the requested investigation window, not a confirmed new attack-onset date. Click cannot establish the full unauthorized activity or data scope inside each customer’s CRM and connected applications; customers must investigate their records and preserve logs before retention expires. Review actual permissions, including Entra or broader Microsoft 365 access beyond the Dynamics 365 role described in its setup guidance. The update repeats earlier network/user-agent indicators and keeps credential revocation and precautionary actions in force; it does not announce safe reconnection or confirm every connector was compromised.
