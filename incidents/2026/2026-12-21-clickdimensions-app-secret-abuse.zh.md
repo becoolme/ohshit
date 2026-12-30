@@ -2,7 +2,7 @@
 title: "Click 将凭据滥用处置扩大至十四类连接器，平台仍停服"
 tags: [ClickDimensions, Entra ID, SaaS, 凭据窃取]
 summary: "Huntress 在监控的 18 个租户中观察到应用密钥滥用。Click 将凭据撤销指引扩大至十四类连接器，并要求检查 12 月 18 日以来相关身份及供应商记录。平台截至 12 月 29 日仍停服；仅替换 Dynamics 密钥可能留下其他访问途径。"
-splash: "Click 的 Dynamics 客户及使用十四类指定连接器的客户；暴露范围取决于各凭据已获授的权限。"
+splash: "Click 的 Dynamics 客户及被要求排查十四类指定连接器凭据的客户；实际暴露取决于已获授权限。"
 wipe: "在各供应商侧撤销 Click 及指定连接器凭据；本地部署修改密码，审计 12 月 18 日以来活动，获准后再重连。"
 inTheWildNote: "Huntress 在 18 个受监控租户中观察到应用密钥被未经授权地使用。"
 timeline:
@@ -22,7 +22,7 @@ timeline:
     body: "厂商称涉及的凭据可能不限于 Dynamics，并列出各供应商撤销步骤、两类连接器排除项及更广的日志检查要求。这是预防性处置范围，并不证明所有连接器均已失陷。"
 checklist:
   - title: "撤销 Dynamics 凭据，替代凭据仍须等待安全确认"
-    hint: "在 Microsoft Entra ID 中删除 Click 应用注册现有客户端密钥。12 月 23 日公告要求轮换并删除旧密钥，但并未宣布可以安全地向 Click 录入替代凭据。厂商确认安全之前，不要将替代凭据交回 Click。本地部署客户须修改 Click 服务账户密码。"
+    hint: "在 Microsoft Entra ID 中删除 Click 应用注册现有客户端密钥。12 月 21 日指引要求安全确认前不要创建或录入替代密钥。12 月 23 日要求轮换并删除旧密钥，却未明确解除该限制。先立即撤销旧密钥，创建替代密钥或向 Click 录入之前，应向厂商取得澄清及安全确认。本地部署客户须修改 Click 服务账户密码。"
   - title: "删除相关短信及 Twilio API 凭据"
     hint: "BulkSMS：进入 Settings > Developer Settings > API Tokens，删除 Click 使用的令牌。MessageMedia（Sinch Engage）：账户管理员进入 Settings > API Settings，选中密钥并执行 Delete selected > Delete keys。Twilio：进入 Settings > Account settings > API keys & auth tokens > API keys，选择 Click 使用的密钥并确认 Delete this key。"
   - title: "分别移除使用中的两类 Cvent 集成凭据"
@@ -64,4 +64,4 @@ eSentire 独立观察到相符的滥用，并报告部分环境的 Dynamics 365 
 
 12 月 23 日，Click 扩大预防性处置范围：涉及的凭据可能还包括客户在 Click 中配置的连接器。厂商点名十四类连接器并分别要求撤销或替换凭据，同时说明 Oktopost 与 GoToWebinar 当时不需执行这些连接器处置。这并不证明所有指定连接器或客户都已失陷。除 Entra 外，还须逐一审计供应商记录；原始密钥与另行添加的访问途径需要分别遏制。
 
-12 月 23 日要求轮换 Dynamics 密钥并删除旧密钥，并不代表已获准把替代凭据交回 Click。12 月 29 日更新仍称服务停用，先前指引继续有效；应保留安全确认后再重连的前提，以及 CRM 服务用户权限的恢复步骤。Huntress 监控的 18 个租户只是其观察到的子集，不是厂商全部受害客户数。
+12 月 21 日指引要求安全确认前不要创建或录入替代密钥。12 月 23 日的轮换要求未明确解除该限制；创建替代密钥或把凭据交回 Click 前，应先取得澄清。12 月 29 日更新仍称服务停用，先前指引继续有效；应保留安全确认后再重连的前提，以及 CRM 服务用户权限的恢复步骤。Huntress 监控的 18 个租户只是其观察到的子集，不是厂商全部受害客户数。
