@@ -5,7 +5,7 @@ date: 2026-12-21
 updated: 2026-12-30
 tags: [ClickDimensions, Entra ID, SaaS, credential theft]
 summary: "Huntress observed app-secret abuse in 18 monitored tenants. Click expanded credential-revocation guidance to 14 connectors and reviews to related identities and providers from December 18. Its platform remained offline on December 29; replacing the Dynamics secret alone may leave other access active."
-splash: "Click Dynamics customers and users of the fourteen named connectors; exposure depends on the permissions granted to each credential."
+splash: "Click Dynamics customers and users of 14 named connectors asked to review credentials; actual exposure depends on granted permissions."
 wipe: "Revoke Click and named connector credentials at each provider; change on-premises passwords, audit from Dec 18 and await clearance before reconnecting."
 inTheWild: 'yes'
 inTheWildNote: "Huntress observed unauthorized application-secret use in 18 monitored tenants."
@@ -26,7 +26,7 @@ timeline:
     body: "The vendor says the credentials involved may extend beyond Dynamics and gives provider-specific revocation steps, two connector exclusions and broader log-review instructions. This is a precautionary response scope, not proof that every connector was compromised."
 checklist:
   - title: "Revoke the Dynamics credential and keep replacement access gated"
-    hint: "Delete the existing Click application-registration client secret in Microsoft Entra ID. The December 23 update requests rotation, including deleting the old secret; it does not say it is safe to enter a replacement into Click. Keep replacement credentials out of Click until the vendor confirms it is safe. On-premises customers must change the Click service account password."
+    hint: "Delete the existing Click application-registration client secret in Microsoft Entra ID. The December 21 instruction forbids creating or entering a replacement pending safety confirmation. December 23 requests rotation, including deletion, without explicitly lifting that restriction. Revoke the old secret now; obtain vendor clarification/clearance before creating a replacement or entering it into Click. On-premises customers must change the Click service account password."
   - title: "Delete the affected SMS and Twilio API credentials"
     hint: "BulkSMS: Settings > Developer Settings > API Tokens, delete the Click token. MessageMedia (Sinch Engage): an account administrator opens Settings > API Settings, selects the key, then Delete selected > Delete keys. Twilio: Settings > Account settings > API keys & auth tokens > API keys, select the Click key and confirm Delete this key."
   - title: "Remove both Cvent integration credentials where used"
@@ -78,4 +78,4 @@ eSentire independently observed matching abuse and says files were downloaded fr
 
 On December 23, Click broadened its precautionary response: credentials involved may also include connectors configured in Click. It named fourteen connectors and gave provider-specific revocation or replacement actions, while excluding Oktopost and GoToWebinar from those connector actions at that time. This is not confirmation that every named connector or customer was compromised. Audit each provider as well as Entra; old secrets and separately added access require separate containment.
 
-The December 23 request to rotate the Dynamics secret, including deleting the old one, does not announce clearance to put a replacement into Click. Its December 29 update still keeps services offline with prior guidance unchanged. Retain that reconnection gate and the CRM service-user permission-restoration step. Huntress’s 18 monitored tenants remain an observed subset, not a vendor-wide victim total.
+The December 21 instruction forbids creating or entering replacement secrets before safety confirmation. The December 23 rotation request does not explicitly lift that restriction; obtain clarification before creating a replacement or giving it back to Click. Its December 29 update still keeps services offline with prior guidance unchanged. Retain that reconnection gate and the CRM service-user permission-restoration step. Huntress’s 18 monitored tenants remain an observed subset, not a vendor-wide victim total.
