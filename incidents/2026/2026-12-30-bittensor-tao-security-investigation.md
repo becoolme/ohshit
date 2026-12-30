@@ -10,7 +10,7 @@ tags:
   - investigation
 ecosystems:
   - crypto
-summary: Bitvavo reports a Bittensor halt and pauses TAO transfers. Coinbase re-enables TAO trading/staking and transfers, with possible delays. Kraken reports funding delays and unavailable TAO deposits, withdrawals and staking on Kraken Custody. These notices do not confirm an attack cause, victim count or loss total.
+summary: Coinbase marks its TAO service incident resolved after restoring trading, staking and transfers. Bitvavo still reports a precautionary transfer pause; Kraken reports funding delays and unavailable TAO Custody transfers/staking. These provider notices do not establish a network-wide recovery, attack cause or loss total.
 splash: TAO transfer and staking workflows; exchange restrictions differ. No confirmed affected-wallet population is established.
 wipe: Hold affected transfer automation, reconcile pending requests and follow your exchange’s incident notice before resuming.
 inTheWild: unknown
@@ -30,14 +30,17 @@ timeline:
     body: Coinbase enters monitoring with possible delays; this update says sends/receives remain disabled, without establishing when that restriction began.
   - date: Dec 30, 18:46 UTC
     title: Coinbase re-enables TAO sends and receives
-    body: Some users may still experience delays. The incident remains monitoring, not resolved; this does not establish Bitvavo or Kraken Custody recovery.
+    body: Some users may still experience delays. At this point the incident is monitoring, not resolved; this does not establish Bitvavo or Kraken Custody recovery.
+  - date: Dec 30, 23:08 UTC
+    title: Coinbase marks its TAO service incident resolved
+    body: Its final update and resolved timestamp end Coinbase's monitoring phase. The notice adds no network-wide recovery, attack-cause, loss or compensation findings; Bitvavo and Kraken retain their separate restrictions.
 checklist:
   - title: Identify TAO dependencies and suspend automatic transfer retries
     hint: Inventory TAO deposits, withdrawals, staking jobs and treasury workflows. Check your provider’s incident detail before submitting another transfer. Hold new automated sends and retry jobs while its service is paused or delayed; preserve request IDs, timestamps, network and transaction hashes for reconciliation. These are precautionary operational steps, not evidence your account was breached.
   - title: Check restrictions on the platform you actually use
     hint: Read the linked Bitvavo, Coinbase and Kraken incident pages separately. Kraken distinguishes potentially delayed TAO funding from unavailable TAO deposits, withdrawals and staking on Kraken Custody. An available balance, an open trading market and an enabled withdrawal route are different checks. Match each platform’s current notice with the operation you need; do not assume another exchange’s open market means TAO transfers or staking have resumed.
   - title: Reconcile pending operations before restarting automation
-    hint: Compare local requests with exchange receipts and the latest transaction status. Keep pending, failed and completed operations separate, investigate unexpected debits through the provider’s support channel, and avoid duplicate sends while status is unresolved. Resume each workflow only after an explicit applicable recovery notice and reconciliation; none of these incident notices gives a restart deadline.
+    hint: Compare local requests with exchange receipts and the latest transaction status. Keep pending, failed and completed operations separate, investigate unexpected debits through the provider’s support channel, and avoid duplicate sends while status is unresolved. Coinbase marks its incident resolved at 23:08 UTC, but confirm your own pending receipts before restarting jobs. Bitvavo and Kraken still have separate restrictions. Resume each workflow only after an explicit applicable recovery notice and reconciliation; none of these incident notices gives a universal restart deadline.
   - title: Keep exposure evidence distinct from loss claims
     hint: For incident response, retain affected account and operation records. A transfer, sale, displayed balance or temporary service halt alone does not establish unauthorized access, ownership or a reconciled loss. Wait for the affected service’s investigation before asserting a cause or total; this source set supplies no forensic indicators, patch version or recovery procedure for compromised wallets.
 sources:
@@ -48,11 +51,11 @@ sources:
   - name: Coinbase TAO incident detail
     url: https://status.coinbase.com/incidents/s6h7wngjbs7h
     primary: true
-    says: "First-party history: initial restrictions, trading/staking restored at 18:21 UTC and sends/receives at 18:46 UTC; possible delays, fiat unaffected, monitoring."
+    says: "First-party history: initial restrictions, trading/staking restored at 18:21 UTC and sends/receives at 18:46 UTC with possible delays; incident resolved at 23:08 UTC, fiat unaffected."
   - name: Coinbase incident detail API
     url: https://status.coinbase.com/api/v2/incidents/s6h7wngjbs7h.json
     primary: true
-    says: "The same Coinbase notice and its timestamp metadata, not independent corroboration: opened December 30 at 07:20 UTC, initial update edited at 08:26 UTC; subsequent notices at 18:21 and 18:46 UTC restore services with possible delays."
+    says: "The same Coinbase notice and its timestamp metadata, not independent corroboration: opened December 30 at 07:20 UTC, initial update edited at 08:26 UTC; restoration notices at 18:21 and 18:46 UTC, final resolution at 23:08:38 UTC."
   - name: Kraken TAO funding and custody incident
     url: https://status.kraken.com/incidents/jxpsvyxv8hhb
     primary: true
@@ -63,7 +66,7 @@ sources:
     says: Same Kraken notice and timestamp metadata, not independent corroboration; current identified state has no resolved time.
 ---
 
-Three exchanges document operational restrictions during a suspected Bittensor security incident. Bitvavo says the network is halted, while Coinbase’s latest notice is monitoring after staged service restoration. L3 reflects the disruption to a widely used crypto network’s exchange and staking workflows, with the security cause still unresolved. It does not mean a confirmed exploit or a verified mass theft.
+Three exchanges document operational restrictions during a suspected Bittensor security incident. Bitvavo reports a network halt in its precautionary notice, while Coinbase has now marked its own incident resolved after staged service restoration. L3 reflects the disruption to a widely used crypto network’s exchange and staking workflows, with the security cause still unresolved in these sources. It does not mean a confirmed exploit or a verified mass theft.
 
 **The platforms’ statements differ in scope.** Bitvavo says its customers’ TAO balances are unaffected and its trading market remains open. Coinbase initially disabled TAO trading and staking and reported transfer delays; its later updates re-enable those services while warning of possible delays. Fiat deposits and withdrawals remain unaffected. Bitvavo’s balance statement is not a guarantee about every wallet or platform. These notices do not establish how many accounts were affected or a reconciled loss total.
 
@@ -73,4 +76,4 @@ This event is separate from [Coinbase’s December 25 deposit-processing theft](
 
 **Kraken’s scope differs by service.** Its December 30 **08:56 UTC** incident notice warns of possible TAO deposit and withdrawal delays. At **12:03 UTC**, it additionally says TAO deposits, withdrawals and staking on **Kraken Custody** are unavailable. It describes other funding and custody services as normal and provides no restart deadline. These are notice-publication times, not proof of the precise onset of every restriction. The detail page and API carry the same account and are not two independent confirmations of an exploit. A generic status index or an open spot market does not establish that this Custody workflow has recovered.
 
-**Coinbase staged restoration.** At **18:21 UTC on December 30**, Coinbase re-enabled trading and staking while describing sends/receives as still disabled. At **18:46 UTC**, it re-enabled sends and receives as well, warning that some users may still see delays. Both are publication times converted from the API’s explicit UTC−08:00 offset. The current state is monitoring, with no resolved timestamp. This supersedes the earlier Coinbase restrictions, but leaves the provider-specific Bitvavo and Kraken notices above unchanged. Resume only the applicable operation after reconciliation; this is no confirmation of compensation, network-wide recovery, attack cause or losses.
+**Coinbase staged restoration.** At **18:21 UTC on December 30**, Coinbase re-enabled trading and staking while describing sends/receives as still disabled. At **18:46 UTC**, it re-enabled sends and receives as well, warning that some users may still see delays. At **23:08:38 UTC**, its final update and resolved timestamp mark the incident resolved, superseding the monitoring state. These times are converted from the API's explicit UTC−08:00 offset; they are notice times, not proof that every individual pending operation completed then. This supersedes the earlier Coinbase restrictions, but leaves the provider-specific Bitvavo and Kraken notices above unchanged. Resume only the applicable operation after reconciliation; this is no confirmation of compensation, network-wide recovery, attack cause or losses.
