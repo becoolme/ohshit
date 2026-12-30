@@ -39,7 +39,7 @@ timeline:
   body: The CNA maps this ID to GHSA-h42g-x9f9-rgvr and the existing 26.12.22 fix. It is an identifier update, not a new independent flaw or proof of the second intrusion’s cause.
 - date: Dec 29, 2026
   title: CISA adds the checker vulnerability to KEV
-  body: CISA lists exploitation, forensic triage and a January 1, 2027 remediation due date for covered federal civilian agencies. That catalog date does not change W3C’s original disclosure date.
+  body: CISA lists exploitation, forensic triage and a January 1, 2027 catalog due date. Covered agencies must determine the applicable deadline per asset under BOD 26-04, including exposure. The KEV date does not change W3C’s original disclosure date.
 checklist:
 - title: Replace W3C and reused passwords, and verify financial requests
   hint: Independently open https://www.w3.org/account/recover/ and set a unique password. Change it at other services where it was reused. Verify unexpected payment or bank-detail changes through an established voice/contact channel; real conversation details do not authenticate a message. W3C will not ask for a password by email.
@@ -50,7 +50,7 @@ checklist:
 - title: Track W3C recovery separately from the software fix
   hint: Follow https://status.w3.org/incidents/rldclvrkyfxb and the incident report. Validator suspension includes CSS, internationalization, feed, RDF and link services. The secondary-intrusion update additionally disables automated publication, the spec generator, pubrules checker, community tools on labs.w3.org and htmldiff. Early January is an expected reopening, not a recovery declaration. Check each tool’s status before relying on it. Do not equate the 26.12.22 fix with W3C restoration. Send concerns to sysreq@w3.org; the fuller investigation remains pending.
 - title: Follow the KEV requirements where applicable
-  hint: CISA’s entry for CVE-2026-161211 marks forensic triage as required and gives January 1, 2027 as the due date for covered federal civilian agencies. Follow the linked BOD 26-04 and forensic-triage guidance for affected agency assets; other operators should also patch and investigate promptly without treating that federal deadline as a universal legal mandate.
+  hint: CISA lists January 1, 2027 and requires forensic triage for CVE-2026-161211; covered federal civilian agencies must determine actual timelines per asset under BOD 26-04, including exposure. Follow the linked six-stage guidance: scope systems and establish trusted out-of-band communications; preserve volatile/nonvolatile evidence and its collection log before changes where feasible; patch and stabilize; coordinate containment/isolation with evidence collection; analyze access, lateral movement, persistence and exfiltration; document findings and decide escalation. Suspected or confirmed compromise needs IR escalation/coordination; no evidence still requires monitoring and remediation. The guidance’s target stage timings are recommendations, not separate mandates. Other operators should patch and investigate promptly; the federal deadline is not universal law.
 sources:
 - name: W3C original incident report
   url: https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/
@@ -75,11 +75,19 @@ sources:
 - name: CISA Known Exploited Vulnerabilities catalog
   url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
   primary: true
-  says: December 29 addition for CVE-2026-161211; forensic triage and January 1 due date for covered federal agencies.
+  says: December 29 addition for CVE-2026-161211; forensic triage and January 1 catalog due date; applicable federal-asset deadlines follow BOD 26-04.
 - name: W3C incident-update API
   url: https://status.w3.org/api/v2/incidents/rldclvrkyfxb.json
   primary: true
   says: Monitoring detail updated December 28 describes the December 26 secondary intrusion and expanded service suspension.
+- name: CISA BOD 26-04
+  url: https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk
+  primary: true
+  says: Federal civilian executive branch applicability and risk/exposure-based remediation timelines.
+- name: CISA BOD 26-04 implementation and forensic-triage guidance
+  url: https://www.cisa.gov/news-events/directives/bod-26-04-implementation-guidance-prioritizing-security-updates-based-risk
+  primary: true
+  says: Six triage stages; target stage timings are recommended. The agency determines actual exposure and timelines asset by asset rather than applying the catalog date blindly.
 ---
 
 W3C reports that the attacker copied its account credential directory and reached member/participant databases, some staff and board mailboxes, internal documents/tickets, and source/configuration repositories. It treats readable information as exposed. No victim total is given. In its initial report, W3C found no evidence of financial misuse or email sent through its systems and verified published specifications/documents were unchanged. L4 reflects the confirmed intrusion and data exposure.
