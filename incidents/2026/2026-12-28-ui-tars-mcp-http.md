@@ -14,7 +14,7 @@ summary: December 30 npm releases default HTTP to loopback, but DNS rebinding re
 splash: Self-run UI-TARS MCP HTTP servers, plus filesystem-server users processing untrusted repositories even over stdio.
 wipe: Remove or replace the filesystem server; remove others or update to 1.2.30 with stdio. Restart, investigate escapes and rotate exposed secrets.
 inTheWild: 'yes'
-inTheWildNote: Only CVE-2026-81735 is confirmed exploited; newer filesystem/rebinding flaws are lab-tested.
+inTheWildNote: Only CVE-2026-81735 has confirmed exploitation; filesystem/rebinding remain lab-tested.
 cves:
 - id: CVE-2026-81735
   score: 10.0
