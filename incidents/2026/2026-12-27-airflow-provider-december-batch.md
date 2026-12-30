@@ -17,10 +17,10 @@ inTheWildNote: Apache’s advisories do not report confirmed exploitation or aff
 cves:
   - id: CVE-2026-146890
     name: Kafka connection can disclose a Google token
-    description: An editor of a Kafka connection can direct Google OAuth credentials to a controlled broker when SASL_SSL/OAUTHBEARER and the misleading hostname check are used; access follows the service account permissions until token expiry.
+    description: An editor of a Kafka connection can direct Google OAuth credentials to a controlled broker when SASL_SSL/OAUTHBEARER and a broker name containing both managedkafka and cloud.goog are used; access follows the service account permissions until token expiry.
   - id: CVE-2026-146871
     name: RabbitMQ TLS does not verify the broker hostname
-    description: With ssl_active enabled for an AMQP broker, an attacker on the network path with a trusted-CA certificate can impersonate the broker and obtain scheduler/worker broker credentials. The fix defaults hostname checking on, but excludes semicolon-separated failover lists.
+    description: With ssl_active enabled for an AMQP broker, an attacker on the network path with a trusted-CA certificate can impersonate the broker and obtain scheduler/worker broker credentials; with ssl_cacert empty, any publicly trusted certificate suffices. The fix defaults hostname checking on, but excludes semicolon-separated failover lists.
   - id: CVE-2026-146869
     name: Worker-controlled results can reach scheduler code execution
     description: "A Celery task author able to overwrite its own result entry can cross into the scheduler: database results are unpickled; Redis/file results can cause module imports and, in some deployments, DAG-code execution. Scheduler-only signing keys and database credentials can be exposed."
@@ -32,7 +32,7 @@ cves:
     description: An authenticated Airflow user who already holds another user’s Keycloak refresh token can take over that session after access-token expiry. The earlier CVE-2026-76186 fix did not cover this cookie.
   - id: CVE-2026-137445
     name: Single-team default roles overgrant sensitive reads
-    description: With single-team Keycloak auth, provider-CLI provisioned permissions and AFFIRMATIVE decisions, Viewer can read audit logs, Variables and Connection details. Upgrade and rerun create-permissions; the earlier CVE-2026-92228 team-only repair was incomplete for this mode.
+    description: With single-team Keycloak auth, permissions provisioned by create-all/create-permissions and AFFIRMATIVE decisions, Viewer can read audit logs, Variables and Connection details. Upgrade and rerun create-permissions; the earlier CVE-2026-92228 team-only repair was incomplete for this mode.
   - id: CVE-2026-149385
     name: Source object names escape an Azure destination prefix
     description: A source GCS/S3 bucket writer can supply parent-path segments to GCSToAzureBlobStorageOperator or S3ToAzureBlobStorageOperator. Execution can write beyond the intended blob prefix, including other containers permitted by the Azure connection.
@@ -88,7 +88,7 @@ checklist:
   - title: Restore scheduler and broker trust boundaries
     hint: Upgrade celery to 4.1.0 or later. Restrict worker writes to result backends and review unexpected scheduler module imports, DAG execution and access to scheduler-only secrets. With RabbitMQ TLS, keep ssl_check_hostname enabled; the fix excludes semicolon-separated broker failover lists, so review those separately and restrict network access rather than assuming the upgrade covers them.
   - title: Check Kafka, ClickHouse and YDB credential exposure
-    hint: Restrict Kafka connection editors and review bootstrap.servers with SASL_SSL/OAUTHBEARER before allowing use of google_cloud_default. Check Google Cloud audit logs for unexpected service-account activity. Review UI-saved ClickHouse verify:null settings, enforce certificate checks, and verify YDB login uses TLS after upgrading. If interception or disclosure is suspected, rotate the corresponding broker, database or Google credentials and review access; these are exposure checks, not proof that credentials were stolen.
+    hint: "Restrict Kafka connection editors and review bootstrap.servers with SASL_SSL/OAUTHBEARER: the vulnerable hook accepts names containing both managedkafka and cloud.goog without proving Google ownership. Editing the Kafka connection can leak google_cloud_default even without permission to read that connection. Check Google Cloud audit logs for unexpected service-account activity. Review UI-saved ClickHouse verify:null settings, enforce certificate checks, and verify YDB login uses TLS after upgrading. If interception or disclosure is suspected, rotate the corresponding broker, database or Google credentials and review access; these are exposure checks, not proof that credentials were stolen."
   - title: Constrain transfer sources and destination privileges
     hint: "Pause affected GCS/S3-to-Azure and GCS-to-Samba transfers until the provider is patched or untrusted object creation is blocked. Review object names and transfer logs for parent-path segments, including backslashes for SMB; inspect unexpected destination writes. Limit Azure container/share permissions. Samba 4.12.6 is insufficient: use 4.15.0 or later. A suspicious object name alone does not prove a successful write."
   - title: Remove untrusted SQL and SSH command inputs

@@ -6,9 +6,9 @@ wipe: 升级九个 provider；Keycloak 使用 0.15.0 并重跑 create-permission
 inTheWildNote: Apache 公告未报告已确认的在野利用或受影响组织。
 cves:
   - name: Kafka 连接可能泄露 Google 令牌
-    description: 可编辑 Kafka 连接的用户，在使用 SASL_SSL/OAUTHBEARER 且触发错误主机名判断时，可让连接将 Google OAuth 令牌发送给受控 broker；令牌到期前可按服务账号权限访问。
+    description: 可编辑 Kafka 连接的用户，在使用 SASL_SSL/OAUTHBEARER 且 broker 名称同时包含 managedkafka 和 cloud.goog 时，可让连接将 Google OAuth 令牌发送给受控 broker；令牌到期前可按服务账号权限访问。
   - name: RabbitMQ TLS 未校验 broker 主机名
-    description: AMQP broker 开启 ssl_active 时，处于网络路径上的攻击者持有受信 CA 证书即可冒充 broker，获得调度器和工作节点的 broker 凭据。修复版默认启用主机名校验，但不覆盖分号分隔的故障转移列表。
+    description: AMQP broker 开启 ssl_active 时，处于网络路径上的攻击者持有受信 CA 证书即可冒充 broker，获得调度器和工作节点的 broker 凭据；ssl_cacert 为空时，任何公开受信的证书即可。修复版默认启用主机名校验，但不覆盖分号分隔的故障转移列表。
   - name: 工作节点可控的结果可能导致调度器执行代码
     description: 能覆盖自身结果记录的 Celery 任务作者可能越过调度器边界：数据库结果会被反序列化，Redis／文件结果可能触发模块导入，某些部署还会执行 DAG 代码，进而暴露调度器独有的签名密钥和数据库凭据。
   - name: 界面保存的 null 会关闭 ClickHouse TLS 校验
@@ -16,7 +16,7 @@ cves:
   - name: 刷新 Cookie 未绑定当前登录身份
     description: 已登录的 Airflow 用户若已持有另一用户的 Keycloak 刷新令牌，可在访问令牌过期后接管该会话。此前 CVE-2026-76186 的修复未覆盖此 Cookie。
   - name: 单团队默认角色授予过多敏感读取权限
-    description: 使用单团队 Keycloak 认证、由 provider CLI 创建权限且采用 AFFIRMATIVE 决策时，Viewer 可读取审计日志、Variable 值与 Connection 详情。需升级并重新执行 create-permissions；此前 CVE-2026-92228 仅修复团队权限，未覆盖此模式。
+    description: 使用单团队 Keycloak 认证、由 create-all／create-permissions 创建权限且采用 AFFIRMATIVE 决策时，Viewer 可读取审计日志、Variable 值与 Connection 详情。需升级并重新执行 create-permissions；此前 CVE-2026-92228 仅修复团队权限，未覆盖此模式。
   - name: 源对象名称可越出 Azure 目标前缀
     description: 可写入源 GCS／S3 存储桶的人，可向 GCSToAzureBlobStorageOperator 或 S3ToAzureBlobStorageOperator 提供含父目录段的对象名。执行时可越出目标 blob 前缀，甚至写入 Azure 连接有权访问的其他容器。
   - name: 反斜杠可绕过此前的 Samba 路径穿越修复
@@ -49,7 +49,7 @@ checklist:
   - title: 恢复调度器与 broker 的信任边界
     hint: 将 celery 升至 4.1.0 或更高版本。限制工作节点对结果后端的写入，检查调度器异常模块导入、DAG 执行及调度器独有凭据的访问。RabbitMQ TLS 应保持 ssl_check_hostname 开启；修复不覆盖分号分隔的 broker 故障转移列表，需单独审查并限制网络访问，不能仅凭升级就视为安全。
   - title: 排查 Kafka、ClickHouse 与 YDB 凭据暴露
-    hint: 限制 Kafka 连接编辑权限，使用 google_cloud_default 前检查配置 SASL_SSL/OAUTHBEARER 的 bootstrap.servers。核查 Google Cloud 审计日志中的服务账号异常活动。检查界面保存的 ClickHouse verify:null，强制证书校验，升级后确认 YDB 登录使用 TLS。若怀疑被截获或泄露，应轮换对应 broker、数据库或 Google 凭据并审查访问；这些检查用于判断暴露，不能直接证明凭据已被盗。
+    hint: 限制 Kafka 连接编辑权限，并检查配置 SASL_SSL/OAUTHBEARER 的 bootstrap.servers：有漏洞的 Hook 仅因名称同时包含 managedkafka 和 cloud.goog 就接受主机，未确认其属于 Google。即使无权读取 google_cloud_default，编辑 Kafka 连接也可能泄露该连接的令牌。核查 Google Cloud 审计日志中的服务账号异常活动。检查界面保存的 ClickHouse verify:null，强制证书校验，升级后确认 YDB 登录使用 TLS。若怀疑被截获或泄露，应轮换对应 broker、数据库或 Google 凭据并审查访问；这些检查用于判断暴露，不能直接证明凭据已被盗。
   - title: 限制传输源与目标权限
     hint: 在 provider 修复或阻止不可信对象创建前，暂停受影响的 GCS／S3 到 Azure、GCS 到 Samba 传输。检查对象名及传输日志中的父目录段，SMB 还需检查反斜杠，并核查异常目标写入。缩小 Azure 容器／共享权限。Samba 4.12.6 不足，需使用 4.15.0 或更高版本。仅出现可疑对象名不能证明写入成功。
   - title: 移除不可信的 SQL 与 SSH 命令输入
