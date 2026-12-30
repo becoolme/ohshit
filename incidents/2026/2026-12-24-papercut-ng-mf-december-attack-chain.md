@@ -10,7 +10,7 @@ summary: PaperCut released 26.0.8 and 25.0.15 for seven CVEs after targeted NG/M
 splash: NG/MF on Windows, Linux or macOS; public servers first. Individual flaws need specific accounts, features or file access.
 wipe: Install 26.0.8 or 25.0.15; use 26.0.8+ on Linux/macOS. Keep public access blocked until verified, and investigate existing compromise.
 inTheWild: 'yes'
-inTheWildNote: PaperCut confirms targeted attack chains, but not exploitation of every listed CVE.
+inTheWildNote: CISA confirms 160616, 160618 and 160619; not every December 29 issue is confirmed.
 cves:
 - id: CVE-2026-160619
   score: 9.2
@@ -57,15 +57,21 @@ timeline:
 - date: Dec 28, 2026, 23:00 UTC
   title: NG/MF fixes and full bulletin released
   body: 'December 29 at 10:00 AEDT: 26.0.8 and 25.0.15 become available. The bulletin lists seven CVEs, additional hunting indicators and feature changes; it does not establish that every CVE was exploited.'
+- date: Dec 30, 2026, 06:10 UTC
+  title: PaperCut adds an early device indicator and recovery guidance
+  body: The 17:10 AEDT revision asks every customer to recheck unrecognized devices, even after earlier checks or upgrades. No further release or confirmed subsequent wave is reported as of that review.
+- date: Dec 30, 2026
+  title: CISA lists three December 29 issues and an earlier Release Station flaw
+  body: 160619 and earlier 94182 have January 2 FCEB deadlines and forensic triage; 160616 and 160618 are due January 13 and lack that flag. This does not establish exploitation of all seven December 29 CVEs.
 checklist:
 - title: Cut every route from the internet
   hint: Ask the network team to check firewall rules, port forwarding, reverse proxies, load balancers and published services. Block all inbound internet access to the server, including proxy paths, until upgraded, the version is confirmed and compromise indicators are checked. A reverse proxy alone, a hidden address or a different port is insufficient. Use VPN for required remote management; payment-gateway dependencies do not remove the recommendation.
 - title: Hunt for every published warning sign
-  hint: 'Check every installation, including internal-only and already upgraded servers. Preserve evidence and inspect unfamiliar or administrator-lookalike accounts; creation then deletion or unexpected administrator-right changes; unapproved scan actions, Site Servers or settings; unexpected *.jar/plugin files in [install dir]/server/lib-ext/; missing, truncated or edited server.log; unexplained restarts; and endpoint/WAF/SIEM/IDS/IPS alerts. Review unfamiliar outbound Application Server traffic, including 89.124.117.240. Search logs for created a new scan action: "Scan to Archive", server "pcsite" (pcsite.local), and New internal user account created via card self-registration. Keep monitoring updated and staffed. A match alone does not prove compromise; no match does not establish safety.'
+  hint: 'Check every installation, including internal-only and already upgraded servers. Preserve evidence and inspect unfamiliar or administrator-lookalike accounts; creation then deletion or unexpected administrator-right changes; unapproved scan actions, Site Servers or settings; unexpected *.jar/plugin files in [install dir]/server/lib-ext/; missing, truncated or edited server.log; unexplained restarts; and endpoint/WAF/SIEM/IDS/IPS alerts. Review unfamiliar outbound Application Server traffic, including 89.124.117.240. Search logs for created a new scan action: "Scan to Archive", server "pcsite" (pcsite.local), and New internal user account created via card self-registration. Recheck devices your team did not add: random-looking names such as device\devxtfuzd, shown as "Development/Beta Generic Device", or an unexpected exceeded-device-limit message. PaperCut marks this device sign as an early indicator still being verified. Keep monitoring updated and staffed. A match alone does not prove compromise; no match does not establish safety.'
 - title: Install the correct release across the whole deployment
   hint: 'Review the linked upgrade guide and keep a current backup. Obtain vendor installation files or use About > Version info > Check for updates. Upgrade the Application Server and all Site Servers together, update secondary print servers, keep the same release branch, and verify each About page. Install 26.0.8 even after 26.0.7, or 25.0.15 even after 25.0.14. On Linux/macOS use 26.0.8 or later: 25.0.15 lacks the December 10 Print Provider fixes. Version 24 and earlier has no backport; check upgrade requirements and move to 26.0.8. Keep public access blocked until verification.'
 - title: Rebuild when compromise is suspected
-  hint: Activate incident response and secure current backups and investigation evidence. PaperCut recommends wiping and rebuilding the Application Server and restoring a clean backup from before suspicious activity. Investigate the wider environment and exposed credentials through incident response; installing the update will not establish cleanup.
+  hint: Activate incident response and secure current backups and investigation evidence. PaperCut recommends wiping and rebuilding the Application Server and restoring a clean backup from before suspicious activity. Investigate the wider environment and exposed credentials through incident response; installing the update will not establish cleanup. Restore the Application Server and database from a clean pre-compromise backup, then upgrade. To recover only newer balances, use an offline staging machine for the latest database, export the User list report as CSV and follow the vendor batch-import guide to import balances into the restored system; this does not restore reporting data or all later changes.
 - title: Check internal exposure too
   hint: Verify non-public status with the network team, restrict which internal systems can reach NG/MF, and prioritize networks shared with students, guests or unmanaged devices. Not using a feature is not protection. PaperCut explicitly excludes Hive, Pocket, Mobility Print and Print Deploy from this notice. If upgrade is delayed, review Options > Advanced > Security and Options > General > Hold/Release Queues > Allowed release station IP addresses, limit internal access to trusted users/devices and maintain staffed monitoring.
 - title: Prepare Release Stations for mandatory shared-secret authentication
@@ -89,7 +95,15 @@ sources:
   url: https://www.papercut.com/help/manuals/ng-mf/releasestation/securing-your-release-station-setup/
   primary: true
   says: Shared-secret file distribution/configuration, legacy mode off, allowed addresses, retained custom lists, testing, file protection and secret replacement; copier/mobile release exclusions.
-updated: '2026-12-28'
+- name: CISA Known Exploited Vulnerabilities catalog
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  primary: true
+  says: December 30 PaperCut additions; 160619/94182 due January 2 with forensic triage, 160616/160618 due January 13 without that flag.
+- name: PaperCut December 10 bulletin
+  url: https://www.papercut.com/kb/Main/security-bulletin-dec-2026/
+  primary: true
+  says: Earlier 94182 needs a reachable server and default Release Station allowed addresses; 26.0.7/25.0.14 and authentication changes address it. Its earlier no-exploitation statement is superseded by KEV for this CVE.
+updated: '2026-12-30'
 ---
 
 PaperCut released **26.0.8 and 25.0.15 at December 28, 23:00 UTC**, equivalent to December 29 at 10:00 AEDT. NG/MF 26.x through 26.0.7, 25.x through 25.0.14, and 24.x or earlier on Windows, Linux and macOS need the relevant update, including internal-only deployments. Hive, Pocket, Mobility Print and Print Deploy are excluded. Version 24 and earlier has no backport.
@@ -97,3 +111,7 @@ PaperCut released **26.0.8 and 25.0.15 at December 28, 23:00 UTC**, equivalent t
 The vendor confirms remote code execution through multi-step chains using up to four vulnerabilities in a small number of attacks on public-facing servers. The bulletin lists seven issues with **CVSS 4.0** scores, spanning MF device deserialization and scan actions, NG/MF username normalization, external API settings, Release Station authorization and legacy card-converter configuration. Each has its own prerequisites as described above; the bulletin does **not** establish that all seven were exploited. The attacker identity and victim total remain undisclosed. Vendor-confirmed targeted exploitation keeps this event at L4.
 
 The December 10 releases do not substitute for this update. Conversely, **25.0.15 fixes this bulletin’s issues but lacks December 10 Linux/macOS Print Provider fixes**; PaperCut recommends 26.0.8 or later on those platforms. Upgrade all related servers and prepare the documented Release Station, Config Editor and card-converter changes. Keep internet access blocked through version verification and indicator checks; prioritize servers that are or were public. Installing the update cannot remove an existing compromise. Preserve evidence and activate incident response, with rebuild and a clean pre-intrusion backup when compromise is suspected. The August attacks remain separate background, without a demonstrated common actor or shared victim count.
+
+**December 30 follow-up.** At **06:10 UTC** (17:10 AEDT), PaperCut added the early unrecognized-device indicator above and explicitly asked customers to check it even after prior checks or patching. It had not confirmed a subsequent attack wave as of that review and had no further release scheduled; that is a dated observation, not a claim that attacks have ended. Prefer keeping the Application Server off the internet. If access is necessary, reconnect only after upgrade, version confirmation and indicator checks; use Mobility Print remote printing for off-network printing and VPN for remote administration.
+
+CISA’s December 30 KEV additions confirm exploitation of **CVE-2026-160616, CVE-2026-160618 and CVE-2026-160619**. They also include the **earlier CVE-2026-94182**, which is not an eighth new CVE in the December 29 bulletin. The older Release Station XML-RPC issue needs a reachable Application Server with `auth.release-station.allowed-addresses` at its default `*`, even if Release Stations are unused. The December 10 fix was 26.0.7/25.0.14 with Release Station changes; the current 26.0.8/25.0.15 update and hardening above remain necessary for the later issues. Its older bulletin’s no-known-exploitation statement no longer describes 94182 after the KEV addition. Do not infer that all four were chained in every attack. FCEB deadlines differ: **January 2, 2027** with forensic triage for 160619/94182, **January 13** for 160616/160618, which have no triage flag. The vendor’s investigation and compromise-response guidance remains applicable.
