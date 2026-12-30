@@ -1,9 +1,9 @@
 ---
-title: Apache Axis 漏洞已被用于攻击 N-central 和 Confluence Data Center
-summary: Huntback 报告有 21 台 N-central 服务器遭 4EverAble2Shell 利用后运行矿工，其中 19 台使用 2026.4.1.26 HF2。服务器链需要启用 Legacy API。另行公开的 Windows Agent 和 Probe 攻击路径有各自的前提。Rapid7 还在 Confluence Data Center 中发现了对同一 Axis 漏洞的利用。
-splash: 启用 Legacy API 且可访问的 N-central HF2、启用 Remote API 的受影响 Confluence Data Center，以及满足条件的 Windows Agent 或 Probe。
-wipe: 部署 N-central HF3 和 Confluence 修复，限制不受信网络访问，并调查此前暴露的服务器和受管理端点。
-inTheWildNote: Huntback 和 Rapid7 报告了服务器攻击。Windows 攻击路径的在野利用仍待确认。
+title: Apache Axis 攻击波及 N-central、Confluence 和 Citrix Endpoint Management
+summary: Apache Axis 利用已波及 N-central 和 Confluence。Citrix 现确认 CEM 云客户数据遭复制，未缓解的 XenMobile Server 也已遭利用。所有 CEM 云客户都应轮换配置的密钥；自管客户须部署指定 Hotfix。此前 N-central 和 Confluence 的修复仍适用。
+splash: CEM 云、未缓解的 XenMobile、启用 Legacy API 的 N-central、启用 Remote API 的 Confluence，以及满足条件的 Windows 端点。
+wipe: 为 XenMobile 部署指定 Hotfix，轮换 CEM 云密钥；部署 N-central HF5 和 Confluence 修复，限制暴露并调查入侵。
+inTheWildNote: Citrix 也确认了云数据被盗及 XenMobile 利用；Windows 路径仍待确认。
 timeline:
 - date: 2026年11月12日
   title: 研究者发布新的服务器及 Windows 终端攻击链
@@ -44,15 +44,35 @@ timeline:
 - date: 2026年11月18日
   title: CISA 将 Apache Axis 纳入 KEV
   body: CVE-2026-90436 被列为已遭利用，要求取证排查，并为美国联邦文职行政机构（FCEB）设定 11 月 21 日处置期限。
+- date: 2026年11月21日
+  title: N-central HF4 恢复 Intune 和远控
+  body: 构建 2026.4.1.40 替代 HF3 并保留其修复，两类部署都需更新 Agent 和 Probe。
+- date: 2026年12月7日
+  title: N-central HF5 替代 HF4
+  body: 后续服务端升级前须先部署构建 2026.4.1.57。已更新至 HF4 的 Agent 和 Probe 无需为 HF5 再升级；其他端点仍需更新。
+- date: 2026年12月24日
+  title: Citrix CEM 云客户数据遭复制
+  body: Citrix 后来确认攻击者利用已知 Axis 漏洞访问服务器，继而触及服务凭据、客户数据库和备份。
+- date: 2026年12月28日
+  title: Citrix 发布 XenMobile 修复并确认实际利用
+  body: CTX697472 要求两个分支部署指定 Hotfix。所链接的云事件通报建议每个 CEM 云客户都轮换密钥并排查，即使未收到直接通知。
 checklist:
+- title: 部署 XenMobile Hotfix 并排查历史暴露
+  hint: 按 CTX697472 升级至 10.15 Rolling Patch 15 Hotfix 或后续 10.15 版本，或 10.16 Rolling Patch 10 Hotfix 或后续 10.16 版本。核实 Hotfix，不要只检查基础 Rolling Patch 编号。更新 NetScaler Web App Firewall 签名可辅助缓解，不能代替补丁。按 Axis 取证指引保全证据并排查此前暴露的服务器。
+- title: 立即轮换 CEM 云令牌和证书
+  hint: 所有 CEM 云客户都应执行，无论是否获通知。替换 CEM 中配置的 API 密钥和访问令牌，包括 Apple VPP、DEP 令牌；续期或更换关联证书，例如 APNs。Citrix 将受影响客户存储的每个凭据和密钥均视为泄露，包括加密值。
+- title: 重置与 CEM 关联的目录和设备策略密码
+  hint: 重置配置到 CEM 或通过 CEM 下发的 Active Directory、Microsoft Entra ID 凭据，包括 CEM LDAP 设置中的 LDAP bind 服务账户密码。更改设备策略中的密码，包括 Wi-Fi 和 VPN。Citrix 轮换其管理的密钥不能替代这些客户操作。
+- title: 排查 CEM 活动与联系信息暴露
+  hint: 检查经 CEM 注册的设备和创建的账户自 2026 年 12 月 24 日以来是否有陌生活动。提醒用户防范利用其姓名、邮箱、手机号的钓鱼。评估个人数据暴露及适用的通知义务。有事件相关问题时联系 Citrix 客户团队或提交支持工单。
 - title: 立即关闭 Legacy API 并限制暴露
   hint: 在系统级打开 Administration → Mail and Network Settings → Network Security → Legacy APIs，确认已停用旧版 API。限制不可信网络访问设备，通过受控路径保留 Agent 和 Probe 所需的连接，并确认受管设备仍能报到。
 - title: 排查服务器和下游 Windows 活动
   hint: 保全代理、设备、任务和终端日志。排查 157.20.241[.]16（TCP 8080 和 19202–19418）、139.99.69[.]109:10128、79.76.51[.]56:39100，并关联 /dms/services/ServerUI 请求、异常进程及 Windows Agent 或 Probe 任务。Huntback 的报告末尾列出 12 组指标和主机痕迹，包括 /tmp/.xvd、/var/tmp/.xvd、xvd.service 和 SOAP 类 jline.internal.TerminalLineSettings。单条命中无法证明失陷。
 - title: 分别跟踪设备和 Windows 攻击链的修复
-  hint: 升级自管服务器至 2026.4.1.39。N-able 负责更新托管服务器。所有客户都须将 Agent 和 Probe 更新至 2026.4.1 HF3；重新连接后，检查 Inactive Assets 中异常的 Agent。确认失陷时，按下文响应并排查下游终端。
+  hint: HF3 构建 2026.4.1.39 首先封锁 Legacy API，但 HF5 构建 2026.4.1.57 已替代它，后续服务端升级前必须先部署。遵循文档中的升级路径，旧版本可能须先经过支持的中间版本。N-able 更新托管服务器。两类部署均需更新 Agent/Probe，除非已更新至 HF4（2026.4.1.40）。重新连接后检查 Inactive Assets 中异常的 Agent，并排查下游暴露。
 - title: 按部署方式核查临时防护和 Intune 状态
-  hint: 托管客户按 N-able 指引更新 Agent 和 Probe，厂商已部署临时服务端防护。部署 HF3 时，检查依赖的集成是否已移除 Legacy API 访问。N-able 暂停托管环境的 Intune 集成，并尝试暂停已启用该集成的自管环境。若无法暂停自管环境中的集成，N-able 支持团队会联系客户。请通过支持团队核实恢复安排。
+  hint: N-able 最初暂停托管 Intune，并尝试暂停自管集成；HF4 后来修复并重新启用了 Intune 和远控。依赖恢复功能前核实端点已更新。继续从相关集成移除 Legacy API；具体部署的恢复问题可联系厂商支持团队。
 - title: 对照厂商的 Legacy API 指标排查
   hint: '检查到 157.20.241[.]16（TCP 8080、19202–19418）、139.99.69[.]109:10128 和 79.76.51[.]56:39100 的出站流量。在 157.20.241[.]16:8080 上查找 /jup.sh、/xvgz、/xmrig.tgz、/ob/cronhit?h=jup_start_<rig>&persist=<method> 和 /ob/fcheck。将命中项与历史配置和主机活动关联，单项命中不能证明已失陷。'
 - title: 盘点其他 Axis 1.x 部署并应用对应产品的修复
@@ -61,6 +81,9 @@ checklist:
   hint: 保全反向代理和 Confluence 访问日志，查看 SOAP 端点的异常请求，并与应用进程启动意外子进程的记录交叉核对。排查 192.238.253[.]176、5.133.47[.]243、163.182.68[.]109 和 104.13.106[.]166。命中不等于失陷，未命中也不能排除。
 - title: 将取证排查纳入 Axis 响应
   hint: CISA 要求对 CVE-2026-90436 开展取证排查。针对曾暴露的部署保全并检查证据，同时按产品指引修复。KEV 的 11 月 21 日期限适用于 FCEB 机构，其他组织也应优先处理已确认遭利用的漏洞。
+fixed:
+- product: Citrix XenMobile Server 10.15
+- product: Citrix XenMobile Server 10.16
 sources:
 - name: N-able HF3 发布说明
   says: 给出修复构建号、Agent 和 Probe 升级要求及已知限制。
@@ -88,6 +111,14 @@ sources:
   says: 记录了客户环境中的实际利用和四个相关 IP。
 - name: CISA 已知遭利用漏洞目录
   says: 11 月 18 日新增 Axis 条目，要求取证排查，并为 FCEB 设定 11 月 21 日处置期限。
+- name: Citrix XenMobile 安全公告 CTX697472
+  says: 12 月 28 日发布，确认实际利用、指定两个 Hotfix 分支，并区分厂商管理的云补丁与自管更新。
+- name: Citrix CEM 云事件通报
+  says: 确认 12 月 24 日客户数据遭复制、影响范围及厂商遏制措施，建议所有 CEM 云客户执行七项响应步骤。
+- name: N-able HF4 发布说明
+  says: 替代 HF3、恢复 Intune 和远控，并要求 Agent/Probe 更新至 2026.4.1.40。
+- name: N-able HF5 发布说明
+  says: 12 月 7 日发布、12 月 9 日修订；后续升级前须部署服务端 2026.4.1.57，已更新至 HF4 的端点无需为 HF5 再更新。
 cves:
 - name: Apache Axis SOAP 类实例化
   description: 可达的 Axis 1.x SOAP 路径允许未认证调用者实例化类。在 N-central 中，已披露的服务器链要求启用 Legacy API，并利用另一处缺陷提权至 root。
@@ -110,3 +141,11 @@ Previdian 在传感器上记录了两次利用尝试。Huntback 随后在诱捕�
 Atlassian 将修复前启用了 Remote API (XML-RPC & SOAP) 的 Confluence Data Center 1.x 至 9.x 列为受影响版本。从 3.0 起，新安装实例默认关闭 Remote API。9.2.28 已修复该问题，10.0 移除了该功能，Atlassian Cloud 不受影响。Rapid7 在 11 月 16 日的报告中披露，11 月 13 日在一个客户环境中发现了对 Confluence Data Center 的实际利用。其报告未给出更广泛的受害数量或影响。
 
 N-able 于 11 月 16 日发布 HF3，永久禁用 Legacy API，并列出 CVE-2026-129271 至 CVE-2026-129287 共 17 项修复。发布说明仍将除 Take Control 外的远程控制列为停用。服务器升级后也要更新所有 Agent 和 Probe，较旧端点仍可能遭冒用。
+
+**Citrix 云与 XenMobile 更新。** Citrix 表示，攻击者在 12 月 24 日利用已知 Axis 1.4 漏洞控制一台 CEM 云服务器，触及服务凭据、数据库和备份后复制客户数据。部分云客户受影响，未公布客户数量或攻击归因。数据因客户而异，可能包含姓名、邮箱和手机号、设备信息与位置历史、目录和网关配置，以及所配置的凭据、令牌、证书和密钥。Citrix 将受影响客户存储的凭据和密钥均视为泄露，即使已加密。厂商称未发现其他 Citrix 或 Cloud Software Group 服务被访问的证据。
+
+Citrix 称，遏制措施包括移除攻击者访问、阻断攻击者网络地址、隔离并保留服务器以供取证、为每个云客户重建服务器、替换 Citrix 管理的凭据、密钥和证书，并加固入口。这些通报未公开攻击地址。厂商遏制不能替代上述客户操作：七项云响应建议适用于**每个 CEM 云客户**，无论是否收到直接通知。公告所说云客户无需自行修复此漏洞，不代表可以跳过密钥轮换或事件响应。
+
+自管 XenMobile 未涉及这次特定的云数据被盗事件，但 **CTX697472 另行确认未缓解的 XenMobile 实例已遭利用**。受影响版本列表写的是早于 10.15 Rolling Patch 15 或 10.16 Rolling Patch 10，操作部分则明确指定对应的 **Hotfix**。应核实 Hotfix，不能认为基础 Rolling Patch 已足够。通报未给出 XenMobile 受害者数量，也不能据此断言自管部署均无风险。上文 N-central 与 Confluence 的前提和修复继续按各产品适用。
+
+**N-central 后续处置。** HF3 移除 Legacy API 的历史事实仍成立。HF4（2026.4.1.40，11 月 21 日）替代它并恢复 Intune 和远控；HF5（2026.4.1.57，12 月 7 日发布、12 月 9 日修订）包含此前修复，且是后续版本升级前必须部署的服务端更新。上文有关功能停用和尚未公布修复版本的描述记录的是十一月响应过程，不是当前指引。HF5 说明已更新至 HF4 的端点无需再次升级 Agent/Probe，其余端点必须更新。应遵循厂商支持的服务端升级路径，不能假设所有旧版本均可直接跳至 HF5。
