@@ -3,7 +3,7 @@ title: WebARENA confirms SuiteX customer-content access and suspends all SuiteX/
 level: 4
 date: 2026-12-30
 tags: [NTTPC, WebARENA, hosting, outage]
-summary: NTTPC confirms unauthorized access to some customer content on SuiteX server dc37.etius.jp. It stopped that server and then every SuiteX/SuiteS server on December 30, disabling web, mail and management functions. Wider impact, exfiltration and cause remain under investigation; password leakage is not confirmed.
+summary: NTTPC’s December 30 notice confirms unauthorized access to some customer content on SuiteX server dc37.etius.jp. It stopped that server and then every SuiteX/SuiteS server on December 30, disabling web, mail and management functions. Wider impact, exfiltration and cause remain under investigation; password leakage is not confirmed.
 splash: Confirmed content access concerns some dc37.etius.jp customers; the preventive outage affects all SuiteX/SuiteS customers.
 wipe: Verify individual scope and restoration through NTTPC; change passwords reused elsewhere and plan for web, mail and management unavailability.
 inTheWild: 'yes'
@@ -13,7 +13,7 @@ fixed: []
 timeline:
   - date: Dec 30, 2026
     title: SuiteX intrusion confirmed, followed by all-server suspension
-    body: NTTPC says it detected unauthorized access on dc37.etius.jp, stopped that server and later stopped every SuiteX/SuiteS server to investigate. Its clock times carry no explicit timezone here; no UTC times are inferred.
+    body: NTTPC says it detected unauthorized access on dc37.etius.jp, stopped that server and later stopped every SuiteX/SuiteS server to investigate.
   - date: Dec 30, 2026
     title: Public notice distinguishes intrusion scope from outage scope
     body: Some customer content on dc37.etius.jp was accessed. All SuiteX/SuiteS customers lose web, mail and management access during containment; wider intrusion scope and information leakage are still being investigated.

@@ -1,7 +1,7 @@
 ---
 title: WebARENA 确认 SuiteX 客户内容遭访问，并暂停全部 SuiteX/SuiteS 服务器
 tags: [NTTPC, WebARENA, 托管, 停服]
-summary: NTTPC 确认 SuiteX 服务器 dc37.etius.jp 上部分客户内容遭未授权访问。公司于 12 月 30 日先停止该服务器，再停止全部 SuiteX/SuiteS 服务器，网页、邮件及管理功能均不可用。更广影响、外传及原因仍在调查，尚未确认密码泄露。
+summary: NTTPC 12 月 30 日公告确认 SuiteX 服务器 dc37.etius.jp 上部分客户内容遭未授权访问。公司于 12 月 30 日先停止该服务器，再停止全部 SuiteX/SuiteS 服务器，网页、邮件及管理功能均不可用。更广影响、外传及原因仍在调查，尚未确认密码泄露。
 splash: 已确认内容访问涉及 dc37.etius.jp 上部分客户；预防性停服波及全部 SuiteX/SuiteS 客户。
 wipe: 通过 NTTPC 核实个人影响及恢复情况，更换在其他服务复用的密码，并应对网页、邮件及管理功能不可用。
 inTheWildNote: NTTPC 确认 dc37.etius.jp 上部分客户内容遭未授权访问。
@@ -10,7 +10,7 @@ fixed: []
 timeline:
   - date: 2026年12月30日
     title: 确认 SuiteX 入侵，随后暂停全部服务器
-    body: NTTPC 称在 dc37.etius.jp 检测到未授权访问，先停止该服务器，之后停止全部 SuiteX/SuiteS 服务器开展调查。所列时刻未明确标注时区，本文不推定 UTC 时刻。
+    body: NTTPC 称在 dc37.etius.jp 检测到未授权访问，先停止该服务器，之后停止全部 SuiteX/SuiteS 服务器开展调查。
   - date: 2026年12月30日
     title: 公告区分入侵范围与停服范围
     body: dc37.etius.jp 上部分客户内容遭访问。遏制期间全部 SuiteX/SuiteS 客户的网页、邮件及管理功能不可用；更广入侵范围及信息泄露仍在调查。
