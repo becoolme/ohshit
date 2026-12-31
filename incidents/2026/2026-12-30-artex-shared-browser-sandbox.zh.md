@@ -25,7 +25,7 @@ timeline:
   body: CVE-2026-162819 对应已有 GHSA。其 9.3 评分及受影响版本元数据与厂商报告的 8.2 评估、详细版本限定不同；CVE 日期不是首次公开披露日。
 checklist:
 - title: 暂停受影响共享浏览器任务并保全证据
-  hint: 恢复扫描不可信目标前，检查是否启用了 -shared-browser 或 ARTEX_SHARED_BROWSER=true、是否启用并授权了预置浏览器 MCP，以及 required 模式下是否启用目标门控或显式出口／浏览器代理。安全保全任务活动、工具调用、相关 /app/data 工作区、浏览器配置和出口审计证据。共享浏览器需主动启用；主要报告不能证明每种安装默认暴露。
+  hint: 恢复扫描不可信目标前，检查是否启用了 -shared-browser 或 ARTEX_SHARED_BROWSER=true、是否启用并授权了预置浏览器 MCP，以及 required 模式下是否启用目标门控或显式出口／浏览器代理。完整升级核查通过前，禁用共享浏览器设置／启动标志，撤销浏览器 MCP 授权，并结束现存浏览器／MCP 会话；这只能关闭所述共享浏览器路径，不代表处理了批次所有问题。安全保全任务活动、工具调用、相关 /app/data 工作区、浏览器配置和出口审计证据。共享浏览器需主动启用；主要报告不能证明每种安装默认暴露。
 - title: 将整个部署升级至 0.7.3
   hint: 按固定版本 README 合并 docker-compose.ghcr.yml 变更，保留 .env 和本地覆盖配置。更新或移除旧 ARTEX_IMAGE_TAG 覆盖值。同步拉取或重建 artex、artex-runner、artex-worker 和 artex-egress-proxy；build-only profile 包含普通 pull 会遗漏的 worker 及代理镜像。保持 ARTEX_SANDBOX=required。Kubernetes 应将 Helm chart 升至 0.1.1，并同步 runner，以支持 sandbox.landlock 和 sandbox.selinuxLevel 字段。仅升级面板不够。
 - title: 替换旧执行会话并核查文件系统约束
