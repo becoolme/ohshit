@@ -3,7 +3,7 @@ title: EveHR confirms employee-data downloads across corporate clients
 level: 4
 date: 2026-12-31
 tags: [EveHR, Fram, SaaS, employee data, data breach]
-summary: Fram confirms an intruder downloaded employee data from EveHR systems across several corporate clients. Fields vary and include work contacts, employment and benefits/voucher information. The platform is restored, but security work and client assessments continue. No affected-person count or financial impact is quantified.
+summary: Fram confirms employee-data theft across EveHR corporate clients, including varying work-contact, employment and benefits/voucher fields. The platform is restored, but security work and client assessments continue; the affected population and financial impact remain unquantified.
 splash: Employees of EveHR corporate clients whose records were downloaded; the affected fields differ between clients.
 wipe: Verify your organization's notice through known contacts, establish affected fields and preserve evidence; follow later scope and recovery updates.
 inTheWild: 'yes'
