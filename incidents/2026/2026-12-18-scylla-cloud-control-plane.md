@@ -2,7 +2,7 @@
 title: Scylla Cloud control-plane intrusion exposes cluster credentials
 level: 4
 date: '2026-12-18'
-updated: '2026-12-26'
+updated: '2026-12-31'
 tags: [ScyllaDB, cloud, database, credentials]
 summary: ScyllaDB confirms credential theft and data reads, with 11 customers notified. Registrations resumed and the status incident closed December 21. NebuSec’s December 26 correction puts last access at December 19, 19:25 UTC and says credential rotation and node replacement continue. Rotate credentials and review access; final data scope remains unquantified.
 splash: Scylla Cloud customers, including clusters in customer-owned cloud accounts. The vendor excludes self-managed ScyllaDB.
@@ -43,6 +43,9 @@ timeline:
 - date: Dec 26, 2026
   title: NebuSec corrects the last-access time and remediation status
   body: Last confirmed access was December 19 at 19:25 UTC through an attacker-created console account, locked seconds later. The revised report adds its source IP and says credential rotation and node replacement remain in progress; remediation information was last updated December 25.
+- date: Dec 31, 2026, 05:20 UTC
+  title: Crypto.com reports possible Exchange transaction-data impact
+  body: Crypto.com attributes the notice to its supplier ScyllaDB, says only its Exchange customers’ transaction data may have been affected and says it has contacted all potentially affected customers. It states customer funds are safe and were never at risk, without publishing a customer or record count.
 checklist:
 - title: Rotate database passwords and review privileges
   hint: Change passwords for all customer-owned CQL users, including any customer-owned superuser. Review unfamiliar users, roles and grants before removing unauthorized entries. Keep vendor-managed scylla_* roles, which ScyllaDB says it rotated; confirm your cluster’s current status with support. The FAQ separately directs customers to remove a scylla_user account they did not create. Review database authentication and audit logs from December 16 onward where available.
@@ -60,6 +63,8 @@ checklist:
   hint: Rotate cloud keys or delegated-role credentials configured in Scylla Cloud and review their use since December 16. Ask ScyllaDB to confirm cluster administrator password replacement. Follow cluster-specific notices when they differ from the general report.
 - title: Confirm outstanding credential rotation and node replacement
   hint: Ask verified ScyllaDB support which credentials and database nodes remain to be replaced for your clusters, and coordinate completion and validation. NebuSec’s December 26 revision says rotation continues and some nodes are retained for evidence. Keep relevant audit exports and follow cluster-specific instructions; the closed status incident does not establish that all recovery work is complete.
+- title: "Crypto.com Exchange customers: verify your individual notice"
+  hint: Use the usual official Crypto.com app, bookmarked site or established support channel to check your notice. Crypto.com says the possible impact is limited to Exchange customer transaction data and says it contacted all potentially affected customers; it does not quantify that population. Its customer-fund safety statement is a company claim, not a final ScyllaDB data inventory. The database-operator rotation steps above apply to people administering Scylla Cloud, not automatically to every exchange customer.
 sources:
 - name: ScyllaDB official incident status history
   url: https://status.cloud.scylladb.com/incidents/8fs1nfq141x0
@@ -73,6 +78,10 @@ sources:
   url: https://nebusec.ai/research/scylladb-security-incident/
   primary: true
   says: Describes the entry point, second wave and customer actions. Its December 26 correction gives 19:25 UTC as last access, 22-minute security-group containment, thirteen IP indicators and continuing credential rotation and node replacement, with remediation information updated December 25.
+- name: Crypto.com December 31 supplier-incident statement, public copy
+  url: https://api.fxtwitter.com/cryptocom/status/2138505495875063824
+  primary: true
+  says: "Original https://x.com/cryptocom/status/2138505495875063824; public copy gives December 31, 05:20:16 UTC. Reports possible Exchange customer transaction-data impact, outreach to all potentially affected customers and a customer-funds-safe/never-at-risk statement. No affected customer or copied-record total is supplied."
 ---
 
 ScyllaDB’s December 24 update confirms that an internet-facing build monitor had an SSRF flaw that disclosed its Jenkins administrator token. This replaces the original letter’s account of initial entry using stolen credentials. Credential theft then enabled access to development and test systems and the Cloud control plane. The vendor excludes self-managed ScyllaDB Enterprise and open-source deployments. It removed known unauthorized access and network changes, began credential rotation and temporarily shut down the portal and API. It says database clusters continued serving traffic. Cluster passwords alone were insufficient: the attacker also needed a permitted network path and opened firewall rules for targeted clusters.
@@ -84,3 +93,6 @@ ScyllaDB restored new production account registrations at 17:58 UTC on December 
 **Revised investigation.** NebuSec’s December 22 report describes private-repository, platform-secret and customer-data access, followed by a second wave using credentials still valid at their issuers. ScyllaDB corrected its attack window on December 24 to **December 16–19 UTC**, replacing December 16–18. NebuSec’s **December 26 correction** changes the last confirmed access from December 19 at 18:52 UTC to **19:25 UTC** that day: an attacker-created console account was used and then locked seconds later. It adds **185.209.199[.]103** for that account and corrects removal of all attacker-added production AWS security-group rules to within **22 minutes** of starting December 18 containment. The vendor FAQ still shows the earlier last-access and 21-minute figures; this entry follows the responder’s later correction.
 
 NebuSec verified that the original build monitor was no longer internet-accessible and that ScyllaDB redeployed a fixed version internally. It found no persistence in the Jenkins host or build-monitor disk snapshot and confirmed the backdoor IAM key was inactive on December 21. These bounded findings do not establish final recovery. The revised report says credential rotation is ongoing and database-node replacement remains in progress, with some nodes kept for evidence. This qualifies the vendor FAQ’s earlier claims that all database credentials and host keys had been rotated and affected-cluster VMs replaced. Findings retain a **December 21, 14:15 UTC** investigation cutoff, while remediation information was last updated **December 25**; the report was revised December 26. No successful third-party SSO, CRM or support sign-in is confirmed. That does not negate the attacker-created console account or platform access tokens, which the revised report separately lists. Customer data-read findings remain attributed to ScyllaDB’s review, and the final copied-data inventory remains unpublished.
+
+
+**Downstream notice.** On December 31, Crypto.com identified ScyllaDB as the supplier in a notice saying only its **Exchange customers’ transaction data may have been affected**. It says it has reached out to all potentially affected customers and that customer funds are safe and were never at risk. These are Crypto.com’s statements, not confirmation that every Exchange customer was affected or that funds were stolen. The notice gives no affected-customer count or transaction-record inventory. ScyllaDB’s earlier 11-customer figure and Crypto.com’s end-customer population are different measures and must not be combined. The notice adds downstream scope to this existing supplier incident; it does not settle the responder’s outstanding rotation/node-replacement questions.
