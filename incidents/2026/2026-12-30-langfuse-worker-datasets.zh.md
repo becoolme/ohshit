@@ -22,7 +22,7 @@ checklist:
   - title: 同时升级 web 和 worker 服务
     hint: 将部署镜像与下方受影响范围核对，为 Langfuse web 及 worker 镜像选择对应分支的 3.227.3、4.106.0 或更高版本。按所链部署指引拉取并重建容器，核实实际运行镜像，包括所有 worker 副本。更新 SDK 或只重启旧镜像不足以修复。
   - title: 保留数据并遵循对应升级路径
-    hint: 变更前备份数据库及对象存储，保留持久化卷。厂商 Compose 更新指引是在停止容器后运行 docker compose up -d --pull always；保留数据时不要给 docker compose down 添加 -v。启动时会执行数据库迁移。3.x 可使用回移补丁；升至 4.x 须另按主版本迁移指引，并满足基础设施兼容要求。
+    hint: 变更前备份 Postgres、ClickHouse 及对象存储，同时备份部署配置，以及含 ENCRYPTION_KEY 和 SALT 的 .env；妥善保护这些机密备份并保留持久化卷。厂商 Compose 更新指引是在停止容器后运行 docker compose up -d --pull always；保留数据时不要给 docker compose down 添加 -v。启动时会执行数据库迁移。3.x 可使用回移补丁；升至 4.x 须另按主版本迁移指引，并满足基础设施兼容要求。
   - title: 核实升级完成前限制数据集编辑权限
     hint: 检查组织及项目访问权限，暂时移除非必要用户的数据集编辑权限。这是降低暴露面的预防措施，不是厂商确认的替代修复。升级后测试正常的批量数据集映射及 schema 引用；上游有意收紧处理，可能影响不常见的键名或引用。
   - title: 将可疑活动调查与打补丁分开处理
