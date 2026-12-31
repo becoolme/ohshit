@@ -4,7 +4,7 @@ level: 3
 date: '2026-12-30'
 tags: [ARTEX, MCP, sandbox, prompt injection]
 ecosystems: [go]
-summary: ARTEX 0.7.3 resolves a 69-advisory batch including shared-browser paths outside task isolation. The lead finding requires an enabled shared browser and browser MCP tools exposed to an agent. Upgrade the panel and matching sandbox images; preserve and assess potentially exposed task data and browser sessions.
+summary: ARTEX 0.7.3 resolves a 69-advisory batch including shared-browser paths outside task isolation; the lead needs an enabled shared browser and browser MCP tools exposed to an agent. Upgrade the panel and matching sandbox images, preserving and assessing potentially exposed task data and browser sessions.
 splash: BaaRai ARTEX shared-browser deployments before 0.7.3; the lead path requires opt-in browser/MCP access and target gating or a proxy.
 wipe: Install 0.7.3 with matching panel, runner, worker and proxy images; stop old workers and browser sessions, then verify isolation.
 inTheWild: unknown
