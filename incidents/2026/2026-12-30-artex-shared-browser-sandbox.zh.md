@@ -27,7 +27,7 @@ checklist:
 - title: 暂停受影响共享浏览器任务并保全证据
   hint: 恢复扫描不可信目标前，检查是否启用了 -shared-browser 或 ARTEX_SHARED_BROWSER=true、是否启用并授权了预置浏览器 MCP，以及 required 模式下是否启用目标门控或显式出口／浏览器代理。完整升级核查通过前，禁用共享浏览器设置／启动标志，撤销浏览器 MCP 授权，并结束现存浏览器／MCP 会话；这只能关闭所述共享浏览器路径，不代表处理了批次所有问题。安全保全任务活动、工具调用、相关 /app/data 工作区、浏览器配置和出口审计证据。共享浏览器需主动启用；主要报告不能证明每种安装默认暴露。
 - title: 将整个部署升级至 0.7.3
-  hint: 按固定版本 README 合并 docker-compose.ghcr.yml 变更，保留 .env 和本地覆盖配置。更新或移除旧 ARTEX_IMAGE_TAG 覆盖值。同步拉取或重建 artex、artex-runner、artex-worker 和 artex-egress-proxy；build-only profile 包含普通 pull 会遗漏的 worker 及代理镜像。保持 ARTEX_SANDBOX=required。Kubernetes 应将 Helm chart 升至 0.1.1，并同步 runner，以支持 sandbox.landlock 和 sandbox.selinuxLevel 字段。仅升级面板不够。
+  hint: 先按固定版本 OPS 指南以受限权限备份数据库及数据，并将密钥单独保存在同等访问控制下。迁移只能向前；回滚应使用升级前数据库备份，不能在已迁移数据库上启动旧二进制。按固定版本 README 合并 docker-compose.ghcr.yml 变更，保留 .env 和本地覆盖配置。更新或移除旧 ARTEX_IMAGE_TAG 覆盖值。同步拉取或重建 artex、artex-runner、artex-worker 和 artex-egress-proxy；build-only profile 包含普通 pull 会遗漏的 worker 及代理镜像。保持 ARTEX_SANDBOX=required。Kubernetes 应将 Helm chart 升至 0.1.1，并同步 runner，以支持 sandbox.landlock 和 sandbox.selinuxLevel 字段。仅升级面板不够。Windows／macOS Docker Desktop 应使用固定版本 docker-compose.desktop.yml 命名卷配置；迁移已有部署时，首次启动前先将 keys 和 data 迁入命名卷，或使用文档中的 ARTEX_SECRET_KEY 选项。后续命令保持相同的基础／desktop Compose 文件组合。不要通过 -dev-insecure-no-isolation 绕过隔离自检。
 - title: 替换旧执行会话并核查文件系统约束
   hint: 升级时停止并移除受影响旧 worker，才能立即执行新策略；否则后台进程和交互会话在替换前仍保留旧策略。也应结束旧共享浏览器会话。固定版本 README 说明 ARTEX_LANDLOCK=enforce 及降级告警；需要缺少 Landlock 就拒绝运行时，使用 ARTEX_LANDLOCK=required。检查 runner 启动模式及交互结果中的 landlock_warning，不要仅凭环境变量判断约束已生效。
 - title: 核查浏览器工具、任务边界及审计完整性
