@@ -32,7 +32,7 @@ timeline:
     body: Individual contact was planned for this day; card-payment resumption remains undetermined.
 checklist:
   - title: Match your purchases to the precise windows below
-    hint: Count transactions, not people. Potential exposure covers 1,261 card payments (including card number, expiry, security code and contact/delivery details) and 690 other payments (contact/delivery details). One customer's database record was separately read; do not add that person to a unique-victim total. FASHION smartphone-version and physical-store use are outside the company's current scope.
+    hint: Count transactions, not people. Potential exposure covers 1,261 card payments (cardholder name, card number, expiry, security code, customer name, delivery address, email and phone) and 690 other payments (name, delivery address, email and phone). One customer's database name, address, email and phone were separately read; do not add that person to a unique-victim total. FASHION smartphone-version and physical-store use are outside the company's current scope.
   - title: Check card statements and contact the issuer promptly
     hint: Report unfamiliar charges through the number on the back of your card without waiting for the retailer. Ask the issuer about reissuance if desired; the company has not finalized the handling of replacement fees. Enhanced issuer monitoring was requested, not proof that misuse is impossible or compensation is complete.
   - title: Verify your notice through the retailer's known channel
@@ -48,7 +48,7 @@ sources:
     primary: true
 ---
 
-The company attributes the intrusion to a web-server function vulnerability, without naming a CVE or software patch version. The three altered programs and transmission logs no longer remain, so actual checkout exfiltration cannot be determined. L3 reflects confirmed repeated payment-page compromise, not confirmed theft of every listed card or a mass-victim count.
+The company attributes the intrusion to a web-server function vulnerability, without naming a CVE or software patch version. Altered programs from all three waves and transmission logs no longer remain, so actual checkout exfiltration cannot be determined. L3 reflects confirmed repeated payment-page compromise, not confirmed theft of every listed card or a mass-victim count.
 
 All windows below are **Japan Standard Time (UTC+9), December 2026**:
 
