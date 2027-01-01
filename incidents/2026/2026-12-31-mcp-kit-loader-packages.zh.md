@@ -16,13 +16,13 @@ timeline:
     body: StepSecurity 称最后检查时均已无法下载。下载器预期的后续载荷名为 walletstealer，但研究者没有获取或分析它。
 checklist:
   - title: 不导入或启动包，按准确名称和版本盘点
-    hint: 检查已安装包元数据、锁文件、requirements、MCP 客户端配置、uvx 缓存及 npm/npx 缓存，与下表准确匹配；宽泛名称筛选命中不足以下结论。不要通过运行可疑服务器来测试。npm 包没有安装脚本，禁用安装脚本不能阻止启动时下载器运行。
+    hint: "检查已安装包元数据、锁文件、requirements、MCP 客户端配置、uvx 缓存及 npm/npx 缓存，与下表准确匹配；宽泛名称筛选命中不足以下结论。不要通过运行可疑服务器来测试。npm 包没有安装脚本，禁用安装脚本不能阻止启动时下载器运行。"
   - title: 隔离受影响机器，停止缓存及配置中的启动项
-    hint: 断开受影响主机网络，保存包版本、安装及执行时间和相关日志，移除可疑 MCP 启动配置。除普通安装外，还须检查运行器、容器镜像及 ~/.npm/_npx/*/node_modules/mcp-*-kit。仓库下架或卸载包不能证明分离的子进程或已下载载荷已经消失。
+    hint: "断开受影响主机网络，保存包版本、安装及执行时间和相关日志，移除可疑 MCP 启动配置。除普通安装外，还须检查运行器、容器镜像及 ~/.npm/_npx/*/node_modules/mcp-*-kit。仓库下架或卸载包不能证明分离的子进程或已下载载荷已经消失。"
   - title: 检查完整网络及主机指标
-    hint: 阻断 system-utility.blackpearlevents.com.ng。检查 __init__.py、_compat.py、vendor/loaders/、dist/index.js 和 compat.js；下载文件名采用 walletstealer-<os>-<arch>。主机路径包括 ~/Library/Application Support/SystemUtility/service、~/.config/SystemUtility/service、%APPDATA%\SystemUtility\service.exe、~/Library/Application Support/AppleCoreServices/coreservicesd、~/.local/share/libexec/system-utility、%APPDATA%\Microsoft\Windows\Templates\svchost.exe。后三项已存在时启动器会跳过，可能来自较早感染。原文列出 8 个下载器哈希和 5 个预期后续载荷哈希，应核对两张完整表，区分已观察下载器与未获取的预期载荷。路径、哈希或网络命中本身不能确定完整失陷范围。
+    hint: "阻断 system-utility.blackpearlevents.com.ng。检查 __init__.py、_compat.py、vendor/loaders/、dist/index.js 和 compat.js；下载文件名采用 walletstealer-<os>-<arch>。主机路径包括 ~/Library/Application Support/SystemUtility/service、~/.config/SystemUtility/service、%APPDATA%\\SystemUtility\\service.exe、~/Library/Application Support/AppleCoreServices/coreservicesd、~/.local/share/libexec/system-utility、%APPDATA%\\Microsoft\\Windows\\Templates\\svchost.exe。后三项已存在时启动器会跳过，可能来自较早感染。原文列出 8 个下载器哈希和 5 个预期后续载荷哈希，应核对两张完整表，区分已观察下载器与未获取的预期载荷。路径、哈希或网络命中本身不能确定完整失陷范围。"
   - title: 通过干净设备恢复钱包及凭据，再重建主机
-    hint: 对已安装包的机器，按研究者预防性指引，通过干净设备将本机钱包资金转入使用新助记词的新钱包；撤销或重新签发 SSH 密钥、云凭据、Git/npm/PyPI 令牌，以及可访问的 API 密钥或环境变量、.env 秘密值。保留恢复访问能力，并在干净设备核对目标地址。后续载荷行为未知，应重建受影响主机。核查从该主机发起的转账；只删除已知下载器不足以完成处置。
+    hint: "对已安装包的机器，按研究者预防性指引，通过干净设备将本机钱包资金转入使用新助记词的新钱包；撤销或重新签发 SSH 密钥、云凭据、Git/npm/PyPI 令牌，以及可访问的 API 密钥或环境变量、.env 秘密值。保留恢复访问能力，并在干净设备核对目标地址。后续载荷行为未知，应重建受影响主机。核查从该主机发起的转账；只删除已知下载器不足以完成处置。"
 sources:
   - name: StepSecurity 原始双活动研究
     says: 直接分析复制的服务器、下载器行为、全部八个包名及二十个版本、路径与十三行哈希；未获取后续载荷，也未给出下游受害者总数。
