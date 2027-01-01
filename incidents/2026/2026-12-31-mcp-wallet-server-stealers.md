@@ -7,7 +7,7 @@ summary: StepSecurity found fifteen fake wallet MCP packages on PyPI, spanning t
 splash: Hosts that installed the listed fake wallet MCP packages; launch, delay and sandbox conditions differ between release waves.
 wipe: Isolate affected hosts, migrate local wallets from a clean device, rotate reachable credentials, remove persistence and rebuild.
 inTheWild: unknown
-inTheWildNote: Published malware and theft capabilities are verified; actual victim totals are unreported.
+inTheWildNote: Malicious packages and theft capabilities verified; victim totals remain unreported.
 timeline:
   - date: Dec 30, 19:08 UTC
     title: First wallet-server wave appears
