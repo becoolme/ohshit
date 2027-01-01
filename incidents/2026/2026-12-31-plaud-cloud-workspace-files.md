@@ -6,7 +6,7 @@ tags:
   - Plaud
   - cloud
   - data breach
-summary: Plaud confirms access to some cloud workspace files and is notifying users in stages. Check the official notice and your Team administrator; no email alone does not clear your workspace. The company reports containment, while individual file disclosure remains pending.
+summary: Plaud confirms access to some cloud workspace files and reports containment; individual file disclosure remains pending. Notices are staged: verify the official page and ask your Team administrator, since no email alone does not clear your workspace.
 splash: A subset of Plaud cloud workspaces; affected recordings, transcriptions and AI summaries vary by individual.
 wipe: Verify your notice directly, ask your Team administrator, enable two-step verification and assess sensitive recording content.
 inTheWild: yes
@@ -26,15 +26,15 @@ checklist:
   - title: Strengthen sign-in and reject incident-themed phishing
     hint: Enable two-step verification in account settings; authenticator-app availability depends on app version and sign-in method. Plaud says it will not ask you to send passwords, verification codes or full payment details. Independently open the known notice/support sites rather than links or attachments in unexpected messages.
   - title: Check the relevant goodwill offer and refund terms
-    hint: "Plaud offers affected personal workspaces 90 free days: Pro for Starter, or 90 additional days of the current Pro/Unlimited plan; affected Team workspaces receive 90 additional days. This is not a universal cash-refund or completed compensation claim. Standard refund policy still applies; use the official policy/support process for eligibility."
+    hint: "Plaud offers affected personal workspaces 90 free days: Pro for Starter, or 90 additional days of the current Pro/Unlimited plan; affected Team workspaces receive 90 additional days. This is not a universal cash-refund or completed compensation claim. Standard refund policy still applies; use https://www.plaud.ai/policies/refund-policy or official support for eligibility."
 sources:
-  - name: Plaud original December31 incident notice and complete FAQ
+  - name: Plaud original December 31 incident notice and complete FAQ
     url: https://security.plaud.ai/notice
     primary: true
     says: Confirms data access, discovery/scope dates, customer-specific prerequisites, staged notices, pending file details, account safeguards, goodwill terms and company-reported containment.
 ---
 
-Plaud's December31 notice confirms unauthorized access in part of its AWS storage. The affected population is unquantified, so this is L3 for a widely used recording service exposing sensitive content, rather than a verified mass-victim count. No public technical cause, CVE or affected software-version range is supplied. This does not establish an AWS platform breach.
+Plaud's December 31 notice confirms unauthorized access in part of its AWS storage. The affected population is unquantified, so this is L3 for a widely used recording service exposing sensitive content, rather than a verified mass-victim count. No public technical cause, CVE or affected software-version range is supplied. This does not establish an AWS platform breach.
 
 Plaud says devices remain secure, operations continued, and its specialists confirmed cloud-access remediation. It reports no evidence of misuse so far. These are the company's findings, not a published independent forensic report or proof that exposure is harmless. Broad references to AI-driven attacks do not establish that AI caused this incident.
 
