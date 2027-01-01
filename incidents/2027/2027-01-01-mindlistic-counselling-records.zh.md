@@ -3,7 +3,7 @@ title: Mindlistic 泄露涉及辅导记录及部分明文密码
 summary: 新加坡辅导中心确认 Mindlistic 客户资料遭复制，少数客户涉及辅导记录，部分密码以可读形式被复制。未授权访问已关闭，相关密码已重置；应更换其他服务中复用的密码，并核实个人通知。
 splash: 通过 Mindlistic 预约的新加坡辅导中心客户；各人资料范围不同。中心称核心 IT 系统未受影响。
 wipe: 更换其他服务中复用的密码，核实个人通知，将可疑消息报告至 dpo@scc.sg。
-inTheWildNote: 中心确认未授权访问及客户资料被复制，其中包括部分可读密码。
+inTheWildNote: 中心确认客户资料及可读密码遭复制，部分涉及辅导记录。
 timeline:
 - date: 2026年12月28日
   title: 未授权方复制 Mindlistic 资料

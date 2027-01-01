@@ -11,7 +11,7 @@ summary: Singapore Counselling Centre confirms client data was copied from Mindl
 splash: SCC clients who booked through Mindlistic; exposed fields differ. SCC says its core IT system was unaffected.
 wipe: Change reused passwords on other services, verify your individual SCC notice and report suspicious messages to dpo@scc.sg.
 inTheWild: 'yes'
-inTheWildNote: SCC confirms unauthorized access and copied client data, including some readable passwords.
+inTheWildNote: SCC confirms copied client data and readable passwords; some counselling records affected.
 timeline:
 - date: Dec 28, 2026
   title: Unauthorized party copies Mindlistic data
