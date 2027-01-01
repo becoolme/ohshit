@@ -6,7 +6,7 @@ tags:
   - Relay
   - bridge
   - investigation
-summary: Relay says staged restoration has started, but swaps and bridges are not yet available on every chain. Do not send to existing Relay deposit addresses; obtain a new one when available. Approval revocation is unnecessary, the team says. The possible $10.9 million exploit and final loss remain unconfirmed.
+summary: "Relay says staged restoration is underway, but not all chains are available. Do not use old deposit addresses; get a new one when available. The team says user funds are safe and approval revocation is unnecessary. The possible $10.9 million exploit and final loss remain unconfirmed."
 splash: Users and integrators relying on Relay swaps or bridges across supported chains; pending-transaction scope is not quantified.
 wipe: Do not use old Relay deposit addresses; obtain a new one when available. Verify each chain and send missing-transfer hashes to support.relay.link.
 inTheWild: disputed
