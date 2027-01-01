@@ -1,8 +1,8 @@
 ---
 title: Relay 确认大多数链恢复；旧充值地址仍须更换
-summary: "Relay 称大多数链已恢复、用户资金安全；旧充值地址仍须更换。Relay 称无需撤销授权，币安钱包与 Revoke.cash 则提出预防性建议。约 1,090 万美元估算及最终原因仍未获 Relay 确认。"
+summary: "Relay 称大多数链已恢复、用户资金安全；旧充值地址仍须在新地址可用后更换。Relay 称无需撤销授权，币安钱包与 Revoke.cash 则提出预防性建议。约 1,090 万美元估算及最终原因仍未获 Relay 确认。"
 splash: 依赖 Relay 兑换或跨链服务的用户及集成方；待处理交易的影响范围尚未量化。
-wipe: 核实链及钱包服务商路线状态，更换旧充值地址，按服务商指引处理授权；未到账时向 support.relay.link 提交哈希。
+wipe: 勿用旧充值地址，待可用后取新地址；核实链及服务商路线，按其授权建议处置；未到账向 support.relay.link 提交哈希。
 inTheWildNote: Revoke.cash 报告攻击；Relay 尚未公布最终原因或损失。
 timeline:
   - date: 2027年1月1日

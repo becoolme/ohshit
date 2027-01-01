@@ -6,9 +6,9 @@ tags:
   - Relay
   - bridge
   - investigation
-summary: "Relay says most chains are restored and user funds are safe; old deposit addresses still need replacement. Relay says no approval revocation is needed, while Binance Wallet and Revoke.cash recommend precautions. The roughly $10.9 million loss estimate and final cause remain unconfirmed by Relay."
+summary: "Relay says most chains are restored and user funds are safe; old deposit addresses still need replacement when new ones are available. Relay says no approval revocation is needed, while Binance Wallet and Revoke.cash recommend precautions. The roughly $10.9 million loss estimate and final cause remain unconfirmed by Relay."
 splash: Users and integrators relying on Relay swaps or bridges across supported chains; pending-transaction scope is not quantified.
-wipe: Check chain/provider routes, replace old deposit addresses and follow provider approval advice; send missing-transfer hashes to support.relay.link.
+wipe: Do not reuse old deposit addresses; get new ones when available. Check routes/provider approval advice; send missing-transfer hashes to support.relay.link.
 inTheWild: disputed
 inTheWildNote: Revoke.cash reports an exploit; Relay has not published the final cause or loss.
 timeline:
