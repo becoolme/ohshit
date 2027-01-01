@@ -36,13 +36,13 @@ timeline:
     body: It identifies two notes containing bank account numbers, says both people were emailed, and distinguishes changed attacker-created accounts from unchanged customer accounts. Detailed logs cover only about a month; longer traffic counts do not exclude earlier access.
   - date: Jan 1, 22:20 UTC
     title: Revised postmortem reports completed FBI, regulator and Fizzy-scanner work
-    body: The company reports filing with the FBI through IC3 at 19:38, hardening Fizzy's scanner at 20:29 and reporting to Romania at 22:04 as its last EU/EEA authority. Other final regulator reports, worldwide follow-up updates, repository-wide scanning and environment-specific replacement keys remain pending.
+    body: The company reports filing with the FBI through IC3 at 19:38, hardening Fizzy's scanner at 20:29 and reporting to Romania at 22:04 as its last EU/EEA authority. Other final regulator reports, follow-up updates to those authorities, repository-wide scanning and environment-specific replacement keys remain pending.
   - date: Jan 2, 2027 (planned)
     title: Remaining authority notifications are targeted
     body: This remains a target for the last reports, including Canada's federal privacy commissioner, whose online form was down on January 1. It is not a claim that every authority has already been notified.
   - date: Jan 8, 2027 (planned)
-    title: Follow-up reports to all authorities are targeted
-    body: The revised postmortem plans an update to every data protection authority by this date; this is separate from customer-owner emails.
+    title: Follow-up reports to regulator recipients are targeted
+    body: The revised postmortem plans an update to each authority receiving its incident reports by this date; this is separate from customer-owner emails.
   - date: Jan 15, 2027 (planned)
     title: Closed-account data cleanup is targeted
     body: Deletion has billing, investigation and legal-claim exceptions; retained records are to lose personal details. Database backups keep copies for about three further weeks, and the test copy is also to be replaced.
