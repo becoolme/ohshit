@@ -9,10 +9,10 @@ wipe: Refresh web tabs, restart Claude Desktop, update iOS/Android to 1.260709+ 
 inTheWild: n/a
 inTheWildNote: Confirmed erroneous vendor sharing; no malicious exploitation established.
 timeline:
-  - date: Dec 31, 02:12 UTC
+  - date: Dec 31, 2026, 02:12 UTC
     title: Researcher publicly reports plaintext titles in cached requests
     body: David Bellamy describes account IDs, hardware details, chat URLs and sensitive conversation titles in requests from one Mac. This does not establish a population total.
-  - date: Jan 1, 02:24 UTC
+  - date: Jan 1, 2027, 02:24 UTC
     title: Anthropic acknowledges privacy failures and delayed communication
     body: Engineering lead Rahul Patil promises vendor and data-collection audits, published operating principles and additional investment. These are commitments, not completed remediation.
 checklist:
@@ -21,7 +21,7 @@ checklist:
   - title: Assess what sensitive information could be in titles and URLs
     hint: Review relevant chat, project and artifact names and any links with pre-filled prompts. Console URLs may contain search text, usage filters or the beginning of shared Playground prompts. Record possible sensitive exposure for your privacy/security team; reset a secret through its issuing service if your assessment finds it was exposed. No blanket credential-compromise finding is published.
   - title: Keep the separate device-test remediation distinct
-    hint: The other fraud-prevention test ran December 15–27 on fewer than 10% of personal-plan Desktop accounts, excluding Team/Enterprise. Its inactive code is removed in stable 20.3155.2, latest 20.9373.0+ or staggered 19.39161.8+; use the official update channel. Those are device-test versions, not a Sift-specific Desktop fix version. An Umber Finch file alone does not prove the test ran.
+    hint: The other fraud-prevention test ran December 15–27 on fewer than 10% of personal-plan Desktop accounts, excluding Team/Enterprise. Its inactive code is removed in stable 20.3155.2, latest 20.9373.0+ or staggered 19.39161.8+; use the official update channel. Linux apt installs require sudo apt update && sudo apt upgrade; managed installs require IT to deploy the update. Those are device-test versions, not a Sift-specific Desktop fix version. An Umber Finch file alone does not prove the test ran.
   - title: Follow deletion and scope updates through official support
     hint: Contact Claude support or your Anthropic account team about affected surfaces and any sensitive records. Track the Sift help-center article for corrections and deletion progress; avoid treating a refreshed client, a promise to audit or a vendor assurance about model training as a final incident closure.
 sources:
@@ -50,3 +50,5 @@ The title-sharing windows are **June 2024–December 2026** for Claude web/Deskt
 This is rated L3 because a mainstream service exposed potentially sensitive metadata; no affected-user total establishes a mass leak. Bellamy's **December 31** public observation supplies the disclosure date. Anthropic's **January 1** acknowledgement is later, not the start of collection. No CVE, attacker, confirmed account takeover or financial-loss total is established.
 
 Sift's assurance that title data is not used for model training does not undo disclosure. Deletion and the investigation remain underway. The separate, discontinued device-fingerprinting test did not read chats/documents and excluded Team/Enterprise; those exclusions do **not** apply to Sift title sharing.
+
+The public copies actually read are the [researcher's post](https://api.fxtwitter.com/DavidRBellamy/status/2138458339247833340) and [Anthropic's statement](https://api.fxtwitter.com/AnthropicAI/status/2138823724597948788); original post URLs are listed above.
