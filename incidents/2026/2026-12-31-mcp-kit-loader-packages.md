@@ -7,7 +7,7 @@ summary: StepSecurity found eight impersonating MCP packages across PyPI and npm
 splash: Developer machines or runners that installed the listed fake MCP kit packages; loading or launching them triggers the downloader.
 wipe: Isolate affected hosts, remove fake MCP configuration and caches, rotate reachable credentials from a clean device and rebuild.
 inTheWild: unknown
-inTheWildNote: Malicious public releases are verified; downstream executions and victim totals are unknown.
+inTheWildNote: Malicious releases confirmed; downstream execution and victim counts remain unknown.
 timeline:
   - date: Dec 29, 17:42 UTC
     title: Fake kit releases begin appearing on PyPI and npm
