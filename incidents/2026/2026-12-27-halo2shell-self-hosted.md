@@ -2,6 +2,7 @@
 title: Halo2Shell is exploited on self-hosted HaloPSA; patching alone does not clear prior compromise
 level: 4
 date: '2026-12-27'
+updated: '2027-01-01'
 tags:
 - HaloPSA
 - Halo2Shell
@@ -12,7 +13,10 @@ splash: Self-hosted Halo/HaloPSA before stable 2.250.115 or beta 2.264.9; expose
 wipe: Take exposed instances offline, preserve evidence, install the fixed release and complete compromise checks before reconnecting.
 inTheWild: 'yes'
 inTheWildNote: Halo confirms exploitation; Huntress observed and contained one affected organization.
-cves: []
+cves:
+- id: CVE-2026-160777
+  name: Unauthenticated HaloPSA ticket-import authentication bypass
+  description: CISA identifies an alternate-path authentication bypass in /api/Tickets that permits trusted import operations and SQL actions using the application database login, including creation of administrator API access.
 fixed:
 - product: Halo stable
   version: 2.250.115
@@ -33,6 +37,9 @@ timeline:
 - date: Dec 28, 2026
   title: Exploitation observed and containment guidance expanded
   body: Huntress first observes exploitation at 08:47 UTC and reports one impacted organization. Halo confirms exploitation at 15:58 UTC; at 18:50 UTC it requires checks even after patching and warns about public unpatched exposure beyond 08:00 UTC that day.
+- date: Dec 31, 2026
+  title: CISA adds the authentication bypass to KEV
+  body: CISA lists CVE-2026-160777 as exploited and sets January 3, 2027 as the FCEB remediation deadline, with forensic triage required. The entry identifies the ticket-import authentication bypass; it does not separately identify every later code-execution stage in the public chain.
 checklist:
 - title: Isolate exposure and preserve evidence before upgrading
   hint: Take unpatched self-hosted instances offline, including test/UAT. Halo also flags instances publicly accessible while unpatched beyond December 28 08:00 UTC. Copy IIS logs and SentItems folders, proxy/firewall logs, Windows/endpoint logs and a database backup before patching; preserve older backups. If compromise is suspected, disconnect both internet and internal-network access and contact Halo Support before deleting evidence.
@@ -42,6 +49,8 @@ checklist:
   hint: 'More than ten indicators/artifacts are published; use both linked originals for the full file/database checks. Network indicators: 213.218.161.200, 95.139.171.96, 69.8.133.250, 103.77.192.145; outbound TCP 4444; User-Agents Halo2Shell/1.0, Halo2Shell-probe/1.0, python-requests/2.28.1 and curl/7.88.1, Mozilla/5.0 (halo-fp); the synthetic address pattern raven-<hex>@halopsa-lab.invalid is a record clue. Search all retained IIS logs, normally C:\inetpub\logs\LogFiles, for /Attachments/SentItems/ and correlated POST /api/Tickets, /api/EmailStore and /api/EmailTemplate/preview. Review /api/kbarticle/vote and bulkresponse=true too. Inspect both reports and API-site Attachments\SentItems\<number> folders for web.config (X-Raven-Child-Config), t-<hex>.rxt, p-<hex>.rxt, w-<hex>.js, h-<hex>.exe and r-<hex>.ps1. Review all API applications, not just HALOPSA-OP-* / HALOPSA operator temporary API key; also HALOPSA_OP_SQL, RAVEN-WKHTML- and ===OUTER_PRIVESC_DONE=== records, password resets and changed settings. Check w3wp.exe → wkhtmltoimage.exe → cmd.exe → powershell.exe, new accounts/services/tasks and unfamiliar egress. A match is a lead, not proof; renamed/deleted artifacts and missing logs mean clean results cannot clear a host.'
 - title: Respond to confirmed compromise and assess downstream access
   hint: Engage incident response and Halo Support. From a clean machine, revoke/replace passwords, API keys and secrets stored in the affected HaloPSA instance, including Microsoft 365 and RMM integrations; update legitimate consumers and examine those services’ sign-ins, grants and administrative activity. MSP clients should ask their provider about exposure and verify unexpected password resets, payment changes or installation requests through a known independent contact. Repeat compromise checks before restoring access; do not assume every connected customer was breached.
+- title: Track the KEV deadline and forensic-triage requirement
+  hint: CISA added CVE-2026-160777 on December 31 with a January 3, 2027 deadline for Federal Civilian Executive Branch agencies and a forensic-triage requirement under its linked BOD 26-04 guidance. Follow that guidance alongside Halo's isolation, evidence-preservation, patch and compromise-response steps. The federal deadline is not a reason for other exposed operators to delay. CISA lists ransomware campaign use as unknown, not absent.
 sources:
 - name: Halo original API security incident history
   url: https://status.haloservicesolutions.com/pages/incident/63ef45da7ee94905308a1a4a/6b318584f2a4d403d2308306
@@ -55,6 +64,11 @@ sources:
   url: https://www.huntress.com/blog/halo2shell-halopsa
   primary: true
   says: Public disclosure time, one observed/contained organization, 223 requests from three addresses, additional User-Agent, defensive checks, downstream credential response. Newer updates supersede stale earlier no-exploitation text; no confirmed SYSTEM-stage compromise in its observed case.
+- name: CISA Known Exploited Vulnerabilities catalog
+  url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+  primary: true
+  says: CVE-2026-160777 was added December 31, 2026 for the HaloPSA ticket-import authentication bypass, with January 3, 2027 remediation due, forensicTriage Yes and ransomware campaign use Unknown. The entry links Halo's status/checking guides and BOD 26-04 forensic guidance.
+
 ---
 
 Halo’s December 28 updates confirm exploitation of unpatched self-hosted instances. The unauthenticated Halo2Shell chain can obtain application administrator access and reach Windows code execution. An MSP’s stored integration secrets and ticketing identity create downstream risk, supporting L4. This does not establish compromise of every MSP client.
@@ -62,3 +76,5 @@ Halo’s December 28 updates confirm exploitation of unpatched self-hosted insta
 Huntress reports one organization affected and 223 requests from three addresses, but says it contained the incident before escalation and found no current evidence of the code-execution stage or outbound connections there. Its older “not observed” paragraph is superseded by that update. These observations are not a global victim count or proof that SYSTEM execution occurred in that case.
 
 Halo says all hosted instances, including trials, were patched and restored by December 28 06:25 UTC and that it has found no hosted compromise evidence. Self-hosted operators must install their channel’s fixed release and investigate prior exposure. The vendor keeps anonymous functionality disabled and expects further guidance; an expected update or RCA deadline is not a completed investigation.
+
+CISA added **CVE-2026-160777** to KEV on **December 31**. Its entry identifies the unauthenticated ticket-import authentication bypass, which can grant administrator API access through the application's database permissions; it should not be read as a separate CVE assignment for every later file-write or code-execution stage. This updates the earlier report's lack of a CVE identifier without changing the vendor's fixed stable/beta versions. CISA sets **January 3, 2027** for FCEB remediation and requires forensic triage under its linked guidance. Its ransomware-use field is unknown. The KEV listing reinforces the existing compromise-response requirement; installing the patch does not establish that previous access has been removed.
