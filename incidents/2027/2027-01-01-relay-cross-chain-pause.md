@@ -6,9 +6,9 @@ tags:
   - Relay
   - bridge
   - investigation
-summary: Relay remains paused while fixing the incident. It tentatively expects restoration to start in one to two hours, possibly chain by chain; this is not confirmed recovery. Do not send to saved deposit addresses yet. Relay says user funds are safe and no approval revocation is needed; the possible $10.9 million exploit remains unconfirmed.
+summary: Relay says staged restoration has started, but swaps and bridges are not yet available on every chain. Do not send to existing Relay deposit addresses; obtain a new one when available. Approval revocation is unnecessary, the team says. The possible $10.9 million exploit and final loss remain unconfirmed.
 splash: Users and integrators relying on Relay swaps or bridges across supported chains; pending-transaction scope is not quantified.
-wipe: Wait before sending to saved Relay deposit addresses. Track per-chain restoration; send missing-transfer hashes to support.relay.link.
+wipe: Do not use old Relay deposit addresses; obtain a new one when available. Verify each chain and send missing-transfer hashes to support.relay.link.
 inTheWild: disputed
 inTheWildNote: Researcher reports a possible exploit; Relay confirms a pause, not a final cause or loss.
 timeline:
@@ -27,9 +27,12 @@ timeline:
   - date: Jan 1, 2027
     title: Relay gives a tentative restoration window and saved-address warning
     body: Service remains paused. The team expects restoration to start in one to two hours, subject to change and potentially staggered by chain. Wait before using saved deposit addresses; send missing-transfer hashes to official support. The bare source clock has no timezone.
+  - date: Jan 1, 2027
+    title: Relay starts staged restoration and requires new deposit addresses
+    body: Swaps and bridges are not yet available on every chain. Do not send to existing deposit addresses; new ones are needed when available. Approval revocation remains unnecessary, and missing-transfer hashes go to official support. The bare clock has no timezone.
 checklist:
   - title: Pause new dependent transfers and check pending ones
-    hint: Open status.relay.link and its Relay service paused incident directly. New swaps and bridges are unavailable; avoid repeated submissions as a workaround. Preserve transaction hashes, source/destination chains, wallet addresses, amounts and timestamps. Ask official support about your specific pending transfer; a global pause does not establish that every transaction lost funds or that each chain was compromised. Relay says approval revocation is unnecessary. It now specifically asks users to wait before sending to saved Relay deposit addresses and to give missing-transfer hashes to support.relay.link. Its one-to-two-hour restoration estimate is tentative and chains may resume at different times; verify actual status before resuming.
+    hint: Open status.relay.link and its Relay service paused incident directly. Relay is restoring service in stages, so swaps and bridges are not available on every chain; avoid repeated submissions as a workaround. Preserve transaction hashes, source/destination chains, wallet addresses, amounts and timestamps. Ask official support about your specific pending transfer; a global pause does not establish that every transaction lost funds or that each chain was compromised. Relay says approval revocation is unnecessary. It now says not to send to existing Relay deposit addresses: obtain a new deposit address once available through the official service. Do not simply reuse the old address when a chain reopens. This is a deposit-address replacement instruction, not a blanket wallet-seed migration. Give missing-transfer hashes to support.relay.link. The earlier one-to-two-hour estimate is superseded by staged restoration, not an all-chain completion; verify actual chain status before resuming.
   - title: Use the addresses for investigation, not definitive attribution
     hint: ZachXBT's suspected addresses are 0x04dEa25b8661F1e88b769CF75BD3d33e776D811D and 0xF12f96d0F31614b8Da5853D8Ab8Bf80B2B8d6436. Compare your own transaction records and preserve any relevant hashes for incident response. A transfer or address match alone does not prove an exploit, ownership or total loss; do not treat the approximate $10.9 million as a confirmed customer-loss figure.
   - title: Verify recovery through official channels and reject impostors
@@ -38,7 +41,7 @@ sources:
   - name: Relay original incident history
     url: https://status.relay.link/incidents/01MB841C0G61KF82DE936YAMB6
     primary: true
-    says: Confirms an all-supported-chain pause, new swaps/bridges unavailable, additional precautionary measures, company claim that user funds are not at risk and no confirmed restoration time. Later Identified update says the source is identified, a fix is in progress, restoration awaits testing, and users need no action including approval revocation. A later update adds a tentative one-to-two-hour start window, possible per-chain restoration, a saved-deposit-address warning and missing-transfer support instructions.
+    says: Confirms an all-supported-chain pause, new swaps/bridges unavailable, additional precautionary measures, company claim that user funds are not at risk and no confirmed restoration time. Later Identified update says the source is identified, a fix is in progress, restoration awaits testing, and users need no action including approval revocation. A later update adds a tentative one-to-two-hour start window, possible per-chain restoration, a saved-deposit-address warning and missing-transfer support instructions. The latest update says staged restoration is underway and existing deposit addresses must be replaced with new ones when available; not all chains are restored.
   - name: ZachXBT original community alert
     url: https://t.me/investigations/382
     primary: true
@@ -59,3 +62,5 @@ The date-only service updates reflect clocks without an explicit timezone. The r
 Relay later marks the incident **Identified**: it says the source has been found and a fix is being developed. Service remains paused until the fix is installed and tested, with no confirmed restoration time. Its explicit guidance is that no user action, including approval revocation, is needed. This is the vendor’s response guidance, not publication of the technical cause, a final asset-loss attribution or completed recovery.
 
 The next update keeps services paused and gives only a tentative **one-to-two-hour window to start restoration**, which may change and proceed unevenly across chains. Do not turn that relative estimate into a UTC deadline or a completed-recovery claim. Relay asks users to wait before sending to a saved deposit address and to contact support.relay.link with the transaction hash if a transfer has not arrived. Its earlier funds-safety and no-revocation statements remain vendor claims; final cause and loss attribution are still unresolved.
+
+Relay subsequently says **restoration is underway in stages**, with swaps and bridges not available on every chain yet. It changes the saved-address advice: users must not send to existing Relay deposit addresses and will need a new one once available. Reopening a chain does not clear an old deposit address for reuse. The team still says approval revocation is unnecessary and asks for transaction hashes through official support for missing transfers. This is partial service recovery, not a final technical report, completed all-chain restoration or a confirmed loss attribution.
