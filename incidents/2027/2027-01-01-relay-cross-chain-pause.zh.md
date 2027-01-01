@@ -26,7 +26,7 @@ checklist:
     hint: 使用 relay.link、status.relay.link 及 support.relay.link，不要点击意外退款或恢复链接。Relay 安全指引称没有官方 Telegram 群，不会主动私信或索取助记词。不要为声称退款的人批准新交易或提供恢复短语。只有经核实的服务恢复公告发布后才恢复集成流量，并与支持团队核对受影响交易。一般防钓鱼指引另列 relaybridge[.]app、relayprotocols[.]xyz、relay-nft[.]org、relaly[.]link、relayprotocol[.]link、rpcdappfix[.]pages[.]dev；这些是较早的冒充案例，不是本次事件的已确认指标，单独命中也不能证明失陷。
 sources:
   - name: Relay 原始事件历史
-    says: 确认全部支持链停服、新兑换及跨链不可用、额外预防措施、用户资金无风险的公司声明，以及恢复时间未定。 后续 Identified 更新称已找到来源、正在修复，恢复须等待测试，用户无需行动或撤销授权。
+    says: 确认全部支持链停服、新兑换及跨链不可用、额外预防措施、用户资金无风险的公司声明，以及恢复时间未定。后续 Identified 更新称已找到来源、正在修复，恢复须等待测试，用户无需行动或撤销授权。
   - name: ZachXBT 原始社区警报
     says: 提供疑似攻击的初步金额及两个疑似地址；通过原地址附加 ?embed=1 的公开嵌入页面阅读全文，时间为 08:25:14 UTC。
   - name: Relay 官方防冒充指引
