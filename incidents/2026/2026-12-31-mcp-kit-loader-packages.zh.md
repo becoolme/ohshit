@@ -3,7 +3,7 @@ title: 八个假冒 MCP kit 包在开发者机器上启动原生下载器
 summary: StepSecurity 发现 PyPI 和 npm 上八个假冒 MCP 包，加载时会启动原生下载器。软件仓库下架不能清理已安装主机；应隔离机器，通过干净设备恢复凭据并重建。
 splash: 安装了所列假冒 MCP kit 包的开发者机器或运行器；加载或启动包会触发下载器。
 wipe: 隔离受影响主机，移除假冒 MCP 配置及缓存，通过干净设备轮换可访问凭据并重建。
-inTheWildNote: 已核实公开恶意版本；下游执行情况及受害者总数未知。
+inTheWildNote: 已确认恶意公开版本，下游执行情况及受害者人数仍未知。
 timeline:
   - date: 12月29日 17:42 UTC
     title: PyPI 和 npm 开始出现假冒 kit 版本
