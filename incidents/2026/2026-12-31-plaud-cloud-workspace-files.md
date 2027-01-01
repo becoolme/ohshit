@@ -6,7 +6,7 @@ tags:
   - Plaud
   - cloud
   - data breach
-summary: Plaud confirms access to some cloud workspace files and reports containment; individual file disclosure remains pending. Notices are staged: verify the official page and ask your Team administrator, since no email alone does not clear your workspace.
+summary: "Plaud confirms access to some cloud workspace files and reports containment; individual file disclosure remains pending. Notices are staged: verify the official page and ask your Team administrator, since no email alone does not clear your workspace."
 splash: A subset of Plaud cloud workspaces; affected recordings, transcriptions and AI summaries vary by individual.
 wipe: Verify your notice directly, ask your Team administrator, enable two-step verification and assess sensitive recording content.
 inTheWild: yes
