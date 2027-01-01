@@ -16,11 +16,11 @@ timeline:
     body: 最新状态更新维持停服，未给出确定恢复时间。页面时钟未注明时区，因此不据此推断它与研究警报的精确 UTC 先后关系。
 checklist:
   - title: 暂停新的依赖转账，核对待处理交易
-    hint: 独立打开 status.relay.link 及 Relay service paused 事件。新兑换和跨链不可用，不要通过反复提交绕过暂停。保存交易哈希、来源及目标链、钱包地址、金额和时间。通过官方支持查询个人待处理交易；整体停服不代表每笔交易均有资金损失，也不代表每条链均被攻破。
+    hint: "独立打开 status.relay.link 及 Relay service paused 事件。新兑换和跨链不可用，不要通过反复提交绕过暂停。保存交易哈希、来源及目标链、钱包地址、金额和时间。通过官方支持查询个人待处理交易；整体停服不代表每笔交易均有资金损失，也不代表每条链均被攻破。"
   - title: 将地址用于调查，不当作最终归因
-    hint: ZachXBT 提供的疑似地址为 0x04dEa25b8661F1e88b769CF75BD3d33e776D811D 和 0xF12f96d0F31614b8Da5853D8Ab8Bf80B2B8d6436。核对自己的交易记录，保存相关哈希供事件响应使用。转账或地址匹配本身不能证明攻击、资金归属或损失总额；不要把约 1,090 万美元当作已确认客户损失。
+    hint: "ZachXBT 提供的疑似地址为 0x04dEa25b8661F1e88b769CF75BD3d33e776D811D 和 0xF12f96d0F31614b8Da5853D8Ab8Bf80B2B8d6436。核对自己的交易记录，保存相关哈希供事件响应使用。转账或地址匹配本身不能证明攻击、资金归属或损失总额；不要把约 1,090 万美元当作已确认客户损失。"
   - title: 通过官方渠道核实恢复，拒绝冒充者
-    hint: 使用 relay.link、status.relay.link 及 support.relay.link，不要点击意外退款或恢复链接。Relay 安全指引称没有官方 Telegram 群，不会主动私信或索取助记词。不要为声称退款的人批准新交易或提供恢复短语。只有经核实的服务恢复公告发布后才恢复集成流量，并与支持团队核对受影响交易。
+    hint: "使用 relay.link、status.relay.link 及 support.relay.link，不要点击意外退款或恢复链接。Relay 安全指引称没有官方 Telegram 群，不会主动私信或索取助记词。不要为声称退款的人批准新交易或提供恢复短语。只有经核实的服务恢复公告发布后才恢复集成流量，并与支持团队核对受影响交易。一般防钓鱼指引另列 relaybridge[.]app、relayprotocols[.]xyz、relay-nft[.]org、relaly[.]link、relayprotocol[.]link、rpcdappfix[.]pages[.]dev；这些是较早的冒充案例，不是本次事件的已确认指标，单独命中也不能证明失陷。"
 sources:
   - name: Relay 原始事件历史
     says: 确认全部支持链停服、新兑换及跨链不可用、额外预防措施、用户资金无风险的公司声明，以及恢复时间未定。
