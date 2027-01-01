@@ -6,7 +6,7 @@ tags:
   - Plaud
   - cloud
   - data breach
-summary: Plaud now plans user-specific file information inside its app, but delivery remains pending. Its revised FAQ describes December 31 as identifying potentially affected customers, rather than completing file mapping. Staged notices continue; verify with your Team administrator and enable two-step verification.
+summary: "Plaud confirms access to some workspace recordings, transcripts and AI summaries and reports containment. It plans in-app file details, not yet delivered; the revised FAQ describes December 31 as identifying potentially affected customers. Notices remain staged: check with your Team administrator; no email does not clear a workspace."
 splash: A subset of Plaud cloud workspaces; affected recordings, transcriptions and AI summaries vary by individual.
 wipe: Verify your notice, ask your Team administrator, enable two-step verification and assess sensitive recordings; await in-app file details.
 inTheWild: yes
