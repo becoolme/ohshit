@@ -1,10 +1,10 @@
 ---
 title: UMA 的 CI 机密经分叉构建外传，三份 Docker 镜像替换 latest；机器人凭据须轮换
 tags: [UMA, CircleCI, Docker, 供应链, 凭据]
-summary: SafeDep 报告 UMA 分叉构建暴露 CI 机密，三份镜像替换 umaprotocol/protocol:latest。已保存的两份镜像会向外部服务器发送容器机密，第三份未能取得。标签在 1 月 2 日前被删除，但缓存镜像仍有风险。是否获授权、下游执行及损失均未确认。
+summary: SafeDep 报告 UMA 分叉构建暴露 CI 机密，三份镜像替换 umaprotocol/protocol:latest。已保存的两份镜像会向外发送容器机密，第三份未能取得。标签在 1 月 2 日 05:05 UTC 已不可用，但缓存镜像仍有风险。是否获授权、下游执行及损失均未确认。
 splash: 运行过被替换 latest 或 audit-probe 镜像的 UMA 机器人运营方，以及 CircleCI 机密被交给分叉构建的维护者。
 wipe: 停止受影响容器，更换暴露的钱包、云及 API 凭据，仅用已验证且按摘要固定的镜像恢复。
-inTheWildNote: SafeDep 观察到外传机密的镜像；UMA 是否授权及用户是否执行尚未确认。
+inTheWildNote: 已观察到镜像行为；是否获授权及下游执行仍未确认。
 cves: []
 fixed: []
 timeline:

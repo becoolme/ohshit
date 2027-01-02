@@ -4,11 +4,11 @@ level: 3
 date: '2027-01-01'
 tags: [UMA, CircleCI, Docker, supply chain, credentials]
 ecosystems: [docker]
-summary: SafeDep reports that UMA fork builds exposed CI secrets and three images replaced umaprotocol/protocol:latest. Two saved images send container secrets to an outside server; the third was not recovered. Tags were removed by January 2, but cached images remain risky. Authorization, downstream execution and losses are unconfirmed.
+summary: SafeDep reports UMA fork builds exposed CI secrets and three images replaced umaprotocol/protocol:latest. Two saved images send container secrets outside; the third was not recovered. Tags were unavailable by January 2 at 05:05 UTC, but cached images remain risky. Authorization, downstream execution and losses are unconfirmed.
 splash: UMA bot operators who ran the replaced latest or audit-probe images; maintainers whose CircleCI secrets reached fork builds.
 wipe: Stop affected containers, replace exposed wallet/cloud/API credentials, and restart only from a verified image pinned by digest.
 inTheWild: disputed
-inTheWildNote: SafeDep observed secret-exfiltrating images; UMA authorization and user execution are unconfirmed.
+inTheWildNote: Image behavior observed; authorization and downstream execution remain unconfirmed.
 cves: []
 fixed: []
 timeline:
