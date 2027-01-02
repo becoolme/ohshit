@@ -25,23 +25,26 @@ timeline:
     body: SafeDep 观察到 audit-probe-v3-f1d90b，但删除前未能取得镜像层。应将其视为受影响，不可声称内容与前两份相同。
   - date: 1月2日 05:05 UTC
     title: 研究者发现标签及摘要均不可用
-    body: latest、三个 audit-probe 标签及对应摘要均返回 404。SafeDep 于 05:10 UTC 发布完整报告。删除不能证明操作者身份、凭据轮换完成或缓存副本安全。
+    body: latest、三个 audit-probe 标签及对应摘要均返回 404。SafeDep 现将完整报告发布时间列为 05:17 UTC，修正此前 05:10 的时间。删除不能证明操作者身份、凭据轮换完成或缓存副本安全。
+  - date: 1月2日 06:07 UTC
+    title: 研究者量化全部标签拉取次数，并增加缓存层指标
+    body: Docker Hub 仓库计数从 01:19 UTC 的 2,917,239 升至 05:05 UTC 的 2,917,355，增加 116。统计合并全部标签，不能识别受影响镜像拉取、独立运营者或执行；更早拉取次数未知。扩充证据增加两个镜像层摘要，并区分请求 api_keys 上下文与实际观察到的构建。
 checklist:
   - title: 盘点并停止受影响容器
     hint: 使用 docker images --digests umaprotocol/protocol 检查本地镜像摘要，并检查运行中容器使用的镜像 ID，与下列三个摘要比较。复查 1 月 1 日 20:09 UTC 至 1 月 2 日观察到删除期间的拉取，以及之后从缓存副本的启动。停止匹配容器，删除副本前保全日志和镜像元数据。仅拉取而未运行，不能证明机密已离开主机。
   - title: 更换受影响容器可读取的每项凭据
     hint: 在干净环境中，通过将资产迁移至独立核实的新账户替换钱包私钥或助记词；核对地址，迁移确认前保留恢复能力。在签发方吊销并重发 RPC、API 和云凭据，更新合法使用方。更换 Google Cloud 服务账户密钥或受影响工作负载身份，检查已有令牌访问及 Cloud Storage 访问日志，尤其是 bot-configs。删除标签或重启相同镜像，不能使已复制的机密失效。
   - title: 检查完整指标集并保全范围证据
-    hint: 阻断 45.77.18.181 的所有端口，包括已观察到的 TCP 80／443／8123／8124／8443 及 UDP 53。检查 scripts/.probe.js、被修改的 scripts/runCommand.sh、下列三个镜像摘要及三个文件哈希。报告另列 45.77.68.105:9444，用于独立的 bob-collective PR 探测，未证明是 UMA 外传通道。公开指标超过十项；此处列全网络指标，完整路径、账户、提交及构建 ID 见 SafeDep 的 Indicators 段落。单个匹配不能证明未授权入侵、用户执行或损失。
+    hint: "阻断 45.77.18.181 的所有端口，包括已观察到的 TCP 80／443／8123／8124／8443 及 UDP 53。检查 scripts/.probe.js、/protocol/scripts/.probe.js、被修改的 scripts/runCommand.sh、下列三个镜像摘要、三个文件哈希及两个镜像层摘要，同时排查仓库镜像服务及本地缓存。报告另列 45.77.68.105:9444，用于独立的 bob-collective PR 探测，未证明是 UMA 外传通道。扩充后的 Indicators 表有 25 行，归组列出多项数值；完整收集路径、User-Agent、账户、SSH 密钥指纹、提交及构建应查全文。helper.mainnet.near.org 是声称控制的目标主机，不是收集服务器，也没有独立确认被接管，不应将其作为 C2 阻断。单个匹配不能证明未授权入侵、用户执行或损失。"
   - title: 仅使用验证过的干净镜像恢复
     hint: 启动替代镜像前，通过已知 UMA 渠道核实来源及内容，按摘要固定，并只向机器人提供必要机密。本次调查未观察到旧的固定摘要或 scripts-1.0.0 被替换，但这不等于对所有历史镜像完成审计。所引来源未确立干净替代镜像摘要或 UMA 已完成处置。不要运行可疑镜像来测试它是否外传机密。
   - title: 关闭 CI 暴露并轮换发布权限
-    hint: UMA 维护者应撤销 Docker Hub 令牌、更换 umaproject 登录凭据并开启双重验证；更换 INFURA_API_KEY、CRYPTO_COMPARE_API_KEY、COVERALLS_REPO_TOKEN，以及 dockerhub-publish 和 api_keys 中的全部机密。关闭 CircleCI 的 Pass secrets to builds from forked pull requests 设置，将上下文限制到受保护分支、安全组或表达式条件。按建议更换 testcheckoutkey，同时保留已观察到的 GitHub 写入被拒绝、后续探测未显示私钥外传这一范围。
+    hint: UMA 维护者应撤销 Docker Hub 令牌、更换 umaproject 登录凭据并开启双重验证；更换 INFURA_API_KEY、CRYPTO_COMPARE_API_KEY、COVERALLS_REPO_TOKEN，以及 dockerhub-publish 中的全部机密。也应盘点并预防性轮换 api_keys 机密，但须区分该上下文曾被请求、SafeDep 未找到 cont_api 构建。关闭 CircleCI 的 Pass secrets to builds from forked pull requests 设置，将上下文限制到受保护分支、安全组或表达式条件。按建议更换 testcheckoutkey，同时保留已观察到的 GitHub 写入被拒绝、后续探测未显示私钥外传这一范围。
   - title: 分别跟踪授权、执行及最终恢复
     hint: 通过 UMA issue 5003 及 SafeDep 原始报告跟踪厂商回复、已验证替代镜像、凭据轮换完成及受影响机器人执行证据。保全任务 ID、镜像摘要、时间戳和服务商审计日志，不公开机密。探针的获授权演练注释不代表厂商批准；目前未确立钱包盗损、最终受害者人数、赔付或成功接管 npm 发布。
 sources:
   - name: SafeDep 原始 UMA CI 与 Docker 调查
-    says: 1 月 2 日报告，1 月 1 日首次公开警告；观察到 CI 机密外传、三份替换镜像、两份已取得探针、失败的 npm／GitHub 写入尝试、1 月 2 日删除、完整指标及处置。是否获授权及下游执行仍未知。
+    says: 1 月 2 日报告及 06:07 UTC 更新，1 月 1 日首次公开警告；观察到 CI 机密外传、三份替换镜像、两份已取得探针、被拒绝的 npm／GitHub 写入、删除及扩充指标。全部标签拉取增加 116，不是受害者／执行次数；请求 api_keys 上下文但未观察到对应构建。发布时间修正为 05:17 UTC。
   - name: SafeDep 在 UMA issue 跟踪器中的首次公开警告
     says: 创建于 1 月 1 日 20:54:30 UTC，指出 latest 被替换、收集服务器及凭据处置，并明确询问是否获授权。与报告来自同一研究者，本次检查时没有 UMA 回复。
 ---
@@ -66,6 +69,17 @@ sha256:129d6a309a76487c89ce9814c71cc2cdf6f2c9fd366f1673fd16e90483e5286e
 96cd77f8280b12c014d9557afc6aa8dee72d64531d1dc75b082b2633a939d1d6
 ```
 
+SafeDep 扩充证据还给出前两份镜像增加的镜像层摘要，大小依次为 1,927 和 3,411 字节。标签消失后仍应排查仓库镜像服务及缓存：
+
+```text
+sha256:7da58b7af86b3a91fe946e9f3f367de569944ab3aac3acd6bb487e511f261b60
+sha256:4f046bc83d5aab311ba20a4bede6ea0a0cbd7b1417a7cf85355d887a0a1fae48
+```
+
 三个标签为 `audit-probe-33bbbc`、`audit-probe-v2-9c247d` 和 `audit-probe-v3-f1d90b`。观察到它们在 1 月 2 日 05:05 UTC 前消失，不能清理已下载镜像或吊销复制的凭据。报告未确定删除者、安全的新镜像或厂商已完成恢复。
+
+**1 月 2 日 06:07 UTC 更新**报告，在 01:19 至 05:05 UTC 之间，**全部仓库标签合计增加 116 次拉取**。这既不是受影响镜像被拉取 116 次，也不是 116 名用户、受害者、执行或已确认损失。Docker Hub 未标明每次拉取的标签或操作者，研究者也没有更早计数基线。授权及运营方实际执行仍未知。报告还将自身发布时间由此前 **05:10 修正为 05:17 UTC**，首次公开披露仍是 1 月 1 日 issue。
+
+扩充的 CI 证据区分已观察到的 `dockerhub-publish` 作业与**曾请求、但未找到 `cont_api` 构建的 `api_keys` 上下文**。该上下文内容仍未知，预防性轮换不代表已证明每个上下文均遭访问。其他仓库写入三个 AWS 账户、一个 Google Cloud 项目及 `helper.mainnet.near.org`，但归属、批准及访问成功均未确立。尤其是证明页面声称控制主机，并非 NEAR 被攻破的独立确认。
 
 应区分未成功的路径。报告记录 **198 次 npm 令牌交换被拒绝**，所列 UMA／Across npm 范围在 1 月 1 日 19:24 UTC 基线之后无发布，只读部署密钥的 GitHub 推送也被拒绝。GitHub PR 5002、5004、5005 均未合并即关闭；这些观察不能确立 CircleCI 平台被攻破、npm 包被投毒、Across 协议遭入侵或 UMA 链上合约被修改。同一账户对其他项目的探测是线索，并非那些项目执行了任务的证明。来源未提供 CVE 或软件修复版本。
