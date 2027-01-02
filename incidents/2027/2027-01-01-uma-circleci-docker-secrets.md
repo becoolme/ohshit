@@ -32,8 +32,8 @@ timeline:
     title: Researcher finds the tags and digests unavailable
     body: latest, all three audit-probe tags and their digests return 404. SafeDep now dates its fuller report to 05:17 UTC, correcting the earlier 05:10 timestamp. Removal does not establish who removed them, completed credential rotation or safety of cached copies.
   - date: Jan 2, 06:07 UTC
-    title: Researcher quantifies all-tag pulls and adds cached-layer indicators
-    body: Docker Hub's repository counter rises by 116, from 2,917,239 at 01:19 UTC to 2,917,355 at 05:05 UTC. It combines all tags and cannot identify affected-image pulls, unique operators or executions; earlier pulls are unknown. Expanded evidence adds two layer digests and clarifies requested api_keys context access versus observed builds.
+    title: Researcher quantifies repository-wide pulls
+    body: Docker Hub's repository counter rises by 116, from 2,917,239 at 01:19 UTC to 2,917,355 at 05:05 UTC. It combines all tags and cannot identify affected-image pulls, unique operators or executions; earlier pulls are unknown. The update also identifies other repositories owned by the PR account, not confirmed breaches of their named targets.
 checklist:
   - title: Inventory and stop affected containers
     hint: Check local image digests with docker images --digests umaprotocol/protocol and inspect the image ID used by running containers. Compare all three digests below. Review pulls from January 1 at 20:09 UTC through the observed January 2 removal, and any later starts from cached copies. Stop matching containers and preserve logs/image metadata before removing copies. Merely pulling without running is not proof that secrets left the host.
