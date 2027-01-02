@@ -37,6 +37,6 @@ Lithuania's State Digital Solutions Agency (VSSA) first disclosed the VIISP intr
 
 The agency identifies stolen names, birth dates, personal identification codes, and legal-entity names/codes. Where users supplied additional details, bank-account numbers, phone numbers and email addresses **may also have been accessed**; these are not confirmed stolen for every user.
 
-Investigators trace access through the compromised Lithuanian Geological Survey network and its legitimate connection to VIISP. The entry flaw and actors remain unidentified. VSSA suspects automated AI tools based on speed; that is a preliminary assessment, not independent attribution.
+Investigators trace access through the compromised Lithuanian Geological Survey network and its legitimate connection to VIISP. The entry flaw is not disclosed, and the actors remain unidentified. VSSA suspects automated AI tools based on speed; that is a preliminary assessment, not independent attribution.
 
 VSSA reports blocked access, software updates, additional firewall rules and continuous monitoring, with investigation and hardening ongoing. Its initial no-extra-action advice does not remove the later warning about targeted fraud. No public CVE, fixed-version threshold, attacker indicators, final report or compensation outcome is provided.
