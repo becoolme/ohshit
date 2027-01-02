@@ -1,6 +1,6 @@
 ---
 title: Relay estimates $12 million loss; all but TON, XRP and Zero operational
-level: 3
+level: 4
 date: 2027-01-01
 tags:
   - Relay
@@ -9,8 +9,8 @@ tags:
 summary: "Relay estimates about $12 million lost, mostly solver capital, and says completed pre-pause swaps and bridges were unaffected. All chains except TON, XRP and Zero are operational. Old deposit addresses still need replacement when new ones are available. Relay says no revocation is needed; Binance Wallet and Revoke.cash recommend precautions."
 splash: Users and integrators relying on Relay swaps or bridges across supported chains; pending-transaction scope is not quantified.
 wipe: Do not reuse old deposit addresses; get new ones when available. Check routes/provider approval advice; send missing-transfer hashes to support.relay.link.
-inTheWild: disputed
-inTheWildNote: Relay estimates $12 million lost; the final cause and detailed accounting remain pending.
+inTheWild: yes
+inTheWildNote: Revoke.cash reports a hack; Relay now estimates losses from the security incident.
 timeline:
   - date: Jan 1, 2027
     title: Relay pauses service and adds precautionary measures
@@ -108,7 +108,7 @@ sources:
 updated: 2027-01-02
 ---
 
-Relay confirms an incident investigation and a pause affecting its cross-chain service. Its status page lists 67 affected components, which measures service availability rather than 67 breached networks or a victim count. Relay now estimates a loss, described below. This remains L3 for disruption and loss affecting a widely used cross-chain integration; the exploited mechanism and final loss accounting remain unestablished.
+Relay confirms an incident investigation and a pause affecting its cross-chain service. Its status page lists 67 affected components, which measures service availability rather than 67 breached networks or a victim count. This is now L4: Revoke.cash reports a hack based on its chain review, and Relay's later statement corroborates a loss in the security incident, mostly solver capital. That evidence supersedes the earlier L3 disruption-only assessment without establishing the technical mechanism or a final loss accounting.
 
 ZachXBT's separate early alert says Relay **appears potentially exploited** on EVM chains, with roughly **$10.9 million** involved. Relay's early statement that user funds are not at risk remains attributed to the team. These early statements did not establish ownership, root cause, final loss or compensation; the later company estimate below adds a preliminary loss and partial ownership assessment. No CVE, software-version fix or universal wallet-revocation step is published in the sources read.
 
