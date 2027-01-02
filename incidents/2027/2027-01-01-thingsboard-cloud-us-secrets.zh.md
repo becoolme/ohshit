@@ -6,10 +6,10 @@ splash: thingsboard.cloud 美国区账户，包括保存的外部秘密、设备
 wipe: 在签发服务吊销并更换所存秘密，轮换设备／API 凭据，修改密码并重新设置既有 2FA，审查连接服务。
 inTheWildNote: ThingsBoard 确认美国区 Cloud 客户资料遭未授权访问及窃取。
 timeline:
-  - date: 12月31日约17:00 UTC
+  - date: 2026年12月31日约17:00 UTC
     title: ThingsBoard 发现入侵
     body: 公司发现攻击后开始遏制；这是发现时刻，不是已确认的攻击开始时间。
-  - date: 12月31日19:18 UTC
+  - date: 2026年12月31日19:18 UTC
     title: 最后观察到攻击者活动
     body: ThingsBoard 称当晚封锁访问，但未将此最后观察时刻等同于遏制全部完成。
   - date: 2027年1月1日

@@ -9,10 +9,10 @@ wipe: Revoke and replace saved secrets at their issuers, replace device/API cred
 inTheWild: yes
 inTheWildNote: ThingsBoard confirms unauthorized access and theft of US Cloud customer data.
 timeline:
-  - date: Dec 31, about 17:00 UTC
+  - date: Dec 31, 2026, about 17:00 UTC
     title: ThingsBoard discovers the intrusion
     body: The company begins containment after detecting the attack; this is the discovery time, not a confirmed start time.
-  - date: Dec 31, 19:18 UTC
+  - date: Dec 31, 2026, 19:18 UTC
     title: Last observed attacker activity
     body: ThingsBoard says access was blocked that evening, but does not equate this last-observed timestamp with completed containment.
   - date: Jan 1, 2027
