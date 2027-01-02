@@ -8,7 +8,7 @@ summary: Replicas confirms an attacker used a team member's GitHub credentials t
 splash: All Replicas users with stored or accessible credentials, including plugin API keys; connected repositories need review.
 wipe: Revoke and replace accessible credentials at their providers, audit repository changes and Actions, and keep replacements outside Replicas.
 inTheWild: yes
-inTheWildNote: Replicas confirms internal access; reported customer repository abuse is under investigation.
+inTheWildNote: Replicas confirms internal access; reported customer repository abuse remains under review.
 timeline:
   - date: Jan 2, 02:36 UTC
     title: Reported customer repository changes begin
