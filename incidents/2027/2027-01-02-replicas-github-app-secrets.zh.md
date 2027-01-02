@@ -4,7 +4,7 @@ tags: [Replicas, GitHub Actions, GitHub App, 凭据]
 summary: Replicas 确认攻击者使用团队成员的 GitHub 凭据，通过 Actions 暴露内部密钥，并报告客户仓库经其 GitHub App 被修改。所有用户应轮换平台可访问的凭据；工作区已停止，App 安装已暂停，客户影响范围仍未确定。
 splash: 所有在 Replicas 中存储凭据或允许其访问凭据的用户，包括插件 API 密钥；连接的仓库须检查。
 wipe: 在签发服务撤销并更换可访问的凭据，审计仓库改动及 Actions，并将替代凭据留在 Replicas 之外。
-inTheWildNote: Replicas 确认内部遭访问；客户仓库滥用已有报告，仍在调查。
+inTheWildNote: Replicas 确认内部访问；所报告的客户仓库滥用仍待核查。
 timeline:
   - date: 1月2日 02:36 UTC
     title: 所报告的客户仓库修改开始
