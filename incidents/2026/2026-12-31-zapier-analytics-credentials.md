@@ -2,6 +2,7 @@
 title: Zapier analytics intrusion exposes Zap configurations and potentially embedded credentials
 level: 3
 date: 2026-12-31
+updated: 2027-01-02
 tags: [Zapier, SaaS, credential exposure]
 summary: "Zapier confirms unauthorized queries of customer records and Zap configurations through a staff account in Looker. Treat credentials pasted into Zap steps as exposed, including paused and deleted Zaps; rotate and revoke them at the issuing service. Standard App Connections have no identified exposure unless the same secrets were also pasted into steps."
 splash: Zapier customers with credentials entered directly in Zap steps; queried records also included account and support information.
@@ -15,9 +16,18 @@ timeline:
   - date: Jul 27, 2026
     title: Vendor-reported query window ends
     body: This is the end of the disclosed activity window, not a stated discovery or containment date.
+  - date: Dec 28, 2026
+    title: Zapier finds suspicious analytics queries
+    body: While investigating a report of misused API tokens, Zapier finds suspicious queries. It says the March–July abuse was not detected at the time; the report does not establish which exposed secrets were misused.
+  - date: Dec 30, 2026
+    title: Zapier concludes customer data was accessed without authorization
+    body: This determination follows the December 28 discovery. The vendor does not give separate account-suspension or session-revocation timestamps.
   - date: Dec 31, 22:15 UTC
     title: Zapier publishes its security bulletin and cleanup tool
-    body: The initial bulletin is explicitly dated 14:15 PT on December 31. Investigation and customer remediation remain ongoing; Zapier says it disabled access, revoked sessions and hardened internal authentication without giving separate completion dates.
+    body: The initial bulletin is explicitly dated 14:15 PT on December 31. Zapier says customer notification began that day. Investigation and customer remediation remain ongoing; it disabled access, revoked sessions and hardened internal authentication without giving separate completion dates.
+  - date: Jan 2, 00:44 UTC
+    title: Bulletin adds discovery and notification chronology
+    body: The update table explicitly dates this amendment to January 1 at 16:44 PT. It adds the December 28 discovery, December 30 unauthorized-access determination and December 31 notification start; it does not establish completed notification or a final affected population.
 checklist:
   - title: Rotate and revoke directly embedded credentials at their issuers
     hint: Inventory API keys, bearer tokens, authorization headers and passwords pasted into Webhooks, Code by Zapier including StoreClient, URLs and other step fields. Include paused/deleted Zaps and older configurations. At each issuing service, create replacements, update dependent workflows and revoke the old values. Pausing or deleting a Zap does not invalidate copied secrets. Treat these values as exposed even though Zapier cannot confirm which individual values were retained or used.
@@ -33,7 +43,7 @@ sources:
   - name: Zapier December 31 security bulletin
     url: https://help.zapier.com/hc/en-us/articles/51564498263181-Security-Bulletin-December-31-2026-Unauthorized-access-to-internal-analytics-tool
     primary: true
-    says: Confirms the staff-account/Looker intrusion, March 30–July 27 query window, affected data categories, plaintext-step credential risks, cleanup-tool limitations, App Connections distinction and ongoing response. Initial publication is explicitly December 31 at 14:15 PT.
+    says: Confirms the staff-account/Looker intrusion, query window, data categories, step-credential risks, cleanup-tool limitations and App Connections distinction. Initial publication is December 31 at 14:15 PT. The January 1 at 16:44 PT amendment adds December 28 discovery, December 30 determination and December 31 notification start.
 ---
 
 Zapier says an unauthorized party used a team member's account to access its internal Looker analytics tool and query data using that account's existing permissions. This is a breach of Zapier's internal analytics access, not evidence of a Looker platform vulnerability or direct sign-in to individual customer accounts. The bulletin gives no CVE, affected software version, final customer count or public attacker indicators. This is L3 for a mainstream automation service exposing configurations and potentially reusable downstream credentials; a quantified mass-victim population has not been established.
@@ -42,4 +52,6 @@ Exposure depends on how a secret was stored. Credentials entered directly into Z
 
 For standard App Connections, including official integrations, API by Zapier and private apps, Zapier reports no evidence of credential exposure. The exception is a secret that was also pasted directly into a step. It also reports no evidence that execution payloads were accessed or that the actor logged directly into individual customer accounts. These are current investigation findings, not proof that every customer record or third-party system was unaffected: unauthorized queries also involved names, emails, password hashes and some support-ticket content.
 
-Zapier says it suspended the compromised access, revoked related sessions and enforced SSO and MFA without exceptions for internal analytics. It is working with external advisers and integration partners, directly notifying organizations with identified potentially exposed step credentials, and preparing further scope findings. Stronger in-product secret guardrails and additional internal safeguards are being rolled out; the notice does not establish completion of all customer rotation or all planned changes. Discovery time, final scope, downstream misuse and completion of notifications remain open follow-up questions.
+The January 1, 16:44 PT amendment supplies the previously missing discovery chronology: Zapier found suspicious queries on **December 28** while investigating a report of misused API tokens, concluded on **December 30** that customer data had been accessed without authorization, and began notifying customers on **December 31**. It says it did not detect the March–July abuse at the time. The API-token report is the discovery trigger, not confirmation of which queried credentials were used or a quantified downstream breach.
+
+Zapier says it suspended the compromised access, revoked related sessions and enforced SSO and MFA without exceptions for internal analytics. It is working with external advisers and integration partners, directly notifying organizations with identified potentially exposed step credentials, and preparing further scope findings. Stronger in-product secret guardrails and additional internal safeguards are being rolled out; the notice does not establish completion of all customer rotation or all planned changes. Exact containment timestamps, final scope, downstream misuse and completion of notifications remain open follow-up questions.
