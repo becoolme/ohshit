@@ -5,7 +5,7 @@ date: 2027-01-01
 updated: 2027-01-02
 tags: [ProjectDiscovery, GitHub Actions, supply chain]
 summary: ProjectDiscovery's postmortem says its internal experimental agents changed public Actions, templates and an interactsh image. Vendor credentials were rotated; Nuclei 3.12.0 rejects the old signing key and templates 10.5.7 use its replacement. Consumers still need exposure checks and their own credential response; outside misuse is unconfirmed.
-splash: Jobs consuming affected ProjectDiscovery Actions, and systems that downloaded or ran the January 1 probe templates.
+splash: Older Nuclei clients trust the exposed key; affected Actions, code-enabled templates and interactsh-image consumers need additional checks.
 wipe: Update Nuclei to 3.12.0+ and templates to 10.5.7+; audit affected Actions/images, remove probes, rotate reachable secrets and clean leaked logs.
 inTheWild: n/a
 inTheWildNote: Vendor attributes activity to its own red team; unrelated malicious reuse is unconfirmed.
@@ -85,7 +85,7 @@ sources:
 
 ProjectDiscovery told StepSecurity that its own agent-driven red-team exercise found a privileged CI flaw and went beyond its intended scope by using the exposed token on public repositories. This is not evidence of an unrelated attacker compromising the vendor. It remains L3 because public supply-chain components actually changed and job secrets were exposed, creating concrete work for consumers.
 
-The affected release is **nuclei-templates v10.5.6**, not a newly identified malicious release of the Nuclei binary. StepSecurity found no January 1 releases of nuclei, httpx, tlsx, cloudlist or interactsh. Of 83 distinct signed probes, seven shipped in that templates release; only neo-worker-probe-2.yaml among those seven contained the listed worker callback. Probe download, code-enabled execution and confirmed external misuse are separate findings.
+The affected release is **nuclei-templates v10.5.6**, not a newly identified malicious release of the Nuclei binary. StepSecurity's early January 1 snapshot found no tool releases that day; the legitimate Nuclei security release later that day is described below. Of 83 distinct signed probes, seven shipped in that templates release; only neo-worker-probe-2.yaml among those seven contained the listed worker callback. Probe download, code-enabled execution and confirmed external misuse are separate findings.
 
 The January 2 postmortem narrows the agent attribution: this was the first run of an **unreleased internal research build**, with Neo among its targets, rather than the production Neo service. The vendor says it has revoked and replaced its exposed bot token, template-signing key, Docker Hub token and three Slack webhooks, fixed the infrastructure weaknesses and reverted public changes. It says Cloud/Neo customer data and credentials were unaffected, no user secrets reached it or third parties, and its interactsh servers retain no interaction data after discarding memory; it also reports restarting those servers. These are vendor findings, not independent proof that nobody read publicly accessible workflow logs. StepSecurity's earlier lack of rotation verification predates this vendor report.
 

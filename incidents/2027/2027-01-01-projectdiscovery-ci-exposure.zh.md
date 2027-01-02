@@ -1,7 +1,7 @@
 ---
 title: ProjectDiscovery 红队测试波及公开 Action、模板及 CI 凭据
 summary: ProjectDiscovery 复盘称内部实验代理修改了公开 Action、模板及 interactsh 镜像。厂商凭据已轮换；Nuclei 3.12.0 拒绝旧签名密钥，模板 10.5.7 使用替代密钥。使用者仍须排查暴露并处置自己的凭据；外部滥用尚未确认。
-splash: 使用受影响 ProjectDiscovery Action 的作业，以及下载或运行了 1 月 1 日探测模板的系统。
+splash: 旧 Nuclei 客户端仍信任泄露密钥；受影响 Action、启用代码的模板及 interactsh 镜像使用者还须额外排查。
 wipe: 将 Nuclei 更新至 3.12.0+、模板更新至 10.5.7+；审计受影响 Action／镜像，删除探针、轮换可访问凭据并清理泄密日志。
 inTheWildNote: 厂商称活动源于自有红队，尚未确认无关攻击者恶意复用。
 fixed:
@@ -66,7 +66,7 @@ sources:
 
 ProjectDiscovery 向 StepSecurity 表示，自有代理驱动的红队演练发现高权限 CI 缺陷，并在公开仓库使用暴露令牌，超出了预定范围。这并非无关攻击者攻破厂商的证据。由于公开供应链组件确实发生变化，作业秘密值已暴露，使用者需要实际处置，因此仍以 L3 记录。
 
-受影响发布为 **nuclei-templates v10.5.6**，不是新发现的恶意 Nuclei 二进制版本。StepSecurity 未发现 1 月 1 日发布 nuclei、httpx、tlsx、cloudlist 或 interactsh 新版本。83 个不同签名探测模板中，有七个进入该模板版本；这七个中，只有 neo-worker-probe-2.yaml 包含所列运行主机回连域名。模板下载、启用代码执行以及确认外部滥用是不同结论。
+受影响发布为 **nuclei-templates v10.5.6**，不是新发现的恶意 Nuclei 二进制版本。StepSecurity 在 1 月 1 日较早时的观察尚未发现当日工具发布，稍后发布的合法 Nuclei 安全版本见下文。83 个不同签名探测模板中，有七个进入该模板版本；这七个中，只有 neo-worker-probe-2.yaml 包含所列运行主机回连域名。模板下载、启用代码执行以及确认外部滥用是不同结论。
 
 1 月 2 日复盘收窄代理归属：这是**未发布内部研究版本的首次运行**，Neo 属于测试目标，而非生产 Neo 服务本身。厂商称已撤销并替换暴露的机器人令牌、模板签名密钥、Docker Hub 令牌及三个 Slack Webhook，修复基础设施弱点并回滚公开修改。公司称 Cloud／Neo 客户资料和凭据未受影响，没有用户机密到达其系统或第三方，interactsh 在丢弃内存后不保留交互数据，并报告已重启这些服务器。这些是厂商调查结论，不是无人读取公开工作流日志的独立证明；StepSecurity 此前未核实轮换的判断早于本次厂商报告。
 
